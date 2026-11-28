@@ -52,14 +52,15 @@ _INELIGIBLE_SECTION = re.compile(
     r"\b(?:background|introduction|references|acknowledg\w*|bibliography|objectives?|"
     r"hypothesis|limitations|previous studies|введение|литература|гипотез\w*)\b", re.I)
 _SENTENCES = re.compile(r"(?<=[.!?])\s+(?=[A-ZА-ЯЁ(])")
-_UNCERTAINTY = re.compile(r"±|\b(?:CI|SD|SE|SEM|confidence intervals?|credible intervals?|"
+_UNCERTAINTY = re.compile(r"±|\d\s*(?:σ|sigma)\b|\b(?:CI|SD|SE|SEM|confidence intervals?|credible intervals?|"
                          r"standard (?:errors?|deviations?)|доверительн\w* интервал\w*)\b")
 _RADIUS = re.compile(rf"±\s*(?P<radius>{_DIGIT})(?![\d.,]\d)")
 _FIRST_WORD = re.compile(r"^(?:The|An?|In|On|At|From|During|For|With|Compared|Each|Mean|Median|"
                          r"Group|Treatment|Control|Table|Data|Water|Mulch|All|We|В|При|Средн\w+)\b")
 _POPULATION = r"(?:adults|children|adolescents|adult participants|group [A-Z0-9]+|the (?:control|treatment) group)"
 _UNIT = re.compile(r"\s*(%|°[CF]|K|kg|mg|µg|g|mm|cm|km|m|ms|s|h|minutes?|seconds?|days?|years?|"
-                   r"mL|L|MPa|kPa|Pa|mW|MW|W)(?![\w/·^⁻])")
+                   r"mL|L|MPa|kPa|Pa|mW|MW|W)(?![\w/·^⁻])"
+                   r"(?!\s+(?:[*/·^]|per\b|(?:m|s|h|kg|km|mol|ha|Hg|K|Pa)(?:\b|[-⁻])))")
 
 
 def _form(value: str) -> str:

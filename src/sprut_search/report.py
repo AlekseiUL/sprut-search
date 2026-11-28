@@ -6,6 +6,8 @@ import re
 from pathlib import Path
 from urllib.parse import quote, urlsplit
 
+from .records import parse_id
+
 
 PROVIDERS = {"crossref": "Crossref", "datacite": "DataCite", "europe_pmc": "Europe PMC",
              "eric": "ERIC", "local_library": "SQLite"}
@@ -120,6 +122,20 @@ def markdown(run):
                           tr("Строки", "Rows") + " — " + _inline(" · ".join(table["rows"])),
                           tr("Столбцы", "Columns") + " — " + _inline(" · ".join(table["columns"])),
                           _inline(table["attribution"]) + " · " + _link("License", table["license_url"]), ""])
+    if run.get("study_pair"):
+        pair = run["study_pair"]
+        lines.extend(["## " + tr("Оригинал и репликация", "Original and replication"), ""])
+        for role, label in (("original", tr("Оригинал", "Original")), ("replication", tr("Репликация", "Replication"))):
+            rec = next((r for r in run["records"] if r["record_id"] == pair.get(role)), None)
+            if rec:
+                lines.append(label + " — " + _link(rec["title"], rec["url"]))
+        if pair.get("relationship"):
+            relation = (tr("связь версий указана издателем", "publisher-declared replication relationship")
+                        if pair["relationship"] == "publisher_relation" else
+                        tr("авторы и год оригинала в названии репликации и точный DOI в списке литературы",
+                           "original authors and year in the replication title and original DOI in its references"))
+            lines.append(tr("Основание", "Basis") + " — " + relation + ".")
+        lines.append("")
     if run.get("claims"):
         lines += ["## " + tr("Что известно", "Findings"), ""]
         evidence = {e["evidence_id"]: e for e in run["evidence"]}
@@ -153,6 +169,11 @@ def markdown(run):
             if rec.get("integrity") not in (None, "unknown"):
                 meta.append(rec["integrity"])
             lines.append(f"- {_link(rec['title'], rec.get('url'))} — {' · '.join(meta)}.")
+            for link in rec.get("relations", []):
+                doi = parse_id(link.get("id"))
+                if link.get("direction") == "updated-by" and doi and doi[0] == "doi":
+                    lines.append("  - " + tr("Сообщение издателя", "Publisher notice") + " — " +
+                                 _link(doi[1], "https://doi.org/" + doi[1]) + ".")
         lines.append("")
     if run.get("coverage") or run.get("gaps"):
         lines += ["## " + tr("Границы поиска", "Search coverage"), ""]

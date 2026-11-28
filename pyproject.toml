@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sprut-search"
-version = "0.2.0.dev1"
+version = "0.2.0.dev2"
 authors = [{name = "AlekseiUL"}]
 description = "Local, evidence-linked search across public scientific indexes"
 readme = "README.md"
@@ -26,5 +26,5 @@ where = ["src"]
 sprut_search = ["data/*.json", "data/LICENSE-UNICODE.txt"]
 
 [tool.setuptools.data-files]
-"share/sprut-search/docs" = ["docs/coverage.md", "docs/query-guide.md", "docs/access.md"]
+"share/sprut-search/docs" = ["docs/coverage.md", "docs/query-guide.md", "docs/access.md", "docs/agents.md"]
 "share/sprut-search/docs/checks" = ["docs/checks/core.json", "docs/checks/life-catalog.json", "docs/checks/literature.json", "docs/checks/public.json", "docs/checks/statistics.json"]

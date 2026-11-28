@@ -49,6 +49,7 @@ class TableTests(TestCase):
         cases = [
             TABLE.replace("<caption>", "<attrib>Other authors</attrib><caption>"),
             TABLE.replace("Daily temperature changes.", "Adapted from a separate work."),
+            TABLE.replace("upstream control", "values taken from an earlier review"),
             TABLE.replace('rowspan="2">Summer', 'rowspan="3">Summer'),
             TABLE.replace("0.04", '<xref rid="f1">0.04</xref>'),
             TABLE.replace("</fn>", "</fn><fn><p>Only the reference plot.</p></fn>"),
@@ -96,6 +97,16 @@ class TableTests(TestCase):
             self.assertEqual((report["status"], report["verdict"]), ("ok", "supports"))
             self.assertIn("sec#s1/p", markdown(report))
             self.assertEqual(report["evidence"][0]["license"], "CC BY 4.0")
+
+    def test_registry_outage_preserves_source_result_and_flags_incomplete_coverage(self):
+        def fetch_metadata(provider, identifier):
+            if provider == "crossref":
+                raise sources.SourceError("crossref", "rate_limited")
+            return resolve_doi(provider, identifier)
+        with patch.object(sources, "resolve", side_effect=fetch_metadata), patch.object(sources, "fetch", return_value=article()):
+            r = Engine().verify_claim("Each orchard plot used three independent thermometers.", DOI)
+            self.assertEqual((r["status"], r["verdict"]), ("partial", "supports"))
+            self.assertIn("editorial", " ".join(r["gaps"]))
 
     def test_id_converter_only_matches_one_exact_live_record(self):
         payload = {"records":[{"doi": DOI, "pmcid": "PMC10"}]}

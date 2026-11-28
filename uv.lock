@@ -960,7 +960,7 @@ wheels = [
 
 [[package]]
 name = "sprut-search"
-version = "0.2.0.dev1"
+version = "0.2.0.dev2"
 source = { editable = "." }
 
 [package.optional-dependencies]

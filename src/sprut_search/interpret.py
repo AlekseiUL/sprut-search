@@ -372,8 +372,19 @@ def _observed_relationship(text: str, terms: set[str], subject: set[str]) -> boo
             # Permit effects expressed from the outcome's perspective (e.g.
             # 'MRT increased over reflective pavement'). A named third actor
             # after a scope clause cannot inherit the preceding treatment.
-            if not subject <= _terms(actor) and not subject <= _terms(sentence[active.end():]):
-                continue
+            if not subject <= _terms(actor):
+                after = sentence[active.end():]
+                if not subject <= _terms(after) or not (terms - subject) & _terms(actor):
+                    continue
+                if not re.match(r"\s+(?:over|above|with|under|by|during|after|following|in|among|from|on|at)\b",
+                                after, re.I):
+                    continue
+                # "Water loss was reduced by windbreaks in mulched plots"
+                # identifies a different actor, even though the exposure is
+                # mentioned later as a property of the plots.
+                by = re.match(r"\s+by\s+([^,;]+?)(?=\s+(?:in|at|with|among|on|under)\b|[.!?]|$)", after, re.I)
+                if by and not subject <= _terms(by[1]) and not re.search(r"\d|percent", by[1], re.I):
+                    continue
         if re.search(r"\b(?:not (?:assessed|examined|measured|evaluated|investigated|tested)|"
                      r"did not (?:assess|examine|measure|evaluate|investigate|test)|"
                      r"neither\b.*?\b(?:was|were) (?:assessed|measured|evaluated|examined)|"

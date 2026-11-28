@@ -60,7 +60,7 @@ def cells(wrap, render):
         if not note or len(note) > 650:
             return
     if re.search(r"\b(?:adapted|reproduced|reprinted|modified|translated|taken|borrowed) from\b|"
-                 r"\b(?:source|credit|copyright|permission)\b|©|third.party", caption_text + " " + note, re.I):
+                 r"\b(?:source|credit|copyright|permission|courtesy)\b|\b(?:data|values) (?:taken )?from\b|©|third.party", caption_text + " " + note, re.I):
         return
     label = render(wrap.find("label"))
     if not label or len(caption_text) > 450 or len(table.findall("tbody")) != 1 or table.find("tfoot") is not None:

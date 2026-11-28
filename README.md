@@ -45,6 +45,8 @@ For Hermes, replace `PROFILE` with your research profile, select the tools and r
 | Find papers | “Find studies about peer tutoring in schools” | Titles, years, identifiers, source links and indexes searched |
 | Find data or software | “Find datasets about solar energy” | Registry records, object type, DOI and version if supplied |
 | Check a reference | `sprut-search resolve ED288854` | An exact match for an ERIC ID, DOI, PMID or PMCID |
+| Check a claim from one study | Give the agent one claim and its DOI | `verify_claim` returns a verdict, an explanation and the licensed passage when available |
+| Read the number printed in a table | Give the agent the DOI and ask for the summer maximum at a particular site | `read_table` lists labels, then returns a cell with its row, column, units as printed and any table-wide note |
 | Clarify a question | “Is this technology better?” | A request to specify the subject before searching |
 
 ### Search, evidence and privacy
@@ -59,12 +61,16 @@ Ask your agent naturally, for example “How many people lived in Armenia in 202
 sprut-search sources --source world_bank
 sprut-search catalog world_bank observation GEO/SP.POP.TOTL/2020
 sprut-search catalog usgs search 2011-03-11/8 --limit 1
+sprut-search read-table 10.1371/journal.pone.0176313 --table 'Table 4' --row 'Summer / 25.59' --column 'Maximum / Δ°C (95% CI)'
+sprut-search verify-claim 10.1038/sdata.2016.18 'F1. (meta)data are assigned a globally unique and persistent identifier'
 sprut-search search 'Find studies about peer tutoring' --dry-run
 sprut-search research 'What does F1 mean in FAIR?' --id PMC4792175 --format json
 sprut-search research 'What does F1 mean in FAIR?' --limit 1 --out fair-run
 sprut-search resolve 10.7910/DVN/A9LPY7 --library bibliography.sqlite
 sprut-search resolve 10.7910/DVN/A9LPY7 --library bibliography.sqlite --profile offline
 ```
+
+For a known DOI and a proposed result, pass a single claim in the source language. Keep the population, comparison, units and uncertainty. The verifier checks explicit statements in licensed text and reports `supports`, `contradicts` or `insufficient`. A translated or more general assertion can remain unresolved. For numerical tables, start with `read_table(doi)` to discover labels. Table extraction supports JATS text tables with clear headers and unambiguous row labels. Image-only tables, separately credited material and ambiguous footnotes can remain unavailable. [How agents check findings](docs/agents.md#checking-a-claim)
 
 **Private questions.** Before calling SPRUT, turn a question containing names, unpublished measurements or internal IDs into a public scientific question. Pass only that version in every argument. SPRUT pauses on explicit confidentiality markers and email addresses. Other identifying text can pass through. A DOI in a public question can trigger an exact lookup even when `query_en` is set. If external search is forbidden, use `--profile offline` with a saved CLI library and skip web search. If removing private details would change the question, ask which terms may be shared.
 
@@ -131,6 +137,8 @@ sprut-search research 'Что означает F1 в принципах FAIR?'
 | Найти публикации | «Найди исследования о взаимном обучении школьников» | Названия, годы, идентификаторы, ссылки и список опрошенных баз |
 | Найти данные или ПО | «Найди наборы данных о солнечной энергии» | Карточки, тип объекта, DOI и версия, если она указана |
 | Сверить ссылку | `sprut-search resolve ED288854` | Точное совпадение по ERIC ID, DOI, PMID или PMCID |
+| Проверить тезис одной работы | Передайте агенту одно утверждение и DOI | `verify_claim` вернёт вывод, объяснение и доступный подтверждающий или противоречащий фрагмент |
+| Прочитать число в таблице | Дайте DOI и попросите найти летний максимум на нужном участке | `read_table` покажет подписи, затем вернёт значение с заголовками, единицами из статьи и общим примечанием |
 | Уточнить постановку | «Эта технология лучше?» | Вопрос о предмете исследования перед поиском |
 
 ### Поиск, доказательства и приватность
@@ -145,12 +153,16 @@ sprut-search research 'Что означает F1 в принципах FAIR?'
 sprut-search sources --source world_bank
 sprut-search catalog world_bank observation GEO/SP.POP.TOTL/2020
 sprut-search catalog usgs search 2011-03-11/8 --limit 1
+sprut-search read-table 10.1371/journal.pone.0176313 --table 'Table 4' --row 'Summer / 25.59' --column 'Maximum / Δ°C (95% CI)'
+sprut-search verify-claim 10.1038/sdata.2016.18 'F1. (meta)data are assigned a globally unique and persistent identifier'
 sprut-search search 'Найди исследования о взаимном обучении школьников' --query-en 'peer tutoring in schools' --dry-run
 sprut-search research 'Что означает F1 в принципах FAIR?' --id PMC4792175 --format json
 sprut-search research 'Что означает F1 в принципах FAIR?' --limit 1 --out fair-run
 sprut-search resolve 10.7910/DVN/A9LPY7 --library bibliography.sqlite
 sprut-search resolve 10.7910/DVN/A9LPY7 --library bibliography.sqlite --profile offline
 ```
+
+Если уже известен DOI, сформулируйте один тезис на языке статьи, сохранив группу, сравнение, единицы и погрешность. Инструмент сверит его с явной формулировкой в разрешённом тексте и вернёт `supports`, `contradicts` или `insufficient`. Перевод или более общий вывод могут остаться без подтверждения. Чтобы узнать подписи таблиц, начните с `read_table(doi)`. SPRUT читает размеченные текстовые таблицы JATS с однозначными заголовками и строками. Таблицы в виде картинок, заимствованные материалы и неоднозначные сноски могут остаться недоступными. [Как агенту проверять выводы](docs/agents.md#проверка-тезиса)
 
 **Частные вопросы.** До вызова SPRUT переформулируйте вопрос с именами, неопубликованными измерениями или внутренними ID в общедоступных научных терминах. Во всех аргументах передавайте только эту формулировку. SPRUT останавливает сетевой поиск при явной пометке конфиденциальности или адресе электронной почты. Остальные идентифицирующие детали может распознать только человек или агент. DOI в публичном вопросе может уйти в индекс даже при заполненном `query_en`. При запрете внешнего поиска используйте `--profile offline` с сохранённой библиотекой CLI и пропустите веб-поиск. Если удаление деталей меняет смысл, уточните у человека допустимые термины.
 

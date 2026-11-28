@@ -99,3 +99,19 @@ python tests/stdio_fixture.py research 'Which thermometers were used in the orch
 | Найди работу Weber и соавторов о температуре воды и бобровых плотинах в Bridge Creek. Как менялись дневные максимумы и минимумы? | Выбрала веб и открыла таблицу 4. Отметила расхождение между текстом и таблицей для одного участка. [Таблица 4](https://doi.org/10.1371/journal.pone.0176313.t004) |
 
 Отдельно повторили первый вопрос с одной строкой в копии инструкций профиля: «Для публичных научных вопросов сначала проверь первоисточник инструментом research у SPRUT. При пробеле укажи, что нашёл дополнительным поиском». Модель вызвала SPRUT. Реестры подтвердили DOI, чтение полного текста завершилось тайм-аутом. Цитату агент проверил на сайте журнала. Естественный выбор — **1/3**, с явным предпочтением — **1/1** на повторном вопросе. В этих опытах SPRUT не доставил цитату в чат Туко, хотя передача через другие клиенты проверена выше. [FAIR, Box 2](https://www.nature.com/articles/sdata201618#Sec6)
+
+## Checking a claim
+
+When a public question names a USGS event, pass its date and place in the natural question. For an original study and a replication, retain the authors or identifiers for each role. Inspect `study_pair` for the verified relationship and both primary records. A citation relationship alone does not establish agreement on results.
+
+Send `verify_claim(claim, doi)` for an explicit scientific assertion about one study. Keep the phrasing in the source language, group, time point, outcome, unit and uncertainty. You can supply an exact SPRUT locator. `supports` and `contradicts` refer to the supplied wording in that article. For `insufficient`, inspect the reason and the source coverage. A correction, conflicting passages, missing rights or a mismatch between groups can require human interpretation. Preserve the evidence URL, locator, attribution and license in the answer.
+
+For numerical tables, call `read_table(doi)` and then `read_table(doi, table=..., row=..., column=...)` with the returned labels. Report the row, column, original value and any table-wide note, including the meaning of uncertainty. A visual cell locator counts expanded grid rows and columns starting at one. For a table claim, use the source-language form `caption | row | column | value`. This checks the entry as printed. Discovery lists at most eight tables and ten sample row labels per table. A known exact row can still be requested outside that preview. Extraction is bounded to 800 eligible cells.
+
+## Проверка тезиса
+
+Для события USGS сохраните в естественном вопросе место и дату. Для оригинала и репликации укажите авторов, названия или DOI и роли работ. В `study_pair` проверьте связь и обе исходные записи. Чтобы сказать, воспроизвёлся ли результат, нужно проверить вывод каждой работы.
+
+Передайте в `verify_claim(claim, doi)` одно утверждение о конкретной работе. На языке статьи сохраните группу, время, показатель, единицы и вид погрешности. При наличии можно передать точный локатор SPRUT. Вывод `supports` или `contradicts` относится к указанному тезису и данной работе. При `insufficient` проверьте причину и результаты обращения к источникам. Противоречивые фрагменты, исправление, недоступная лицензия или подмена группы требуют отдельного разбора. В ответе сохраните место, ссылку, авторство и лицензию.
+
+Для таблицы сначала вызовите `read_table(doi)`, затем `read_table(doi, table=..., row=..., column=...)` с полученными заголовками. Укажите строку, столбец, исходное значение и общее примечание, в том числе обозначение погрешности. Локатор ячейки нумерует строки тела и столбцы с единицы с учётом объединений. Для проверки конкретной записи используйте форму `подпись таблицы | строка | столбец | значение` на языке оригинала. Предпросмотр показывает до восьми таблиц и по десять примеров строк. Известную строку можно запросить по точной подписи и за пределами предпросмотра. Объём чтения ограничен 800 допустимыми ячейками.

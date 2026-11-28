@@ -230,19 +230,23 @@ class Engine:
         if not passages:
             return dict(report, status="partial", reason="licensed_text_unavailable",
                         gaps=[*report["gaps"], "No eligible article text was available. See coverage for the source response."])
+        incomplete_editorial_check = any(c["provider"] == "crossref" and
+                                        c["status"] in ("not_called", "source_error") for c in report["coverage"])
+        if incomplete_editorial_check:
+            report["gaps"].append("Crossref editorial updates could not be checked in this run.")
         if operation == "verify_claim":
             decision = claim_check.assess(question, record, passages, locator=locator)
             selected = decision.pop("evidence")
             report.update(decision)
             if decision["verdict"] == "insufficient":
                 report["gaps"].append(decision["explanation"])
-            report["status"] = "partial" if decision["verdict"] == "insufficient" else "ok"
+            report["status"] = "partial" if decision["verdict"] == "insufficient" or incomplete_editorial_check else "ok"
         else:
             headings = article_tables.headings(passages)
             report["available_tables"] = [h for h in headings if not table or h["label"].casefold().rstrip(".")
                                           == table.strip().casefold().rstrip(".")]
             if row is None:
-                report["status"] = "ok" if report["available_tables"] else "partial"
+                report["status"] = "ok" if report["available_tables"] and not incomplete_editorial_check else "partial"
                 if not report["available_tables"]:
                     report["gaps"].append("No eligible labelled tables matched.")
                 return report
@@ -252,7 +256,7 @@ class Engine:
                 return dict(report, status="partial", reason=reason, gaps=[*report["gaps"],
                             "Match exactly one table, row and column. Inspect available_tables for labels."])
             report["cell"] = selected[0]["table"]
-            report["status"] = "ok"
+            report["status"] = "partial" if incomplete_editorial_check else "ok"
         for item in selected:
             self._add_evidence(report, record, item)
         report["counts"]["passages_used"] = len(report["evidence"])
@@ -507,7 +511,9 @@ class Engine:
                 tried_pmc_copy = True
             for table in article_tables.headings(passages):
                 report.setdefault("available_tables", []).append(dict(table, doi=record.get("doi")))
-            best = interpret.select_evidence(plan, record, passages)
+            # Row and column labels are coordinates, not a sentence asserting an effect.
+            prose = (p for p in passages if p.get("kind") != "table_cell")
+            best = interpret.select_evidence(plan, record, prose)
             if best is None:
                 continue
             represented_versions.update(versions)

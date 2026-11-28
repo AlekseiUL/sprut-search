@@ -37,9 +37,10 @@ def _authors(clause, text_before):
 def replication_plan(question, query_en=None):
     replica = _REPLICATION.search(question)
     original = _ORIGINAL.search(question)
-    if not replica or not original:
+    if not replica:
         return None
     if re.search(r"\b(?:DNA|RNA|ДНК|РНК|genome|viral|database|геном\w*|вирусн\w*)\s+replication\b|"
+                 r"\breplication of (?:the )?(?:DNA|RNA|genomes?|viruses|databases?|servers?|files?)\b|"
                  r"\bрепликаци\w*\s+(?:ДНК|РНК|геном\w*|баз\w*)\b", question, re.I):
         return None
     if re.search(r"\b(?:original (?:research|data|experiments|studies)|replications|исходн\w* данн\w*)\b", question, re.I):
@@ -49,6 +50,30 @@ def replication_plan(question, query_en=None):
               if ru else "Which original study and replication should I check? Give the title, author or DOI of each.")
     pair = {"language": "ru" if ru else "en", "clarification": None,
             "search_terms": " ".join((query_en or "").split())}
+    if original is None:
+        # In “a direct replication of X”, X is the original. Its authors
+        # must not be sent to Crossref as the authors of the replication.
+        clause = question[replica.end():]
+        reference = re.match(r"\s*(?:of\s+(?:the\s+)?(?:(?:study|paper|experiment)(?:\s+by)?\s+)?"
+                             r"|(?:работы|статьи|исследования|эксперимента)\s+)", clause, re.I)
+        if not reference:
+            return None
+        label = clause[reference.end():]
+        ids, clean = references_in(label)
+        authors = _authors(clean, "")
+        title = re.search(r'[«“"]([^»”"]{4,160})[»”"]', clean)
+        year = re.search(r"\b(?:19|20)\d{2}\b", clean)
+        doi = ids[0][1] if len(ids) == 1 and ids[0][0] == "doi" else None
+        if not (doi or authors or title) or (ids and not doi):
+            pair["clarification"] = prompt
+        pair["original"] = dict(role="original", authors=authors, identifier=doi,
+                                year=int(year[0]) if year else None, title=bool(title),
+                                query=title[1] if title else "")
+        pair["replication"] = dict(role="replication", authors=[], identifier=None,
+                                   year=None, title=False, query="")
+        pair["original_first"] = True
+        pair["direct_requested"] = bool(re.search(r"\b(?:direct|прям\w*)\s+(?:replication|репликаци\w*)", question, re.I))
+        return pair
     markers = sorted([(original, "original"), (replica, "replication")], key=lambda item: item[0].start())
     for i, (marker, role) in enumerate(markers):
         end = markers[i+1][0].start() if i+1 < len(markers) else len(question)
@@ -127,7 +152,7 @@ def _matches(spec, row):
 
 def _title_reference(row):
     title = re.sub(r"['’]s\s*\(", " (", row["title"])
-    return re.search(rf"(?i:\breplication\s+of\s+)({_NAMES})\s*\(((?:19|20)\d{{2}})\)", title)
+    return re.search(rf"(?i:\breplication(?: and extension)?\s+of\s+)({_NAMES})\s*\(((?:19|20)\d{{2}})\)", title)
 
 
 def _linked(original, replica):
@@ -150,7 +175,7 @@ def _linked(original, replica):
 
 def paired_report(report, pair, *, limit, dry_run, library, invoke, coverage):
     en = pair["language"] == "en"
-    roles = ("replication", "original")
+    roles = ("original", "replication") if pair.get("original_first") else ("replication", "original")
     report.update(plan=dict(pair, providers=["crossref"], search_query=report["question"], dry_run=dry_run),
                   answer_scope="study_pair", study_pair={})
     def tr(ru, eng):
@@ -187,7 +212,18 @@ def paired_report(report, pair, *, limit, dry_run, library, invoke, coverage):
     for role in roles:
         spec = dict(pair[role])
         hints = [pair["search_terms"]] if pair.get("search_terms") else []
-        if role == "original" and len(matches["replication"]) == 1:
+        if role == "replication" and pair.get("original_first"):
+            originals = matches["original"]
+            if not originals:
+                matches[role] = []
+                continue
+            if len(originals) == 1:
+                study = originals[0]
+                authors = [a.split()[-1] for a in study.get("authors", [])[:2] if a.split()]
+                hints.extend([*authors, str(study.get("year") or ""), study.get("title", "")])
+            else:
+                hints.extend([*pair["original"]["authors"], pair["original"]["query"]])
+        if role == "original" and len(matches.get("replication", [])) == 1:
             ref = _title_reference(matches["replication"][0])
             if ref:
                 hints.extend([ref[1], ref[2]])
@@ -200,6 +236,8 @@ def paired_report(report, pair, *, limit, dry_run, library, invoke, coverage):
                             spec["year"] = int(ref[2])
         rows = saved if offline else invoke(report, "crossref", role, lambda: _rows(spec, hints), deadline)
         matches[role] = [row for row in rows if _matches(spec, row)]
+        if role == "replication" and pair.get("direct_requested"):
+            matches[role] = [row for row in matches[role] if re.search(r"\bdirect replication\b", row["title"], re.I)]
         if role == "replication" and not spec["identifier"] and pair["original"]["authors"]:
             named = []
             for candidate in matches[role]:
@@ -222,16 +260,23 @@ def paired_report(report, pair, *, limit, dry_run, library, invoke, coverage):
             link = {"type": "references", "id": original["doi"], "source": replica["source_url"]}
             if link not in replica["relations"]:
                 replica["relations"].append(link)
+    if pair.get("original_first") and len(linked) > 1:
+        matches["replication"] = [replica for _, replica, _ in linked]
     ambiguous = False
     retained = []
     for role in ("original", "replication"):
         by_doi = {row["doi"]: row for row in matches[role] if row.get("doi")}
+        if role == "replication" and pair.get("original_first") and not linked:
+            # With no replication author or ID, a lone search hit cannot establish its role.
+            continue
         if len(by_doi) == 1:
             row = next(iter(by_doi.values()))
             retained.append((row, 1))
             report["study_pair"][role] = "doi:" + row["doi"]
         elif len(by_doi) > 1:
             ambiguous = True
+            if role == "replication" and pair.get("original_first") and linked:
+                retained.extend((row, rank) for rank, row in enumerate(list(by_doi.values())[:limit-1], 1))
     report["records"] = reconcile(retained)
     if library and not offline and retained:
         try:
@@ -256,6 +301,11 @@ def paired_report(report, pair, *, limit, dry_run, library, invoke, coverage):
     else:
         linked_pair = bool(report["study_pair"].get("relationship"))
         report["status"] = "ok" if report["operation"] == "search" and linked_pair else "partial"
+        if not linked_pair and pair.get("original_first") and report["study_pair"].get("original"):
+            report["status"] = "needs_clarification"
+            report["clarification"] = tr(
+                "Оригинал найден. Укажите автора, название или DOI репликации, чтобы проверить именно эту пару.",
+                "I found the original. Which replication should I check? An author, title or DOI will identify it.")
         if not linked_pair:
             report["gaps"].append(tr("Связь оригинала и репликации по просмотренным данным не подтверждена.",
                                      "The retrieved metadata did not establish the replication relationship."))
