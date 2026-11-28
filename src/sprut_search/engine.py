@@ -8,7 +8,8 @@ from collections import OrderedDict
 from datetime import datetime, timezone
 from threading import Lock
 
-from . import __version__, interpret, library as shelf, sources
+from . import __version__, catalog, catalog_routing, interpret, library as shelf, privacy, sources
+from .source_http import bounded_run
 from .cancel import checkpoint
 from .discovery import EDUCATION, suggestions
 from .records import compatible, parse_id, reconcile
@@ -28,7 +29,13 @@ def routes(kind, identifier, topic):
                 else ["europe_pmc"])
     if kind == "publication" and EDUCATION.search(topic):
         return ["eric", "crossref", "europe_pmc"]
-    return ["datacite"] if kind in ("dataset", "software") else ["crossref", "europe_pmc"]
+    if kind in ("dataset", "software"):
+        return ["datacite", "zenodo" if kind == "dataset" else "github"]
+    if re.search(r"\b(?:preprints?|arxiv|astrophys\w*|astronom\w*|препринт\w*|астроном\w*|астрофиз\w*)\b", topic, re.I):
+        return ["arxiv", "crossref", "europe_pmc"]
+    if re.search(r"\b(?:pubmed|clinical|epidemiolog\w*|клиническ\w*|эпидемиолог\w*)\b", topic, re.I):
+        return ["pubmed", "europe_pmc", "crossref"]
+    return ["crossref", "europe_pmc"]
 
 
 def coverage(report, provider, operation, status, *, count=0, reason=None, record_id=None):
@@ -93,9 +100,29 @@ class Engine:
         self._evidence = OrderedDict()
         self._lock = Lock()
 
-    def sources_status(self):
+    def sources_status(self, source=None, details=False):
+        specialist = catalog.entries()
+        directory = {**REGISTRY, **{k: dict(v, capabilities=list(v["operations"]), status=catalog.status(v))
+                                    for k, v in specialist.items()}}
+        if source:
+            source = catalog.source_id(source, directory) or source
+        if source and source not in directory:
+            return dict(schema_version="1", operation="sources", status="invalid_input", profile=self.profile,
+                        sources={}, gaps=["Unknown source ID. List sources to see available IDs."])
+        if source:
+            directory = {source: directory[source]}
+        elif not details:
+            directory = {key: entry if key in REGISTRY else
+                         {k: entry[k] for k in ("name", "status", "docs_url", "capabilities")}
+                         for key, entry in directory.items()}
         return dict(schema_version="1", operation="sources", status="ok", profile=self.profile,
-                    sources=REGISTRY, additional_sources=suggestions(), reviewed_at="2026-11-28")
+                    sources=directory, reviewed_at="2026-11-28")
+
+    def catalog(self, source, method, value="", *, profile=None, limit=3, dry_run=False):
+        effective = self.profile if profile is None else profile
+        if self.profile == "offline" and effective != "offline":
+            effective = "offline"
+        return catalog.lookup(source, method, value, profile=effective, limit=limit, dry_run=dry_run)
 
     def read_evidence(self, run_id, evidence_id):
         with self._lock:
@@ -112,6 +139,7 @@ class Engine:
     def resolve(self, identifier, *, profile=None):
         return self._run("resolve", identifier, None, 1, profile, identifier, False)
 
+    @bounded_run
     def _run(self, operation, question, query_en, limit, profile, identifier, dry_run):
         effective = self.profile if profile is None else profile
         report = dict(schema_version="1", version=__version__, run_id=uuid.uuid4().hex, operation=operation,
@@ -130,12 +158,24 @@ class Engine:
             report.update(status="not_called", profile="offline")
             report["gaps"].append("Владелец процесса разрешил только локальный поиск.")
             return report
+        if privacy.requires_offline(question):
+            effective = report["profile"] = "offline"
+        if effective != "offline" and privacy.private_input(question, query_en, identifier):
+            report.update(status="needs_clarification", clarification=privacy.clarify(question))
+            return report
         report["question"] = question.strip()
         en = not bool(re.search("[а-яё]", question, re.I))
         def tr(ru, english):
             return english if en else ru
         topic_question = question
         target = parse_id(identifier if identifier is not None else question)
+        nct_tokens = re.findall(r"\bNCT[\w-]+\b", question + " " + str(identifier or ""), re.I)
+        if nct_tokens and (len(set(t.upper() for t in nct_tokens)) != 1
+                           or any(not re.fullmatch(r"NCT\d{8}", t, re.I) for t in nct_tokens)):
+            report.update(status="needs_clarification", clarification=tr(
+                "Укажите один регистрационный номер испытания в формате NCT и восемь цифр.",
+                "Which trial registration should I check? Please provide one NCT ID with eight digits."))
+            return report
         if identifier is None and not target:
             ids, clean = references_in(question)
             if len(ids) > 1:
@@ -144,9 +184,32 @@ class Engine:
                 return report
             if ids:
                 target, topic_question = ids[0], clean or question
-        if identifier is not None and not target:
+        catalog_identifier = isinstance(identifier, str) and bool(re.fullmatch(r"NCT\d{8}|arXiv:\s*\d{4}\.\d{4,5}(?:v\d+)?", identifier, re.I))
+        if identifier is not None and not target and not catalog_identifier:
             report["gaps"].append("Ожидается DOI, PMID, PMCID или номер ERIC.")
             return report
+        routed_question = question + " " + identifier if catalog_identifier and identifier not in question else question
+        specific = None if target else catalog_routing.route(routed_question, catalog.entries())
+        if catalog_identifier and not specific:
+            specific = catalog_routing.route(identifier)
+        if specific and specific[1] in catalog.entries().get(specific[0], {}).get("operations", {}):
+            result = self.catalog(*specific, profile=effective, limit=limit, dry_run=dry_run)
+            result.update(run_id=report["run_id"], question=report["question"], operation=operation,
+                          plan=dict(providers=[specific[0]], language="en" if en else "ru", dry_run=dry_run),
+                          answer_scope="catalog_record", clarification=None)
+            if result["coverage"][0]["reason"] == "specify_one_ISO3_country":
+                result.update(status="needs_clarification", clarification=tr(
+                    "Какой трёхбуквенный код страны использовать для этой серии?",
+                    "Which three-letter country code should I use for this series?"))
+            if catalog_identifier and result["status"] == "ok" and not catalog_routing.route(routed_question):
+                result["status"] = "partial"
+                result["gaps"].append(tr("Подтверждена запись реестра. Для вывода об эффекте нужен первоисточник.",
+                                         "The registry record was verified. An effect claim requires evidence from the primary study."))
+            if self.library:
+                result["gaps"].append(tr("Специализированная запись доступна в этом отчёте. "
+                    "Локальная библиотека хранит библиографию.", "This specialist record is in the report. "
+                    "The local library stores bibliographic metadata."))
+            return result
         plan = interpret.plan(topic_question, query_en)
         if target and (operation == "resolve" or parse_id(question) or not plan["query_terms"]):
             plan["clarification"] = None
@@ -246,6 +309,10 @@ class Engine:
                 gap = tr("Для проверенных карточек не удалось открыть подходящий первоисточник через Europe PMC.",
                          "No eligible full text could be opened through Europe PMC for the records checked.")
             report["gaps"].append(gap)
+            if plan.get("untranslated_terms"):
+                report["gaps"].append(tr("Не удалось связать с фрагментом все термины исходного вопроса",
+                                        "Some original question terms could not be matched to the passage")
+                                      + " — " + ", ".join(plan["untranslated_terms"]) + ".")
         if plan["kind"] in ("dataset", "software") and report["records"] and re.search(
                 r"\b(?:open(?:ly)?|free(?:ly)?|открыт\w*|бесплатн\w*)\b", question, re.I):
             report["unverified_file_access"] = True
@@ -265,12 +332,23 @@ class Engine:
         plan = report["plan"]
         opened = lookups = 0
         looked_up_titles = set()
+        represented_versions = set()
+        tried_pmc_copy = False
         for record in report["records"]:
             if opened >= 3 or len(report["claims"]) >= min(plan["limit"], 3):
                 break
             if record.get("kind") in ("dataset", "software", "retraction", "correction"):
                 continue
             if record.get("identity_conflict") or record.get("integrity", "unknown") != "unknown":
+                continue
+            versions = {record["doi"]} if record.get("doi") else set()
+            for link in record.get("relations", []):
+                relation = re.sub(r"[-_ ]", "", str(link.get("type", ""))).lower()
+                if relation in ("ispreprintof", "haspreprint", "isversionof", "hasversion"):
+                    linked = parse_id(link.get("id"))
+                    if linked and linked[0] == "doi":
+                        versions.add(linked[1])
+            if versions & represented_versions:
                 continue
             # An additional exact crosswalk can locate the open copy of a search hit.
             title = " ".join(re.findall(r"\w+", record["title"].casefold()))
@@ -295,9 +373,16 @@ class Engine:
             passages = invoke(report, "europe_pmc", "read_passages",
                               lambda: sources.read_passages(record["pmcid"], expected_doi=record.get("doi")),
                               deadline, record["record_id"])
+            if (not passages and not tried_pmc_copy and report["coverage"][-1]["reason"]
+                    in ("timeout", "unavailable", "fulltext_unavailable")):
+                tried_pmc_copy = True
+                passages = invoke(report, "pmc", "read_passages",
+                                  lambda: sources.read_pmc_copy(record["pmcid"], expected_doi=record.get("doi")),
+                                  deadline, record["record_id"])
             best = interpret.select_evidence(plan, record, passages)
             if best is None:
                 continue
+            represented_versions.update(versions)
             locator = best["locator"]
             fingerprint = "\n".join([record["record_id"], locator, best["text"]])
             evid = hashlib.sha256(fingerprint.encode()).hexdigest()[:24]

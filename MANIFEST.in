@@ -5,3 +5,4 @@ include docs/assets/sprut-search.webp
 recursive-include tests *.py
 prune runs
 prune dist
+recursive-include docs/checks *.json *.py

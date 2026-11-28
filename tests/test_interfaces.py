@@ -23,6 +23,31 @@ class CommandLineTests(unittest.TestCase):
             code = cli.main(args)
         return code, stdout.getvalue(), stderr.getvalue()
 
+    def test_limited_source_cannot_be_piped_stored_or_exported(self):
+        with patch.dict(os.environ, {"SPRUT_KEGG_ACADEMIC": "1"}), patch("sprut_search.source_http.fetch") as network:
+            for args in [
+                ("catalog", "kegg", "release", "current"),
+                ("research", "What is the current KEGG release?"),
+                ("search", "What is the current KEGG release?", "--library", "unused.sqlite"),
+            ]:
+                with self.subTest(args=args):
+                    code, out, _ = self.run_cli(*args, "--format", "json")
+                    report = json.loads(out)
+                    self.assertEqual((code, report["records"], report["http_requests"]), (3, [], 0))
+                    self.assertEqual(report["coverage"][0]["reason"], "local_display_only")
+            code, out, _ = self.run_cli("research", "What is the current KEGG release?", "--out", "unused")
+            self.assertEqual((code, out), (64, ""))
+            network.assert_not_called()
+
+    def test_limited_source_can_be_viewed_in_an_eligible_terminal(self):
+        output = StringIO()
+        with patch.dict(os.environ, {"SPRUT_KEGG_ACADEMIC": "1"}), patch("sys.stdin.isatty", return_value=True), \
+                patch.object(output, "isatty", return_value=True), redirect_stdout(output), \
+                patch("sprut_search.source_http.fetch", return_value=b"kegg             Release 99.2+/05-09, May 23") as network:
+            self.assertEqual(cli.main(["catalog", "kegg", "release", "current", "--format", "json"]), 0)
+            self.assertEqual(json.loads(output.getvalue())["records"][0]["version"], "99.2+/05-09")
+            network.assert_called_once()
+
     def test_all_source_errors_have_machine_readable_output(self):
         with patch.object(cli, "Engine") as factory:
             factory.return_value.research.return_value = {"status": "source_error"}
@@ -62,7 +87,7 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
         async with create_connected_server_and_client_session(create_server(engine)) as client:
             listing = await client.list_tools()
             self.assertEqual({tool.name for tool in listing.tools},
-                             {"research", "search", "resolve", "read_evidence", "sources_status"})
+                             {"research", "search", "resolve", "read_evidence", "sources_status", "catalog"})
             for tool in listing.tools:
                 self.assertTrue(tool.annotations.readOnlyHint)
                 self.assertFalse(tool.inputSchema["additionalProperties"])

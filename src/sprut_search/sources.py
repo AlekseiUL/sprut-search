@@ -128,6 +128,25 @@ def _request_rows(provider, suffix="", params=None, singleton=False):
 
 def search(provider, query, limit=5, kind=None, *, foundational=False):
     """Search at most 20 candidates in one public index, preserving its rank."""
+    if provider in ("zenodo", "github", "arxiv", "pubmed"):
+        from .catalog import lookup
+        report = lookup(provider, "search", query, limit=min(10, limit))
+        if report["status"] not in ("ok", "empty"):
+            raise SourceError(provider, report["coverage"][0]["reason"] or "unavailable")
+        result = []
+        for card in report["records"]:
+            item = _base(provider, card["title"], card.get("doi"), card["url"], card["url"])
+            item.update(native_id=str(card["id"]), version=card.get("version"), year=card.get("year"),
+                        pmid=card.get("pmid"), pmcid=card.get("pmcid"), relations=card.get("relations") or [])
+            _types(item, [card["kind"]])
+            if card.get("integrity", "unknown") != "unknown" and item["integrity"] == "unknown":
+                item["integrity"] = card["integrity"]
+            if provider == "github":
+                item["kind"] = "software"
+            if provider == "arxiv":
+                item["kind"] = "preprint"
+            result.append(item)
+        return result
     if provider not in BASE:
         raise ValueError("unknown provider")
     if not isinstance(query, str) or not query.strip() or len(query) > 1500:
@@ -177,6 +196,13 @@ def resolve(provider, identifier):
     else:
         return []
     return [r for r in rows if r[field] == value]
+
+
+def read_pmc_copy(pmcid, *, expected_doi=None):
+    from .catalog_literature_indexes import OAI, pmc_article_passages
+    def get(url, *, headers=None):
+        return fetch("pmc", url, xml=True, prefixes=[OAI], headers=headers)
+    return pmc_article_passages(pmcid, get, expected_doi=expected_doi)
 
 
 def read_passages(pmcid, *, expected_doi=None):

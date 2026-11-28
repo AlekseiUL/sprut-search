@@ -1,0 +1,1000 @@
+{
+  "wheel": "sprut_search-0.2.0.dev0-py3-none-any.whl",
+  "sha256": "f573856b31c96cc1b7fc322333750b6cb24ff604f5abe61a5ebe25c3bfe51ef0",
+  "version": "0.2.0.dev0",
+  "checked_at": "2026-11-28T12:32:48.973685+00:00",
+  "operations": {
+    "eric.search": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:31:29+00:00",
+      "http": 1,
+      "id": "EJ1017589",
+      "url": "https://eric.ed.gov/?id=EJ1017589",
+      "reason": null
+    },
+    "eric.resolve_eric": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:31:30+00:00",
+      "http": 1,
+      "id": "ED288854",
+      "url": "https://eric.ed.gov/?id=ED288854",
+      "reason": null
+    },
+    "crossref.search": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:31:31+00:00",
+      "http": 1,
+      "id": "10.1021/cm051320q.s001",
+      "url": "https://doi.org/10.1021/cm051320q.s001",
+      "reason": null
+    },
+    "crossref.resolve_doi": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:31:33+00:00",
+      "http": 1,
+      "id": "10.1038/sdata.2016.18",
+      "url": "https://doi.org/10.1038/sdata.2016.18",
+      "reason": null
+    },
+    "datacite.search": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:31:34+00:00",
+      "http": 1,
+      "id": "10.5281/zenodo.24626599",
+      "url": "https://doi.org/10.5281/zenodo.24626599",
+      "reason": null
+    },
+    "datacite.resolve_doi": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:31:35+00:00",
+      "http": 1,
+      "id": "10.7910/dvn/txtqal",
+      "url": "https://doi.org/10.7910/dvn/txtqal",
+      "reason": null
+    },
+    "europe_pmc.search": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:31:36+00:00",
+      "http": 1,
+      "id": "10.31222/osf.io/8tzq5_v2",
+      "url": "https://doi.org/10.31222/osf.io/8tzq5_v2",
+      "reason": null
+    },
+    "europe_pmc.resolve_doi": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:31:37+00:00",
+      "http": 1,
+      "id": "10.1038/sdata.2016.18",
+      "url": "https://doi.org/10.1038/sdata.2016.18",
+      "reason": null
+    },
+    "europe_pmc.resolve_pmid": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:31:46+00:00",
+      "http": 1,
+      "id": "26978244",
+      "url": "https://doi.org/10.1038/sdata.2016.18",
+      "reason": null
+    },
+    "europe_pmc.resolve_pmcid": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:31:47+00:00",
+      "http": 1,
+      "id": "PMC4792175",
+      "url": "https://doi.org/10.1038/sdata.2016.18",
+      "reason": null
+    },
+    "europe_pmc.read_licensed_passage": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:31:56+00:00",
+      "http": 1,
+      "id": "PMC4792175",
+      "url": "https://europepmc.org/articles/PMC4792175#bx2",
+      "reason": null
+    },
+    "arxiv.search": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:31:58+00:00",
+      "http": 1,
+      "id": "2004.00308v2",
+      "url": "https://arxiv.org/abs/2004.00308v2",
+      "reason": null
+    },
+    "arxiv.resolve": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:02+00:00",
+      "http": 1,
+      "id": "1706.03762v7",
+      "url": "https://arxiv.org/abs/1706.03762v7",
+      "reason": null
+    },
+    "pubmed.search": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:06+00:00",
+      "http": 2,
+      "id": "43074030",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43074030/",
+      "reason": null
+    },
+    "pubmed.resolve": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:08+00:00",
+      "http": 1,
+      "id": "26978244",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26978244/",
+      "reason": null
+    },
+    "pmc.search": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:09+00:00",
+      "http": 2,
+      "id": "PMC13811684",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13811684/",
+      "reason": null
+    },
+    "pmc.resolve": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:12+00:00",
+      "http": 1,
+      "id": "PMC4792175",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4792175/",
+      "reason": null
+    },
+    "pmc.passage": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:13+00:00",
+      "http": 1,
+      "id": "PMC4792175",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4792175/#bx2",
+      "reason": null
+    },
+    "biorxiv.resolve": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:14+00:00",
+      "http": 1,
+      "id": "10.1101/2021.01.21.427563v1",
+      "url": "https://www.biorxiv.org/content/10.1101/2021.01.21.427563v1",
+      "reason": null
+    },
+    "medrxiv.resolve": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:15+00:00",
+      "http": 1,
+      "id": "10.1101/2025.01.31.25321503v1",
+      "url": "https://www.medrxiv.org/content/10.1101/2025.01.31.25321503v1",
+      "reason": null
+    },
+    "openaire.search": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:16+00:00",
+      "http": 1,
+      "id": "doi_dedup___::d69c78f4378e6b48a8e37dcaceaf7201",
+      "url": "https://explore.openaire.eu/search/result?id=doi_dedup___%3A%3Ad69c78f4378e6b48a8e37dcaceaf7201",
+      "reason": null
+    },
+    "openaire.resolve": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:17+00:00",
+      "http": 1,
+      "id": "doi_dedup___::2f32aa8ab1deddd588efbc49c4291cd5",
+      "url": "https://explore.openaire.eu/search/result?id=doi_dedup___%3A%3A2f32aa8ab1deddd588efbc49c4291cd5",
+      "reason": null
+    },
+    "openalex.search": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:18+00:00",
+      "http": 1,
+      "id": "W1624788813",
+      "url": "https://openalex.org/W1624788813",
+      "reason": null
+    },
+    "openalex.resolve": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:20+00:00",
+      "http": 1,
+      "id": "W2302501749",
+      "url": "https://openalex.org/W2302501749",
+      "reason": null
+    },
+    "doaj.search": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:21+00:00",
+      "http": 1,
+      "id": "000127060bca4c0a875d4412b5657a04",
+      "url": "https://doaj.org/article/000127060bca4c0a875d4412b5657a04",
+      "reason": null
+    },
+    "doaj.resolve": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:22+00:00",
+      "http": 1,
+      "id": "000127060bca4c0a875d4412b5657a04",
+      "url": "https://doaj.org/article/000127060bca4c0a875d4412b5657a04",
+      "reason": null
+    },
+    "zenodo.search": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:23+00:00",
+      "http": 1,
+      "id": "7946984",
+      "url": "https://zenodo.org/records/7946984",
+      "reason": null
+    },
+    "zenodo.resolve": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:25+00:00",
+      "http": 1,
+      "id": "7946984",
+      "url": "https://zenodo.org/records/7946984",
+      "reason": null
+    },
+    "zenodo.file_manifest": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:26+00:00",
+      "http": 1,
+      "id": "7946984#64fa32bb-ead6-4f58-9b4b-88d4bc8775b7",
+      "url": "https://zenodo.org/records/7946984",
+      "reason": null
+    },
+    "zenodo.oai_record": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:27+00:00",
+      "http": 1,
+      "id": "oai:zenodo.org:7946984",
+      "url": "https://zenodo.org/records/7946984",
+      "reason": null
+    },
+    "hal.search": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:28+00:00",
+      "http": 1,
+      "id": "insu-01500368v1",
+      "url": "https://hal.science/insu-01500368v1",
+      "reason": null
+    },
+    "hal.resolve": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:29+00:00",
+      "http": 1,
+      "id": "insu-01500368v1",
+      "url": "https://hal.science/insu-01500368v1",
+      "reason": null
+    },
+    "harvard_dataverse.search": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:30+00:00",
+      "http": 1,
+      "id": "10.7910/dvn/txtqal",
+      "url": "https://doi.org/10.7910/dvn/txtqal",
+      "reason": null
+    },
+    "harvard_dataverse.resolve": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:31+00:00",
+      "http": 1,
+      "id": "10.7910/dvn/txtqal",
+      "url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi%3A10.7910%2Fdvn%2Ftxtqal&version=1.0",
+      "reason": null
+    },
+    "harvard_dataverse.file_manifest": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:32+00:00",
+      "http": 1,
+      "id": "10.7910/dvn/txtqal#1.0/13376184",
+      "url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi%3A10.7910%2Fdvn%2Ftxtqal&version=1.0",
+      "reason": null
+    },
+    "re3data.search": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:33+00:00",
+      "http": 1,
+      "id": "r3d100010468",
+      "url": "https://www.re3data.org/repository/r3d100010468",
+      "reason": null
+    },
+    "re3data.resolve": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:34+00:00",
+      "http": 1,
+      "id": "r3d100000001",
+      "url": "https://www.re3data.org/repository/r3d100000001",
+      "reason": null
+    },
+    "github.search": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:35+00:00",
+      "http": 1,
+      "id": "astropy/astropy",
+      "url": "https://github.com/astropy/astropy",
+      "reason": null
+    },
+    "github.resolve": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:36+00:00",
+      "http": 1,
+      "id": "astropy/astropy",
+      "url": "https://github.com/astropy/astropy",
+      "reason": null
+    },
+    "github.latest_release": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:38+00:00",
+      "http": 1,
+      "id": "449900011",
+      "url": "https://github.com/astropy/astropy/releases/tag/v8.0.3",
+      "reason": null
+    },
+    "opencitations.references": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:39+00:00",
+      "http": 1,
+      "id": "0630685531-06101365054",
+      "url": "https://w3id.org/oc/index/ci/0630685531-06101365054",
+      "reason": null
+    },
+    "opencitations.citations": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:40+00:00",
+      "http": 1,
+      "id": "06010525688-062501267501",
+      "url": "https://w3id.org/oc/index/ci/06010525688-062501267501",
+      "reason": null
+    },
+    "software_heritage.search": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:41+00:00",
+      "http": 1,
+      "id": "https://github.com/cczhu/astropy",
+      "url": "https://archive.softwareheritage.org/browse/origin/?origin_url=https%3A%2F%2Fgithub.com%2Fcczhu%2Fastropy",
+      "reason": null
+    },
+    "software_heritage.resolve": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:48+00:00",
+      "http": 1,
+      "id": "swh:1:dir:4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+      "url": "https://archive.softwareheritage.org/swh:1:dir:4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+      "reason": null
+    },
+    "clinicaltrials.results_status": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:31:29+00:00",
+      "http": 1,
+      "id": "NCT01206062",
+      "url": "https://clinicaltrials.gov/study/NCT01206062?tab=results",
+      "reason": null
+    },
+    "clinicaltrials.search": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:31:30+00:00",
+      "http": 1,
+      "id": "NCT02894502",
+      "url": "https://clinicaltrials.gov/study/NCT02894502",
+      "reason": null
+    },
+    "clinicaltrials.resolve": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:31:31+00:00",
+      "http": 1,
+      "id": "NCT00000102",
+      "url": "https://clinicaltrials.gov/study/NCT00000102",
+      "reason": null
+    },
+    "nasa_ntrs.search": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:31:32+00:00",
+      "http": 1,
+      "id": "20050170551",
+      "url": "https://ntrs.nasa.gov/citations/20050170551",
+      "reason": null
+    },
+    "nasa_ntrs.resolve": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:31:34+00:00",
+      "http": 1,
+      "id": "20050170551",
+      "url": "https://ntrs.nasa.gov/citations/20050170551",
+      "reason": null
+    },
+    "inspire_hep.search": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:31:36+00:00",
+      "http": 1,
+      "id": "2181837",
+      "url": "https://inspirehep.net/literature/2181837",
+      "reason": null
+    },
+    "inspire_hep.resolve": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:31:37+00:00",
+      "http": 1,
+      "id": "1124337",
+      "url": "https://inspirehep.net/literature/1124337",
+      "reason": null
+    },
+    "wikidata.search": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:31:37+00:00",
+      "http": 1,
+      "id": "Q37464129",
+      "url": "https://www.wikidata.org/wiki/Q37464129",
+      "reason": null
+    },
+    "wikidata.resolve": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:31:39+00:00",
+      "http": 1,
+      "id": "Q7186",
+      "url": "https://www.wikidata.org/wiki/Q7186",
+      "reason": null
+    },
+    "open_library.search": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:31:40+00:00",
+      "http": 1,
+      "id": "OL21725900W",
+      "url": "https://openlibrary.org/works/OL21725900W",
+      "reason": null
+    },
+    "open_library.resolve": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:31:41+00:00",
+      "http": 1,
+      "id": "OL45804W",
+      "url": "https://openlibrary.org/works/OL45804W",
+      "reason": null
+    },
+    "common_crawl.capture": {
+      "status": "source_error",
+      "checked_at": "2026-11-28T12:31:43+00:00",
+      "http": 2,
+      "id": null,
+      "url": null,
+      "reason": "unavailable"
+    },
+    "openfda.release": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:31:58+00:00",
+      "http": 1,
+      "id": "drug/label",
+      "url": "https://api.fda.gov/download.json",
+      "reason": null
+    },
+    "world_bank.observation": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:01+00:00",
+      "http": 1,
+      "id": "GEO/SP.POP.TOTL/2020",
+      "url": "https://api.worldbank.org/v2/country/GEO/indicator/SP.POP.TOTL?format=json&date=2020",
+      "reason": null
+    },
+    "us_treasury.observation": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:02+00:00",
+      "http": 1,
+      "id": "2020-12-31/Afghanistan-Afghani",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange?fields=record_date%2Ccountry_currency_desc%2Cexchange_rate&sort=-record_date%2Ccountry_currency_desc&page%5Bsize%5D=1&filter=record_date%3Aeq%3A2020-12-31",
+      "reason": null
+    },
+    "usgs.resolve": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:03+00:00",
+      "http": 1,
+      "id": "official20110311054624120_30",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/official20110311054624120_30",
+      "reason": null
+    },
+    "usgs.search": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:04+00:00",
+      "http": 1,
+      "id": "official20110311054624120_30",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/official20110311054624120_30",
+      "reason": null
+    },
+    "openml.resolve": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:05+00:00",
+      "http": 1,
+      "id": "61",
+      "url": "https://www.openml.org/d/61",
+      "reason": null
+    },
+    "openml.search_name": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:07+00:00",
+      "http": 1,
+      "id": "61",
+      "url": "https://www.openml.org/d/61",
+      "reason": null
+    },
+    "gbif.match": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:08+00:00",
+      "http": 1,
+      "id": "2878688",
+      "url": "https://www.gbif.org/species/2878688",
+      "reason": null
+    },
+    "reactome.release": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:09+00:00",
+      "http": 1,
+      "id": "Reactome:98",
+      "url": "https://reactome.org/ContentService/data/database/version",
+      "reason": null
+    },
+    "interpro.release": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:10+00:00",
+      "http": 1,
+      "id": "InterPro (InterPro index):111.0",
+      "url": "https://www.ebi.ac.uk/interpro/api/",
+      "reason": null
+    },
+    "bioregistry.directory_record": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:11+00:00",
+      "http": 1,
+      "id": "bioregistry:interpro",
+      "url": "https://bioregistry.io/registry/interpro",
+      "reason": null
+    },
+    "bioregistry.related_publications": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:32:12+00:00",
+      "http": 1,
+      "id": "doi:10.1093/nar/gkae1082",
+      "url": "https://doi.org/10.1093/nar/gkae1082",
+      "reason": null
+    },
+    "clinvar.index_metadata": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:35:26+00:00",
+      "http": 1,
+      "id": "entrez:clinvar",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/einfo.fcgi?retmode=json&tool=sprut-search&db=clinvar",
+      "reason": null
+    },
+    "pubchem.index_metadata": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:35:27+00:00",
+      "http": 1,
+      "id": "entrez:pccompound",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/einfo.fcgi?retmode=json&tool=sprut-search&db=pccompound",
+      "reason": null
+    },
+    "dbsnp.index_metadata": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:35:28+00:00",
+      "http": 1,
+      "id": "entrez:snp",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/einfo.fcgi?retmode=json&tool=sprut-search&db=snp",
+      "reason": null
+    },
+    "ncbi_gene.index_metadata": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:35:29+00:00",
+      "http": 1,
+      "id": "entrez:gene",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/einfo.fcgi?retmode=json&tool=sprut-search&db=gene",
+      "reason": null
+    },
+    "geo.index_metadata": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:35:30+00:00",
+      "http": 1,
+      "id": "entrez:gds",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/einfo.fcgi?retmode=json&tool=sprut-search&db=gds",
+      "reason": null
+    },
+    "expression_atlas.index_metadata": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:35:31+00:00",
+      "http": 1,
+      "id": "ebi-search:atlas-experiments",
+      "url": "https://www.ebi.ac.uk/ebisearch/ws/rest/atlas-experiments?format=json",
+      "reason": null
+    },
+    "single_cell_expression_atlas.index_metadata": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:35:33+00:00",
+      "http": 1,
+      "id": "ebi-search:sc-experiments",
+      "url": "https://www.ebi.ac.uk/ebisearch/ws/rest/sc-experiments?format=json",
+      "reason": null
+    },
+    "intact.index_metadata": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:35:34+00:00",
+      "http": 1,
+      "id": "ebi-search:intact-interactions",
+      "url": "https://www.ebi.ac.uk/ebisearch/ws/rest/intact-interactions?format=json",
+      "reason": null
+    },
+    "arrayexpress.index_metadata": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:35:36+00:00",
+      "http": 1,
+      "id": "ebi-search:biostudies-arrayexpress",
+      "url": "https://www.ebi.ac.uk/ebisearch/ws/rest/biostudies-arrayexpress?format=json",
+      "reason": null
+    },
+    "pdbe.index_metadata": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:35:38+00:00",
+      "http": 1,
+      "id": "ebi-search:pdbe",
+      "url": "https://www.ebi.ac.uk/ebisearch/ws/rest/pdbe?format=json",
+      "reason": null
+    },
+    "chembl.release": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:35:39+00:00",
+      "http": 1,
+      "id": "ChEMBL:ChEMBL_37",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/status.json",
+      "reason": null
+    },
+    "ensembl.release": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:35:42+00:00",
+      "http": 1,
+      "id": "Ensembl:116",
+      "url": "https://rest.ensembl.org/info/data?content-type=application%2Fjson",
+      "reason": null
+    },
+    "string.release": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:35:50+00:00",
+      "http": 1,
+      "id": "STRING:12.5",
+      "url": "https://string-db.org/api/json/version",
+      "reason": null
+    },
+    "pfam.release": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:35:51+00:00",
+      "http": 1,
+      "id": "Pfam (InterPro index):39.0",
+      "url": "https://www.ebi.ac.uk/interpro/api/",
+      "reason": null
+    },
+    "chebi.release": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:35:52+00:00",
+      "http": 1,
+      "id": "ChEBI (EMBL-EBI OLS):257",
+      "url": "https://www.ebi.ac.uk/ols4/api/ontologies/chebi",
+      "reason": null
+    },
+    "ols.catalog_metadata": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:35:53+00:00",
+      "http": 1,
+      "id": "ols:ontologies",
+      "url": "https://www.ebi.ac.uk/ols4/api/ontologies?size=1",
+      "reason": null
+    },
+    "uniprot.release": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:35:54+00:00",
+      "http": 1,
+      "id": "UniProt Knowledgebase:2026_04",
+      "url": "https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/reldate.txt",
+      "reason": null
+    },
+    "mygene.build_metadata": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:35:55+00:00",
+      "http": 1,
+      "id": "MyGene.info data build:20261122",
+      "url": "https://mygene.info/v3/metadata",
+      "reason": null
+    },
+    "myvariant.build_metadata": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:35:57+00:00",
+      "http": 1,
+      "id": "MyVariant.info data build:20250624",
+      "url": "https://myvariant.info/v1/metadata",
+      "reason": null
+    },
+    "gwas_catalog.release": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:35:59+00:00",
+      "http": 1,
+      "id": "GWAS Catalog:2026-11-17",
+      "url": "https://www.ebi.ac.uk/gwas/rest/api/v2/metadata",
+      "reason": null
+    },
+    "cellxgene_census.release": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:36:00+00:00",
+      "http": 1,
+      "id": "CELLxGENE Census stable build:2025-11-08",
+      "url": "https://census.cellxgene.cziscience.com/cellxgene-census/v1/release.json",
+      "reason": null
+    },
+    "imaging_data_commons.release": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:36:01+00:00",
+      "http": 1,
+      "id": "Imaging Data Commons:v25",
+      "url": "https://api.imaging.datacommons.cancer.gov/v3/version",
+      "reason": null
+    },
+    "gtex.list_releases": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:36:02+00:00",
+      "http": 1,
+      "id": "GTEx analysis dataset:gtex_v11",
+      "url": "https://gtexportal.org/api/v2/metadata/dataset",
+      "reason": null
+    },
+    "ucsc.catalog_metadata": {
+      "status": "source_error",
+      "checked_at": "2026-11-28T12:36:03+00:00",
+      "http": 1,
+      "id": null,
+      "url": null,
+      "reason": "tls_error"
+    },
+    "biosimulators.software_release": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:36:05+00:00",
+      "http": 1,
+      "id": "COPASI (BioSimulators):4.45.296",
+      "url": "https://api.biosimulators.org/simulators/copasi/latest?includeTests=false",
+      "reason": null
+    },
+    "depmap.release_record": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:36:07+00:00",
+      "http": 1,
+      "id": "doi:10.25452/figshare.plus.25880521.v1",
+      "url": "https://doi.org/10.25452/figshare.plus.25880521.v1",
+      "reason": null
+    },
+    "primekg.release": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:36:09+00:00",
+      "http": 1,
+      "id": "doi:10.7910/DVN/IXA7BM",
+      "url": "https://doi.org/10.7910/DVN/IXA7BM",
+      "reason": null
+    },
+    "bindingdb.collection_record": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:36:10+00:00",
+      "http": 1,
+      "id": "bb03870458",
+      "url": "https://library.ucsd.edu/dc/collection/bb03870458.json",
+      "reason": null
+    },
+    "wikipathways.list_releases": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:36:12+00:00",
+      "http": 1,
+      "id": "WikiPathways release directory:20261110",
+      "url": "https://data.wikipathways.org/",
+      "reason": null
+    },
+    "open_targets.list_releases": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:36:13+00:00",
+      "http": 1,
+      "id": "Open Targets Platform release directory:26.09",
+      "url": "https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/",
+      "reason": null
+    },
+    "alphafold_db.list_releases": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:36:14+00:00",
+      "http": 1,
+      "id": "AlphaFold Protein Structure Database release directory:v6",
+      "url": "https://ftp.ebi.ac.uk/pub/databases/alphafold/",
+      "reason": null
+    },
+    "igsr.list_releases": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:36:15+00:00",
+      "http": 1,
+      "id": "1000 Genomes historical release directory:20130502",
+      "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/",
+      "reason": null
+    },
+    "biogrid.list_releases": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:36:16+00:00",
+      "http": 1,
+      "id": "BioGRID release directory:5.0.263",
+      "url": "https://downloads.thebiogrid.org/BioGRID",
+      "reason": null
+    },
+    "surechembl.list_releases": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:36:18+00:00",
+      "http": 1,
+      "id": "SureChEMBL release directory:2026-11-03",
+      "url": "https://ftp.ebi.ac.uk/pub/databases/chembl/SureChEMBL/bulk_data/",
+      "reason": null
+    },
+    "rcsb_pdb.list_releases": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:36:19+00:00",
+      "http": 1,
+      "id": "wwPDB weekly status directory:20261120",
+      "url": "https://files.wwpdb.org/pub/pdb/data/status/",
+      "reason": null
+    },
+    "ena.list_releases": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:36:20+00:00",
+      "http": 1,
+      "id": "ENA historical sequence release:143",
+      "url": "https://ftp.ebi.ac.uk/pub/databases/ena/sequence/release/doc/",
+      "reason": null
+    },
+    "gnomad.list_releases": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:36:22+00:00",
+      "http": 1,
+      "id": "gnomAD release directory:4.1.2",
+      "url": "https://storage.googleapis.com/storage/v1/b/gcp-public-data--gnomad/o?prefix=release%2F&delimiter=%2F&fields=prefixes",
+      "reason": null
+    },
+    "brenda.release": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:36:23+00:00",
+      "http": 1,
+      "id": "BRENDA Enzyme Database:2026.1",
+      "url": "https://www.brenda-enzymes.org/download.php",
+      "reason": null
+    },
+    "human_protein_atlas.list_releases": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:36:24+00:00",
+      "http": 1,
+      "id": "Human Protein Atlas:26.0",
+      "url": "https://www.proteinatlas.org/about/releases",
+      "reason": null
+    },
+    "clinpgx.release": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:36:25+00:00",
+      "http": 1,
+      "id": "CPIC database (ClinPGx):v1.61.0",
+      "url": "https://github.com/cpicpgx/cpic-data/releases/tag/v1.61.0",
+      "reason": null
+    },
+    "sifts.software_release": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:36:27+00:00",
+      "http": 1,
+      "id": "PDBe SIFTS software:v1.0.4",
+      "url": "https://github.com/PDBeurope/SIFTS/releases/tag/v1.0.4",
+      "reason": null
+    },
+    "ncats_arax.service_metadata": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:36:28+00:00",
+      "http": 1,
+      "id": "ARAX service contract:1.6.2",
+      "url": "https://arax.ncats.io/api/arax/v1.4/openapi.json",
+      "reason": null
+    }
+  },
+  "python": "3.14.7",
+  "stdio": {
+    "tools": [
+      "research",
+      "search",
+      "resolve",
+      "read_evidence",
+      "catalog",
+      "sources_status"
+    ],
+    "calls": {
+      "world_bank.observation.free-only": {
+        "status": "ok",
+        "checked_at": "2026-11-28T12:35:24+00:00",
+        "http": 1,
+        "reason": null,
+        "record": {
+          "id": "GEO/SP.POP.TOTL/2020",
+          "value": 3722716,
+          "period": "2020",
+          "unit": "people",
+          "read_scope": "structured_observation",
+          "url": "https://api.worldbank.org/v2/country/GEO/indicator/SP.POP.TOTL?format=json&date=2020",
+          "attribution": "World Bank"
+        }
+      },
+      "pmc.passage.free-only": {
+        "status": "ok",
+        "checked_at": "2026-11-28T12:35:25+00:00",
+        "http": 1,
+        "reason": null,
+        "record": {
+          "id": "PMC4792175",
+          "read_scope": "licensed_passage",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4792175/#bx2",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "locator": "boxed-text#bx2/p[2]",
+          "attribution": "Mark D. Wilkinson, Michel Dumontier, IJsbrand Jan Aalbersberg et al. · The FAIR Guiding Principles for scientific data management and stewardship · Copyright © 2016, Macmillan Publishers Limited"
+        }
+      },
+      "clinicaltrials.results_status.free-only": {
+        "status": "ok",
+        "checked_at": "2026-11-28T12:35:25+00:00",
+        "http": 1,
+        "reason": null,
+        "record": {
+          "id": "NCT01206062",
+          "value": 6,
+          "unit": "posted outcome measures",
+          "read_scope": "metadata",
+          "url": "https://clinicaltrials.gov/study/NCT01206062?tab=results",
+          "locator": "hasResults; resultsSection.outcomeMeasuresModule.outcomeMeasures; protocolSection.statusModule",
+          "attribution": "ClinicalTrials.gov, U.S. National Library of Medicine"
+        }
+      },
+      "world_bank.observation.offline": {
+        "status": "not_called",
+        "checked_at": "2026-11-28T12:35:26+00:00",
+        "http": 0,
+        "reason": "offline",
+        "record": {}
+      }
+    }
+  },
+  "repeat": {
+    "common_crawl.capture": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:36:30+00:00",
+      "http": 1,
+      "id": "20240221193026:https://www.nasa.gov/",
+      "url": "https://index.commoncrawl.org/CC-MAIN-2024-10-index?url=https%3A%2F%2Fwww.nasa.gov%2F&matchType=exact&output=json&filter=%3Durl%3Ahttps%3A%2F%2Fwww.nasa.gov%2F&fl=timestamp%2Curl%2Cstatus&limit=1",
+      "reason": null
+    },
+    "ucsc.catalog_metadata": {
+      "status": "source_error",
+      "checked_at": "2026-11-28T12:36:33+00:00",
+      "http": 1,
+      "id": null,
+      "url": null,
+      "reason": "tls_error"
+    }
+  },
+  "finished_at": "2026-11-28T12:36:33.971061+00:00",
+  "tls_followup": {
+    "operation": "ucsc.catalog_metadata",
+    "tls": "Enabled. Same installed wheel, local process uses the CA bundle from the installed certifi package via SSL_CERT_FILE. OS CA verification previously reported unable to get local issuer certificate.",
+    "status": "ok",
+    "checked_at": "2026-11-28T12:37:32+00:00",
+    "http": 1,
+    "id": "ucsc:publicHubs",
+    "url": "https://api.genome.ucsc.edu/list/publicHubs"
+  },
+  "unit_tests": [
+    {
+      "python": "3.10.19",
+      "passes": 148,
+      "skips": 0,
+      "errors": 0,
+      "repetitions": 2,
+      "imported_from": "site-packages",
+      "package_files_matching_wheel": 35
+    },
+    {
+      "python": "3.13.12",
+      "passes": 148,
+      "skips": 0,
+      "errors": 0,
+      "repetitions": 2,
+      "imported_from": "site-packages",
+      "package_files_matching_wheel": 35
+    }
+  ]
+}

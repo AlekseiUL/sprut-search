@@ -1,0 +1,208 @@
+{
+  "world_bank.observation": {
+    "example": "GEO/SP.POP.TOTL/2020",
+    "checked_at": "2026-11-28T12:08:12+00:00",
+    "status": "ok",
+    "requests": 1,
+    "records": [
+      {
+        "id": "GEO/SP.POP.TOTL/2020",
+        "title": "Population, total — Georgia",
+        "kind": "observation",
+        "url": "https://api.worldbank.org/v2/country/GEO/indicator/SP.POP.TOTL?format=json&date=2020",
+        "value": 3722716,
+        "period": "2020",
+        "unit": "people",
+        "provider": "world_bank",
+        "read_scope": "metadata",
+        "attribution": "World Bank",
+        "provenance": {
+          "source": "world_bank",
+          "operation": "observation",
+          "url": "https://api.worldbank.org/v2/country/GEO/indicator/SP.POP.TOTL?format=json&date=2020",
+          "checked_at": "2026-11-28T12:08:12+00:00"
+        }
+      }
+    ],
+    "reason": null
+  },
+  "us_treasury.observation": {
+    "example": "2020-12-31",
+    "checked_at": "2026-11-28T12:08:13+00:00",
+    "status": "ok",
+    "requests": 1,
+    "records": [
+      {
+        "id": "2020-12-31/Afghanistan-Afghani",
+        "title": "Afghanistan-Afghani",
+        "kind": "observation",
+        "value": "77.09",
+        "unit": "units of the named currency per US dollar",
+        "period": "2020-12-31",
+        "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange?fields=record_date%2Ccountry_currency_desc%2Cexchange_rate&filter=record_date%3Aeq%3A2020-12-31&sort=country_currency_desc&page%5Bsize%5D=1",
+        "provider": "us_treasury",
+        "read_scope": "metadata",
+        "attribution": "US Treasury Fiscal Service",
+        "provenance": {
+          "source": "us_treasury",
+          "operation": "observation",
+          "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange?fields=record_date%2Ccountry_currency_desc%2Cexchange_rate&filter=record_date%3Aeq%3A2020-12-31&sort=country_currency_desc&page%5Bsize%5D=1",
+          "checked_at": "2026-11-28T12:08:13+00:00"
+        }
+      }
+    ],
+    "reason": null
+  },
+  "usgs.resolve": {
+    "example": "official20110311054624120_30",
+    "checked_at": "2026-11-28T12:08:14+00:00",
+    "status": "ok",
+    "requests": 1,
+    "records": [
+      {
+        "id": "official20110311054624120_30",
+        "title": "M 9.1 - 2011 Great Tohoku Earthquake, Japan",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/official20110311054624120_30",
+        "kind": "event",
+        "value": 9.1,
+        "unit": "mww",
+        "period": "2011-03-11T05:46:24.120000+00:00",
+        "provider": "usgs",
+        "read_scope": "metadata",
+        "attribution": "US Geological Survey",
+        "provenance": {
+          "source": "usgs",
+          "operation": "resolve",
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/official20110311054624120_30",
+          "checked_at": "2026-11-28T12:08:14+00:00"
+        }
+      }
+    ],
+    "reason": null
+  },
+  "usgs.search": {
+    "example": "2011-03-11/8",
+    "checked_at": "2026-11-28T12:08:16+00:00",
+    "status": "ok",
+    "requests": 1,
+    "records": [
+      {
+        "id": "official20110311054624120_30",
+        "title": "M 9.1 - 2011 Great Tohoku Earthquake, Japan",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/official20110311054624120_30",
+        "kind": "event",
+        "value": 9.1,
+        "unit": "mww",
+        "period": "2011-03-11T05:46:24.120000+00:00",
+        "provider": "usgs",
+        "read_scope": "metadata",
+        "attribution": "US Geological Survey",
+        "provenance": {
+          "source": "usgs",
+          "operation": "search",
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/official20110311054624120_30",
+          "checked_at": "2026-11-28T12:08:16+00:00"
+        }
+      }
+    ],
+    "reason": null
+  },
+  "openml.resolve": {
+    "example": "61",
+    "checked_at": "2026-11-28T12:08:17+00:00",
+    "status": "ok",
+    "requests": 1,
+    "records": [
+      {
+        "id": "61",
+        "title": "iris",
+        "version": "1",
+        "url": "https://www.openml.org/d/61",
+        "kind": "dataset",
+        "provider": "openml",
+        "read_scope": "metadata",
+        "attribution": "OpenML Foundation",
+        "provenance": {
+          "source": "openml",
+          "operation": "resolve",
+          "url": "https://www.openml.org/d/61",
+          "checked_at": "2026-11-28T12:08:17+00:00"
+        }
+      }
+    ],
+    "reason": null
+  },
+  "openml.search_name": {
+    "example": "iris",
+    "checked_at": "2026-11-28T12:08:18+00:00",
+    "status": "ok",
+    "requests": 1,
+    "records": [
+      {
+        "id": "61",
+        "title": "iris",
+        "version": "1",
+        "url": "https://www.openml.org/d/61",
+        "kind": "dataset",
+        "provider": "openml",
+        "read_scope": "metadata",
+        "attribution": "OpenML Foundation",
+        "provenance": {
+          "source": "openml",
+          "operation": "search_name",
+          "url": "https://www.openml.org/d/61",
+          "checked_at": "2026-11-28T12:08:18+00:00"
+        }
+      }
+    ],
+    "reason": null
+  },
+  "gbif.match": {
+    "example": "Quercus robur",
+    "checked_at": "2026-11-28T12:08:20+00:00",
+    "status": "ok",
+    "requests": 1,
+    "records": [
+      {
+        "id": "2878688",
+        "title": "Quercus robur L.",
+        "kind": "taxon",
+        "url": "https://www.gbif.org/species/2878688",
+        "provider": "gbif",
+        "read_scope": "metadata",
+        "attribution": "Global Biodiversity Information Facility",
+        "provenance": {
+          "source": "gbif",
+          "operation": "match",
+          "url": "https://www.gbif.org/species/2878688",
+          "checked_at": "2026-11-28T12:08:20+00:00"
+        }
+      }
+    ],
+    "reason": null
+  },
+  "noaa_cdo.resolve": {
+    "example": "GHCND",
+    "checked_at": "2026-11-28T12:08:21+00:00",
+    "status": "not_called",
+    "requests": 0,
+    "records": [],
+    "reason": "credential_required"
+  },
+  "fred.resolve": {
+    "example": "UNRATE",
+    "checked_at": "2026-11-28T12:08:22+00:00",
+    "status": "not_called",
+    "requests": 0,
+    "records": [],
+    "reason": "credential_required"
+  },
+  "data_commons.observation": {
+    "example": "country/JPN Count_Person 2019",
+    "checked_at": "2026-11-28T12:08:22+00:00",
+    "status": "not_called",
+    "requests": 0,
+    "records": [],
+    "reason": "credential_required"
+  }
+}

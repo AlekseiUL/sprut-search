@@ -67,7 +67,7 @@ for key, spec in catalog_life_optin.CONFIG.items():
     fields = ["id", "title", "url", "source_url", "kind", "attribution", "locator"]
     if material == "database_release":
         fields.append("version")
-    op = dict(status="implemented_unverified", material=material, identifiers=spec["example"],
+    op = dict(status="implemented_unverified", delivery="local_display_only", material=material, identifiers=spec["example"],
               fields=fields, reuse=spec["note"], access=f"Opt-in: {spec['gate']}=1. " + spec["note"],
               limit="One publisher metadata request.", checked_at=CHECKED, evidence=EVIDENCE,
               example=spec["example"], note=spec["note"])

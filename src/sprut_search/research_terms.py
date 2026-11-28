@@ -76,9 +76,11 @@ def canonical(text):
 
 def exclude_alternatives(text):
     """An alternative explicitly ruled out by the user is not a required outcome."""
-    # End the exclusion at a new sentence so subsequent conditions are retained.
+    # Preserve a later comma-delimited clause and time/setting qualifiers.
     return re.sub(r"(?:,?\s+(?:rather than|as opposed to|as distinct from|instead of|"
-                  r"а\s+не|вместо)\s+|[,(;]\s*(?:not|не)\s+)[^.!?;)]+", " ", text, flags=re.I)
+                  r"а\s+не|вместо)\s+|[,(;]\s*(?:not|не)\s+)"
+                  r"(?:(?!\s+(?:during|among|when|under|летом|зимой|при|среди)\b)[^,.!?;)])+",
+                  " ", text, flags=re.I)
 
 
 def pavement_candidate(scope, title_terms, title):

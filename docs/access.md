@@ -16,9 +16,9 @@ Ordinary research works without these settings. To use a listed operation, set t
 
 ## Просмотр только в локальном CLI / Local CLI display only
 
-Для следующих четырёх операций значение `1` означает, что владелец проверил своё право на указанное использование. SPRUT выводит результат в локальном CLI. Для MCP операция возвращает `local_display_only` с нулём сетевых запросов. Встроенный экспорт таких результатов отключён.
+Для следующих четырёх операций значение `1` означает, что владелец проверил своё право на указанное использование. CLI показывает результат при интерактивных вводе и выводе, без перенаправления, библиотеки и экспорта. Для MCP операция возвращает `local_display_only` с нулём сетевых запросов. Встроенный экспорт таких результатов отключён.
 
-For these four operations, set the flag to `1` only if you qualify for the stated use. SPRUT displays the result in the local CLI. MCP returns `local_display_only` with zero network requests. Built-in export is disabled for these results.
+For these four operations, set the flag to `1` only if you qualify for the stated use. The CLI requires interactive input and output, with no redirection, library or export. MCP returns `local_display_only` with zero network requests. Built-in export is disabled for these results.
 
 | Источник и операция / Source and operation | Локальные переменные / Local variables | Что сделать и какие права нужны | Setup and permitted use |
 |---|---|---|---|

@@ -6,11 +6,14 @@ import re
 import ssl
 import threading
 import time
+from contextvars import ContextVar
+from functools import wraps
 from email.utils import parsedate_to_datetime
 from urllib.error import HTTPError, URLError
 from urllib.parse import unquote, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+from . import __version__, quota
 from .cancel import checkpoint
 
 BASE = {
@@ -25,6 +28,39 @@ _MAX_JSON = 3_000_000
 _MAX_XML = 5_000_000
 _cooldowns = {}
 _lock = threading.Lock()
+_window = ContextVar("sprut_request_window", default=None)
+_next_request = {}
+_intervals = {"export.arxiv.org": 3.1, "eutils.ncbi.nlm.nih.gov": 0.4, "doaj.org": 0.55,
+              "api.github.com": 1.0, "api.biorxiv.org": 1.0, "www.openml.org": 0.55,
+              "www.ncbi.nlm.nih.gov": 0.4, "openlibrary.org": 1.1, "index.commoncrawl.org": 1.1,
+              "rest.kegg.jp": 0.4, "www.guidetopharmacology.org": 1.1}
+
+
+def attempts():
+    window = _window.get()
+    return window["attempts"] if window else 0
+
+
+def requested_hosts():
+    window = _window.get()
+    return window["hosts"] if window else []
+
+
+def bounded_run(method):
+    """Share one deadline and HTTP-attempt limit across providers, retries and nested calls."""
+    @wraps(method)
+    def wrapper(*args, **kwargs):
+        if _window.get() is not None:
+            return method(*args, **kwargs)
+        window = {"deadline": time.monotonic() + 65, "attempts": 0, "hosts": []}
+        token = _window.set(window)
+        try:
+            report = method(*args, **kwargs)
+            report["http_requests"] = window["attempts"]
+            return report
+        finally:
+            _window.reset(token)
+    return wrapper
 
 
 class SourceError(Exception):
@@ -65,23 +101,28 @@ def _read_limited(response, provider, size, deadline):
     raise SourceError(provider, "response_too_large")
 
 
-def fetch(provider, url, *, xml=False):
-    if provider not in BASE:
+def fetch(provider, url, *, xml=False, prefixes=None, headers=None):
+    if prefixes is None and provider not in BASE:
         raise ValueError("unknown provider")
     dest = urlsplit(url)
-    allowed = urlsplit(BASE[provider])
+    allowed = [urlsplit(p) for p in (prefixes if prefixes is not None else [BASE[provider]])]
     escaped_path = unquote(dest.path)
-    if (dest.scheme != "https" or dest.netloc != allowed.netloc or dest.fragment
+    if (dest.scheme != "https" or dest.username is not None or dest.fragment
             or any(piece in {".", ".."} for piece in escaped_path.split("/"))
-            or (dest.path != allowed.path and not dest.path.startswith(allowed.path.rstrip("/") + "/"))):
+            or not any(dest.netloc == p.netloc and
+                       (dest.path == p.path or dest.path.startswith(p.path.rstrip("/") + "/")) for p in allowed)):
         raise SourceError(provider, "blocked_endpoint")
     request = Request(url, headers={
         "Accept": "application/xml" if xml else "application/json",
-        "User-Agent": "sprut-search/0.1.0",
+        "User-Agent": f"sprut-search/{__version__}",
+        **(headers or {}),
     })
     opener = build_opener(_NoRedirects())
     timeout = FULL_TEXT_TIMEOUT if xml else METADATA_TIMEOUT
     deadline = time.monotonic() + timeout + 4
+    window = _window.get()
+    if window:
+        deadline = min(deadline, window["deadline"])
     for attempt in range(2):
         checkpoint()
         with _lock:
@@ -90,9 +131,27 @@ def fetch(provider, url, *, xml=False):
                 # A concurrent caller can establish a cooldown before our retry.
                 # Report "not called" only if we have made no HTTP attempt.
                 raise SourceError(provider, reason if attempt else "cooldown")
+        if dest.hostname in _intervals:
+            with _lock:
+                start = max(time.monotonic(), _next_request.get(dest.hostname, 0))
+                if start >= deadline:
+                    raise SourceError(provider, "budget_exhausted")
+                _next_request[dest.hostname] = start + _intervals[dest.hostname]
+            time.sleep(max(0, start - time.monotonic()))
+            checkpoint()
         remaining = deadline - time.monotonic()
         if remaining <= 0:
-            raise SourceError(provider, "timeout")
+            raise SourceError(provider, "budget_exhausted" if window and deadline == window["deadline"] else "timeout")
+        if window:
+            if window["attempts"] >= 12:
+                raise SourceError(provider, "budget_exhausted")
+        try:
+            quota.reserve(dest.hostname)
+        except quota.LimitReached as exc:
+            raise SourceError(provider, str(exc)) from None
+        if window:
+            window["attempts"] += 1
+            window["hosts"].append(dest.hostname)
         try:
             with opener.open(request, timeout=min(timeout, remaining)) as response:
                 return _read_limited(response, provider, _MAX_XML if xml else _MAX_JSON, deadline)

@@ -53,10 +53,29 @@ def _link(label, url):
 
 
 def markdown(run):
+    if run["operation"] == "catalog" or run.get("answer_scope") == "catalog_record":
+        lines = [f"# {_inline(run['source'])} · {_inline(run['method'])}", ""]
+        for rec in run["records"]:
+            parts = [rec["id"], rec["kind"], rec.get("version"), rec.get("value"), rec.get("unit"),
+                     rec.get("period"), rec.get("locator"), rec.get("attribution")]
+            fields = " · ".join(_inline(str(x)) for x in parts if x is not None and x != "")
+            lines.append(f"- {_link(rec['title'], rec['url'])} — {fields}")
+            if rec.get("read_scope") == "licensed_passage":
+                lines.extend([_inline(rec["text"]), _link("License", rec["license_url"])])
+        lines.extend("- " + _inline(gap) for gap in run["gaps"])
+        if run.get("source_url") and not run["records"]:
+            lines.append(_link(run["source"], run["source_url"]))
+        if run.get("clarification"):
+            lines.append(run["clarification"])
+        return "\n".join([*lines, "", f"{run['status']} · {run['checked_at']}"])
     if run["operation"] == "sources":
         lines = ["# Источники SPRUT Search", ""]
         for key, source in run["sources"].items():
-            lines.append(f"- {_link(key, source['docs_url'])} — {', '.join(source['capabilities'])}.")
+            lines.append(f"- {_link(key, source['docs_url'])} — {', '.join(source['capabilities'])} "
+                         f"({_inline(source.get('status', 'verified_default'))}).")
+            if len(run["sources"]) == 1:
+                for method, op in source.get("operations", {}).items():
+                    lines.append(f"  - {_inline(method)} ({_inline(op['status'])}) · {_inline(op['example'])} · {_inline(op['note'])}")
         for extra in run.get("additional_sources", []):
             lines.append(f"- {_link(extra['name'], extra['url'])} — {extra['purpose']} (ручной поиск).")
         return "\n".join(lines)
@@ -131,6 +150,8 @@ def _csv_cell(text):
 
 
 def export_run(run, directory):
+    if run.get("delivery") == "local_display_only":
+        raise ValueError("This restricted operation is for local display only.")
     directory = Path(directory)
     directory.mkdir(mode=0o700, parents=False, exist_ok=False)
     paths = []

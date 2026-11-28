@@ -24,7 +24,7 @@ def save(path, rows, timestamp):
             row = bib(raw)
             if not identities(row):
                 continue
-            key = row.get("doi") or row.get("pmcid") or row.get("pmid") or row["eric"]
+            key = row.get("doi") or row.get("pmcid") or row.get("pmid") or row.get("eric") or row["native_id"]
             db.execute("INSERT OR REPLACE INTO sprut_bibliography VALUES(?,?,?,?,?,?,?,?)",
                        (row["provider"], key, row.get("doi"), row.get("pmid"), row.get("pmcid"), row.get("eric"),
                         json.dumps(row, ensure_ascii=False), timestamp))

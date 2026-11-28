@@ -90,7 +90,7 @@ class Runs(unittest.TestCase):
             self.assertFalse(r["coverage"])
         plan = Engine().search("solar energy datasets", dry_run=True)
         self.assertTrue(all(not c["called"] for c in plan["coverage"]))
-        self.assertEqual(plan["plan"]["providers"], ["datacite"])
+        self.assertEqual(plan["plan"]["providers"], ["datacite", "zenodo"])
         self.assertEqual(Engine("offline").research(QUESTION, profile="free-only")["status"], "not_called")
         self.assertEqual(Engine("offline").research(QUESTION)["status"], "empty")
         self.assertEqual(Engine().resolve("https://other.example/somewhere")["status"], "invalid_input")

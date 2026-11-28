@@ -23,7 +23,7 @@ python -m pip install '.[mcp]'
 sprut-search research 'What does F1 mean in the FAIR principles?'
 ```
 
-On Windows PowerShell, create the environment with `py -3 -m venv .venv`. Use `.\.venv\Scripts\python.exe -m pip install ".[mcp]"` and `.\.venv\Scripts\sprut-search.exe`. For CLI-only use, install with `python -m pip install .` inside the environment. The core uses the Python standard library. The enabled search services require no account, API key or payment. Your agent host may have its own costs.
+On Windows PowerShell, create the environment with `py -3 -m venv .venv`. Use `.\.venv\Scripts\python.exe -m pip install ".[mcp]"` and `.\.venv\Scripts\sprut-search.exe`. For CLI-only use, install with `python -m pip install .` inside the environment. The core uses the Python standard library. Default searches require no account, API key or payment. Some optional operations require the owner’s free credentials. Your agent host may have its own costs.
 
 ### Connect an agent
 
@@ -35,7 +35,7 @@ In an installed checkout, Codex or Claude Code can follow the project instructio
 | Claude Code | `claude mcp add --scope local --transport stdio sprut-search -- "$PWD/.venv/bin/sprut-search" mcp --stdio` |
 | Hermes Agent | `hermes -p PROFILE mcp add sprut_search --command "$PWD/.venv/bin/sprut-search" --args mcp --stdio` |
 
-For Hermes, replace `PROFILE` with your existing research profile, confirm the tools to enable, then run `hermes -p PROFILE mcp test sprut_search`. You can also [configure the server in YAML](docs/agents.md#hermes-agent). On Windows, use the full path to `.venv\Scripts\sprut-search.exe`. Open a new agent chat and try the FAIR question above. The server exposes `research`, `search`, `resolve`, `read_evidence` and `sources_status`. In one FAIR test, Codex selected SPRUT on its own. In three fresh chats outside the project it used web search each time. To request the evidence workflow explicitly, ask “Use SPRUT’s research tool and check the cited passage.” Tool calls were also verified in Hermes and Claude Code. [Client test details, in Russian](docs/agents.md#проверенные-клиенты)
+For Hermes, replace `PROFILE` with your research profile, select the tools and run `hermes -p PROFILE mcp test sprut_search`. Start a new chat. Ask the FAIR question above, or ask for a specific public registry record. In three unprompted chats our Hermes research agent chose SPRUT once. A temporary profile preference made it choose SPRUT on a repeated FAIR question. Its article quotation came from a separate web lookup after a full-text timeout. [Client setup and pilot](docs/agents.md)
 
 ### What you can ask
 
@@ -49,12 +49,16 @@ For Hermes, replace `PROFILE` with your existing research profile, confirm the t
 
 ### Search, evidence and privacy
 
-Most article questions go to Crossref and Europe PMC. Education questions can also use ERIC. Data and software searches go to DataCite. OpenML and the USGS Earthquake Catalog are additional links for manual exploration. [Source guide, in Russian](docs/discovery.md)
+General article searches use Crossref and Europe PMC. Education can add ERIC, astronomy or preprints can add arXiv, and clinical literature can add PubMed. Dataset searches use DataCite and Zenodo. Software searches use DataCite and GitHub. Records from multiple indexes can describe the same work.
 
-`search` returns bibliographic records. `research` can inspect up to three works. Each search requests 12–20 candidates. SPRUT ranks titles using the question and the original index positions. For questions about reflective pavements and pedestrian heat, an empty selection can trigger one additional Crossref query using broader terms. The passage still has to support the requested outcome and conditions. Publication-year filters apply to this sample. For specialized Russian questions, agents can supply English terms via `query_en`. Keep the population, outcome, comparison and other constraints when translating a query.
+For a specialist task, ask your agent to check a named source. For example, “Check dataset 61 in OpenML” or “Find the registration of trial NCT01206062.” For a specific operation, `sources_status` accepts a source ID and returns input examples for `catalog`. The coverage table distinguishes search, exact lookup, release metadata, observations and licensed passages. [Source and operation coverage](docs/coverage.md)
+
+`search` returns bibliographic records. `research` can inspect up to three works. The four original indexes receive requests for 12–20 candidates. Specialist catalog calls return up to ten. SPRUT ranks titles using the question and the original index positions. For questions about reflective pavements and pedestrian heat, an empty selection can trigger one additional Crossref query using broader terms. The passage still has to support the requested outcome and conditions. Publication-year filters apply to this sample. For specialized Russian questions, agents can supply English terms via `query_en`. Keep the population, outcome, comparison and other constraints when translating a query.
 
 ```sh
-sprut-search sources
+sprut-search sources --source world_bank
+sprut-search catalog world_bank observation GEO/SP.POP.TOTL/2020
+sprut-search catalog usgs search 2011-03-11/8 --limit 1
 sprut-search search 'Find studies about peer tutoring' --dry-run
 sprut-search research 'What does F1 mean in FAIR?' --id PMC4792175 --format json
 sprut-search research 'What does F1 mean in FAIR?' --limit 1 --out fair-run
@@ -62,7 +66,7 @@ sprut-search resolve 10.7910/DVN/A9LPY7 --library bibliography.sqlite
 sprut-search resolve 10.7910/DVN/A9LPY7 --library bibliography.sqlite --profile offline
 ```
 
-**Private questions.** Before calling SPRUT, turn a question containing names, unpublished measurements or internal IDs into a public scientific question. Pass only that version in every argument. A DOI embedded in `question` can trigger a live lookup even when `query_en` is set. If external search is forbidden, use `--profile offline` with a saved CLI library and skip web search. If removing private details would change the question, ask which terms may be shared.
+**Private questions.** Before calling SPRUT, turn a question containing names, unpublished measurements or internal IDs into a public scientific question. Pass only that version in every argument. SPRUT pauses on explicit confidentiality markers and email addresses. Other identifying text can pass through. A DOI in a public question can trigger an exact lookup even when `query_en` is set. If external search is forbidden, use `--profile offline` with a saved CLI library and skip web search. If removing private details would change the question, ask which terms may be shared.
 
 SPRUT keeps queries and results in memory by default. Live providers receive the search terms or identifier. Your chat host has its own retention policy. With `--library`, SPRUT saves bibliographic metadata to SQLite. Offline topic search covers the 2,000 most recent records, and exact lookups cover the full library. With `--out`, a new directory contains `report.md`, `run.json` (including the question), `sources.csv`, `coverage.json` and `evidence.jsonl`.
 
@@ -105,7 +109,7 @@ python -m pip install '.[mcp]'
 sprut-search research 'Что означает F1 в принципах FAIR?'
 ```
 
-В Windows PowerShell создайте среду командой `py -3 -m venv .venv`. Используйте `.\.venv\Scripts\python.exe -m pip install ".[mcp]"` и `.\.venv\Scripts\sprut-search.exe`. Если нужен только CLI, в активной среде достаточно `python -m pip install .`. Ядро работает на стандартной библиотеке Python. Для подключённых поисковых баз не нужны аккаунт, ключ или оплата. У самого агента может быть свой тариф.
+В Windows PowerShell создайте среду командой `py -3 -m venv .venv`. Используйте `.\.venv\Scripts\python.exe -m pip install ".[mcp]"` и `.\.venv\Scripts\sprut-search.exe`. Если нужен только CLI, в активной среде достаточно `python -m pip install .`. Ядро работает на стандартной библиотеке Python. Поиск по умолчанию доступен без аккаунта, ключа и оплаты. Для отдельных дополнительных операций нужно бесплатное личное подключение. У самого агента может быть свой тариф.
 
 ### Подключение агента
 
@@ -117,7 +121,7 @@ sprut-search research 'Что означает F1 в принципах FAIR?'
 | Claude Code | `claude mcp add --scope local --transport stdio sprut-search -- "$PWD/.venv/bin/sprut-search" mcp --stdio` |
 | Hermes Agent | `hermes -p PROFILE mcp add sprut_search --command "$PWD/.venv/bin/sprut-search" --args mcp --stdio` |
 
-В Hermes замените `PROFILE` именем существующего исследовательского профиля, подтвердите выбор инструментов и проверьте подключение командой `hermes -p PROFILE mcp test sprut_search`. Доступна и [настройка через YAML](docs/agents.md#hermes-agent). В Windows используйте полный путь к `.venv\Scripts\sprut-search.exe`. Откройте новый чат и задайте вопрос про FAIR из примера выше. Агенту доступны `research`, `search`, `resolve`, `read_evidence` и `sources_status`. В одном тесте про FAIR модель Codex сама выбрала SPRUT. В трёх новых чатах вне проекта она каждый раз использовала веб-поиск. Чтобы явно запросить проверку фрагмента, напишите «Используй инструмент research у SPRUT и проверь цитату по первоисточнику». В Hermes и Claude Code проверены реальные вызовы инструментов. [Протокол по клиентам](docs/agents.md#проверенные-клиенты)
+В Hermes замените `PROFILE` именем исследовательского профиля, выберите инструменты и выполните `hermes -p PROFILE mcp test sprut_search`. Откройте новый чат. Задайте вопрос про FAIR или попросите проверить запись реестра. В трёх свободных чатах Туко один раз сам выбрал SPRUT. С одной строкой предпочтения в копии профиля он выбрал его и на повторном вопросе о FAIR. После тайм-аута чтения цитату агент проверил отдельно через веб. [Подключение и протокол пилота](docs/agents.md)
 
 ### Что можно спросить
 
@@ -131,12 +135,16 @@ sprut-search research 'Что означает F1 в принципах FAIR?'
 
 ### Поиск, доказательства и приватность
 
-Большинство вопросов о статьях идут в Crossref и Europe PMC, образовательные темы также в ERIC, поиск данных и ПО — в DataCite. Для некоторых тем SPRUT даёт ссылки на OpenML и каталог землетрясений USGS для ручной проверки. [Описание источников](docs/discovery.md)
+Обычный поиск статей использует Crossref и Europe PMC. Для образования добавляется ERIC, для астрономии и препринтов — arXiv, для клинической литературы — PubMed. Наборы данных ищутся в DataCite и Zenodo, научное ПО — в DataCite и GitHub. Карточки разных индексов могут описывать одну работу.
 
-`search` подбирает карточки. `research` может прочитать фрагменты до трёх работ. Каждый поисковый запрос возвращает до 12–20 кандидатов в зависимости от лимита. SPRUT оценивает заголовки с учётом вопроса и позиции работы в выдаче базы. Если отбор пуст, для вопросов о дорожном покрытии и тепловой нагрузке пешехода возможен ещё один запрос в Crossref с более широкими терминами. Для вывода по-прежнему нужен фрагмент с нужным показателем и условиями. Фильтры года публикации применяются к этой выборке. Для узкой русскоязычной темы агент может передать английские термины через `query_en`. При переводе важно сохранить условия вопроса, в том числе выборку, сравнение и измеряемый результат.
+Для профильной задачи назовите источник. Например, «Проверь карточку набора iris в OpenML, ID 61» или «Проверь регистрацию NCT01206062». Для отдельной операции агент может передать имя базы в `sources_status` и взять из ответа пример аргумента для `catalog`. В таблице покрытия указано, где доступны тематический поиск, точный ID, сведения о выпуске, наблюдение или разрешённая цитата. [Источники и методы](docs/coverage.md)
+
+`search` подбирает карточки. `research` может прочитать фрагменты до трёх работ. Для четырёх исходных индексов размер запрашиваемой выборки составляет 12–20 карточек, для профильных каталогов — до десяти. SPRUT оценивает заголовки с учётом вопроса и позиции работы в выдаче базы. Если отбор пуст, для вопросов о дорожном покрытии и тепловой нагрузке пешехода возможен ещё один запрос в Crossref с более широкими терминами. Для вывода по-прежнему нужен фрагмент с нужным показателем и условиями. Фильтры года публикации применяются к этой выборке. Для узкой русскоязычной темы агент может передать английские термины через `query_en`. При переводе важно сохранить условия вопроса, в том числе выборку, сравнение и измеряемый результат.
 
 ```sh
-sprut-search sources
+sprut-search sources --source world_bank
+sprut-search catalog world_bank observation GEO/SP.POP.TOTL/2020
+sprut-search catalog usgs search 2011-03-11/8 --limit 1
 sprut-search search 'Найди исследования о взаимном обучении школьников' --query-en 'peer tutoring in schools' --dry-run
 sprut-search research 'Что означает F1 в принципах FAIR?' --id PMC4792175 --format json
 sprut-search research 'Что означает F1 в принципах FAIR?' --limit 1 --out fair-run
@@ -144,7 +152,7 @@ sprut-search resolve 10.7910/DVN/A9LPY7 --library bibliography.sqlite
 sprut-search resolve 10.7910/DVN/A9LPY7 --library bibliography.sqlite --profile offline
 ```
 
-**Частные вопросы.** До вызова SPRUT переформулируйте вопрос с именами, неопубликованными измерениями или внутренними ID в общедоступных научных терминах. Во всех аргументах передавайте только эту формулировку. DOI из поля `question` может уйти в индекс даже при заполненном `query_en`. При запрете внешнего поиска используйте `--profile offline` с сохранённой библиотекой CLI и пропустите веб-поиск. Если удаление деталей меняет смысл, уточните у человека допустимые термины.
+**Частные вопросы.** До вызова SPRUT переформулируйте вопрос с именами, неопубликованными измерениями или внутренними ID в общедоступных научных терминах. Во всех аргументах передавайте только эту формулировку. SPRUT останавливает сетевой поиск при явной пометке конфиденциальности или адресе электронной почты. Остальные идентифицирующие детали может распознать только человек или агент. DOI в публичном вопросе может уйти в индекс даже при заполненном `query_en`. При запрете внешнего поиска используйте `--profile offline` с сохранённой библиотекой CLI и пропустите веб-поиск. Если удаление деталей меняет смысл, уточните у человека допустимые термины.
 
 По умолчанию SPRUT хранит вопросы и результаты в памяти. При живом поиске базы получают поисковые слова или идентификатор. У хоста чата свои правила хранения. Через `--library` можно сохранить библиографические сведения в SQLite. Офлайн-поиск по теме просматривает 2000 последних записей, точное разрешение ищет ID по всей библиотеке. Выгрузка `--out` создаёт новую папку с `report.md`, `run.json` (в том числе вопросом), `sources.csv`, `coverage.json` и `evidence.jsonl`.
 
@@ -165,3 +173,5 @@ SPRUT особенно полезен, когда нужно проверить 
 [YouTube](https://www.youtube.com/@alekseiulianov) · [Telegram-канал Sprut AI](https://t.me/Sprut_AI) · [Чат сообщества](https://t.me/+eH-qNIDmud8zNDZi) · [AI Операционка](https://t.me/tribute/app?startapp=sJyg) · [ORCID](https://orcid.org/0009-0001-5142-2524)
 
 [Вклад в проект](CONTRIBUTING.md) · [Происхождение](ACKNOWLEDGMENTS.md) · [Лицензия MIT](LICENSE)
+
+FRED integration notice: This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.

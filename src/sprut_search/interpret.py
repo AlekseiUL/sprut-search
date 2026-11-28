@@ -219,6 +219,9 @@ def plan(question: str, query_en: str | None = None) -> dict:
     text = " ".join(question.split())
     ru = bool(re.search(r"[А-Яа-яЁё]", text))
     content = research_terms.exclude_alternatives(_without_formatting(text))
+    omit_reviews = r"\b(?:exclud(?:e|ing)|omit|without)\s+(?:(?:systematic|literature)\s+)?reviews?\b|\b(?:без|исключ\w*)\s+(?:систематическ\w*\s+)?обзор\w*\b"
+    exclude_reviews = bool(re.search(omit_reviews, text, re.I))
+    content = re.sub(omit_reviews, " ", content, flags=re.I)
     item = _fair_item(content)
     low, high, clean = _year_filter(content)
     kind = "publication"
@@ -279,6 +282,7 @@ def plan(question: str, query_en: str | None = None) -> dict:
         "language": "ru" if ru else "en", "question": text, "search_query": search_query,
         "kind": kind, "clarification": clarification, "year_from": low, "year_to": high,
         "discovery_only": _discovery_only(text),
+        "exclude_reviews": exclude_reviews,
         "fair_item": item, "foundational_query": bool(item and not query_en),
         "query_terms": query_terms,
         "required_terms": [] if item else sorted(required),
@@ -308,6 +312,9 @@ def ranked(query_plan: dict, records: Iterable[dict]) -> list[dict]:
     for record in records:
         kind = query_plan["kind"]
         record_kind = record.get("kind")
+        if query_plan.get("exclude_reviews") and (record_kind == "review" or
+                re.search(r"\b(?:systematic|scoping|literature) review\b", record.get("title", ""), re.I)):
+            continue
         if record_kind and kind in {"dataset", "software"} and record_kind != kind:
             continue
         if kind == "publication" and record_kind in {"dataset", "software", "other"}:

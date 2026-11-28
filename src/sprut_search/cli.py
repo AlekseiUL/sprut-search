@@ -6,6 +6,7 @@ import os
 import sys
 from pathlib import Path
 
+from .catalog import local_display
 from .engine import Engine
 
 
@@ -26,6 +27,7 @@ def argument_parser():
         ("search", "Поиск библиографических записей"),
         ("resolve", "Проверка точного DOI, PMID, PMCID или ERIC ID"),
         ("sources", "Источники, методы и условия доступа"),
+        ("catalog", "Запросить конкретную операцию научного каталога"),
         ("mcp", "Запустить локальный сервер для агента"),
     ]:
         command = subcommands.add_parser(name, help=summary)
@@ -35,6 +37,16 @@ def argument_parser():
             command.add_argument("--stdio", action="store_true", help="Протокол по stdin/stdout")
             continue
         command.add_argument("--format", choices=("markdown", "json"), default="markdown")
+        if name == "sources":
+            command.add_argument("--source", help="Показать методы одного источника и проверенные примеры")
+            command.add_argument("--details", action="store_true", help="Полный реестр операций и условий")
+        if name == "catalog":
+            command.add_argument("source", help="Имя источника из sources")
+            command.add_argument("method", help="Операция, доступная для источника")
+            command.add_argument("value", nargs="?", default="", help="Публичные термины, ID или период")
+            command.add_argument("--limit", type=int, default=3)
+            command.add_argument("--dry-run", action="store_true")
+            continue
         if name != "sources":
             command.add_argument("--library", type=Path, help="Личная библиотека метаданных SQLite")
             command.add_argument("--out", type=Path, help="Новая папка для файлов отчёта")
@@ -47,6 +59,20 @@ def argument_parser():
         if name == "resolve":
             command.add_argument("identifier", help="DOI, PMID, PMCID или ERIC ID")
     return parser
+
+
+def run_command(engine, options):
+    if options.command in ("research", "search"):
+        method = engine.research if options.command == "research" else engine.search
+        return method(options.question, query_en=options.query_en, identifier=options.identifier,
+                      limit=options.limit, dry_run=options.dry_run)
+    elif options.command == "resolve":
+        return engine.resolve(options.identifier)
+    elif options.command == "catalog":
+        return engine.catalog(options.source, options.method, options.value, limit=options.limit,
+                                dry_run=options.dry_run)
+    else:
+        return engine.sources_status(source=options.source, details=options.details)
 
 
 def main(argv=None):
@@ -74,14 +100,15 @@ def main(argv=None):
         from .report import export_run, markdown
 
         engine = Engine(profile=profile, library=getattr(options, "library", None))
-        if options.command in ("research", "search"):
-            method = engine.research if options.command == "research" else engine.search
-            report = method(options.question, query_en=options.query_en, identifier=options.identifier,
-                            limit=options.limit, dry_run=options.dry_run)
-        elif options.command == "resolve":
-            report = engine.resolve(options.identifier)
-        else:
-            report = engine.sources_status()
+        interactive = (sys.stdin.isatty() and sys.stdout.isatty() and not getattr(options, "out", None)
+                       and not getattr(options, "library", None))
+        token = local_display.set(bool(interactive))
+        try:
+            report = run_command(engine, options)
+        finally:
+            local_display.reset(token)
+        if getattr(options, "out", None) and report.get("delivery") == "local_display_only":
+            raise UsageError("Эта операция доступна только для просмотра в локальном терминале.")
 
         if options.format == "json":
             print(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False))

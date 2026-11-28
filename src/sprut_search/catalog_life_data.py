@@ -38,7 +38,7 @@ EBI_DOMAINS = {
 for key, (name, domain, label) in EBI_DOMAINS.items():
     add(key, name, "EMBL-EBI", EBI_ENDPOINT + domain + "?format=json", ESEARCH, EBI,
         "index_metadata", "index_metadata", f"Last modification of the owner's EBI Search domain {domain}.",
-        aliases=(label,))
+        aliases=(label, "single-cell-atlas") if key == "single_cell_expression_atlas" else (label,))
 
 add("reactome", "Reactome", "Reactome", "https://reactome.org/ContentService/data/database/version",
     "https://reactome.org/dev/content-service/", "https://reactome.org/license", "release", "database_release", "Current database version.")

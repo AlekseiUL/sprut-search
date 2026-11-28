@@ -1,0 +1,200 @@
+{
+  "wheel": "sprut_search-0.2.0.dev0-py3-none-any.whl",
+  "version": "0.2.0.dev0",
+  "sha256": "c7e8bbecb3355abe79e76781992335203d1a5b990ec960fb1b8175ce21c95c78",
+  "python": "3.14.7",
+  "sdk": "1.30.0",
+  "installed_origin": "site-packages",
+  "stdio": {
+    "tools": [
+      "research",
+      "search",
+      "resolve",
+      "read_evidence",
+      "catalog",
+      "sources_status"
+    ],
+    "calls": {
+      "world_bank.observation.free-only": {
+        "status": "ok",
+        "checked_at": "2026-11-28T12:40:02+00:00",
+        "http": 1,
+        "reason": null,
+        "records": [
+          {
+            "id": "GEO/SP.POP.TOTL/2020",
+            "url": "https://api.worldbank.org/v2/country/GEO/indicator/SP.POP.TOTL?format=json&date=2020",
+            "value": 3722716,
+            "period": "2020",
+            "unit": "people",
+            "read_scope": "structured_observation"
+          }
+        ]
+      },
+      "usgs.resolve.free-only": {
+        "status": "ok",
+        "checked_at": "2026-11-28T12:40:02+00:00",
+        "http": 1,
+        "reason": null,
+        "records": [
+          {
+            "id": "official20110311054624120_30",
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/official20110311054624120_30",
+            "value": 9.1,
+            "unit": "mww",
+            "period": "2011-03-11T05:46:24.120000+00:00",
+            "read_scope": "structured_observation"
+          }
+        ]
+      },
+      "openml.resolve.free-only": {
+        "status": "ok",
+        "checked_at": "2026-11-28T12:40:03+00:00",
+        "http": 1,
+        "reason": null,
+        "records": [
+          {
+            "id": "61",
+            "version": "1",
+            "url": "https://www.openml.org/d/61",
+            "read_scope": "metadata"
+          }
+        ]
+      },
+      "pmc.passage.free-only": {
+        "status": "ok",
+        "checked_at": "2026-11-28T12:40:04+00:00",
+        "http": 1,
+        "reason": null,
+        "records": [
+          {
+            "id": "PMC4792175",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4792175/#bx2",
+            "locator": "boxed-text#bx2/p[2]",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "version": "PMC4792175.1",
+            "read_scope": "licensed_passage"
+          }
+        ]
+      },
+      "clinicaltrials.results_status.free-only": {
+        "status": "ok",
+        "checked_at": "2026-11-28T12:40:04+00:00",
+        "http": 1,
+        "reason": null,
+        "records": [
+          {
+            "id": "NCT01206062",
+            "url": "https://clinicaltrials.gov/study/NCT01206062?tab=results",
+            "value": 6,
+            "unit": "posted outcome measures",
+            "locator": "hasResults; resultsSection.outcomeMeasuresModule.outcomeMeasures; protocolSection.statusModule",
+            "read_scope": "metadata"
+          }
+        ]
+      },
+      "zenodo.file_manifest.free-only": {
+        "status": "ok",
+        "checked_at": "2026-11-28T12:40:05+00:00",
+        "http": 1,
+        "reason": null,
+        "records": [
+          {
+            "id": "7946984#64fa32bb-ead6-4f58-9b4b-88d4bc8775b7",
+            "url": "https://zenodo.org/records/7946984",
+            "read_scope": "metadata"
+          }
+        ]
+      },
+      "world_bank.observation.offline": {
+        "status": "not_called",
+        "checked_at": "2026-11-28T12:40:05+00:00",
+        "http": 0,
+        "reason": "offline",
+        "records": []
+      },
+      "kegg.release.free-only": {
+        "status": "not_called",
+        "checked_at": "2026-11-28T12:40:05+00:00",
+        "http": 0,
+        "reason": "local_display_only",
+        "records": []
+      }
+    }
+  },
+  "cli": {
+    "openml.resolve": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:40:05+00:00",
+      "http": 1,
+      "reason": null,
+      "records": [
+        {
+          "id": "61",
+          "version": "1",
+          "url": "https://www.openml.org/d/61",
+          "read_scope": "metadata"
+        }
+      ]
+    },
+    "world_bank.observation": {
+      "status": "ok",
+      "checked_at": "2026-11-28T12:40:06+00:00",
+      "http": 1,
+      "reason": null,
+      "records": [
+        {
+          "id": "GEO/SP.POP.TOTL/2020",
+          "url": "https://api.worldbank.org/v2/country/GEO/indicator/SP.POP.TOTL?format=json&date=2020",
+          "value": 3722716,
+          "period": "2020",
+          "unit": "people",
+          "read_scope": "structured_observation"
+        }
+      ]
+    },
+    "kegg.release": {
+      "status": "not_called",
+      "checked_at": "2026-11-28T12:40:06+00:00",
+      "http": 0,
+      "reason": "local_display_only",
+      "records": []
+    }
+  },
+  "checked_at": "2026-11-28T12:40:06.316291+00:00",
+  "unit_tests": [
+    {
+      "python": "3.10.19",
+      "passes": 150,
+      "skips": 0,
+      "errors": 0,
+      "repetitions": 2,
+      "imported_from": "site-packages",
+      "package_files_matching_wheel": 35
+    },
+    {
+      "python": "3.13.12",
+      "passes": 150,
+      "skips": 0,
+      "errors": 0,
+      "repetitions": 2,
+      "imported_from": "site-packages",
+      "package_files_matching_wheel": 35
+    }
+  ],
+  "restricted_cli_regression": {
+    "fixture": "Synthetic KEGG release in a child CLI with the opt-in flag set. No provider access.",
+    "pipe_and_library_and_out": {
+      "exit": 64,
+      "stdout_bytes": 0,
+      "http_attempts": 0,
+      "record_stored": false,
+      "export_created": false
+    },
+    "pty_positive_control": {
+      "exit": 0,
+      "fixture_fetches": 1,
+      "record_shown": true
+    }
+  }
+}

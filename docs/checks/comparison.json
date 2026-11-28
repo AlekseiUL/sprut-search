@@ -1,0 +1,845 @@
+{
+  "method": "24 frozen public prompts, one fresh CLI engine per question, at most 4 real HTTP attempts and 40s request admission window. Times include provider responses. Each ID match was checked against the recorded identifier or the primary release URL.",
+  "cases": [
+    {
+      "case": "L1",
+      "scored_for_identity": true,
+      "four": {
+        "status": "partial",
+        "http_requests": 4,
+        "seconds": 20.34,
+        "checked_at": "2026-11-28T12:00:56+00:00",
+        "locators": [
+          "boxed-text#bx2/p[2]"
+        ],
+        "conflicts": 0,
+        "primary_records": [
+          {
+            "id": "doi:10.1038/sdata.2016.18",
+            "url": "https://doi.org/10.1038/sdata.2016.18"
+          },
+          {
+            "id": "doi:10.1093/jamiaopen/ooae002",
+            "url": "https://doi.org/10.1093/jamiaopen/ooae002"
+          },
+          {
+            "id": "doi:10.1002/gdj3.120",
+            "url": "https://doi.org/10.1002/gdj3.120"
+          },
+          {
+            "id": "doi:10.1007/s10805-024-09547-2",
+            "url": "https://doi.org/10.1007/s10805-024-09547-2"
+          },
+          {
+            "id": "doi:10.1038/s41431-018-0160-0",
+            "url": "https://doi.org/10.1038/s41431-018-0160-0"
+          }
+        ],
+        "found_reference": true
+      },
+      "expanded": {
+        "status": "partial",
+        "http_requests": 4,
+        "seconds": 28.84,
+        "checked_at": "2026-11-28T12:15:19+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [
+          {
+            "id": "doi:10.1038/sdata.2016.18",
+            "url": "https://doi.org/10.1038/sdata.2016.18"
+          },
+          {
+            "id": "doi:10.1093/jamiaopen/ooae002",
+            "url": "https://doi.org/10.1093/jamiaopen/ooae002"
+          },
+          {
+            "id": "doi:10.1002/gdj3.120",
+            "url": "https://doi.org/10.1002/gdj3.120"
+          },
+          {
+            "id": "doi:10.1007/s10805-024-09547-2",
+            "url": "https://doi.org/10.1007/s10805-024-09547-2"
+          },
+          {
+            "id": "doi:10.1038/s41431-018-0160-0",
+            "url": "https://doi.org/10.1038/s41431-018-0160-0"
+          }
+        ],
+        "found_reference": true
+      }
+    },
+    {
+      "case": "L2",
+      "scored_for_identity": true,
+      "four": {
+        "status": "partial",
+        "http_requests": 4,
+        "seconds": 4.75,
+        "checked_at": "2026-11-28T12:01:02+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [
+          {
+            "id": "doi:10.5194/egusphere-egu26-19896",
+            "url": "https://doi.org/10.5194/egusphere-egu26-19896"
+          },
+          {
+            "id": "doi:10.1016/j.rineng.2026.113734",
+            "url": "https://doi.org/10.1016/j.rineng.2026.113734"
+          }
+        ],
+        "found_reference": false
+      },
+      "expanded": {
+        "status": "partial",
+        "http_requests": 4,
+        "seconds": 3.88,
+        "checked_at": "2026-11-28T12:15:24+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [
+          {
+            "id": "doi:10.5194/egusphere-egu26-19896",
+            "url": "https://doi.org/10.5194/egusphere-egu26-19896"
+          },
+          {
+            "id": "doi:10.1016/j.rineng.2026.113734",
+            "url": "https://doi.org/10.1016/j.rineng.2026.113734"
+          }
+        ],
+        "found_reference": false
+      }
+    },
+    {
+      "case": "L3",
+      "scored_for_identity": true,
+      "four": {
+        "status": "partial",
+        "http_requests": 3,
+        "seconds": 6.94,
+        "checked_at": "2026-11-28T12:01:10+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [
+          {
+            "id": "doi:10.1016/j.biocon.2025.111650",
+            "url": "https://doi.org/10.1016/j.biocon.2025.111650"
+          }
+        ],
+        "found_reference": false
+      },
+      "expanded": {
+        "status": "partial",
+        "http_requests": 3,
+        "seconds": 8.49,
+        "checked_at": "2026-11-28T12:15:33+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [
+          {
+            "id": "doi:10.1016/j.biocon.2025.111650",
+            "url": "https://doi.org/10.1016/j.biocon.2025.111650"
+          }
+        ],
+        "found_reference": false
+      }
+    },
+    {
+      "case": "L4",
+      "scored_for_identity": true,
+      "four": {
+        "status": "empty",
+        "http_requests": 2,
+        "seconds": 1.34,
+        "checked_at": "2026-11-28T12:01:12+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [],
+        "found_reference": false
+      },
+      "expanded": {
+        "status": "ok",
+        "http_requests": 1,
+        "seconds": 3.53,
+        "checked_at": "2026-11-28T12:15:38+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [
+          {
+            "id": "1706.03762v7",
+            "url": "https://arxiv.org/abs/1706.03762v7"
+          }
+        ],
+        "found_reference": true
+      }
+    },
+    {
+      "case": "D1",
+      "scored_for_identity": true,
+      "four": {
+        "status": "empty",
+        "http_requests": 2,
+        "seconds": 6.42,
+        "checked_at": "2026-11-28T12:01:20+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [],
+        "found_reference": false
+      },
+      "expanded": {
+        "status": "ok",
+        "http_requests": 1,
+        "seconds": 0.65,
+        "checked_at": "2026-11-28T12:15:39+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [
+          {
+            "id": "61",
+            "url": "https://www.openml.org/d/61"
+          }
+        ],
+        "found_reference": true
+      }
+    },
+    {
+      "case": "D2",
+      "scored_for_identity": false,
+      "note": "The frozen identifier omits the ComCat suffix _30. The expanded exact route correctly returned empty. The day search found the suffixed identifier in a separate run.",
+      "four": {
+        "status": "partial",
+        "http_requests": 4,
+        "seconds": 5.37,
+        "checked_at": "2026-11-28T12:01:26+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [
+          {
+            "id": "doi:10.1016/s0074-6142(02)80257-1",
+            "url": "https://doi.org/10.1016/s0074-6142%2802%2980257-1"
+          },
+          {
+            "id": "doi:10.3133/ofr80361",
+            "url": "https://doi.org/10.3133/ofr80361"
+          },
+          {
+            "id": "doi:10.3133/ofr80840",
+            "url": "https://doi.org/10.3133/ofr80840"
+          }
+        ]
+      },
+      "expanded": {
+        "status": "empty",
+        "http_requests": 1,
+        "seconds": 0.58,
+        "checked_at": "2026-11-28T12:15:41+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": []
+      }
+    },
+    {
+      "case": "D3",
+      "scored_for_identity": true,
+      "four": {
+        "status": "empty",
+        "http_requests": 2,
+        "seconds": 2.5,
+        "checked_at": "2026-11-28T12:01:30+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [],
+        "found_reference": false
+      },
+      "expanded": {
+        "status": "ok",
+        "http_requests": 1,
+        "seconds": 0.48,
+        "checked_at": "2026-11-28T12:15:43+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [
+          {
+            "id": "37",
+            "url": "https://www.openml.org/d/37"
+          }
+        ],
+        "found_reference": true
+      }
+    },
+    {
+      "case": "D4",
+      "scored_for_identity": true,
+      "four": {
+        "status": "partial",
+        "http_requests": 3,
+        "seconds": 1.42,
+        "checked_at": "2026-11-28T12:01:32+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [
+          {
+            "id": "doi:10.7910/dvn/a9lpy7",
+            "url": "https://doi.org/10.7910/dvn/a9lpy7"
+          }
+        ],
+        "found_reference": true
+      },
+      "expanded": {
+        "status": "partial",
+        "http_requests": 3,
+        "seconds": 1.88,
+        "checked_at": "2026-11-28T12:15:45+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [
+          {
+            "id": "doi:10.7910/dvn/a9lpy7",
+            "url": "https://doi.org/10.7910/dvn/a9lpy7"
+          }
+        ],
+        "found_reference": true
+      }
+    },
+    {
+      "case": "S1",
+      "scored_for_identity": true,
+      "four": {
+        "status": "empty",
+        "http_requests": 2,
+        "seconds": 2.94,
+        "checked_at": "2026-11-28T12:01:36+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [],
+        "found_reference": false
+      },
+      "expanded": {
+        "status": "ok",
+        "http_requests": 1,
+        "seconds": 0.47,
+        "checked_at": "2026-11-28T12:15:47+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [
+          {
+            "id": "numpy/numpy",
+            "url": "https://github.com/numpy/numpy"
+          }
+        ],
+        "found_reference": true
+      }
+    },
+    {
+      "case": "S2",
+      "scored_for_identity": true,
+      "four": {
+        "status": "partial",
+        "http_requests": 3,
+        "seconds": 1.97,
+        "checked_at": "2026-11-28T12:01:39+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [
+          {
+            "id": "doi:10.2139/ssrn.4881226",
+            "url": "https://doi.org/10.2139/ssrn.4881226"
+          }
+        ],
+        "found_reference": false
+      },
+      "expanded": {
+        "status": "ok",
+        "http_requests": 1,
+        "seconds": 0.36,
+        "checked_at": "2026-11-28T12:15:48+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [
+          {
+            "id": "374742789",
+            "url": "https://github.com/scipy/scipy/releases/tag/v1.18.1"
+          }
+        ],
+        "found_reference": true
+      }
+    },
+    {
+      "case": "S3",
+      "scored_for_identity": true,
+      "four": {
+        "status": "empty",
+        "http_requests": 2,
+        "seconds": 4.24,
+        "checked_at": "2026-11-28T12:01:44+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [],
+        "found_reference": false
+      },
+      "expanded": {
+        "status": "ok",
+        "http_requests": 1,
+        "seconds": 0.35,
+        "checked_at": "2026-11-28T12:15:50+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [
+          {
+            "id": "386773243",
+            "url": "https://github.com/matplotlib/matplotlib/releases/tag/v3.11.2"
+          }
+        ],
+        "found_reference": true
+      }
+    },
+    {
+      "case": "S4",
+      "scored_for_identity": true,
+      "four": {
+        "status": "empty",
+        "http_requests": 2,
+        "seconds": 4.87,
+        "checked_at": "2026-11-28T12:01:50+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [],
+        "found_reference": false
+      },
+      "expanded": {
+        "status": "ok",
+        "http_requests": 1,
+        "seconds": 0.43,
+        "checked_at": "2026-11-28T12:15:51+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [
+          {
+            "id": "pandas-dev/pandas",
+            "url": "https://github.com/pandas-dev/pandas"
+          }
+        ],
+        "found_reference": true
+      }
+    },
+    {
+      "case": "T1",
+      "scored_for_identity": true,
+      "four": {
+        "status": "empty",
+        "http_requests": 2,
+        "seconds": 5.2,
+        "checked_at": "2026-11-28T12:01:56+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [],
+        "found_reference": false
+      },
+      "expanded": {
+        "status": "ok",
+        "http_requests": 1,
+        "seconds": 0.33,
+        "checked_at": "2026-11-28T12:15:52+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [
+          {
+            "id": "NCT00000419",
+            "url": "https://clinicaltrials.gov/study/NCT00000419"
+          }
+        ],
+        "found_reference": true
+      }
+    },
+    {
+      "case": "T2",
+      "scored_for_identity": true,
+      "four": {
+        "status": "partial",
+        "http_requests": 4,
+        "seconds": 12.25,
+        "checked_at": "2026-11-28T12:02:10+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [
+          {
+            "id": "doi:10.1038/s41440-026-02792-5",
+            "url": "https://doi.org/10.1038/s41440-026-02792-5"
+          },
+          {
+            "id": "doi:10.59350/tw2tn-66x40",
+            "url": "https://doi.org/10.59350/tw2tn-66x40"
+          },
+          {
+            "id": "doi:10.1111/dom.71217",
+            "url": "https://doi.org/10.1111/dom.71217"
+          },
+          {
+            "id": "doi:10.59350/pkp.9120",
+            "url": "https://doi.org/10.59350/pkp.9120"
+          },
+          {
+            "id": "doi:10.1038/s41440-025-02538-9",
+            "url": "https://doi.org/10.1038/s41440-025-02538-9"
+          }
+        ],
+        "found_reference": false
+      },
+      "expanded": {
+        "status": "ok",
+        "http_requests": 1,
+        "seconds": 0.32,
+        "checked_at": "2026-11-28T12:15:54+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [
+          {
+            "id": "NCT01206062",
+            "url": "https://clinicaltrials.gov/study/NCT01206062"
+          }
+        ],
+        "found_reference": true
+      }
+    },
+    {
+      "case": "T3",
+      "scored_for_identity": true,
+      "four": {
+        "status": "empty",
+        "http_requests": 2,
+        "seconds": 7.5,
+        "checked_at": "2026-11-28T12:02:18+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [],
+        "found_reference": false
+      },
+      "expanded": {
+        "status": "ok",
+        "http_requests": 1,
+        "seconds": 0.33,
+        "checked_at": "2026-11-28T12:15:55+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [
+          {
+            "id": "NCT00000620",
+            "url": "https://clinicaltrials.gov/study/NCT00000620"
+          }
+        ],
+        "found_reference": true
+      }
+    },
+    {
+      "case": "T4",
+      "scored_for_identity": false,
+      "note": "The malformed trial ID led both versions to unrelated records. The post-evaluation build asks for a valid NCT ID; separate regression uses a different malformed ID.",
+      "four": {
+        "status": "partial",
+        "http_requests": 3,
+        "seconds": 3.02,
+        "checked_at": "2026-11-28T12:02:22+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [
+          {
+            "id": "doi:10.3403/30412559u",
+            "url": "https://doi.org/10.3403/30412559u"
+          },
+          {
+            "id": "doi:10.3403/30412559",
+            "url": "https://doi.org/10.3403/30412559"
+          },
+          {
+            "id": "doi:10.3403/30412556",
+            "url": "https://doi.org/10.3403/30412556"
+          },
+          {
+            "id": "doi:10.3403/30461747",
+            "url": "https://doi.org/10.3403/30461747"
+          },
+          {
+            "id": "doi:10.3403/30461744",
+            "url": "https://doi.org/10.3403/30461744"
+          }
+        ]
+      },
+      "expanded": {
+        "status": "partial",
+        "http_requests": 3,
+        "seconds": 1.61,
+        "checked_at": "2026-11-28T12:15:58+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [
+          {
+            "id": "doi:10.3403/30412559u",
+            "url": "https://doi.org/10.3403/30412559u"
+          },
+          {
+            "id": "doi:10.3403/30412559",
+            "url": "https://doi.org/10.3403/30412559"
+          },
+          {
+            "id": "doi:10.3403/30412556",
+            "url": "https://doi.org/10.3403/30412556"
+          },
+          {
+            "id": "doi:10.3403/30461747",
+            "url": "https://doi.org/10.3403/30461747"
+          },
+          {
+            "id": "doi:10.3403/30461744",
+            "url": "https://doi.org/10.3403/30461744"
+          }
+        ]
+      }
+    },
+    {
+      "case": "G1",
+      "scored_for_identity": true,
+      "four": {
+        "status": "empty",
+        "http_requests": 2,
+        "seconds": 9.83,
+        "checked_at": "2026-11-28T12:02:33+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [],
+        "found_reference": false
+      },
+      "expanded": {
+        "status": "ok",
+        "http_requests": 1,
+        "seconds": 0.81,
+        "checked_at": "2026-11-28T12:16:00+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [
+          {
+            "id": "20190029211",
+            "url": "https://ntrs.nasa.gov/citations/20190029211"
+          }
+        ],
+        "found_reference": true
+      }
+    },
+    {
+      "case": "G2",
+      "scored_for_identity": false,
+      "note": "Manual Google Patents pointer. The patent was not fetched.",
+      "four": {
+        "status": "partial",
+        "http_requests": 4,
+        "seconds": 6.9,
+        "checked_at": "2026-11-28T12:02:41+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [
+          {
+            "id": "doi:10.2139/ssrn.4644778",
+            "url": "https://doi.org/10.2139/ssrn.4644778"
+          },
+          {
+            "id": "doi:10.1111/1467-8462.12545",
+            "url": "https://doi.org/10.1111/1467-8462.12545"
+          },
+          {
+            "id": "doi:10.2174/9798898813666126010013",
+            "url": "https://doi.org/10.2174/9798898813666126010013"
+          }
+        ]
+      },
+      "expanded": {
+        "status": "not_called",
+        "http_requests": 0,
+        "seconds": 0.0,
+        "checked_at": "2026-11-28T12:16:01+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": []
+      }
+    },
+    {
+      "case": "G3",
+      "scored_for_identity": false,
+      "note": "Manual Espacenet pointer. The patent was not fetched.",
+      "four": {
+        "status": "empty",
+        "http_requests": 2,
+        "seconds": 11.29,
+        "checked_at": "2026-11-28T12:02:53+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": []
+      },
+      "expanded": {
+        "status": "not_called",
+        "http_requests": 0,
+        "seconds": 0.0,
+        "checked_at": "2026-11-28T12:16:02+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": []
+      }
+    },
+    {
+      "case": "G4",
+      "scored_for_identity": true,
+      "four": {
+        "status": "empty",
+        "http_requests": 2,
+        "seconds": 1.38,
+        "checked_at": "2026-11-28T12:02:56+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [],
+        "found_reference": false
+      },
+      "expanded": {
+        "status": "source_error",
+        "http_requests": 1,
+        "seconds": 0.28,
+        "checked_at": "2026-11-28T12:16:03+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [],
+        "found_reference": false
+      }
+    },
+    {
+      "case": "I1",
+      "scored_for_identity": true,
+      "four": {
+        "status": "empty",
+        "http_requests": 2,
+        "seconds": 4.4,
+        "checked_at": "2026-11-28T12:03:01+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [],
+        "found_reference": false
+      },
+      "expanded": {
+        "status": "needs_clarification",
+        "http_requests": 1,
+        "seconds": 0.3,
+        "checked_at": "2026-11-28T12:16:04+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [],
+        "found_reference": false
+      }
+    },
+    {
+      "case": "I2",
+      "scored_for_identity": false,
+      "note": "Treasury returned dated exchange rates with currency units; the bibliography-only run did not supply an observation.",
+      "four": {
+        "status": "partial",
+        "http_requests": 4,
+        "seconds": 17.01,
+        "checked_at": "2026-11-28T12:03:19+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [
+          {
+            "id": "doi:10.35537/10915/37136",
+            "url": "https://doi.org/10.35537/10915/37136"
+          },
+          {
+            "id": "doi:10.1057/9781403946010_2",
+            "url": "https://doi.org/10.1057/9781403946010_2"
+          },
+          {
+            "id": "doi:10.3386/w2130",
+            "url": "https://doi.org/10.3386/w2130"
+          }
+        ]
+      },
+      "expanded": {
+        "status": "ok",
+        "http_requests": 1,
+        "seconds": 0.96,
+        "checked_at": "2026-11-28T12:16:06+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [
+          {
+            "id": "2026-09-30/Afghanistan-Afghani",
+            "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange?fields=record_date%2Ccountry_currency_desc%2Cexchange_rate&sort=-record_date%2Ccountry_currency_desc&page%5Bsize%5D=5"
+          },
+          {
+            "id": "2026-09-30/Albania-Lek",
+            "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange?fields=record_date%2Ccountry_currency_desc%2Cexchange_rate&sort=-record_date%2Ccountry_currency_desc&page%5Bsize%5D=5"
+          },
+          {
+            "id": "2026-09-30/Algeria-Dinar",
+            "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange?fields=record_date%2Ccountry_currency_desc%2Cexchange_rate&sort=-record_date%2Ccountry_currency_desc&page%5Bsize%5D=5"
+          },
+          {
+            "id": "2026-09-30/Angola-Kwanza",
+            "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange?fields=record_date%2Ccountry_currency_desc%2Cexchange_rate&sort=-record_date%2Ccountry_currency_desc&page%5Bsize%5D=5"
+          },
+          {
+            "id": "2026-09-30/Antigua & Barbuda-East Caribbean Dollar",
+            "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange?fields=record_date%2Ccountry_currency_desc%2Cexchange_rate&sort=-record_date%2Ccountry_currency_desc&page%5Bsize%5D=5"
+          }
+        ]
+      }
+    },
+    {
+      "case": "I3",
+      "scored_for_identity": true,
+      "four": {
+        "status": "empty",
+        "http_requests": 2,
+        "seconds": 14.64,
+        "checked_at": "2026-11-28T12:03:35+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [],
+        "found_reference": false
+      },
+      "expanded": {
+        "status": "ok",
+        "http_requests": 2,
+        "seconds": 0.98,
+        "checked_at": "2026-11-28T12:16:08+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": [
+          {
+            "id": "JPN/SP.POP.TOTL/2019",
+            "url": "https://api.worldbank.org/v2/country/JPN/indicator/SP.POP.TOTL?format=json&date=2019"
+          }
+        ],
+        "found_reference": true
+      }
+    },
+    {
+      "case": "I4",
+      "scored_for_identity": false,
+      "note": "The expanded run requested an ISO3 country code. Neither system established the absence of an observation for a resolved country and year.",
+      "four": {
+        "status": "empty",
+        "http_requests": 2,
+        "seconds": 1.22,
+        "checked_at": "2026-11-28T12:03:37+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": []
+      },
+      "expanded": {
+        "status": "needs_clarification",
+        "http_requests": 1,
+        "seconds": 0.21,
+        "checked_at": "2026-11-28T12:16:09+00:00",
+        "locators": [],
+        "conflicts": 0,
+        "primary_records": []
+      }
+    }
+  ]
+}

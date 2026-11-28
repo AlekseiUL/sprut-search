@@ -130,6 +130,8 @@ class LifeCatalogTests(unittest.TestCase):
 
     def test_restricted_routes_require_explicit_eligibility_and_staff_issued_keys(self):
         from sprut_search.catalog_life_optin import CONFIG
+        display_token = catalog.local_display.set(True)
+        self.addCleanup(catalog.local_display.reset, display_token)
         for source, spec in CONFIG.items():
             with self.subTest(source=source), patch.dict("os.environ", {}, clear=True), patch("sprut_search.source_http.fetch") as network:
                 report = catalog.lookup(source, spec["operation"], spec["example"])

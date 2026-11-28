@@ -9,7 +9,7 @@ PMCID = re.compile(r"PMC[1-9]\d{0,12}", re.I)
 PMID = re.compile(r"[1-9]\d{0,11}")
 BIB_FIELDS = ("title", "kind", "doi", "pmid", "pmcid", "year", "authors",
               "url", "version", "integrity", "relations", "provider", "source_url",
-              "open_access", "eric")
+              "open_access", "eric", "native_id")
 
 
 def parse_id(raw):
@@ -42,7 +42,10 @@ def bib(row):
 
 
 def identities(row):
-    return {(k, row[k]) for k in ("doi", "pmid", "pmcid", "eric") if row.get(k)}
+    keys = {(k, row[k]) for k in ("doi", "pmid", "pmcid", "eric") if row.get(k)}
+    if not keys and row.get("native_id") and row.get("provider"):
+        keys.add((row["provider"], row["native_id"]))
+    return keys
 
 
 def compatible(left, right):
@@ -69,8 +72,11 @@ def reconcile(rows):
         combined = {"origins": [], "source_ranks": {}, "relations": [], "integrity": "unknown"}
         origin = {"provider": row.get("provider"), "url": row.get("source_url")}
         incoming = dict(row, origins=[origin], source_ranks={row["provider"]: rank})
-        for part in [*(groups[i] for i in matches), incoming]:
+        parts = [*(groups[i] for i in matches), incoming]
+        for part in parts:
             for key, value in part.items():
+                if key == "field_sources":
+                    continue
                 if key == "integrity":
                     if value and severity.get(value, 1) > severity.get(combined[key], 0):
                         combined[key] = value
@@ -87,6 +93,17 @@ def reconcile(rows):
                 elif value is not None and (combined.get(key) is None or
                       (key == "kind" and combined[key] in ("publication", "other"))):
                     combined[key] = value
+        # Preserve where the selected value came from, including earlier reconciliations.
+        field_sources = {}
+        for key in ("title", "year", "authors", "kind", "doi", "pmid", "pmcid", "eric", "version", "native_id"):
+            if not combined.get(key):
+                continue
+            for part in parts:
+                if part.get(key) == combined[key]:
+                    for source in part.get("field_sources", {}).get(key, part["origins"]):
+                        if source not in field_sources.setdefault(key, []):
+                            field_sources[key].append(source)
+        combined["field_sources"] = field_sources
         for i in matches:
             for key in identities(groups.pop(i)):
                 owners[key].remove(i)
@@ -94,7 +111,8 @@ def reconcile(rows):
         for key in identities(combined):
             owners[key].add(index)
     for group in groups.values():
-        key, val = next((k, group[k]) for k in ("doi", "pmcid", "pmid", "eric") if group.get(k))
+        key, val = next(((k, group[k]) for k in ("doi", "pmcid", "pmid", "eric") if group.get(k)),
+                        (group.get("provider"), group.get("native_id")))
         group.update(record_id=f"{key}:{val}", read_scope="metadata",
                      reuse="bibliographic_facts", access="open" if group.get("open_access") else "unknown")
         if any(len(owners[key]) > 1 for key in identities(group)):
