@@ -99,7 +99,7 @@ def tool_list():
             "claims": {"type": "array", "items": {"type": "object"},
                        "description": "Statements supported by the referenced evidence IDs."},
             "answer_context": {"type": "object", "description": "Result type, findings indexed by evidence ID, "
-                               "scope of each cited passage, and a next check when further work is needed."},
+                               "scope of each cited passage, DOI-specific coverage in compared_sources for an explicit two-paper comparison, and a next check when more evidence is needed."},
             "review_passages": {"type": "array", "items": {"type": "object"},
                                 "description": "Attributable primary-source excerpts for manual comparison. "
                                 "These locations alone do not establish the proposed claim."},

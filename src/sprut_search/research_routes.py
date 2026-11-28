@@ -13,7 +13,15 @@ _REPLICATION = re.compile(r"\b(?:репликаци\w*|replications?)\b", re.I)
 _ORIGINAL = re.compile(r"\b(?:оригинал\w*|исходн\w*\s+(?:стать\w*|работ\w*|исследован\w*)|"
                        r"перв\w*\s+(?:работ\w*|исследован\w*|стать\w*)|original(?:\s+(?:paper|study|article|work|experiment))?)\b", re.I)
 _NAME = r"[A-ZА-ЯЁÀ-ÖØ-Þ][a-zа-яёA-ZÀ-ÿ'’-]{1,45}"
-_NAMES = rf"{_NAME}(?:\s+(?i:and|и|&)\s+{_NAME})?"
+_AUTHOR_SEPARATOR = r"(?:\s*,\s*(?:(?i:and|и|&)\s+)?|\s+(?i:and|и|&)\s+)"
+_AUTHOR_LIST = rf"{_NAME}(?:{_AUTHOR_SEPARATOR}{_NAME})*"
+_STUDY = r"(?:study|paper|article|experiment|работ(?:а|у|ой|е|ы)|стать(?:я|ю|ёй|ей|е|и)|исследовани(?:е|и|ем|я))"
+_PAIR_REFERENCE = re.compile(
+    rf"(?<!\w)(?:(?P<before>(?:19|20)\d{{2}})\s+)?"
+    rf"(?:(?P<type>(?i:conceptual|direct|концептуальн\w*|прям\w*))\s+)?"
+    rf"(?P<kind>(?i:{_STUDY}|replication|репликаци\w*))\s+"
+    rf"(?:(?i:by|of|авторов)\s+)?(?P<authors>{_AUTHOR_LIST})"
+    rf"(?:\s*\(\s*(?P<after>(?:19|20)\d{{2}})\s*\))?")
 
 _NAMED_PAPER = re.compile(
     r'\b(?:paper|article|study|стать(?:я|и|е|ю)|работ(?:а|е|ы|у)|исследовани(?:е|и|я))'
@@ -47,10 +55,36 @@ def _same_name(expected, observed):
 
 
 def _authors(clause, text_before):
-    direct = re.match(rf"\s*[,:(]?\s*(?:(?i:by|of|автор[а-я]*)\s+)?({_NAMES})", clause)
-    preceding = re.search(rf"\b({_NAMES})(?:['’]s)?\s*$", text_before)
+    direct = re.match(rf"\s*[,:(]?\s*(?:(?i:by|of|автор[а-я]*)\s+)?({_AUTHOR_LIST})", clause)
+    preceding = re.search(rf"\b({_AUTHOR_LIST})(?:['’]s)?\s*$", text_before)
     match = direct or preceding
-    return re.split(r"\s+(?:and|и|&)\s+", match[1], flags=re.I) if match else []
+    return re.split(_AUTHOR_SEPARATOR, match[1]) if match else []
+
+
+def _dated_comparison(question):
+    """Read two adjacent attributed citations without guessing which work 'original' means."""
+    citations = list(_PAIR_REFERENCE.finditer(question))
+    if len(citations) != 2:
+        return None
+    first, second = citations
+    connector = question[first.end():second.start()]
+    if not re.fullmatch(r"\s*,?\s*(?:with|and|against|versus|vs\.?|с|со|и)\s+"
+                        r"(?:(?:the|a|its|a subsequent|её|ее|его|их)\s+)?", connector, re.I):
+        return None
+    specs = {}
+    for match in citations:
+        year = match["before"] or match["after"]
+        if not year or (match["before"] and match["after"] and match["before"] != match["after"]):
+            return None
+        role = "replication" if _REPLICATION.fullmatch(match["kind"]) else "original"
+        if role in specs:
+            return None
+        specs[role] = dict(role=role, authors=re.split(_AUTHOR_SEPARATOR, match["authors"]),
+                           year=int(year), identifier=None, query="", title=False)
+        if role == "replication" and match["type"]:
+            specs[role]["requested_type"] = ("direct" if match["type"].casefold().startswith(("direct", "прям"))
+                                             else "conceptual")
+    return specs
 
 
 def replication_plan(question, query_en=None):
@@ -70,6 +104,10 @@ def replication_plan(question, query_en=None):
     pair = {"language": "ru" if ru else "en", "clarification": None,
             "search_terms": " ".join((query_en or "").split())}
     if original is None:
+        dated = _dated_comparison(question) if not references_in(question)[0] else None
+        if dated:
+            pair.update(dated)
+            return pair
         # In “a direct replication of X”, X is the original. Its authors
         # must not be sent to Crossref as the authors of the replication.
         clause = question[replica.end():]
@@ -145,6 +183,7 @@ def _rows(spec, hints=()):
                 continue
             if item.get("subtitle"):
                 card["title"] += ": " + sources._text(item["subtitle"][0], 300)
+            card["_families"] = [p["family"] for p in (item.get("author") or []) if isinstance(p.get("family"), str)]
             card["_references"] = {doi for ref in item.get("reference", [])
                                    if (doi := sources._doi(ref.get("DOI")))}
             result.append(card)
@@ -160,18 +199,25 @@ def _matches(spec, row):
         return spec["identifier"] == row.get("doi")
     if spec["year"] and spec["year"] != row.get("year"):
         return False
-    words = {w for name in row.get("authors", []) for w in re.findall(r"[^\W\d_]+", name)}
-    if not all(any(_same_name(name, word) for word in words) for name in spec["authors"]):
+    families = row.get("_families") or [name.split()[-1] for name in row.get("authors", []) if name.split()]
+    if not all(any(_same_name(name, family) for family in families) for name in spec["authors"]):
         return False
     title = row.get("title", "").casefold()
     if spec["title"] and spec["query"].casefold() not in title:
         return False
-    return spec["role"] != "replication" or bool(_REPLICATION.search(title))
+    if spec["role"] != "replication":
+        return True
+    requested = spec.get("requested_type")
+    if requested:
+        types = {m[1] for m in re.finditer(r"\b(direct|conceptual)\s+replication\b", title)}
+        if types and requested not in types:
+            return False
+    return bool(_REPLICATION.search(title))
 
 
 def _title_reference(row):
     title = re.sub(r"['’]s\s*\(", " (", row["title"])
-    return re.search(rf"(?i:\breplication(?: and extension)?\s+of\s+)({_NAMES})\s*\(((?:19|20)\d{{2}})\)", title)
+    return re.search(rf"(?i:\breplication(?: and extension)?\s+of\s+)({_AUTHOR_LIST})\s*\(((?:19|20)\d{{2}})\)", title)
 
 
 def _linked(original, replica):
@@ -182,12 +228,12 @@ def _linked(original, replica):
     named = _title_reference(replica)
     if not named or int(named[2]) != original.get("year"):
         return None
-    words = {w.casefold() for name in original["authors"] for w in re.findall(r"[^\W\d_]+", name)}
-    names = {w.casefold() for w in re.split(r"\s+(?:and|&)\s+", named[1], flags=re.I)}
+    families = original.get("_families") or [name.split()[-1] for name in original["authors"] if name.split()]
+    names = re.split(_AUTHOR_SEPARATOR, named[1])
     cited = original["doi"] in replica.get("_references", set()) or any(
         r.get("type") == "references" and parse_id(r.get("id")) == ("doi", original["doi"])
         for r in replica.get("relations", []))
-    if names <= words and cited:
+    if cited and all(any(_same_name(name, family) for family in families) for name in names):
         return "replication_title_and_cited_doi"
     return None
 
@@ -248,7 +294,7 @@ def paired_report(report, pair, *, limit, dry_run, library, invoke, coverage):
                 hints.extend([ref[1], ref[2]])
                 if not spec["identifier"]:
                     # Use the authors' spelling when it matches every surname supplied in the question.
-                    cited = re.split(r"\s+(?:and|&)\s+", ref[1], flags=re.I)
+                    cited = re.split(_AUTHOR_SEPARATOR, ref[1])
                     if spec["authors"] and all(any(_same_name(a, b) for b in cited) for a in spec["authors"]):
                         spec["authors"] = cited
                         if not spec["year"]:
@@ -261,7 +307,7 @@ def paired_report(report, pair, *, limit, dry_run, library, invoke, coverage):
             named = []
             for candidate in matches[role]:
                 ref = _title_reference(candidate)
-                if ref and all(any(_same_name(name, word) for word in ref[1].split())
+                if ref and all(any(_same_name(name, word) for word in re.split(_AUTHOR_SEPARATOR, ref[1]))
                                for name in pair["original"]["authors"]):
                     named.append(candidate)
             if named:
@@ -331,4 +377,7 @@ def paired_report(report, pair, *, limit, dry_run, library, invoke, coverage):
         if report["operation"] == "research":
             report["gaps"].append(tr("Для сравнения результатов нужны подтверждающие фрагменты из каждой работы.",
                                      "A comparison of results requires a supporting passage from each study."))
+            if pair["replication"].get("requested_type"):
+                report["gaps"].append(tr("Тип репликации требует проверки по методам обеих работ.",
+                                         "Check both papers’ methods to establish the type of replication."))
     return report

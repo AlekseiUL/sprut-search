@@ -174,6 +174,34 @@ def _primary_handoffs(run, located):
     return handoffs
 
 
+def _compared_sources(run, dois, handoffs):
+    rows = []
+    for doi in dois:
+        record = next((r for r in run["records"] if r.get("doi") == doi), None)
+        rid = record["record_id"] if record else "doi:" + doi
+        findings = [e["evidence_id"] for e in run["evidence"] if e["record_id"] == rid]
+        leads = [p["locator"] for p in run.get("review_passages", []) if p["record_id"] == rid]
+        row = dict(doi=doi, publisher_url="https://doi.org/" + quote(doi, safe="/"), record_id=rid,
+                   evidence_ids=findings, review_locators=leads)
+        if run["plan"]["dry_run"]:
+            row["status"] = "planned"
+        elif not record:
+            row["status"] = "unresolved_identifier"
+            row["lookup"] = [{k: item[k] for k in ("provider", "status", "reason")}
+                             for item in run["coverage"] if item["record_id"] == rid]
+        elif record.get("identity_conflict"):
+            row["status"] = "identity_conflict"
+        elif findings:
+            row["status"] = "cited_finding"
+        elif leads:
+            row["status"] = "passages_for_review"
+        else:
+            row["status"] = "metadata_only"
+            row["reason"] = next((s["reason"] for s in handoffs if s["record_id"] == rid), "offline_metadata_only")
+        rows.append(row)
+    return rows
+
+
 def answer_context(run):
     """Index admissible evidence for an answer. Keep passages and table values in the original ledger."""
     evidence = {e["evidence_id"]: e for e in run.get("evidence", [])}
@@ -213,6 +241,19 @@ def answer_context(run):
         if handoffs:
             context["primary_sources"] = handoffs
     next_check = _next_check(run, result, run.get("plan", {}).get("language") == "en")
+    compared = run.get("plan", {}).get("comparison_dois")
+    if compared:
+        rows = _compared_sources(run, compared, context.get("primary_sources", []))
+        context["compared_sources"] = rows
+        if not run["plan"]["dry_run"]:
+            has_both = all(row["status"] == "cited_finding" for row in rows)
+            context["result"] = "individual_findings" if has_both else "incomplete_comparison"
+            if run["plan"].get("language") == "en":
+                next_check = ("Compare the groups, outcomes and units in each cited study. "
+                              "A passage from one work establishes only that work’s result.")
+            else:
+                next_check = ("Сверьте группы, показатели и единицы каждой работы. "
+                              "Фрагмент одной статьи устанавливает результат только этой статьи.")
     if next_check:
         context["next_check"] = next_check
     return context
@@ -317,6 +358,14 @@ def markdown(run):
     context = answer_context(run) if scientific else {}
     result = context.get("result")
     shown_context = set()
+    if context.get("compared_sources") and not plan.get("dry_run"):
+        labels = {"cited_finding": tr("есть подтверждённый результат", "cited finding"),
+                  "passages_for_review": tr("есть фрагмент для сверки", "passage for review"),
+                  "metadata_only": tr("только библиография", "metadata only"),
+                  "identity_conflict": tr("расхождение идентификаторов", "conflicting identifiers"),
+                  "unresolved_identifier": tr("запись не получена", "record not retrieved")}
+        for source in context["compared_sources"]:
+            lines.extend([_link(source["doi"], source["publisher_url"]) + " — " + labels[source["status"]], ""])
     if result == "bibliography_only":
         lines += [tr("Найдены работы по теме. Проверить ответ на вопрос по фрагменту первоисточника пока не удалось.",
                      "The search found related papers. A primary-source passage establishing the answer is still missing."), ""]

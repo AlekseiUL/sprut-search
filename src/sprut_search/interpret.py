@@ -79,6 +79,17 @@ _F1 = re.compile(
 _YEAR = r"(?:18|19|20)\d{2}"
 _PUB = (r"(?:published|publication years?|papers?|studies|articles?|publications?|"
         r"опубликован\w*|публикаци\w*|стать[яиеюёйхм]*|статей|исследовани\w*)\s+")
+_PAPER_NOUN = r"(?:papers?|articles?|publications?|стать[яиюеёйхм]*|статей|публикаци\w*|работ[ауыье])"
+
+
+def _compared_years(text):
+    """Two dated publications, as distinct from two years when observations were made."""
+    if not re.search(r"\b(?:compar\w*|contrast\w*|сравн\w*|сопостав\w*)\b", text, re.I):
+        return []
+    matches = re.finditer(rf"\b{_PAPER_NOUN}\s+(?:(?:published\s+)?in\s+)?({_YEAR})\b"
+                          rf"|\b({_YEAR})\s+{_PAPER_NOUN}\b", text, re.I)
+    years = list(dict.fromkeys(int(m[1] or m[2]) for m in matches))
+    return years if len(years) == 2 else []
 
 
 def _tokens(text: str) -> list[str]:
@@ -225,6 +236,9 @@ def plan(question: str, query_en: str | None = None) -> dict:
     content = re.sub(omit_reviews, " ", content, flags=re.I)
     item = _fair_item(content)
     low, high, clean = _year_filter(content)
+    compared_years = _compared_years(content)
+    if compared_years:
+        low = high = None
     kind = "publication"
     publication_about = re.search(r"\b(?:papers?|studies|articles?|publications?|reviews?)\s+"
                                   r"(?:about|on|of|evaluating|comparing)|"
@@ -282,6 +296,7 @@ def plan(question: str, query_en: str | None = None) -> dict:
     return {
         "language": "ru" if ru else "en", "question": text, "search_query": search_query,
         "kind": kind, "clarification": clarification, "year_from": low, "year_to": high,
+        "compared_publication_years": compared_years,
         "discovery_only": _discovery_only(text),
         "exclude_reviews": exclude_reviews,
         "fair_item": item, "foundational_query": bool(item and not query_en),

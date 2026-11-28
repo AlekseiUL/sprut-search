@@ -8,11 +8,15 @@ Install `.[mcp]` in the agent’s environment. Run `sprut-search-call` to list t
 
 When translating a measurement or changing its prefix, copy the value and unit from the primary source, then compare the draft locally. For example, `sprut-search check-quantity '14 μcd/m²' '0.014 mcd/m²'` returns `equivalent`. The same original paired with `14 mcd/m²` returns `different_value`. For a result with an uncertainty, compare the point estimate and error separately and retain the type of interval. The result covers the two quantities supplied. Cite the paper and its location for the scientific claim. When a PDF text layer is ambiguous, check the printed table or the publisher's HTML and retain the original symbol. When checking a translated measurement, flag a terminology error only if a source shows that the translation changes the quantity being measured.
 
+For a comparison, give `research` both known DOIs in the question. Check each entry in `answer_context.compared_sources`. A DOI link on an unresolved entry is a lookup target. Cite a primary source for each substantive part of your answer, with a table, paragraph or dataset field where available. For a derived figure give the inputs and denominator. If the second paper or a requested outcome could not be verified, identify the missing part.
+
 ## Разовый вызов через терминал
 
 Установите `.[mcp]` в окружение агента. Команда `sprut-search-call` показывает операции установленной версии и их аргументы. Через `sprut-search-call help read_table` или `sprut-search-call help catalog` можно посмотреть схему и пример. У каждого вызова своя сессия. Возьмите доказательство из полученного ответа. Для повторного чтения по идентификаторам отчёта и фрагмента нужен постоянный клиент.
 
 При переводе измерения перепишите число и единицу из первоисточника. Для примера выше `0.014 mcd/m²` сохраняет исходную яркость, а `14 mcd/m²` увеличивает её в тысячу раз. Оценку и величину погрешности проверяйте по отдельности, сохраняя тип интервала. Команда сравнивает только две переданные величины. Научная интерпретация опирается на статью и точное место в ней. Если при извлечении из PDF неясно, стоит ли перед единицей μ или m, проверьте напечатанную таблицу или HTML издателя. При проверке перевода называйте термин ошибочным только при наличии источника, который показывает, что перевод меняет смысл измеряемой величины.
+
+При сравнении передайте оба известных DOI внутри вопроса в `research` и посмотрите каждую запись в `answer_context.compared_sources`. DOI в неразрешённой записи указывает, где продолжить поиск. Для каждого существенного вывода приведите подтверждающий первоисточник и место в нём — таблицу, абзац или поле набора. Для вычисленной доли покажите исходные числа и знаменатель. Если второй источник или запрошенный показатель проверить не удалось, явно назовите этот пробел.
 
 ## Установка сервера
 

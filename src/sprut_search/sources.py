@@ -175,9 +175,12 @@ def search(provider, query, limit=5, kind=None, *, foundational=False):
     return _request_rows(provider, "/search" if provider == "europe_pmc" else "", params)[:limit]
 
 
-def search_journal_titles(query, limit):
+def search_journal_titles(query, limit, *, year=None):
     """Return journal articles from Crossref's title field for a short discovery query."""
-    return _request_rows("crossref", "", {"query.title": query, "rows": limit, "filter": "type:journal-article"})[:limit]
+    filters = "type:journal-article"
+    if year is not None:
+        filters += f",from-pub-date:{year}-01-01,until-pub-date:{year}-12-31"
+    return _request_rows("crossref", "", {"query.title": query, "rows": limit, "filter": filters})[:limit]
 
 
 def resolve(provider, identifier):

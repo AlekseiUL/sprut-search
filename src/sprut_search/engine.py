@@ -18,7 +18,7 @@ from .records import compatible, parse_id, reconcile
 from .registry import REGISTRY
 from .search_tasks import TASKS
 from .query_guidance import for_operation
-from .question import references_in
+from .question import compares_dois, references_in
 from . import article_tables, claim_check, research_routes, research_terms
 from .claim_retry import ClaimRetryHistory
 
@@ -119,6 +119,15 @@ def select_candidates(plan, rows, target):
             candidates = [r for r in candidates if str(r.get("year")).isdigit()
                           and (int(r["year"]) >= bound if below else int(r["year"]) <= bound)]
     return merged, candidates
+
+
+def _represent_years(records, years):
+    """Keep the best candidate for each requested publication year before alternatives."""
+    wanted = {str(y) for y in years}
+    records = [r for r in records if str(r.get("year")) in wanted]
+    first = [next((r for r in records if str(r.get("year")) == str(year)), None) for year in years]
+    first = [r for r in first if r is not None]
+    return first + [r for r in records if r not in first]
 
 
 class Engine:
@@ -307,7 +316,7 @@ class Engine:
         return report
 
     @bounded_run
-    def _run(self, operation, question, query_en, limit, profile, identifier, dry_run):
+    def _run(self, operation, question, query_en, limit, profile, identifier, dry_run, *, deadline=None):
         effective = self.profile if profile is None else profile
         report = dict(schema_version="1", version=__version__, run_id=uuid.uuid4().hex, operation=operation,
                       checked_at=now(), profile=effective, status="invalid_input", question=None, plan={},
@@ -325,7 +334,7 @@ class Engine:
             report.update(status="not_called", profile="offline")
             report["gaps"].append("Владелец процесса разрешил только локальный поиск.")
             return report
-        if privacy.requires_offline(question):
+        if any(privacy.requires_offline(value) for value in (question, query_en, identifier)):
             effective = report["profile"] = "offline"
         if effective != "offline" and privacy.private_input(question, query_en, identifier):
             report.update(status="needs_clarification", clarification=privacy.clarify(question))
@@ -351,6 +360,12 @@ class Engine:
         if identifier is None and not target:
             ids, clean = references_in(question)
             if len(ids) > 1:
+                if operation == "research" and compares_dois(ids, clean):
+                    if limit < 2:
+                        return dict(report, status="needs_clarification", clarification=tr(
+                            "Для сравнения двух работ укажите limit не меньше 2.",
+                            "Use a limit of at least two to compare both papers."))
+                    return self._compare_dois(report, [value for _, value in ids], clean, query_en, limit, dry_run)
                 report.update(status="needs_clarification", clarification=tr(
                     "Какой из указанных источников проверить первым?", "Which cited source should I check first?"))
                 return report
@@ -403,6 +418,7 @@ class Engine:
         plan.update(providers=providers, identifier=target[1] if target else None,
                     limit=limit, candidates_per_provider=max(12, 2 * limit), selection="context-and-title+rrf-v2", dry_run=dry_run)
         report["plan"] = plan
+        years = plan.get("compared_publication_years") if not target and plan["kind"] == "publication" else None
         method = "resolve" if target else "search"
         if plan["clarification"]:
             report.update(status="needs_clarification", clarification=plan["clarification"])
@@ -413,7 +429,8 @@ class Engine:
                 coverage(report, p, method, "not_called", reason="dry_run")
             return report
 
-        deadline = time.monotonic() + 65
+        if deadline is None:
+            deadline = time.monotonic() + 65
         rows = []
         if effective == "offline":
             for p in providers:
@@ -436,6 +453,13 @@ class Engine:
             for p in providers:
                 if target:
                     request = lambda p=p: sources.resolve(p, target[1])
+                elif p == "crossref" and years:
+                    for year in years:
+                        request = lambda year=year: sources.search_journal_titles(
+                            plan["search_query"], max(12, 2 * limit), year=year)
+                        page = invoke(report, p, "search", request, deadline)
+                        rows.extend((record, rank) for rank, record in enumerate(page, 1))
+                    continue
                 elif p == "crossref" and named:
                     request = lambda: sources.search_journal_titles(named[0], max(12, 2 * limit))
                 elif p == "europe_pmc" and plan.get("fair_item") and not query_en:
@@ -471,6 +495,8 @@ class Engine:
             except (OSError, sqlite3.Error):
                 report["gaps"].append(tr("Локальная библиотека недоступна для записи.",
                                          "The local library could not be updated."))
+        if years:
+            candidates = _represent_years(candidates, years)
         report["records"] = candidates[:limit]
         if any(r.get("identity_conflict") for r in report["records"]):
             report["gaps"].append(tr("Расхождение идентификаторов в индексах. Проверьте версии на страницах источников.",
@@ -479,7 +505,7 @@ class Engine:
             report["answer_scope"] = "bibliography_requested"
         if operation == "research" and effective != "offline" and not report.get("answer_scope"):
             # Inspect a few alternatives when the top card lacks a usable passage.
-            record_limit = max(limit, 3)
+            record_limit = limit if years else max(limit, 3)
             report["records"] = candidates[:record_limit]
             if title_search and len(candidates) > record_limit and not any(
                     r.get("licensed_abstract_available") for r in report["records"]):
@@ -489,8 +515,9 @@ class Engine:
             self._read(report, deadline)
             supported = {e["record_id"] for e in report["evidence"]}
             leads = {p["record_id"] for p in report.get("review_passages", [])}
-            report["records"] = sorted(report["records"], key=lambda r: (
-                r["record_id"] not in supported, r["record_id"] not in leads))[:limit]
+            ordered = sorted(report["records"], key=lambda r: (
+                r["record_id"] not in supported, r["record_id"] not in leads))
+            report["records"] = (_represent_years(ordered, years) if years else ordered)[:limit]
             if leads:
                 selected_ids = {r["record_id"] for r in report["records"]}
                 report["review_passages"] = [p for p in report["review_passages"] if p["record_id"] in selected_ids]
@@ -532,6 +559,47 @@ class Engine:
                                 report.get("answer_scope") != "bibliography_requested" else "ok") if candidates else "empty"
         if report["status"] == "ok" and report.get("unverified_file_access"):
             report["status"] = "partial"
+        if years:
+            missing = [str(year) for year in years if all(str(r.get("year")) != str(year) for r in report["records"])]
+            if missing:
+                report["gaps"].append(tr("Среди выбранных записей отсутствуют публикации за ",
+                                         "The selected records do not cover publication years ") + ", ".join(missing) + ".")
+                if report["status"] == "ok":
+                    report["status"] = "partial"
+        return report
+
+    def _compare_dois(self, report, dois, topic, query_en, limit, dry_run):
+        """Resolve both named works before spending the remaining reading budget."""
+        deadline = time.monotonic() + 65
+        plan = interpret.plan(topic, query_en)
+        plan.update(comparison_dois=dois, identifier=None, providers=routes("publication", ("doi", dois[0]), topic),
+                    limit=limit, dry_run=dry_run, clarification=None)
+        report.update(plan=plan, answer_scope="individual_studies")
+        received = 0
+        for doi in dois:
+            result = self._run("resolve", doi, None, 1, report["profile"], doi, dry_run, deadline=deadline)
+            report["coverage"].extend(dict(row, record_id="doi:" + doi) for row in result["coverage"])
+            report["records"].extend(result["records"])
+            received += result.get("counts", {}).get("received", 0)
+            if result.get("snapshot_at"):
+                report["snapshot_at"] = max(report.get("snapshot_at", ""), result["snapshot_at"])
+        if dry_run:
+            return dict(report, status="ok")
+        if len(report["records"]) == 2:
+            left, right = report["records"]
+            if any(left.get(key) and left[key] == right.get(key) for key in ("pmcid", "pmid", "eric")):
+                for record in report["records"]:
+                    record["identity_conflict"] = True
+        if report["profile"] != "offline":
+            self._read(report, deadline)
+        report["counts"] = dict(received=received, unique=len(report["records"]), selected=len(report["records"]),
+                                passages_used=len(report["evidence"]))
+        report["status"] = final_status(report)
+        if report["records"] and len({e["record_id"] for e in report["evidence"]}) != len(dois):
+            report["status"] = "partial"
+        elif report["profile"] == "offline" and not report["records"] and not any(
+                row["status"] == "source_error" for row in report["coverage"]):
+            report["status"] = "empty"
         return report
 
     def _read(self, report, deadline):
@@ -559,7 +627,7 @@ class Engine:
             # An additional exact crosswalk can locate the open copy of a search hit.
             title = " ".join(re.findall(r"\w+", record["title"].casefold()))
             if (not record.get("pmcid") and record.get("doi") and lookups < 2
-                    and not plan["identifier"] and title not in looked_up_titles):
+                    and not plan["identifier"] and not plan.get("comparison_dois") and title not in looked_up_titles):
                 looked_up_titles.add(title)
                 lookups += 1
                 doi = record["doi"]
@@ -588,6 +656,9 @@ class Engine:
                 terms = plan["evidence_terms"]
                 leads = claim_check.review_passages(terms, record, passages,
                                                     related=research_terms.related_measurements(terms))
+                if not leads and plan.get("comparison_dois") and plan["query_terms"] != terms:
+                    # A short translated query can locate a passage to inspect, but cannot prove the claim.
+                    leads = claim_check.review_passages(plan["query_terms"], record, passages)
                 if leads:
                     report.setdefault("review_passages", []).extend(leads)
                 continue
