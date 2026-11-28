@@ -56,6 +56,8 @@ _INELIGIBLE_SECTION = re.compile(
     r"\b(?:background|introduction|references|acknowledg\w*|bibliography|objectives?|"
     r"hypothesis|limitations|previous studies|введение|литература|гипотез\w*)\b", re.I)
 _SENTENCES = re.compile(r"(?<=[.!?])\s+(?=[A-ZА-ЯЁ(])")
+_LABELLED_VALUE = re.compile(r"\b([^\W\d_][\w-]{2,})(?:\s+(?:region|group|site|cohort))?\s*"
+                             r"\(\s*[+−-]?\d+(?:[.,]\d+)?\s*(?:%|[^\W\d_])", re.I)
 _UNCERTAINTY = re.compile(r"±|\d\s*(?:σ|sigma)\b|\b(?:CI|SD|SE|SEM|confidence intervals?|credible intervals?|"
                          r"standard (?:errors?|deviations?)|доверительн\w* интервал\w*)\b")
 _RADIUS = re.compile(rf"±\s*(?P<radius>{_DIGIT})(?![\d.,]\d)")
@@ -346,6 +348,8 @@ def review_passages(terms, record, passages, *, locator=None, nearby=(), related
     generic = {"result", "mean", "value", "group", "report", "show", "chang", "higher",
                "lower", "effect", "increase", "decrease", "found", "measur", "compar"}
     query = {t for t in terms if len(t) > 2 and t not in generic and not t.isdigit()}
+    asks_for_number = any(re.match(r"[+−-]?\d", t) for t in terms)
+    metric_codes = {t for t in query if re.fullmatch(r"[^\W\d_]+\d+(?:\.\d+)?", t)}
     preferred = {item["locator"] for item in nearby}
     choices = []
     for p in passages:
@@ -354,7 +358,12 @@ def review_passages(terms, record, passages, *, locator=None, nearby=(), related
         explicit = p["locator"] == locator or p["locator"] in preferred
         if not explicit and (_INELIGIBLE_SECTION.search(p.get("section") or "") or p.get("kind") == "table_cell"):
             continue
+        # JATS renders a numeric index explicitly (e.g. PM_(2.5)). Include its
+        # common plain-text spelling for passage retrieval only.
+        label_text = re.sub(r"(?<=[^\W\d_])_\((\d+(?:\.\d+)?)\)", r"\1", p["text"])
         words = _terms(p["text"])
+        if label_text != p["text"]:
+            words |= _terms(label_text)
         overlap = query & words
         # Broader research questions can have related measured quantities. They only
         # rank places to inspect and are never used by the proposition verifier.
@@ -367,7 +376,12 @@ def review_passages(terms, record, passages, *, locator=None, nearby=(), related
         numeric_result = bool(re.search(r"\d", p["text"]) and
                               re.search(r"\b(?:higher|lower|increased|decreased|reduced|greater|less|was|were)\b",
                                         p["text"], re.I))
-        choices.append((not explicit, -len(overlap), not numeric_result, len(p["text"]), p["locator"], p))
+        # A list such as “Northern (58.2 ...), Central (46.6 ...)” is more
+        # useful for checking a group than a general discussion naming it.
+        labelled = asks_for_number and metric_codes <= words and any(
+            _terms(label) & overlap for label in _LABELLED_VALUE.findall(label_text))
+        choices.append((not explicit, -(len(overlap) + 2 * labelled), not labelled,
+                        not numeric_result, len(p["text"]), p["locator"], p))
     selected = []
     for *_, passage in sorted(choices, key=lambda entry: entry[:-1]):
         if any(passage["text"] in item["text"] or item["text"] in passage["text"] for item in selected):

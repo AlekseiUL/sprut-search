@@ -51,6 +51,18 @@ class Quantities(unittest.TestCase):
         self.assertEqual(check_quantity("1 arcsec", "1 s")["comparison"], "different_dimension")
         self.assertEqual(check_quantity("1 as", "1 arcsec")["comparison"], "unrecognized")
 
+    def test_parsec_prefixes_preserve_case_and_length_family(self):
+        for source, draft in (("410 Mpc", "0.410 Gpc"), ("410 Мпк", "0,410 Гпк"),
+                              ("2 kpc", "2000 пк"), ("1 кпк", "1000 pc")):
+            with self.subTest(source=source, draft=draft):
+                result = check_quantity(source, draft)
+                self.assertEqual((result["comparison"], result["reported"]["base_unit"]), ("equivalent", "pc"))
+        self.assertEqual(check_quantity("410 Mpc", "410 Gpc")["comparison"], "different_value")
+        self.assertEqual(check_quantity("410 Мпк", "410 Гпк")["comparison"], "different_value")
+        self.assertEqual(check_quantity("1 pc", "1 s")["comparison"], "different_dimension")
+        for unit in ("mpc", "мпк", "Kpc", "MPc", "km", "Mpc/s"):
+            self.assertEqual(check_quantity("1 Mpc", "1 " + unit)["comparison"], "unrecognized")
+
     def test_scaling_retains_decimal_digits_and_sign(self):
         raw = "12345678901234567890123456789012"
         self.assertEqual(check_quantity(raw + " mg", raw + "000 µg")["comparison"], "equivalent")

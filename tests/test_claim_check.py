@@ -18,6 +18,26 @@ def excerpt(text=OBSERVATION, **overrides):
 
 
 class ClaimCheckTests(unittest.TestCase):
+    def test_grouped_measurement_is_a_reading_lead_for_the_requested_outcome(self):
+        northern = excerpt("Northern (58.2 μg/m^(3)) and Central (46.6 μg/m^(3)) regions had the highest "
+                           "PM_(2.5) in the survey.", locator="sec#measurements/p[1]")
+        northern_other = excerpt("Northern region (107 μg/m^(3)) had the highest PM_(10) concentration "
+                                 "in the survey.", locator="sec#measurements/p[2]")
+        southern = excerpt("Southern (42 μg/m^(3)) had the highest PM_(2.5) concentration in the "
+                           "southern region survey.", locator="sec#measurements/p[3]")
+        discussion = excerpt("The PM_(2.5) concentration in the Northern region was discussed in the district survey.",
+                             locator="sec#discussion/p[1]")
+        for group, metric, value, first in (("Northern", "PM2.5", "58.2", northern),
+                                            ("Northern", "PM2.5", "0.0582", northern),
+                                            ("Southern", "PM2.5", "0.042", southern),
+                                            ("Northern", "PM10", "0.107", northern_other)):
+            with self.subTest(group=group, metric=metric, value=value):
+                claim = f"The mean {metric} concentration in the {group} region survey was {value} mg/m³."
+                result = assess(claim, RECORD, [discussion, southern, northern_other, northern])
+                self.assertEqual(result["verdict"], "insufficient")
+                self.assertEqual(result["evidence"], [])
+                self.assertEqual(result["review_passages"][0]["locator"], first["locator"])
+
     def test_retains_numeric_scope_and_exact_located_evidence(self):
         p = excerpt()
         for claim in (OBSERVATION, "Mean height in group A was 12 ± 2 cm (SD).",

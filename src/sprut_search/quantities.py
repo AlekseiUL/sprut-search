@@ -52,6 +52,7 @@ _CANDELA_WORDS = re.compile(r"(микро|милли)?кандел(?:а|ы|у|е
 _EN_CANDELA = re.compile(r"(micro|milli)?candelas? per square met(?:er|re)")
 _DEGREE_SCALES = {"°C": "°C", "°С": "°C", "°F": "°F"}
 _TEMPERATURE_SCALES = {"°C", "°F", "K"}
+_PARSEC_PREFIXES = {"pc": 0, "пк": 0, "kpc": 3, "кпк": 3, "Mpc": 6, "Мпк": 6, "Gpc": 9, "Гпк": 9}
 _EXPLANATIONS = {
     "equivalent": "Both supplied quantities have the same dimension and exact value after unit conversion.",
     "different_value": "The units are compatible but the signed values differ after unit conversion.",
@@ -67,6 +68,8 @@ def _unit_parts(unit: str):
     literal = " ".join(literal.split())
     if literal in _DEGREE_SCALES:
         return _DEGREE_SCALES[literal], 0
+    if literal in _PARSEC_PREFIXES:
+        return "pc", _PARSEC_PREFIXES[literal]
     words = _CANDELA_WORDS.fullmatch(literal) or _EN_CANDELA.fullmatch(literal)
     if words:
         prefix = {"микро": "µ", "micro": "µ", "милли": "m", "milli": "m", None: ""}[words[1]]
@@ -121,7 +124,11 @@ def check_quantity(reported, draft) -> dict:
     if source is None or candidate is None:
         comparison = "unrecognized"
     elif source["base_unit"] != candidate["base_unit"]:
-        if {source["base_unit"], candidate["base_unit"]} <= _TEMPERATURE_SCALES:
+        bases = {source["base_unit"], candidate["base_unit"]}
+        if bases == {"pc", "m"}:
+            comparison = "unrecognized"
+            explanation = "Use parsec units on both sides. Conversion between parsecs and metres is not supported."
+        elif bases <= _TEMPERATURE_SCALES:
             # An absolute temperature and a temperature change use different conversions.
             comparison = "unrecognized"
             explanation = ("Use the same temperature scale on both sides. A cross-scale comparison "
