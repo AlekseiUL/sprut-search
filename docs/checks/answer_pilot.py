@@ -56,7 +56,12 @@ def ask(options, arm, case, protocol):
         if previous["prompt_sha256"] != digest(prompt) or previous["protocol_sha256"] != PROTOCOL_HASH:
             raise ValueError("An incompatible run exists in this directory")
         return
-    print("Started", case["id"], arm, flush=True)
+    run_review(options, arm, case["id"], prompt, path, PROTOCOL_HASH, draft_digest)
+
+
+def run_review(options, arm, case_id, prompt, path, protocol_hash, draft_digest):
+    """Execute one review with a fresh home, bounded tools and no shared history."""
+    print("Started", case_id, arm, flush=True)
     with isolated_profile() as tmp:
         home = tmp / "profile"
         cwd = tmp / "empty"
@@ -114,13 +119,20 @@ def ask(options, arm, case, protocol):
                 exit_event, answer = event["exit_code"], event.get("text") or ""
         db = home / "state.db"
         counts, calls, order = tool_log(db)
-        write_json(path, {"protocol_sha256": PROTOCOL_HASH, "prompt_sha256": digest(prompt),
+        log_path = home / "logs" / "agent.log"
+        registration = False
+        if arm == "plus" and log_path.is_file():
+            registration = any("MCP server 'sprut' (stdio): registered" in line and
+                               "mcp__sprut__verify_claim" in line
+                               for line in log_path.read_text(errors="replace").splitlines())
+        write_json(path, {"protocol_sha256": protocol_hash, "prompt_sha256": digest(prompt),
                           "draft_sha256": draft_digest, "answer_sha256": digest(answer),
-                          "case": case["id"], "arm": arm, "started_utc": started,
+                          "case": case_id, "arm": arm, "started_utc": started,
                           "seconds": seconds, "returncode": proc.returncode, "exit_event": exit_event,
                           "timed_out": timed_out, "tools": counts, "source_order": order, "sprut_calls": calls,
-                          "sprut_responses": transcripts(db), "answer": answer})
-    print("Finished", case["id"], arm, seconds, len(answer), flush=True)
+                          "sprut_responses": transcripts(db), "verify_claim_registration_observed": registration,
+                          "answer": answer})
+    print("Finished", case_id, arm, seconds, len(answer), flush=True)
 
 
 def blind(output, protocol, erratum_file):

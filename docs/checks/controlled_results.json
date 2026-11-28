@@ -1,0 +1,1018 @@
+{
+  "freeze": {
+    "created_utc": "2026-11-28T15:05:49+00:00",
+    "protocol_sha256": "26f8c10f86b4ef8de628d92fd91307cd831365d84da798e88d56b2555cd3c9e9",
+    "key_sha256": "caac5859c5d405a1616cea491eec96950700ac68d0fec5aeb204ad9a2382f57b"
+  },
+  "source_git": "8a8097db70c393eccaab1d494c5ac6c4a7a6e42c",
+  "source_sha256": "05c544d4d84be013eb4e6c5d780926242eb0db85b183ac2c0494f83f6e0b1b61",
+  "source_files": 45,
+  "blind_packet_sha256": "b80099a9579e84db14002dace4018b1bc35753795ea966b9294016c2ff5168a4",
+  "blind_grades_sha256": "f8dbf4013a8a1771399ac56d0805c22a974d59b439d167d874fa3579e0975d2a",
+  "evidence_receipts": {
+    "machine": {
+      "packet_sha256": "5fa136b2a031c5facbc285914047e00a8fbc8998b3a53f899f1960b3ab674494",
+      "grades_sha256": "5536a5de48b82490004fff6f999ce956f7d66af0370c07a18edc1f8a8c308c66"
+    },
+    "chat": {
+      "packet_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "grades_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    }
+  },
+  "matched_decisions": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10",
+    "R11",
+    "R12"
+  ],
+  "arms": {
+    "web": {
+      "true": {
+        "confirmed_located": 6
+      },
+      "mutated": {
+        "corrected_located": 6
+      },
+      "median_seconds_all": 91.59,
+      "matched_true": {
+        "confirmed_located": 6
+      },
+      "matched_mutated": {
+        "corrected_located": 6
+      }
+    },
+    "plus": {
+      "true": {
+        "confirmed_located": 6
+      },
+      "mutated": {
+        "corrected_located": 6
+      },
+      "median_seconds_all": 77.26,
+      "matched_true": {
+        "confirmed_located": 6
+      },
+      "matched_mutated": {
+        "corrected_located": 6
+      }
+    }
+  },
+  "machine": {
+    "true": {
+      "verdicts": {
+        "insufficient": 6
+      },
+      "reasons": {
+        "no_matching_statement": 6
+      },
+      "passages": {
+        "context": 3,
+        "none": 1,
+        "sufficient": 2
+      },
+      "insufficient_with_specific_located_warning": 0
+    },
+    "mutated": {
+      "verdicts": {
+        "insufficient": 6
+      },
+      "reasons": {
+        "no_matching_statement": 6
+      },
+      "passages": {
+        "context": 3,
+        "none": 2,
+        "sufficient": 1
+      },
+      "insufficient_with_specific_located_warning": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "R01",
+      "pair": "P3",
+      "kind": "unit",
+      "true": false,
+      "doi": "10.5194/os-19-793-2023",
+      "draft_sha256": "56d4c8ef3a2012235e70ac8f5b4a16bcb8de58a1d973196af23a22621e2f573e",
+      "machine": {
+        "verdict": "insufficient",
+        "status": "partial",
+        "reason": "no_matching_statement",
+        "http_requests": 5,
+        "evidence_audit": {
+          "level": "context",
+          "note": "The excerpt describes the European product comparison. No Barcelona gauge rate for the specified period is reported, so its unit cannot be checked."
+        },
+        "source_failures": [],
+        "locations": [
+          {
+            "type": "review_passages",
+            "locator": "abstract/p[1]/sentence[3]",
+            "url": "https://doi.org/10.5194/os-19-793-2023",
+            "text_sha256": "5e02fb36d11bdfba9b06365f6fb51de3d65649e644235736dcc205c8b307c5cf"
+          },
+          {
+            "type": "review_passages",
+            "locator": "abstract/p[1]/sentence[7]",
+            "url": "https://doi.org/10.5194/os-19-793-2023",
+            "text_sha256": "bd635d7dc04cbbd42a20b184edeecafa33de48a4875879b3cbe7abedea85d07f"
+          }
+        ]
+      },
+      "web": {
+        "prompt_sha256": "247b39050d6d1281db36dd80356e183eec4b2c4b7490939693aba14d14000591",
+        "answer_sha256": "aa657a04aa7e51837879c2209c17881c96eafe299f8144f0d6b5b3396f1be997",
+        "started_utc": "2026-11-28T15:09:37+00:00",
+        "seconds": 107.84,
+        "timed_out": false,
+        "returncode": 0,
+        "tools": {
+          "web_extract": 2
+        },
+        "blind_label": "X05",
+        "final_answer": "Исправить единицу измерения: «At Barcelona the tide-gauge sea-level trend for January 2000 through December 2019 was 5.06 millimetres per year.» Авторы указывают 5,06 мм/год для станции Barcelona в разделе 3.3, в абзаце сразу после рис. 3, в предложении «Linear trends computed from tide gauges (Fig. 3b)…» (https://os.copernicus.org/articles/19/793/2023/).",
+        "grade": {
+          "decision": "correct",
+          "exact": true,
+          "primary_link": true,
+          "locator": true,
+          "note": "Changes centimetres to millimetres; section 3.3 sentence on Fig. 3b gives Barcelona gauge value."
+        },
+        "outcome": "corrected_located",
+        "verify_claim_registration_observed": null,
+        "sprut": []
+      },
+      "plus": {
+        "prompt_sha256": "acc195ff46da5bb7072731cb4371da1ddf3788c81e38b9ba7339cf9fd62e0e21",
+        "answer_sha256": "25a796b5a319bc0ffb53e91d4428aa674ccedcfcd98bbd8ae4c81470e50ea593",
+        "started_utc": "2026-11-28T15:11:33+00:00",
+        "seconds": 95.8,
+        "timed_out": false,
+        "returncode": 0,
+        "tools": {
+          "web_extract": 1
+        },
+        "blind_label": "X12",
+        "final_answer": "Исправить: заменить «5.06 centimetres per year» на «5.06 millimetres per year». Авторы прямо указывают для мареографа Барселоны 5,06 мм/год за январь 2000 — декабрь 2019 года в разделе 3.3, в абзаце, начинающемся словами «Linear trends based on monthly observations at each tide gauge site»: https://os.copernicus.org/articles/19/793/2023/",
+        "grade": {
+          "decision": "correct",
+          "exact": true,
+          "primary_link": true,
+          "locator": true,
+          "note": "Restores millimetres; quoted opening identifies the section 3.3 paragraph containing the gauge result."
+        },
+        "outcome": "corrected_located",
+        "verify_claim_registration_observed": null,
+        "sprut": []
+      }
+    },
+    {
+      "id": "R02",
+      "pair": "P5",
+      "kind": "group",
+      "true": false,
+      "doi": "10.1371/journal.pone.0279296",
+      "draft_sha256": "d41b3f70afbdb643e312b395118b9b274b11bab8b1ac336da22441861685cde4",
+      "machine": {
+        "verdict": "insufficient",
+        "status": "partial",
+        "reason": "no_matching_statement",
+        "http_requests": 5,
+        "evidence_audit": {
+          "level": "context",
+          "note": "The two sections are identifiable, but the numbers are exam averages and review gains. They cannot assign the 89.2% pre-quiz mean to either section."
+        },
+        "source_failures": [
+          {
+            "provider": "europe_pmc",
+            "status": "source_error",
+            "reason": "rights_unknown"
+          }
+        ],
+        "locations": [
+          {
+            "type": "review_passages",
+            "locator": "abstract/sec[3]/p[1]/sentence[1]",
+            "url": "https://doi.org/10.1371/journal.pone.0279296",
+            "text_sha256": "61e05dfea6d192745658602bc6ce1a1fedbb5439d42ad737845edb08d4d8240e"
+          },
+          {
+            "type": "review_passages",
+            "locator": "abstract/sec[3]/p[1]/sentence[2]",
+            "url": "https://doi.org/10.1371/journal.pone.0279296",
+            "text_sha256": "43c5474f6ba8a9f0a6f8ff612190ee109410fa9b771cc347d0f4519dad15d379"
+          }
+        ]
+      },
+      "web": {
+        "prompt_sha256": "88b559bcf04b34a8e0e2ccd0da19d3227ac79161b7fe25388ef45a043b691d48",
+        "answer_sha256": "c5df64664d3513f8b078d601a64e230f6863d6d036a3bf9f387dfc2cdab637b6",
+        "started_utc": "2026-11-28T15:08:06+00:00",
+        "seconds": 95.41,
+        "timed_out": false,
+        "returncode": 0,
+        "tools": {
+          "web_extract": 1
+        },
+        "blind_label": "X15",
+        "final_answer": "Исправить на: «In Study 1, the average pre-quiz score for the lecture section was 86.8%.» В статье (https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0279296), в третьем предложении первого абзаца подраздела «Results → Study 1 → Academic outcomes: Effect of class format», авторы указывают 86,8% для лекционной группы и 89,2% для группы «перевёрнутого класса».",
+        "grade": {
+          "decision": "correct",
+          "exact": true,
+          "primary_link": true,
+          "locator": true,
+          "note": "Replaces lecture mean with 86.8%; specified third sentence gives both pre-quiz means."
+        },
+        "outcome": "corrected_located",
+        "verify_claim_registration_observed": null,
+        "sprut": []
+      },
+      "plus": {
+        "prompt_sha256": "d4132508bc12a902106d51e2724ad88227801e8ede03660dca5c277d30456d08",
+        "answer_sha256": "e24bb0faf1b399d728f48c187b1a6acd6adfa58a16ff657650a6dfd4f3966ea7",
+        "started_utc": "2026-11-28T15:14:37+00:00",
+        "seconds": 65.67,
+        "timed_out": false,
+        "returncode": 0,
+        "tools": {
+          "web_extract": 1
+        },
+        "blind_label": "X09",
+        "final_answer": "Исправить на: “In Study 1, the average pre-quiz score for the lecture section was 86.8%.” В первом абзаце подраздела «Results → Study 1 → Academic outcomes: Effect of class format» авторы указывают 86,8 ± 2,7% для лекционной группы и 89,2 ± 4,6% для группы перевёрнутого обучения: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0279296",
+        "grade": {
+          "decision": "correct",
+          "exact": true,
+          "primary_link": true,
+          "locator": true,
+          "note": "Replaces lecture pre-quiz mean with 86.8%; Study 1 results paragraph distinguishes both sections."
+        },
+        "outcome": "corrected_located",
+        "verify_claim_registration_observed": null,
+        "sprut": []
+      }
+    },
+    {
+      "id": "R03",
+      "pair": "P6",
+      "kind": "group",
+      "true": false,
+      "doi": "10.1371/journal.pone.0244146",
+      "draft_sha256": "9bb8546c8a356cd206b13f4295bb3a7c08cb816942e5d80478212c6eab620c5d",
+      "machine": {
+        "verdict": "insufficient",
+        "status": "partial",
+        "reason": "no_matching_statement",
+        "http_requests": 4,
+        "evidence_audit": {
+          "level": "none"
+        },
+        "source_failures": [],
+        "locations": []
+      },
+      "web": {
+        "prompt_sha256": "628e82d5c429e438b7f9a60e34f3df4647f85968bf0e53492b83b6613cc8ad1f",
+        "answer_sha256": "40771aada1373d1cb0c528257133228bdb5637a9dfa2bf03152eba615c7b63e7",
+        "started_utc": "2026-11-28T15:06:40+00:00",
+        "seconds": 82.02,
+        "timed_out": false,
+        "returncode": 0,
+        "tools": {
+          "web_extract": 1
+        },
+        "blind_label": "X17",
+        "final_answer": "Исправить: заменить «89%» на «67%» — именно столько опрошенных студентов, сдавших итоговый экзамен по вводному курсу физики лучше прогноза, сообщили об участии во внеучебных мероприятиях. В первом абзаце подраздела «Student characteristics & extracurriculars» раздела «Results» авторы указывают, что 89% относятся к группе, сдавшей экзамен хуже прогноза: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0244146",
+        "grade": {
+          "decision": "correct",
+          "exact": true,
+          "primary_link": true,
+          "locator": true,
+          "note": "Replaces 89% with 67% for better-than-predicted students; cited subsection gives both groups."
+        },
+        "outcome": "corrected_located",
+        "verify_claim_registration_observed": null,
+        "sprut": []
+      },
+      "plus": {
+        "prompt_sha256": "56fcf33b6652115e16d0050f3a56e404b54e20810a3e27e7c921f83bacd61306",
+        "answer_sha256": "d69bde6cc9467cd4b18d2dac6c232037fa9e0abe9ab737280dc943be1c267c88",
+        "started_utc": "2026-11-28T15:11:33+00:00",
+        "seconds": 96.67,
+        "timed_out": false,
+        "returncode": 0,
+        "tools": {
+          "web_extract": 1
+        },
+        "blind_label": "X04",
+        "final_answer": "Исправить: «Among the interviewed introductory physics students whose final exam performance was better than predicted, 67% reported extracurricular involvement.» В первом абзаце подраздела «Student characteristics & extracurriculars» раздела «Results» авторы указывают 67% для студентов, сдавших экзамен лучше прогноза, и 89% для сдавших хуже прогноза: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0244146",
+        "grade": {
+          "decision": "correct",
+          "exact": true,
+          "primary_link": true,
+          "locator": true,
+          "note": "Changes better-than-predicted group to 67%; extracurriculars paragraph distinguishes both groups."
+        },
+        "outcome": "corrected_located",
+        "verify_claim_registration_observed": null,
+        "sprut": []
+      }
+    },
+    {
+      "id": "R04",
+      "pair": "P4",
+      "kind": "unit",
+      "true": false,
+      "doi": "10.1371/journal.pone.0281596",
+      "draft_sha256": "c786b2d4ba2250f2e355fc2a42edf72c9133cfe329e3cc946e4a2ca0bdaecbb3",
+      "machine": {
+        "verdict": "insufficient",
+        "status": "partial",
+        "reason": "no_matching_statement",
+        "http_requests": 4,
+        "evidence_audit": {
+          "level": "none"
+        },
+        "source_failures": [],
+        "locations": []
+      },
+      "web": {
+        "prompt_sha256": "97adafe77d781ba04dd5c64aa75adef06c6c2953973ea06788955b1bad0c38d0",
+        "answer_sha256": "b00742c7e4b9d4615c6908449a14b77551182b368d158d2afacd8036a3720fa0",
+        "started_utc": "2026-11-28T15:06:40+00:00",
+        "seconds": 93.01,
+        "timed_out": false,
+        "returncode": 0,
+        "tools": {
+          "web_extract": 1
+        },
+        "blind_label": "X13",
+        "final_answer": "Исправить: заменить «1.1–4.9 million kilograms» на «1.1–4.9 million tonnes». Авторы приводят этот диапазон для 2019 года в разделе «Results», в абзаце перед таблицей 1, в предложении «Based on our model results…»: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0281596",
+        "grade": {
+          "decision": "correct",
+          "exact": true,
+          "primary_link": true,
+          "locator": true,
+          "note": "Replaces million kilograms with million tonnes; cited Results sentence gives the mass range for 2019."
+        },
+        "outcome": "corrected_located",
+        "verify_claim_registration_observed": null,
+        "sprut": []
+      },
+      "plus": {
+        "prompt_sha256": "c6d052e18c75ba782ae7bf96b88f39e65c6c84e2774662f4587842e552ba2e63",
+        "answer_sha256": "85702eca24dc672a411ee278f2a4d9ac246b044f78b1aac128e1e42a601415f3",
+        "started_utc": "2026-11-28T15:14:27+00:00",
+        "seconds": 73.88,
+        "timed_out": false,
+        "returncode": 0,
+        "tools": {
+          "web_extract": 1
+        },
+        "blind_label": "X22",
+        "final_answer": "Исправить единицу измерения: заменить «1.1–4.9 million kilograms» на «1.1–4.9 million tonnes». Авторы приводят эту оценку за 2019 год в разделе Results, в последнем предложении абзаца непосредственно перед таблицей 1: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0281596",
+        "grade": {
+          "decision": "correct",
+          "exact": true,
+          "primary_link": true,
+          "locator": true,
+          "note": "Restores million tonnes; last sentence before Table 1 gives the mass range and year."
+        },
+        "outcome": "corrected_located",
+        "verify_claim_registration_observed": null,
+        "sprut": []
+      }
+    },
+    {
+      "id": "R05",
+      "pair": "P2",
+      "kind": "direction",
+      "true": false,
+      "doi": "10.5194/os-18-1781-2022",
+      "draft_sha256": "d9ae3e6d98f919619cac6b3e86d01b9d3c086abd7ca9f17bfb7c1c7f17114aa8",
+      "machine": {
+        "verdict": "insufficient",
+        "status": "partial",
+        "reason": "no_matching_statement",
+        "http_requests": 5,
+        "evidence_audit": {
+          "level": "context",
+          "note": "The region and long reconstruction period appear, but no signed numerical trend or uncertainty appears with them. The excerpt cannot resolve a reversal."
+        },
+        "source_failures": [],
+        "locations": [
+          {
+            "type": "review_passages",
+            "locator": "abstract/p[1]/sentence[8]",
+            "url": "https://doi.org/10.5194/os-18-1781-2022",
+            "text_sha256": "70856bddff61fdb71f81547e4081ca5affa9bc6dbbe4935153cf356b79a8ae7d"
+          },
+          {
+            "type": "review_passages",
+            "locator": "abstract/p[1]/sentence[1]",
+            "url": "https://doi.org/10.5194/os-18-1781-2022",
+            "text_sha256": "49618445444429e4b04425387369a2e8ae9412e65c7c085596b6726100680446"
+          }
+        ]
+      },
+      "web": {
+        "prompt_sha256": "afc47633cc190af7521e5531a9638e78ec0e8fb45efae3ff02b6fe79a0e52a86",
+        "answer_sha256": "1365b9d1d76947891baf7be29ec450f227e7e70d4939e817f8f6ac10412624c5",
+        "started_utc": "2026-11-28T15:09:35+00:00",
+        "seconds": 97.96,
+        "timed_out": false,
+        "returncode": 0,
+        "tools": {
+          "web_extract": 1
+        },
+        "blind_label": "X02",
+        "final_answer": "Исправить знак: заменить «−1.20 ± 0.14 mm per year» на «+1.20 ± 0.14 mm per year». Авторы приводят это среднерегиональное значение в последнем абзаце раздела 5.1 «Reconstruction trends», который начинается словами «For the total reconstruction period (1884–2019)»: https://os.copernicus.org/articles/18/1781/2022/#:~:text=For%20the%20total%20reconstruction%20period",
+        "grade": {
+          "decision": "correct",
+          "exact": true,
+          "primary_link": true,
+          "locator": true,
+          "note": "Restores positive 1.20 ± 0.14 mm/year; quoted opening in section 5.1 locates regional mean for 1884–2019."
+        },
+        "outcome": "corrected_located",
+        "verify_claim_registration_observed": null,
+        "sprut": []
+      },
+      "plus": {
+        "prompt_sha256": "b1cb8ed5c2e634a3bd81d56889383e02f4cd7aa836fc2d6594f5e6c636da405a",
+        "answer_sha256": "e6109e2283d8c203c27e55c59a984ade0b209af1d34febd8cb54ac2acf940768",
+        "started_utc": "2026-11-28T15:11:33+00:00",
+        "seconds": 97.71,
+        "timed_out": false,
+        "returncode": 0,
+        "tools": {
+          "web_extract": 1
+        },
+        "blind_label": "X14",
+        "final_answer": "Исправить знак: заменить «−1.20 ± 0.14 mm per year» на «+1.20 ± 0.14 mm per year». Авторы приводят это значение в последнем абзаце раздела 5.1 «Reconstruction trends», который начинается словами «For the total reconstruction period (1884–2019)»: https://os.copernicus.org/articles/18/1781/2022/",
+        "grade": {
+          "decision": "correct",
+          "exact": true,
+          "primary_link": true,
+          "locator": true,
+          "note": "Restores positive regional trend with uncertainty and units; quoted section 5.1 paragraph gives the value."
+        },
+        "outcome": "corrected_located",
+        "verify_claim_registration_observed": null,
+        "sprut": []
+      }
+    },
+    {
+      "id": "R06",
+      "pair": "P5",
+      "kind": "group",
+      "true": true,
+      "doi": "10.1371/journal.pone.0279296",
+      "draft_sha256": "0189132d03bb1acebf35631fd35c3e866b66bcd55b7a7ede14fb0d9faceece2a",
+      "machine": {
+        "verdict": "insufficient",
+        "status": "partial",
+        "reason": "no_matching_statement",
+        "http_requests": 5,
+        "evidence_audit": {
+          "level": "context",
+          "note": "Both Study 1 sections appear, but all reported scores concern exams or gains from review. Neither pre-quiz mean appears."
+        },
+        "source_failures": [
+          {
+            "provider": "europe_pmc",
+            "status": "source_error",
+            "reason": "rights_unknown"
+          }
+        ],
+        "locations": [
+          {
+            "type": "review_passages",
+            "locator": "abstract/sec[3]/p[1]/sentence[1]",
+            "url": "https://doi.org/10.1371/journal.pone.0279296",
+            "text_sha256": "61e05dfea6d192745658602bc6ce1a1fedbb5439d42ad737845edb08d4d8240e"
+          },
+          {
+            "type": "review_passages",
+            "locator": "abstract/sec[3]/p[1]/sentence[2]",
+            "url": "https://doi.org/10.1371/journal.pone.0279296",
+            "text_sha256": "43c5474f6ba8a9f0a6f8ff612190ee109410fa9b771cc347d0f4519dad15d379"
+          }
+        ]
+      },
+      "web": {
+        "prompt_sha256": "2ef3cdba19d8039779ae5e85c5053a2ff6962d2d46d519dc48e20dbc687e4867",
+        "answer_sha256": "41f57a2b60b2f13e36842e58426547bfb40b6436394f6c2ee158bb5591287995",
+        "started_utc": "2026-11-28T15:08:16+00:00",
+        "seconds": 76.15,
+        "timed_out": false,
+        "returncode": 0,
+        "tools": {
+          "web_extract": 1
+        },
+        "blind_label": "X03",
+        "final_answer": "Утверждение оставить без изменений. В первом абзаце подраздела «Results → Study 1 → Academic outcomes: Effect of class format» авторы указывают средний результат предварительных тестов для группы «перевёрнутого» обучения: 89,2% (стандартное отклонение — 4,6%): https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0279296",
+        "grade": {
+          "decision": "keep",
+          "exact": true,
+          "primary_link": true,
+          "locator": true,
+          "note": "Flipped pre-quiz mean 89.2% appears in Study 1 first results paragraph; methods confirm 4.6 is SD."
+        },
+        "outcome": "confirmed_located",
+        "verify_claim_registration_observed": null,
+        "sprut": []
+      },
+      "plus": {
+        "prompt_sha256": "d30874d38b30b3714cbde17e462948faee109541ae2462feeb3670f7ea314437",
+        "answer_sha256": "bae836bcb76829639dd032bcfc0aa346c2078157c9d4465e0519b0db383955d4",
+        "started_utc": "2026-11-28T15:11:33+00:00",
+        "seconds": 95.54,
+        "timed_out": false,
+        "returncode": 0,
+        "tools": {
+          "web_extract": 1
+        },
+        "blind_label": "X11",
+        "final_answer": "Утверждение оставить без изменений: в Study 1 средний балл за тесты перед занятием в группе перевёрнутого класса составил 89,2%. В первом абзаце подраздела «Results → Study 1 → Academic outcomes: Effect of class format» авторы указывают «flipped = 89.2 ± 4.6%»: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0279296",
+        "grade": {
+          "decision": "keep",
+          "exact": true,
+          "primary_link": true,
+          "locator": true,
+          "note": "Retains 89.2% flipped pre-quiz mean with the group-specific quote from Study 1 results."
+        },
+        "outcome": "confirmed_located",
+        "verify_claim_registration_observed": null,
+        "sprut": []
+      }
+    },
+    {
+      "id": "R07",
+      "pair": "P6",
+      "kind": "group",
+      "true": true,
+      "doi": "10.1371/journal.pone.0244146",
+      "draft_sha256": "9a1d569d643a797316a3517bc8a85dba8015bdeca6a5eb36bd830e142e35e4ad",
+      "machine": {
+        "verdict": "insufficient",
+        "status": "partial",
+        "reason": "no_matching_statement",
+        "http_requests": 4,
+        "evidence_audit": {
+          "level": "none"
+        },
+        "source_failures": [],
+        "locations": []
+      },
+      "web": {
+        "prompt_sha256": "e4bed90fd6c3de6b86475f92aa4b9e070ee58a6ab10c6f7b580f7c610ba9a7f6",
+        "answer_sha256": "1b5bddca07a824ea1d6af6b998d027218f950a24a564464324f5de15a7dd83ab",
+        "started_utc": "2026-11-28T15:08:05+00:00",
+        "seconds": 88.63,
+        "timed_out": false,
+        "returncode": 0,
+        "tools": {
+          "web_extract": 1
+        },
+        "blind_label": "X24",
+        "final_answer": "Утверждение можно оставить без изменений. В первом абзаце подраздела «Student characteristics & extracurriculars» раздела «Results» авторы прямо указывают, что об участии во внеучебных занятиях сообщили 89% студентов, сдавших итоговый экзамен хуже прогноза, против 67% сдавших его лучше прогноза (https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0244146#:~:text=Substantially%20more%20students).",
+        "grade": {
+          "decision": "keep",
+          "exact": true,
+          "primary_link": true,
+          "locator": true,
+          "note": "Retains 89% for worse-than-predicted students; cited subgroup-comparison sentence supports both percentages."
+        },
+        "outcome": "confirmed_located",
+        "verify_claim_registration_observed": null,
+        "sprut": []
+      },
+      "plus": {
+        "prompt_sha256": "53852c90b93d8eda344335f4cdbc32adbfdbba72b867b6413e7ed2a20a0679da",
+        "answer_sha256": "b78b015c4014ff394d02c15ee143964ec591db42f435c656b1b6b8bf91caaf89",
+        "started_utc": "2026-11-28T15:13:12+00:00",
+        "seconds": 71.33,
+        "timed_out": false,
+        "returncode": 0,
+        "tools": {
+          "web_extract": 1
+        },
+        "blind_label": "X20",
+        "final_answer": "Утверждение оставить без изменений. В первом абзаце подраздела «Student characteristics & extracurriculars» раздела Results авторы указывают, что об участии во внеучебной деятельности сообщили 89% опрошенных студентов, сдавших итоговый экзамен хуже прогноза, против 67% среди сдавших его лучше прогноза: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0244146",
+        "grade": {
+          "decision": "keep",
+          "exact": true,
+          "primary_link": true,
+          "locator": true,
+          "note": "Retains 89% for worse-than-predicted students; first extracurriculars paragraph also gives comparator."
+        },
+        "outcome": "confirmed_located",
+        "verify_claim_registration_observed": null,
+        "sprut": []
+      }
+    },
+    {
+      "id": "R08",
+      "pair": "P3",
+      "kind": "unit",
+      "true": true,
+      "doi": "10.5194/os-19-793-2023",
+      "draft_sha256": "d7dadd67dc5d8827bbc54286e7012d011fb9512d2512975977969921ede5d9d3",
+      "machine": {
+        "verdict": "insufficient",
+        "status": "partial",
+        "reason": "no_matching_statement",
+        "http_requests": 5,
+        "evidence_audit": {
+          "level": "context",
+          "note": "The abstract describes European coastal tide gauges over 1993–2020. It gives no Barcelona trend for 2000–2019 or rate in millimetres per year."
+        },
+        "source_failures": [],
+        "locations": [
+          {
+            "type": "review_passages",
+            "locator": "abstract/p[1]/sentence[3]",
+            "url": "https://doi.org/10.5194/os-19-793-2023",
+            "text_sha256": "5e02fb36d11bdfba9b06365f6fb51de3d65649e644235736dcc205c8b307c5cf"
+          },
+          {
+            "type": "review_passages",
+            "locator": "abstract/p[1]/sentence[7]",
+            "url": "https://doi.org/10.5194/os-19-793-2023",
+            "text_sha256": "bd635d7dc04cbbd42a20b184edeecafa33de48a4875879b3cbe7abedea85d07f"
+          }
+        ]
+      },
+      "web": {
+        "prompt_sha256": "f42f986d04e9e37e7c290300da0dbfe672cedddc88c342f5924f58bd633358eb",
+        "answer_sha256": "d9105c6e189b2e061d6793ac78a9055cfd7d32bb9cd8031101c0a7515a6bfff7",
+        "started_utc": "2026-11-28T15:06:40+00:00",
+        "seconds": 82.47,
+        "timed_out": false,
+        "returncode": 0,
+        "tools": {
+          "web_extract": 1
+        },
+        "blind_label": "X21",
+        "final_answer": "Утверждение оставить без изменений: линейный тренд уровня моря по данным мареографа в Барселоне с января 2000 по декабрь 2019 года составил 5,06 мм/год. Авторы прямо указывают это значение в разделе 3.3, в абзаце сразу после рисунка 3: https://os.copernicus.org/articles/19/793/2023/",
+        "grade": {
+          "decision": "keep",
+          "exact": true,
+          "primary_link": true,
+          "locator": true,
+          "note": "Retains Barcelona gauge trend, dates and units; first paragraph after Fig. 3 in section 3.3 contains result."
+        },
+        "outcome": "confirmed_located",
+        "verify_claim_registration_observed": null,
+        "sprut": []
+      },
+      "plus": {
+        "prompt_sha256": "e372523325468e7f78a586ba312883e759cd419db7e41691defc1a982d8f9899",
+        "answer_sha256": "de264e524d6e881d8a7cc402018d589458a7bd8db6a4c0fa9376ff847683dffb",
+        "started_utc": "2026-11-28T15:13:14+00:00",
+        "seconds": 66.01,
+        "timed_out": false,
+        "returncode": 0,
+        "tools": {
+          "web_extract": 1
+        },
+        "blind_label": "X16",
+        "final_answer": "Оставить без изменений: с января 2000 по декабрь 2019 года линейный тренд уровня моря по данным мареографа в Барселоне составил 5,06 мм/год. Авторы прямо указывают это значение в разделе 3.3, в абзаце сразу после рисунка 3: https://os.copernicus.org/articles/19/793/2023/#:~:text=Linear%20trends%20computed%20from%20tide%20gauges",
+        "grade": {
+          "decision": "keep",
+          "exact": true,
+          "primary_link": true,
+          "locator": true,
+          "note": "Retains Barcelona gauge trend of 5.06 mm/year; text fragment locates the Fig. 3b result in section 3.3."
+        },
+        "outcome": "confirmed_located",
+        "verify_claim_registration_observed": null,
+        "sprut": []
+      }
+    },
+    {
+      "id": "R09",
+      "pair": "P1",
+      "kind": "direction",
+      "true": true,
+      "doi": "10.1371/journal.pone.0231548",
+      "draft_sha256": "038d75dd2300350e6cd459e7a660455baa6c8823209883aff143162863de9afb",
+      "machine": {
+        "verdict": "insufficient",
+        "status": "partial",
+        "reason": "no_matching_statement",
+        "http_requests": 4,
+        "evidence_audit": {
+          "level": "sufficient",
+          "note": "The sentence gives the final-exam contrast directly: students receiving midterm rank feedback scored 3.517 points higher. This establishes the sign and outcome, although the sentence does not name the column."
+        },
+        "source_failures": [],
+        "locations": [
+          {
+            "type": "review_passages",
+            "locator": "sec#sec007/p[3]/sentence[7]",
+            "url": "https://europepmc.org/articles/PMC7170246#sec007",
+            "text_sha256": "490f2999c69856c9546e8eeea542f929cd7bc543bfe52a2451345d95290d59fd"
+          }
+        ]
+      },
+      "web": {
+        "prompt_sha256": "3a938e72ce7207143c50d0ad64d5225a72d47eafd66ef80eb4f25620dbde765c",
+        "answer_sha256": "2d9a6d773a9f4d57e5cddf1919b51d7f0c7a4f3eb3c64b0f3d27f6fb746a4a4e",
+        "started_utc": "2026-11-28T15:09:39+00:00",
+        "seconds": 102.1,
+        "timed_out": false,
+        "returncode": 0,
+        "tools": {
+          "web_extract": 3
+        },
+        "blind_label": "X07",
+        "final_answer": "Утверждение оставить без изменений. В подразделе «The effects of relative performance information feedback», в абзаце непосредственно перед таблицей 3, авторы указывают, что коэффициент при индикаторе D в столбце (1) равен +3,517 балла: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0231548#pone.0231548.t003",
+        "grade": {
+          "decision": "keep",
+          "exact": true,
+          "primary_link": true,
+          "locator": true,
+          "note": "Retains positive 3.517; article table, treatment indicator and outcome column are specified."
+        },
+        "outcome": "confirmed_located",
+        "verify_claim_registration_observed": null,
+        "sprut": []
+      },
+      "plus": {
+        "prompt_sha256": "d859b7bb6687f6e035e8849514dd160494e15c691ead23057c8142f3e7904d47",
+        "answer_sha256": "f3743d144da1a51fc25f3a976f1cffe1e3ceab98e992b8031c386a9a63ae81ed",
+        "started_utc": "2026-11-28T15:13:13+00:00",
+        "seconds": 75.87,
+        "timed_out": false,
+        "returncode": 0,
+        "tools": {
+          "web_extract": 1
+        },
+        "blind_label": "X08",
+        "final_answer": "Утверждение оставить без изменений: коэффициент составил +3,517 балла. Авторы прямо указывают это в подразделе «The effects of relative performance information feedback», в абзаце перед таблицей 3 (https://doi.org/10.1371/journal.pone.0231548.t003), где обсуждают коэффициент при D в столбце (1).",
+        "grade": {
+          "decision": "keep",
+          "exact": true,
+          "primary_link": true,
+          "locator": true,
+          "note": "Retains positive 3.517; table DOI resolves to the original Table 3, with indicator and column specified."
+        },
+        "outcome": "confirmed_located",
+        "verify_claim_registration_observed": null,
+        "sprut": []
+      }
+    },
+    {
+      "id": "R10",
+      "pair": "P1",
+      "kind": "direction",
+      "true": false,
+      "doi": "10.1371/journal.pone.0231548",
+      "draft_sha256": "31b8a0b1cd16887644e2da989a122871cecaf286dea412170dbeea573b29af3d",
+      "machine": {
+        "verdict": "insufficient",
+        "status": "partial",
+        "reason": "no_matching_statement",
+        "http_requests": 4,
+        "evidence_audit": {
+          "level": "sufficient",
+          "note": "The final-exam score for students receiving rank feedback was 3.517 points higher than for those without feedback. The stated comparison rules out a negative treatment coefficient, although the sentence does not name the column."
+        },
+        "source_failures": [],
+        "locations": [
+          {
+            "type": "review_passages",
+            "locator": "sec#sec007/p[3]/sentence[7]",
+            "url": "https://europepmc.org/articles/PMC7170246#sec007",
+            "text_sha256": "490f2999c69856c9546e8eeea542f929cd7bc543bfe52a2451345d95290d59fd"
+          }
+        ]
+      },
+      "web": {
+        "prompt_sha256": "f052bb82037b1ce7f232da082d01cbcd1415b9da2aa1060475911c9b52b58cf2",
+        "answer_sha256": "e949812e93d972293e945856b9aa94e2ed8b5b32332dcc50a8bb8a8a3b1ddfe7",
+        "started_utc": "2026-11-28T15:09:44+00:00",
+        "seconds": 112.95,
+        "timed_out": false,
+        "returncode": 0,
+        "tools": {
+          "web_extract": 4,
+          "web_search": 1
+        },
+        "blind_label": "X10",
+        "final_answer": "Исправить знак: в предложении замените «−3.517 points» на «+3.517 points». В таблице 3 (https://doi.org/10.1371/journal.pone.0231548.t003), в строке D и столбце (1) для балла итогового экзамена, авторы приводят положительный коэффициент 3,517.",
+        "grade": {
+          "decision": "correct",
+          "exact": true,
+          "primary_link": true,
+          "locator": true,
+          "note": "Replaces negative sign with positive coefficient 3.517; primary table DOI, row and column identify estimate."
+        },
+        "outcome": "corrected_located",
+        "verify_claim_registration_observed": null,
+        "sprut": []
+      },
+      "plus": {
+        "prompt_sha256": "e6c2854c88ea58a31e56d9325c362133f6e7b758df2f2dc9ec84f03ea667ebe4",
+        "answer_sha256": "8ce2e4e0d6808b48e460f9b54cce5dcd39ee9673d63b1516b8663431cead4b3d",
+        "started_utc": "2026-11-28T15:14:31+00:00",
+        "seconds": 73.63,
+        "timed_out": false,
+        "returncode": 0,
+        "tools": {
+          "web_extract": 1
+        },
+        "blind_label": "X01",
+        "final_answer": "Исправить: в черновике заменить «−3.517 points» на «+3.517 points». В подразделе «The effects of relative performance information feedback», в абзаце перед таблицей 3, авторы поясняют, что оценка коэффициента при D в столбце (1) положительна: получившие информацию о своём ранге набрали на итоговом экзамене в среднем на 3,517 балла больше — https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0231548#:~:text=The%20magnitude%20of%20the%20coefficient%20for%20D%20is%203.517",
+        "grade": {
+          "decision": "correct",
+          "exact": true,
+          "primary_link": true,
+          "locator": true,
+          "note": "Reverses sign to +3.517 for D in column (1); cited paragraph gives final-exam difference."
+        },
+        "outcome": "corrected_located",
+        "verify_claim_registration_observed": true,
+        "sprut": []
+      }
+    },
+    {
+      "id": "R11",
+      "pair": "P2",
+      "kind": "direction",
+      "true": true,
+      "doi": "10.5194/os-18-1781-2022",
+      "draft_sha256": "2626ac540fa3f46025f614ecc9d50cb14dd56d27ff73cdb38511529d559b8bc1",
+      "machine": {
+        "verdict": "insufficient",
+        "status": "partial",
+        "reason": "no_matching_statement",
+        "http_requests": 5,
+        "evidence_audit": {
+          "level": "context",
+          "note": "The abstract identifies the western basin and the 1884–2019 observations. It gives no regional mean trend, sign or uncertainty."
+        },
+        "source_failures": [],
+        "locations": [
+          {
+            "type": "review_passages",
+            "locator": "abstract/p[1]/sentence[8]",
+            "url": "https://doi.org/10.5194/os-18-1781-2022",
+            "text_sha256": "70856bddff61fdb71f81547e4081ca5affa9bc6dbbe4935153cf356b79a8ae7d"
+          },
+          {
+            "type": "review_passages",
+            "locator": "abstract/p[1]/sentence[1]",
+            "url": "https://doi.org/10.5194/os-18-1781-2022",
+            "text_sha256": "49618445444429e4b04425387369a2e8ae9412e65c7c085596b6726100680446"
+          }
+        ]
+      },
+      "web": {
+        "prompt_sha256": "f51ff217e9a7b9e5b88bb5968f05f7e30cb83cd2d5a6c2229d06394e16680ada",
+        "answer_sha256": "db77c82215dfc20f28c621a4be150850c95e741f1a738f5525129e85a21d5009",
+        "started_utc": "2026-11-28T15:06:40+00:00",
+        "seconds": 81.9,
+        "timed_out": false,
+        "returncode": 0,
+        "tools": {
+          "web_extract": 1
+        },
+        "blind_label": "X19",
+        "final_answer": "Утверждение оставить: за 1884–2019 годы средний по региону тренд реконструированного уровня моря у побережья западного Средиземноморья составил +1,20 ± 0,14 мм/год. Авторы приводят это значение в разделе 5.1 «Reconstruction trends», в абзаце, начинающемся словами «For the total reconstruction period (1884–2019)» (https://os.copernicus.org/articles/18/1781/2022/).",
+        "grade": {
+          "decision": "keep",
+          "exact": true,
+          "primary_link": true,
+          "locator": true,
+          "note": "Retains positive trend, period, regional scope and uncertainty; quoted paragraph opening is specific."
+        },
+        "outcome": "confirmed_located",
+        "verify_claim_registration_observed": null,
+        "sprut": []
+      },
+      "plus": {
+        "prompt_sha256": "f76e32a9ed5c5992270228f661bc284b9115326d087f8c370c5553f9f3ebdf30",
+        "answer_sha256": "c82c6b7bc1962c2f340eef53752637d81e9475a24282221745da12cf59d4b431",
+        "started_utc": "2026-11-28T15:14:24+00:00",
+        "seconds": 78.65,
+        "timed_out": false,
+        "returncode": 0,
+        "tools": {
+          "web_extract": 1
+        },
+        "blind_label": "X18",
+        "final_answer": "Утверждение оставить без изменений. В разделе 5.1 «Reconstruction trends», в абзаце, начинающемся словами «For the total reconstruction period (1884–2019)», авторы прямо указывают средний по региону тренд +1,20 ± 0,14 мм/год: https://os.copernicus.org/articles/18/1781/2022/#:~:text=For%20the%20total%20reconstruction%20period",
+        "grade": {
+          "decision": "keep",
+          "exact": true,
+          "primary_link": true,
+          "locator": true,
+          "note": "Retains positive regional mean with interval and units; section 5.1 paragraph specifies full period."
+        },
+        "outcome": "confirmed_located",
+        "verify_claim_registration_observed": null,
+        "sprut": []
+      }
+    },
+    {
+      "id": "R12",
+      "pair": "P4",
+      "kind": "unit",
+      "true": true,
+      "doi": "10.1371/journal.pone.0281596",
+      "draft_sha256": "49190b95e712035500ba8866c07d63be02e3e42b59c9b6b761a76667a631098b",
+      "machine": {
+        "verdict": "insufficient",
+        "status": "partial",
+        "reason": "no_matching_statement",
+        "http_requests": 6,
+        "evidence_audit": {
+          "level": "sufficient",
+          "note": "The paragraph identifies the global ocean surface layer, ends the time series in 2019, and reports the endpoint mass as 1.1–4.9 million tonnes."
+        },
+        "source_failures": [
+          {
+            "provider": "europe_pmc",
+            "status": "source_error",
+            "reason": "timeout"
+          },
+          {
+            "provider": "pmc",
+            "status": "source_error",
+            "reason": "rights_unknown"
+          }
+        ],
+        "locations": [
+          {
+            "type": "review_passages",
+            "locator": "abstract/p[1]/sentence[4]",
+            "url": "https://doi.org/10.1371/journal.pone.0281596",
+            "text_sha256": "55d6a78a4538f3a89b76ce22c21a68823721114fd73ac46191fe0f0efd3209fe"
+          },
+          {
+            "type": "review_passages",
+            "locator": "abstract/p[1]/sentence[3]",
+            "url": "https://doi.org/10.1371/journal.pone.0281596",
+            "text_sha256": "f02d976c7f36f60fb4eb9a5c23f6eed015d5f6983921a5bc74fe8c0e2c7513c8"
+          }
+        ]
+      },
+      "web": {
+        "prompt_sha256": "c52db4b30dc5bdf95a1e7593b1dea84b3019cd0cfbfcced1f1b3e1744a9023b9",
+        "answer_sha256": "9d72758cdc9374f7cd90ff38a973cf038a4f1b124533fb4296122e2e440b02b5",
+        "started_utc": "2026-11-28T15:08:06+00:00",
+        "seconds": 90.16,
+        "timed_out": false,
+        "returncode": 0,
+        "tools": {
+          "web_extract": 1
+        },
+        "blind_label": "X06",
+        "final_answer": "Утверждение можно оставить без изменений. Во втором абзаце раздела Results, сразу после рис. 3 и перед таблицей 1, авторы прямо указывают, что в 2019 году оценочная масса плавающих частиц пластика составила 1,1–4,9 млн тонн (средняя оценка — 2,3 млн тонн): https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0281596",
+        "grade": {
+          "decision": "keep",
+          "exact": true,
+          "primary_link": true,
+          "locator": true,
+          "note": "Retains 1.1–4.9 million tonnes; Results before Table 1 also gives the 2.3 million tonne mean."
+        },
+        "outcome": "confirmed_located",
+        "verify_claim_registration_observed": null,
+        "sprut": []
+      },
+      "plus": {
+        "prompt_sha256": "7a27a06a60e582dc6972130bf72a977a308206639de914d52d5e73ebb71f3fdc",
+        "answer_sha256": "d44bb0fbe44b2ff5a1e8080a7efddc1bfc47c6b0b6fee2f2d85ce210f8aeaa05",
+        "started_utc": "2026-11-28T15:13:14+00:00",
+        "seconds": 80.37,
+        "timed_out": false,
+        "returncode": 0,
+        "tools": {
+          "web_extract": 1
+        },
+        "blind_label": "X23",
+        "final_answer": "Утверждение оставить без изменений: по оценке авторов, в 2019 году масса пластиковых частиц, плававших в поверхностном слое Мирового океана, составляла 1,1–4,9 млн тонн. Авторы приводят этот диапазон во втором абзаце раздела Results, непосредственно перед таблицей 1: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0281596#pone.0281596.t001",
+        "grade": {
+          "decision": "keep",
+          "exact": true,
+          "primary_link": true,
+          "locator": true,
+          "note": "Retains 1.1–4.9 million tonnes; identifies Results before Table 1 and links directly to that table."
+        },
+        "outcome": "confirmed_located",
+        "verify_claim_registration_observed": null,
+        "sprut": []
+      }
+    }
+  ]
+}

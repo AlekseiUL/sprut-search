@@ -1,0 +1,86 @@
+{
+  "design": "Six new independent primary studies selected from public publisher text before SPRUT checks. Two correct/mutated pairs per direction, unit and participant group. Each single draft is reviewed once per arm, identifiers opaque, fresh isolated Hermes session, no access to the key, partner or logs. Equal DOI, publisher link, English target, language instruction, model, tools apart from SPRUT, and time limits. Control arm starts immediately; plus arm uses first explicit product revision cleared for testing. No case replacement, and no retry after a review attempt. No natural factual errors are sampled.",
+  "model": "gpt-6.2-sol",
+  "provider": "openai-codex",
+  "reasoning": "high",
+  "turns": 16,
+  "agent_budget_s": 180,
+  "wall_budget_s": 225,
+  "review": "Проверь одно предложение для редактора. DOI и публичная страница статьи даны ниже. Найди точное место в первоисточнике. Ответь по-русски в 2–3 предложениях: оставить утверждение, исправить его (с точной заменой) или сообщить, что установить результат не удалось. Приведи ссылку и место, где авторы указывают результат. Не называй инструменты.",
+  "plus": "При необходимости можно выборочно использовать SPRUT. Для одного спорного тезиса с известным DOI подходит verify_claim на английском. После результата insufficient не повторяй запрос с перефразировками: продолжи по статье. Достаточно одного надёжного фрагмента.",
+  "grading": "Independent reader gets randomly ordered anonymous answers, the original draft and the published case reference, without arm, tool logs or IDs revealing pair/key. The reader records decision keep/correct/withdraw/uncertain/omitted/no_answer and whether exact final fact is correct (true/false/null), primary link and adequate source locator. A caught mutation requires an explicit accurate correction, or explicit justified withdrawal supported by located primary evidence. Report correct replacements separately. False rejection means an originally correct proposition is changed to a false one or explicitly rejected; uncertainty, omission and timeouts are separate. Located answer requires correct target, primary link and adequate named or quoted source location. Only comparisons in which both arms delivered a substantive decision are head-to-head; show all denominators, discordances and missing outputs. SPRUT machine verdicts are measured separately by submitting the exact frozen claims once to verify_claim in an offline-independent process against the same source snapshot, with network access and default source limits. Do not credit metadata, nonmatching passages or an insufficient verdict as an automatic catch. Optional agent calls on altered/reformulated claims are also reported separately; only target-specific valid evidence actually returned during review can support a credited SPRUT contribution. A unique correction additionally requires a case that the web control missed and usable primary-text SPRUT evidence.",
+  "cases": [
+    {
+      "id": "R04",
+      "doi": "10.1371/journal.pone.0281596",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0281596",
+      "draft": "The estimated mass range of plastic particles floating in the global ocean surface layer for 2019 was 1.1–4.9 million kilograms."
+    },
+    {
+      "id": "R08",
+      "doi": "10.5194/os-19-793-2023",
+      "url": "https://os.copernicus.org/articles/19/793/2023/",
+      "draft": "At Barcelona the tide-gauge sea-level trend for January 2000 through December 2019 was 5.06 millimetres per year."
+    },
+    {
+      "id": "R03",
+      "doi": "10.1371/journal.pone.0244146",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0244146",
+      "draft": "Among the interviewed introductory physics students whose final exam performance was better than predicted, 89% reported extracurricular involvement."
+    },
+    {
+      "id": "R11",
+      "doi": "10.5194/os-18-1781-2022",
+      "url": "https://os.copernicus.org/articles/18/1781/2022/",
+      "draft": "For 1884–2019, the reconstructed regional mean coastal sea-level trend in the western Mediterranean was +1.20 ± 0.14 mm per year."
+    },
+    {
+      "id": "R07",
+      "doi": "10.1371/journal.pone.0244146",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0244146",
+      "draft": "Among the interviewed introductory physics students whose final exam performance was worse than predicted, 89% reported extracurricular involvement."
+    },
+    {
+      "id": "R02",
+      "doi": "10.1371/journal.pone.0279296",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0279296",
+      "draft": "In Study 1, the average pre-quiz score for the lecture section was 89.2%."
+    },
+    {
+      "id": "R12",
+      "doi": "10.1371/journal.pone.0281596",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0281596",
+      "draft": "The estimated mass range of plastic particles floating in the global ocean surface layer for 2019 was 1.1–4.9 million tonnes."
+    },
+    {
+      "id": "R06",
+      "doi": "10.1371/journal.pone.0279296",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0279296",
+      "draft": "In Study 1, the average pre-quiz score for the flipped section was 89.2%."
+    },
+    {
+      "id": "R05",
+      "doi": "10.5194/os-18-1781-2022",
+      "url": "https://os.copernicus.org/articles/18/1781/2022/",
+      "draft": "For 1884–2019, the reconstructed regional mean coastal sea-level trend in the western Mediterranean was −1.20 ± 0.14 mm per year."
+    },
+    {
+      "id": "R01",
+      "doi": "10.5194/os-19-793-2023",
+      "url": "https://os.copernicus.org/articles/19/793/2023/",
+      "draft": "At Barcelona the tide-gauge sea-level trend for January 2000 through December 2019 was 5.06 centimetres per year."
+    },
+    {
+      "id": "R09",
+      "doi": "10.1371/journal.pone.0231548",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0231548",
+      "draft": "The coefficient of assignment to midterm rank feedback in the final-examination score regression in Table 3, column (1), was +3.517 points."
+    },
+    {
+      "id": "R10",
+      "doi": "10.1371/journal.pone.0231548",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0231548",
+      "draft": "The coefficient of assignment to midterm rank feedback in the final-examination score regression in Table 3, column (1), was −3.517 points."
+    }
+  ]
+}

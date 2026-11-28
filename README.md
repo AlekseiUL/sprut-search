@@ -14,7 +14,7 @@ For this question SPRUT found Wilkinson et al., Box 2, item F1. The principle ca
 
 A field study of reflective pavements shows how to get from an open question to a checkable answer. The walkthrough follows the source from discovery to a specific sentence, then tests what happens when the proposed effect is reversed. [Worked research answer and reproducible calls](docs/answer-workflow.md)
 
-A five-question pilot tested whether adding SPRUT to a web review corrected errors in an existing draft. The four available drafts already had all twelve target facts right. Both reviews improved the same citation. Both SPRUT reviews that finished were accurate, and two more timed out. [Blind pilot and completion rates](docs/answer-pilot.md)
+In a blinded test on six studies, the web reviewer corrected all six deliberately altered drafts and kept all six accurate ones. The reviewer with optional SPRUT reached the same results using the web alone. Direct SPRUT checks left all twelve source-language claims unresolved. An earlier pilot with mandatory SPRUT had two timeouts in four reviews. [Controlled sign, unit and group changes](docs/controlled-claims.md) · [Earlier pilot](docs/answer-pilot.md)
 
 ### Install and try it
 
@@ -114,7 +114,7 @@ SPRUT Search — локальный инструмент научного пои
 
 На примере отражающих покрытий можно проследить весь путь от открытого вопроса до конкретного предложения в научной работе и увидеть, как меняется вердикт при подмене направления эффекта. [Пример ответа и воспроизводимые вызовы](docs/answer-workflow.md#от-открытого-вопроса-до-проверяемого-ответа)
 
-В пилоте на пяти новых вопросах проверили, помогает ли SPRUT исправлять ошибки в черновике веб-агента. Все 12 проверяемых фактов в четырёх полученных черновиках уже были верны. Одну ссылку уточнили оба варианта агента. Две проверки со SPRUT завершились точным ответом, ещё две исчерпали лимит времени. [Слепая оценка и доля завершённых ответов](docs/answer-pilot.md)
+В слепом тесте по шести исследованиям веб-агент исправил все шесть намеренных подмен и сохранил все шесть верных утверждений. Агент с доступным SPRUT получил тот же результат, обратившись только к вебу. При прямой проверке SPRUT оставил все двенадцать тезисов открытыми. В раннем пилоте с обязательным вызовом SPRUT две из четырёх проверок завершились по тайм-ауту. [Проверка подмен знака, единицы и группы](docs/controlled-claims.md) · [Предыдущий пилот](docs/answer-pilot.md)
 
 ### Установка и первый вопрос
 
