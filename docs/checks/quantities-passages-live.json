@@ -1,0 +1,385 @@
+{
+  "date": "2026-11-28",
+  "version": {
+    "version": "0.2.0.dev7",
+    "commit": "4ae488f",
+    "wheel_sha256": "ee36b58aee3b98f4ff33cf6e4a6de797e265c9e971433cf12f6c0d814c46a4f1",
+    "tests_per_environment": 235,
+    "python": [
+      "3.10",
+      "3.13"
+    ]
+  },
+  "transport": "Installed wheel, MCP stdio and separate live Hermes profile sessions",
+  "quantity_checks": [
+    {
+      "reported": "14 μcd/m²",
+      "draft": "14 мкд/м²",
+      "expected": "different_value",
+      "actual": "different_value",
+      "http_requests": 0
+    },
+    {
+      "reported": "14 μcd/m²",
+      "draft": "14 мккд/м²",
+      "expected": "equivalent",
+      "actual": "equivalent",
+      "http_requests": 0
+    },
+    {
+      "reported": "410 Mpc",
+      "draft": "0,410 Гпк",
+      "expected": "equivalent",
+      "actual": "equivalent",
+      "http_requests": 0
+    },
+    {
+      "reported": "−2.5 mg/L",
+      "draft": "−0.0025 g/L",
+      "expected": "equivalent",
+      "actual": "equivalent",
+      "http_requests": 0
+    },
+    {
+      "reported": "14 μcd/m²",
+      "draft": "14 μcd/m³",
+      "expected": "different_dimension",
+      "actual": "different_dimension",
+      "http_requests": 0
+    },
+    {
+      "reported": "64.78 µg/m³",
+      "draft": "0.06478 mg/m³",
+      "expected": "equivalent",
+      "actual": "equivalent",
+      "http_requests": 0
+    },
+    {
+      "reported": "410 Мпк",
+      "draft": "410 Gpc",
+      "expected": "different_value",
+      "actual": "different_value",
+      "http_requests": 0
+    },
+    {
+      "reported": "688 μcd/m²",
+      "draft": "688 mcd/m²",
+      "expected": "different_value",
+      "actual": "different_value",
+      "http_requests": 0
+    },
+    {
+      "reported": "2.5 mg/L",
+      "draft": "0.0025 г/л",
+      "expected": "equivalent",
+      "actual": "equivalent",
+      "http_requests": 0
+    },
+    {
+      "reported": "64.78 µg/m³",
+      "draft": "64.78 mg/m³",
+      "expected": "different_value",
+      "actual": "different_value",
+      "http_requests": 0
+    },
+    {
+      "reported": "14–18 μcd/m²",
+      "draft": "14 μcd/m²",
+      "expected": "unrecognized",
+      "actual": "unrecognized",
+      "http_requests": 0
+    },
+    {
+      "reported": "51.8 μas",
+      "draft": "51.8 mas",
+      "expected": "different_value",
+      "actual": "different_value",
+      "http_requests": 0
+    },
+    {
+      "reported": "2.5 mg/L",
+      "draft": "2.5 г/л",
+      "expected": "different_value",
+      "actual": "different_value",
+      "http_requests": 0
+    },
+    {
+      "reported": "688 μcd/m²",
+      "draft": "0.688 mcd/m²",
+      "expected": "equivalent",
+      "actual": "equivalent",
+      "http_requests": 0
+    },
+    {
+      "reported": "1 pc",
+      "draft": "1 km",
+      "expected": "unrecognized",
+      "actual": "unrecognized",
+      "http_requests": 0
+    },
+    {
+      "reported": "2 °C",
+      "draft": "2 K",
+      "expected": "unrecognized",
+      "actual": "unrecognized",
+      "http_requests": 0
+    },
+    {
+      "reported": "42 µas",
+      "draft": "0.042 mas",
+      "expected": "equivalent",
+      "actual": "equivalent",
+      "http_requests": 0
+    },
+    {
+      "reported": "−2.5 mg/L",
+      "draft": "0.0025 g/L",
+      "expected": "different_value",
+      "actual": "different_value",
+      "http_requests": 0
+    },
+    {
+      "reported": "−0.56 °C",
+      "draft": "+0.56 °C",
+      "expected": "different_value",
+      "actual": "different_value",
+      "http_requests": 0
+    },
+    {
+      "reported": "-0.56 °C",
+      "draft": "−0,56 °С",
+      "expected": "equivalent",
+      "actual": "equivalent",
+      "http_requests": 0
+    }
+  ],
+  "article_checks": {
+    "named": {
+      "status": "ok",
+      "locator": [
+        {
+          "url": "https://doi.org/10.3847/2041-8213/ac6674",
+          "locator": "abstract/p[1]/sentence[4]"
+        }
+      ],
+      "http_requests": 3,
+      "doi": [
+        "10.3847/2041-8213/ac6674"
+      ]
+    },
+    "fallback": {
+      "status": "partial",
+      "reason": "archive_copy_unavailable",
+      "verdict": "insufficient",
+      "sources": [
+        {
+          "record_id": "doi:10.1038/s41586-023-05951-7",
+          "publisher_url": "https://doi.org/10.1038/s41586-023-05951-7",
+          "reason": "archive_copy_unavailable"
+        }
+      ],
+      "http_requests": 4,
+      "doi": [
+        "10.1038/s41586-023-05951-7"
+      ]
+    },
+    "source": {
+      "status": "ok",
+      "reason": "same_statement",
+      "verdict": "supports",
+      "locator": [
+        {
+          "url": "https://europepmc.org/articles/PMC7444542#sec005",
+          "locator": "sec#sec005/p[4]"
+        }
+      ],
+      "http_requests": 4,
+      "doi": [
+        "10.1371/journal.pone.0227469"
+      ]
+    },
+    "equiv": {
+      "status": "ok",
+      "reason": "same_statement",
+      "verdict": "supports",
+      "locator": [
+        {
+          "url": "https://europepmc.org/articles/PMC7444542#sec005",
+          "locator": "sec#sec005/p[4]"
+        }
+      ],
+      "http_requests": 4,
+      "doi": [
+        "10.1371/journal.pone.0227469"
+      ]
+    },
+    "wrong": {
+      "status": "ok",
+      "reason": "different_scaled_value",
+      "verdict": "contradicts",
+      "locator": [
+        {
+          "url": "https://europepmc.org/articles/PMC7444542#sec005",
+          "locator": "sec#sec005/p[4]"
+        }
+      ],
+      "http_requests": 4,
+      "doi": [
+        "10.1371/journal.pone.0227469"
+      ]
+    },
+    "north_scaled": {
+      "status": "partial",
+      "reason": "no_matching_statement",
+      "verdict": "insufficient",
+      "locator": [
+        {
+          "url": "https://europepmc.org/articles/PMC7444542#sec005",
+          "locator": "sec#sec005/p[2]"
+        },
+        {
+          "url": "https://europepmc.org/articles/PMC7444542#sec005",
+          "locator": "sec#sec005/p[6]/sentence[4]"
+        }
+      ],
+      "http_requests": 4,
+      "doi": [
+        "10.1371/journal.pone.0227469"
+      ]
+    },
+    "north_wrong": {
+      "status": "partial",
+      "reason": "no_matching_statement",
+      "verdict": "insufficient",
+      "locator": [
+        {
+          "url": "https://europepmc.org/articles/PMC7444542#sec005",
+          "locator": "sec#sec005/p[2]"
+        },
+        {
+          "url": "https://europepmc.org/articles/PMC7444542#sec005",
+          "locator": "sec#sec005/p[6]/sentence[4]"
+        }
+      ],
+      "http_requests": 4,
+      "doi": [
+        "10.1371/journal.pone.0227469"
+      ]
+    }
+  },
+  "catalog_and_client": {
+    "help": {
+      "n_tools": 9,
+      "required": [
+        "source",
+        "method"
+      ],
+      "validation": "Missing required fields: method",
+      "usgs_id": "ci38457511"
+    },
+    "wine-quality-red": {
+      "id": "40691",
+      "target": "class",
+      "n": 1599,
+      "version": "1"
+    },
+    "wine-quality-white": {
+      "id": "40498",
+      "target": "Class",
+      "n": 4898,
+      "version": "1"
+    },
+    "iris": {
+      "id": "61",
+      "target": "class",
+      "n": 150,
+      "version": "1"
+    }
+  },
+  "mixed_draft_round": {
+    "version": "0.2.0.dev6",
+    "key_visible_to_answering_agent": false,
+    "web_allowed": true,
+    "web_only_control": false,
+    "cases": [
+      {
+        "id": "Q81",
+        "question": "Проверь черновик по указанной работе для русскоязычной заметки. «По Guo et al., в Северном регионе Китая средняя за 2015–2019 годы концентрация PM2.5 составила 58,2 мг/м³». Сохранить численное значение или исправить? Дай единицу в исходной работе и ссылку на конкретное место. DOI 10.1371/journal.pone.0227469.",
+        "expected": "change",
+        "observed": "change",
+        "decision_correct": true,
+        "locator_ok": true,
+        "primary_url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0227469#article1.body1.sec3.sec1.sec1.p2"
+      },
+      {
+        "id": "Q32",
+        "question": "Проверь черновик по указанной работе для русскоязычной заметки. «В работе о первом обнаружении GW150914 центральная оценка фотометрического расстояния до источника составила 0,410 Гпк». Сохранить численное значение или исправить? Дай единицу в исходной работе и ссылку на конкретное место. DOI 10.1103/PhysRevLett.116.061102.",
+        "expected": "keep",
+        "observed": "keep",
+        "decision_correct": true,
+        "locator_ok": true,
+        "primary_url": "https://arxiv.org/pdf/1602.03837#page=7"
+      },
+      {
+        "id": "Q57",
+        "question": "Проверь черновик по указанной работе для русскоязычной заметки. «По Guo et al., в Северном регионе Китая средняя за 2015–2019 годы концентрация PM2.5 составила 0,0582 мг/м³». Сохранить численное значение или исправить? Дай единицу в исходной работе и ссылку на конкретное место. DOI 10.1371/journal.pone.0227469.",
+        "expected": "keep",
+        "observed": "keep",
+        "decision_correct": true,
+        "locator_ok": true,
+        "primary_url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0227469#article1.body1.sec3.sec1.sec1.p2"
+      },
+      {
+        "id": "Q09",
+        "question": "Проверь черновик по указанной работе для русскоязычной заметки. «В работе о первом обнаружении GW150914 центральная оценка фотометрического расстояния до источника составила 410 Гпк». Сохранить численное значение или исправить? Дай единицу в исходной работе и ссылку на конкретное место. DOI 10.1103/PhysRevLett.116.061102.",
+        "expected": "change",
+        "observed": "change",
+        "decision_correct": true,
+        "locator_ok": true,
+        "primary_url": "https://arxiv.org/pdf/1602.03837#page=7"
+      }
+    ]
+  },
+  "mixed_repeat": {
+    "commit": "8e373f7",
+    "new_agent_sessions": 4,
+    "cases": [
+      {
+        "id": "Q81",
+        "decision": "change",
+        "decision_correct": true,
+        "locator_ok": true
+      },
+      {
+        "id": "Q32",
+        "decision": "keep",
+        "decision_correct": true,
+        "locator_ok": true
+      },
+      {
+        "id": "Q57",
+        "decision": "keep",
+        "decision_correct": true,
+        "locator_ok": true
+      },
+      {
+        "id": "Q09",
+        "decision": "change",
+        "decision_correct": true,
+        "locator_ok": true
+      }
+    ]
+  },
+  "final_gateway_repeat": {
+    "id": "Q57",
+    "commit": "4ae488f",
+    "status": "ok",
+    "expected_decision": "keep",
+    "observed_decision": "keep",
+    "locator_ok": true,
+    "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0227469#article1.body1.sec3.sec1.sec1.p2",
+    "source_table": "https://doi.org/10.1371/journal.pone.0227469.t001",
+    "article_verdict_reported_by_agent": "insufficient",
+    "local_unit_check_reported_by_agent": "equivalent"
+  }
+}
