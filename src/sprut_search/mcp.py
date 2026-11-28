@@ -41,9 +41,10 @@ def tool_list():
                             "Choose a shorter budget to leave time to write the answer."}}, ["question"]),
         ("search", "Find relevant papers, datasets or software with source links. "
          "Return bibliographic records.", search_fields, ["question"]),
-        ("verify_claim", "Use for an explicit verification request or a disputed number, direction, quotation or other "
-         "claim that could change the answer. "
-         "Pass one public statement in the source language and the DOI of the primary study. "
+        ("verify_claim", "If a draft depends on a disputed sign, unit, population, number or quotation, check that "
+         "claim here once the primary DOI is known, including a DOI found on the web. "
+         "Pass one public statement in the source language and preserve its group, conditions and uncertainty. "
+         "Use read_table for a specific cell. "
          "For contradicts, cite the correction. After the first insufficient, finish with the best primary evidence "
          "already available and name the gap. Recheck only with a more precise locator from SPRUT for this DOI, "
          "or check a new primary study under its own DOI.",
@@ -58,8 +59,9 @@ def tool_list():
                        "description": "One value with its original unit, copied from the source."},
           "draft": {"type": "string", "minLength": 1, "maxLength": 128,
                     "description": "The corresponding value and unit as written in the answer."}}, ["reported", "draft"]),
-        ("read_table", "Find exact row and column labels in a DOI's licensed JATS tables. Pass just the DOI "
-         "to list available labels, then supply both row and column to get an attributable cell with units.",
+        ("read_table", "Check a value in a primary study's licensed JATS table. If you have the exact row and "
+         "column labels, supply them with the DOI and table label for a single lookup. "
+         "When the labels are unknown, supply just the DOI to list them first. Keep the header and footnote.",
          {"doi": {**identifier, "description": "Exact DOI of the article."}, "profile": profile,
           **{key: {"type": "string", "minLength": 1, "maxLength": 300} for key in ("row", "column", "table")}}, ["doi"]),
         ("resolve", "Look up the registry entry for a DOI, PMID, PMCID or ERIC ID.",
@@ -92,6 +94,9 @@ def tool_list():
         "catalog": {"source": "usgs", "method": "resolve", "value": "ci38457511"},
         "sources_status": {"source": "usgs"},
     }
+    examples = {name: [example] for name, example in examples.items()}
+    examples["read_table"].append({"doi": "10.1371/journal.pone.0176313", "table": "Table 4",
+                                   "row": "Summer / 25.59", "column": "Maximum / Δ°C (95% CI)"})
     output = {
         "type": "object",
         "required": ["status"],
@@ -116,7 +121,7 @@ def tool_list():
         types.Tool(
             name=name, description=description,
             inputSchema={"type": "object", "properties": fields, "required": required,
-                         "additionalProperties": False, "examples": [examples[name]]},
+                         "additionalProperties": False, "examples": examples[name]},
             outputSchema=output,
             annotations=types.ToolAnnotations(readOnlyHint=True, destructiveHint=False,
                                               openWorldHint=name in ("research", "search", "resolve", "catalog", "read_table", "verify_claim")),
@@ -130,7 +135,8 @@ def create_server(engine):
 
     server = Server("sprut-search", version=__version__, instructions=(
         "Use research for a finding, search for a reading list, and resolve for a DOI, PMID, PMCID or ERIC ID. "
-        "Use verify_claim selectively for a material dispute about a primary study, and read_table for labelled values. "
+        "For a draft with a disputed sign, unit, population or quote and a known DOI, start with verify_claim. "
+        "For a specific cell choose read_table. If the open primary source already settles the claim, cite it directly. "
         "For a dataset, release, observation or specialist lookup use sources_status with an intent or source. "
         "Pick the operation matching the requested object, follow its query_guidance and input example, "
         "then call catalog with the public value. Keep versions and units. A registration or title alone "
@@ -139,7 +145,10 @@ def create_server(engine):
         "online tool. For offline-only requests use profile=offline and skip external web search. "
         "Preserve the scientific constraints when adding English terms. Ask the user any returned "
         "clarification, cite evidence URLs and locators for findings, and disclose coverage gaps. "
-        "Lead with the answer in the user's language. State whose result it was, under what conditions, "
+        "Lead with the answer in the user's language. In a comparison explain the direction and magnitude "
+        "in words, cite each operand and show the arithmetic and reference denominator for your own calculation. "
+        "When populations or outcome definitions differ, explain how that limits the comparison. "
+        "State whose result it was, under what conditions, "
         "and how it addresses the question. Use check_quantity on a copied value and its draft rendering, "
         "including extra explanatory numbers. Preserve the source's units, comparison, uncertainty and "
         "distinction between measured and modelled values when reported. For an abstract passage identify "

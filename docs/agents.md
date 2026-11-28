@@ -16,7 +16,15 @@ Use the passages under `findings` with their URL, locator and scope. Entries in 
 
 When translating a measurement or changing its prefix, copy the value and unit from the primary source, then compare the draft locally. For example, `sprut-search check-quantity '14 μcd/m²' '0.014 mcd/m²'` returns `equivalent`. The same original paired with `14 mcd/m²` returns `different_value`. For a result with an uncertainty, compare the point estimate and error separately and retain the type of interval. The result covers the two quantities supplied. Cite the paper and its location for the scientific claim. When a PDF text layer is ambiguous, check the printed table or the publisher's HTML and retain the original symbol. When checking a translated measurement, flag a terminology error only if a source shows that the translation changes the quantity being measured.
 
-For a comparison, give `research` both known DOIs in the question. Check each entry in `answer_context.compared_sources`. A DOI link on an unresolved entry is a lookup target. Cite a primary source for each substantive part of your answer, with a table, paragraph or dataset field where available. For a derived figure give the inputs and denominator. If the second paper or a requested outcome could not be verified, identify the missing part. For PDF page links, check that the numbered PDF page contains the named table or figure. If you can verify only its label, cite the document and label. Once the available evidence covers the question, deliver the answer. Identify remaining gaps if another search would repeat the same route.
+If a public draft hinges on a disputed sign, unit, group or quotation, pass that statement in the paper's language and its DOI to `verify_claim`. A DOI found on the web works here. With exact table labels from the study, a single call can retrieve the cell:
+
+```sh
+sprut-search-call --brief read_table '{"doi":"10.1371/journal.pone.0176313","table":"Table 4","row":"Summer / 25.59","column":"Maximum / Δ°C (95% CI)"}'
+```
+
+If the labels are unknown, start with the DOI alone. If the open primary passage already establishes the result, cite it directly. Preserve the first `insufficient` verdict, identify the missing evidence and finish with what you could verify.
+
+For a two-paper comparison, give `research` both known DOIs in the question. Check the results for each paper in `answer_context.compared_sources`, or `sources` in the brief. If the populations, outcomes and units permit a comparison, lead with the direction and size of the difference. Cite each value beside its source. For a calculation of your own, show the operands, operation and reference denominator. For example, in a hypothetical comparison of the same outcome at two time points, 8/40 = 20% and 12/40 = 30%. The absolute increase is 10 percentage points. The relative increase is (30 − 20)/20 = 50%. If a figure is missing, name which paper and which measurement could not be checked. An inaccessible table leaves that value unknown.
 
 ## Разовый вызов через терминал
 
@@ -26,7 +34,9 @@ For a comparison, give `research` both known DOIs in the question. Check each en
 
 В примере выше `budget_seconds` оставляет на сетевую часть одного вызова 25 секунд. На запуск клиента и финальный ответ агента также нужно время. В `findings` у каждого проверенного фрагмента есть ссылка и место в работе. Фрагменты из `manual_review` требуют отдельной сверки. Пройдите по пунктам исходного вопроса. Если часть удалось проверить, приведите её сразу. Для оставшегося пункта назовите конкретный пробел и причину. Например, по одной аннотации может быть невозможно установить погрешность измерения. Если HTML-якорь не проверен, укажите ссылку на статью или DOI и назовите место словами.
 
-При сравнении передайте оба известных DOI внутри вопроса в `research` и посмотрите каждую запись в `answer_context.compared_sources`. DOI в неразрешённой записи указывает, где продолжить поиск. Для каждого существенного вывода приведите подтверждающий первоисточник и место в нём — таблицу, абзац или поле набора. Для вычисленной доли покажите исходные числа и знаменатель. Если второй источник или запрошенный показатель проверить не удалось, явно назовите этот пробел. Проверьте, что ссылка на страницу PDF открывает нужную таблицу или рисунок. Если подтверждена только метка, дайте ссылку на документ и назовите метку. Как только данные сверены, переходите к ответу. Если новый поиск повторит тот же путь, назовите оставшийся пробел.
+Когда вывод зависит от спорного знака, единицы, группы или цитаты, передайте в `verify_claim` тезис на языке статьи и DOI, в том числе найденный в вебе. Если известны точные подписи таблицы, строки и столбца, их можно передать в `read_table` за один вызов, как в примере выше. При неизвестных подписях начните с DOI. Когда открытый первоисточник уже даёт точный ответ, сошлитесь на него. После `insufficient` укажите пробел и закончите по проверенным материалам.
+
+При сравнении передайте оба известных DOI в вопросе `research`. Сверьте группы, показатели и единицы в каждой работе. Если они сопоставимы, первым предложением скажите, что изменилось и насколько, затем приведите исходные значения со ссылками на точные места. Для собственного пересчёта покажите одно выражение со знаменателем. Например, в условном сравнении одного показателя 8/40 = 20%, 12/40 = 30%. Доля выросла на 10 процентных пунктов. Относительный рост составил (30 − 20)/20 = 50%. Если второе значение проверить не удалось, назовите работу, показатель и причину пробела.
 
 ## Установка сервера
 

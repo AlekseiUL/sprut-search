@@ -45,6 +45,13 @@ def _attach_evidence(run, context, brief):
             brief["gaps"].append("A complete attributable citation was unavailable for " + rid + ".")
             continue
         item = {"record_id": rid, "evidence": [_passage(row) for row in rows]}
+        # The verifier's quantitative context describes the single passage it matched.
+        # Keep it on that citation. Table cells already include the authors' headers and notes.
+        quantities = run.get("quantitative_context")
+        if (quantities and run["operation"] == "verify_claim" and run.get("profile") != "offline"
+                and run.get("verdict") in {"supports", "contradicts"} and len(evidence) == len(rows) == 1
+                and not rows[0].get("table")):
+            item["evidence"][0]["quantitative_context"] = quantities
         for passage in item["evidence"]:
             scope = context.get("evidence_scopes", {}).get(passage["evidence_id"])
             if scope:

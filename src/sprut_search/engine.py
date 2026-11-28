@@ -10,7 +10,8 @@ from threading import Lock
 
 from .world_bank import Clarification
 from . import __version__, catalog, catalog_routing, interpret, library as shelf, privacy, sources
-from .source_http import MAX_RUN_SECONDS, attempts, bounded_run, deadline_reason, run_deadline, valid_budget
+from .source_http import (MAX_RUN_SECONDS, attempts, bounded_run, deadline_reason, request_deadline,
+                          reserve_for_second_study, run_deadline, valid_budget)
 from .source_open_article import run_deposit, use_run_deposits
 from .cancel import checkpoint
 from .discovery import EDUCATION, suggestions
@@ -71,6 +72,7 @@ def coverage(report, provider, operation, status, *, count=0, reason=None, recor
 
 def invoke(report, provider, operation, request, deadline, record_id=None):
     checkpoint()
+    deadline = request_deadline(deadline)
     if time.monotonic() >= deadline:
         coverage(report, provider, operation, "not_called", reason=deadline_reason(deadline),
                  record_id=record_id)
@@ -79,7 +81,9 @@ def invoke(report, provider, operation, request, deadline, record_id=None):
     try:
         results = request()
     except sources.SourceError as exc:
-        skipped = exc.code == "cooldown" or (exc.code == "time_budget_exhausted" and attempts() == before)
+        skipped = exc.code == "cooldown" or (exc.code in (
+            "time_budget_exhausted", "study_time_budget_exhausted", "study_request_budget_exhausted"
+        ) and attempts() == before)
         state = "not_called" if skipped else "source_error"
         coverage(report, provider, operation, state, reason=exc.code, record_id=record_id)
         return []
@@ -130,6 +134,15 @@ def _represent_years(records, years):
     first = [next((r for r in records if str(r.get("year")) == str(year)), None) for year in years]
     first = [r for r in first if r is not None]
     return first + [r for r in records if r not in first]
+
+
+def _eligible_work(record):
+    return (record.get("kind") not in ("dataset", "software", "retraction", "correction")
+            and not record.get("identity_conflict") and record.get("integrity", "unknown") == "unknown")
+
+
+def _shared_secondary_id(left, right):
+    return any(left.get(key) and left[key] == right.get(key) for key in ("pmcid", "pmid", "eric"))
 
 
 class Engine:
@@ -293,6 +306,7 @@ class Engine:
             return dict(report, status="partial", reason="archive_copy_unavailable",
                         gaps=[*report["gaps"], "No matching archived article could be identified."])
         passages = self._passages(report, record, deadline, allow_abstract=operation == "verify_claim")
+        self._claim_retries.observe_text(report, record.get("doi"), passages)
         if not passages:
             stopped = report["coverage"][-1].get("reason")
             if stopped in {"editorial_notice", "identity_mismatch"}:
@@ -334,7 +348,8 @@ class Engine:
         return report
 
     @bounded_run
-    def _run(self, operation, question, query_en, limit, profile, identifier, dry_run, *, budget_seconds=None):
+    def _run(self, operation, question, query_en, limit, profile, identifier, dry_run, *, budget_seconds=None,
+             stage_archive=None):
         effective = self.profile if profile is None else profile
         report = dict(schema_version="1", version=__version__, run_id=uuid.uuid4().hex, operation=operation,
                       checked_at=now(), profile=effective, status="invalid_input", question=None, plan={},
@@ -489,6 +504,12 @@ class Engine:
                     request = lambda p=p: sources.search(p, plan["search_query"], max(12, 2 * limit), plan["kind"])
                 page = invoke(report, p, method, request, deadline)
                 rows.extend((record, rank) for rank, record in enumerate(page, 1))
+                if stage_archive and p == "europe_pmc" and any(r.get("pmcid") for r in page):
+                    # An exact archived copy is available. Read it before the supplemental
+                    # registry lookup; the final records still govern release of the text.
+                    _, matched = select_candidates(plan, rows, target)
+                    if matched:
+                        stage_archive(report, matched[0])
         merged, candidates = select_candidates(plan, rows, target)
         if named and len(candidates) > 1:
             return dict(report, status="needs_clarification", records=candidates[:limit], clarification=tr(
@@ -597,29 +618,57 @@ class Engine:
         return report
 
     def _compare_dois(self, report, dois, topic, query_en, limit, dry_run):
-        """Resolve both named works before spending the remaining reading budget."""
+        """Read each work in turn, then release evidence after cross-checking identities."""
         deadline = run_deadline()
         plan = interpret.plan(topic, query_en)
         plan.update(comparison_dois=dois, identifier=None, providers=routes("publication", ("doi", dois[0]), topic),
                     limit=limit, dry_run=dry_run, clarification=None)
         report.update(plan=plan, answer_scope="individual_studies")
         received = 0
-        for doi in dois:
-            result = self._run("resolve", doi, None, 1, report["profile"], doi, dry_run)
-            report["coverage"].extend(dict(row, record_id="doi:" + doi) for row in result["coverage"])
-            report["records"].extend(result["records"])
-            received += result.get("counts", {}).get("received", 0)
-            if result.get("snapshot_at"):
-                report["snapshot_at"] = max(report.get("snapshot_at", ""), result["snapshot_at"])
+        staged = {}
+        online = not dry_run and report["profile"] != "offline"
+        mirror_attempted = False
+
+        def stage_text(local_report, record):
+            nonlocal mirror_attempted
+            key = (record["record_id"], record.get("pmcid"))
+            if key in staged or not _eligible_work(record):
+                return
+            if not record.get("pmcid") and not record.get("licensed_abstract_available"):
+                return
+            if any(peer.get("doi") != record.get("doi") and _shared_secondary_id(peer, record)
+                   for peer in report["records"]):
+                return
+            start = len(local_report["coverage"])
+            staged[key] = self._passages(local_report, record, deadline, allow_mirror=not mirror_attempted)
+            mirror_attempted |= any(row["provider"] == "pmc" for row in local_report["coverage"][start:])
+
+        for index, doi in enumerate(dois):
+            with reserve_for_second_study(online and index == 0):
+                result = self._run("resolve", doi, None, 1, report["profile"], doi, dry_run,
+                                   stage_archive=stage_text if online else None)
+                report["coverage"].extend(dict(row, record_id="doi:" + doi) for row in result["coverage"])
+                report["records"].extend(result["records"])
+                received += result.get("counts", {}).get("received", 0)
+                if result.get("snapshot_at"):
+                    report["snapshot_at"] = max(report.get("snapshot_at", ""), result["snapshot_at"])
+                if len(report["records"]) == 2:
+                    left, right = report["records"]
+                    if _shared_secondary_id(left, right):
+                        left["identity_conflict"] = right["identity_conflict"] = True
+                if not online or not result["records"]:
+                    continue
+                stage_text(report, result["records"][0])
         if dry_run:
             return dict(report, status="ok")
-        if len(report["records"]) == 2:
-            left, right = report["records"]
-            if any(left.get(key) and left[key] == right.get(key) for key in ("pmcid", "pmid", "eric")):
-                for record in report["records"]:
-                    record["identity_conflict"] = True
-        if report["profile"] != "offline":
-            self._read(report, deadline)
+        if online:
+            self._read(report, deadline, staged=staged)
+            if any(row["reason"] in ("study_time_budget_exhausted", "study_request_budget_exhausted")
+                   for row in report["coverage"]):
+                report["gaps"].append(
+                    f"Часть проверок DOI {dois[0]} пропущена, чтобы оставить ресурс второй работе."
+                    if plan["language"] == "ru" else
+                    f"Some checks of DOI {dois[0]} were unfinished to reserve time and requests for the other work.")
         report["counts"] = dict(received=received, unique=len(report["records"]), selected=len(report["records"]),
                                 passages_used=len(report["evidence"]))
         report["status"] = final_status(report)
@@ -630,7 +679,7 @@ class Engine:
             report["status"] = "empty"
         return report
 
-    def _read(self, report, deadline):
+    def _read(self, report, deadline, *, staged=None):
         plan = report["plan"]
         opened = lookups = 0
         looked_up_titles = set()
@@ -639,9 +688,7 @@ class Engine:
         for record in report["records"]:
             if opened >= 3 or len(report["claims"]) >= min(plan["limit"], 3):
                 break
-            if record.get("kind") in ("dataset", "software", "retraction", "correction"):
-                continue
-            if record.get("identity_conflict") or record.get("integrity", "unknown") != "unknown":
+            if not _eligible_work(record):
                 continue
             versions = {record["doi"]} if record.get("doi") else set()
             for link in record.get("relations", []):
@@ -672,9 +719,13 @@ class Engine:
             if (not record.get("pmcid") and not record.get("licensed_abstract_available")) or record["integrity"] != "unknown":
                 continue
             opened += 1
-            passages = self._passages(report, record, deadline, allow_mirror=not tried_pmc_copy)
-            if report["coverage"][-1]["provider"] == "pmc":
-                tried_pmc_copy = True
+            if staged is None:
+                passages = self._passages(report, record, deadline, allow_mirror=not tried_pmc_copy)
+                if report["coverage"][-1]["provider"] == "pmc":
+                    tried_pmc_copy = True
+            else:
+                passages = staged.get((record["record_id"], record.get("pmcid")), [])
+            self._claim_retries.observe_text(report, record.get("doi"), passages)
             for table in article_tables.headings(passages):
                 report.setdefault("available_tables", []).append(dict(table, doi=record.get("doi")))
             # Row and column labels are coordinates, not a sentence asserting an effect.
@@ -715,7 +766,6 @@ class Engine:
             else:
                 passages = invoke(report, "crossref", "read_passages", lambda: sources.read_open_article(record["doi"]),
                                   deadline, record["record_id"])
-        self._claim_retries.observe_text(report, record.get("doi"), passages)
         return passages
 
     def _add_evidence(self, report, record, best):

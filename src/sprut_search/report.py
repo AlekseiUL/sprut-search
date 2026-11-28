@@ -20,6 +20,8 @@ REASONS_RU = {"timeout": "истёк срок ожидания", "rights_unknown
               "rate_limited": "достигнут лимит источника", "cooldown": "источник попросил сделать паузу",
               "offline": "выбран офлайн-режим", "dry_run": "показан план", "budget_exhausted": "достигнут общий лимит запросов или времени поиска",
               "time_budget_exhausted": "не хватило отведённого на поиск времени",
+              "study_time_budget_exhausted": "остаток времени оставлен на вторую работу",
+              "study_request_budget_exhausted": "оставшиеся сетевые запросы сохранены для второй работы",
               "full_text_unavailable": "полный текст недоступен", "identity_mismatch": "идентификаторы не совпали"}
 
 
@@ -175,15 +177,16 @@ def _primary_handoffs(run, located):
     return handoffs
 
 
-def _compared_sources(run, dois, handoffs):
+def _compared_sources(run, dois, handoffs, findings):
     rows = []
     for doi in dois:
         record = next((r for r in run["records"] if r.get("doi") == doi), None)
         rid = record["record_id"] if record else "doi:" + doi
-        findings = [e["evidence_id"] for e in run["evidence"] if e["record_id"] == rid]
+        evidence_ids = list(dict.fromkeys(
+            eid for finding in findings if finding["record_id"] == rid for eid in finding["evidence_ids"]))
         leads = [p["locator"] for p in run.get("review_passages", []) if p["record_id"] == rid]
         row = dict(doi=doi, publisher_url="https://doi.org/" + quote(doi, safe="/"), record_id=rid,
-                   evidence_ids=findings, review_locators=leads)
+                   evidence_ids=evidence_ids, review_locators=leads)
         if run["plan"]["dry_run"]:
             row["status"] = "planned"
         elif not record:
@@ -192,13 +195,14 @@ def _compared_sources(run, dois, handoffs):
                              for item in run["coverage"] if item["record_id"] == rid]
         elif record.get("identity_conflict"):
             row["status"] = "identity_conflict"
-        elif findings:
+        elif evidence_ids:
             row["status"] = "cited_finding"
         elif leads:
             row["status"] = "passages_for_review"
         else:
             row["status"] = "metadata_only"
-            row["reason"] = next((s["reason"] for s in handoffs if s["record_id"] == rid), "offline_metadata_only")
+            fallback = "offline_metadata_only" if run.get("profile") == "offline" else "no_matching_passage"
+            row["reason"] = next((s["reason"] for s in handoffs if s["record_id"] == rid), fallback)
         rows.append(row)
     return rows
 
@@ -246,18 +250,32 @@ def answer_context(run):
         context.update(result="incomplete_comparison", missing_evidence_years=run["missing_evidence_years"])
     compared = run.get("plan", {}).get("comparison_dois")
     if compared:
-        rows = _compared_sources(run, compared, context.get("primary_sources", []))
+        rows = _compared_sources(run, compared, context.get("primary_sources", []), findings)
         context["compared_sources"] = rows
         if not run["plan"]["dry_run"]:
             has_both = all(row["status"] == "cited_finding" for row in rows)
             context["result"] = "individual_findings" if has_both else "incomplete_comparison"
-    if context["result"] in {"individual_findings", "incomplete_comparison"}:
-        if run["plan"].get("language") == "en":
-            next_check = ("Compare the groups, outcomes and units in each cited study. "
-                          "A passage from one work establishes only that work’s result.")
+    is_comparison = compared or run.get("study_pair") or run.get("plan", {}).get("compared_publication_years")
+    english = run.get("plan", {}).get("language") == "en"
+    if run.get("profile") != "offline" and context["result"] == "incomplete_comparison":
+        if findings:
+            next_check = ("Give the verified result with its primary link and locator now. Identify the missing "
+                          "result and why it could not be checked. A cross-study difference remains open."
+                          if english else "Дайте подтверждённый результат со ссылкой и точным местом. Назовите "
+                          "недостающую величину и причину пробела. Различие между работами пока не установлено.")
         else:
-            next_check = ("Сверьте группы, показатели и единицы каждой работы. "
-                          "Фрагмент одной статьи устанавливает результат только этой статьи.")
+            next_check = ("Name the requested papers and the evidence still missing for each. Cite any passages "
+                          "you independently checked. The cross-study difference remains open."
+                          if english else "Назовите запрошенные работы и недостающие свидетельства по каждой. "
+                          "Если вы сами сверили фрагменты, укажите их. Различие между работами пока не установлено.")
+    elif is_comparison and findings and context["result"] in {"individual_findings", "cited_findings"}:
+        next_check = ("Compare groups, outcomes and units. If comparable, lead with the direction and magnitude "
+                      "in words and cite each study's values. For your own calculation show the operands, operation "
+                      "and denominator, with units. If the studies measure different things, explain the difference."
+                      if english else "Сопоставьте группы, показатели и единицы. Если они сопоставимы, сначала объясните "
+                      "словами направление и величину различия. Приведите значения из обеих работ со ссылками. Для "
+                      "своего пересчёта покажите исходные числа, действие и знаменатель при делении вместе с единицами. "
+                      "Если работы измеряют разное, объясните конкретное различие.")
     if next_check:
         context["next_check"] = next_check
     return context

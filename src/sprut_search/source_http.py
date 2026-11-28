@@ -26,11 +26,13 @@ BASE = {
 METADATA_TIMEOUT = 18
 FULL_TEXT_TIMEOUT = 25
 MAX_RUN_SECONDS = 65
+MAX_RUN_ATTEMPTS = 12
 _MAX_JSON = 3_000_000
 _MAX_XML = 5_000_000
 _cooldowns = {}
 _lock = threading.Lock()
 _window = ContextVar("sprut_request_window", default=None)
+_peer_reserve = ContextVar("sprut_peer_reserve", default=None)
 _next_request = {}
 _intervals = {"export.arxiv.org": 3.1, "eutils.ncbi.nlm.nih.gov": 0.4, "doaj.org": 0.55,
               "api.github.com": 1.0, "api.biorxiv.org": 1.0, "www.openml.org": 0.55,
@@ -58,6 +60,27 @@ def run_deadline():
 
 
 @contextmanager
+def reserve_for_second_study(reserve):
+    """Let the first study use up to half the remaining time and HTTP attempts."""
+    if not reserve:
+        yield
+        return
+    start = time.monotonic()
+    used = attempts()
+    cutoff = start + max(0, run_deadline() - start) / 2
+    token = _peer_reserve.set((cutoff, used + (MAX_RUN_ATTEMPTS - used) // 2))
+    try:
+        yield
+    finally:
+        _peer_reserve.reset(token)
+
+
+def request_deadline(deadline):
+    reserve = _peer_reserve.get()
+    return min(deadline, reserve[0]) if reserve else deadline
+
+
+@contextmanager
 def reserve_pacing_interval(interval):
     """Set aside a required provider wait in the existing opt-in budget."""
     window = _window.get()
@@ -74,6 +97,9 @@ def reserve_pacing_interval(interval):
 
 def deadline_reason(deadline):
     window = _window.get()
+    reserve = _peer_reserve.get()
+    if reserve and deadline == reserve[0] and deadline < window["deadline"]:
+        return "study_time_budget_exhausted"
     if window and deadline == window["deadline"]:
         return "time_budget_exhausted" if window["custom_budget"] else "budget_exhausted"
     return "timeout"
@@ -169,7 +195,7 @@ def fetch(provider, url, *, xml=False, prefixes=None, headers=None):
     deadline = time.monotonic() + timeout + 4
     window = _window.get()
     if window:
-        deadline = min(deadline, window["deadline"])
+        deadline = request_deadline(min(deadline, window["deadline"]))
     for attempt in range(2):
         checkpoint()
         with _lock:
@@ -190,8 +216,11 @@ def fetch(provider, url, *, xml=False, prefixes=None, headers=None):
         if remaining <= 0:
             raise SourceError(provider, deadline_reason(deadline))
         if window:
-            if window["attempts"] >= 12:
+            if window["attempts"] >= MAX_RUN_ATTEMPTS:
                 raise SourceError(provider, "budget_exhausted")
+            reserve = _peer_reserve.get()
+            if reserve and window["attempts"] >= reserve[1]:
+                raise SourceError(provider, "study_request_budget_exhausted")
         try:
             quota.reserve(dest.hostname)
         except quota.LimitReached as exc:
