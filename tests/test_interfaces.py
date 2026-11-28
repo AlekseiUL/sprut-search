@@ -75,6 +75,13 @@ class CommandLineTests(unittest.TestCase):
         code, out, _ = self.run_cli("mcp", "--out", "./report")
         self.assertEqual((code, out), (64, ""))
 
+    def test_compare_draft_quantity_without_network_or_mcp(self):
+        with patch.object(cli, "Engine") as engine:
+            code, out, _ = self.run_cli("check-quantity", "14 μcd/m²", "14 мкд/м²")
+            result = json.loads(out)
+            self.assertEqual((code, result["comparison"], result["http_requests"]), (0, "different_value", 0))
+            engine.assert_not_called()
+
 
 @unittest.skipUnless(find_spec("mcp"), "Install .[mcp] to test MCP")
 class MCPTests(unittest.IsolatedAsyncioTestCase):
@@ -88,7 +95,7 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
             listing = await client.list_tools()
             self.assertEqual({tool.name for tool in listing.tools},
                              {"research", "search", "resolve", "read_evidence", "sources_status", "catalog",
-                              "verify_claim", "read_table"})
+                              "verify_claim", "read_table", "check_quantity"})
             for tool in listing.tools:
                 self.assertTrue(tool.annotations.readOnlyHint)
                 self.assertFalse(tool.inputSchema["additionalProperties"])

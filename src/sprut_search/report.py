@@ -123,6 +123,57 @@ def _next_check(run, result, en):
     return None
 
 
+_READING_GAPS = {
+    "archive_copy_unavailable": ("Архивная копия не найдена", "No matching archived copy was identified"),
+    "licensed_text_unavailable": ("Не получен текст с подходящей лицензией", "No eligible licensed text was retrieved"),
+    "no_eligible_copy_identified": ("Не найдены ни архивная копия, ни подходящая лицензированная аннотация",
+                                    "Neither an archived copy nor an eligible licensed abstract was identified"),
+    "no_eligible_passages": ("Доступная запись не вернула подходящий фрагмент",
+                             "The available record returned no eligible passages"),
+    "no_matching_passage": ("Среди прочитанных мест не найдено подтверждение",
+                            "No passage read established the requested finding"),
+    "reading_not_attempted": ("Эта запись не дошла до чтения в данном запуске", "This record was not read in this run"),
+    "check_record_and_editorial_notices": ("Проверьте версию и исправления", "Check the version and editorial notices"),
+}
+
+
+def _primary_handoffs(run, located):
+    """Keep a manual reading link and the obstacle attached to the same work."""
+    handoffs = []
+    for record in run.get("records", []):
+        doi = parse_id(record.get("doi"))
+        pmc = parse_id(record.get("pmcid"))
+        if (record.get("record_id") in located or record.get("identity_conflict")
+                or not (doi and doi[0] == "doi" or pmc and pmc[0] == "pmcid")):
+            continue
+        source = {"record_id": record["record_id"]}
+        if doi and doi[0] == "doi":
+            source["publisher_url"] = "https://doi.org/" + quote(doi[1], safe="/")
+        if pmc and pmc[0] == "pmcid":
+            source["archive_url"] = f"https://pmc.ncbi.nlm.nih.gov/articles/{pmc[1]}/"
+        reads = [entry for entry in run.get("coverage", []) if entry.get("record_id") == record["record_id"]
+                 and entry.get("operation") == "read_passages"]
+        if reads:
+            source["reader_results"] = [
+                {"provider": entry["provider"], "status": entry["status"], "reason": entry.get("reason")}
+                for entry in reads]
+        reason = run.get("reason")
+        if record.get("integrity") not in (None, "unknown"):
+            reason = "check_record_and_editorial_notices"
+        elif not reason:
+            if any(row["status"] == "ok" for row in reads):
+                reason = "no_matching_passage"
+            elif reads:
+                reason = reads[-1].get("reason") or "no_eligible_passages"
+            elif not pmc and not record.get("licensed_abstract_available"):
+                reason = "no_eligible_copy_identified"
+            else:
+                reason = "reading_not_attempted"
+        source["reason"] = reason
+        handoffs.append(source)
+    return handoffs
+
+
 def answer_context(run):
     """Index admissible evidence for an answer. Keep passages and table values in the original ledger."""
     evidence = {e["evidence_id"]: e for e in run.get("evidence", [])}
@@ -154,6 +205,13 @@ def answer_context(run):
         result = "unresolved"
     scopes = {key: _passage_scope(evidence[key]) for finding in findings for key in finding["evidence_ids"]}
     context = dict(result=result, findings=findings, evidence_scopes=scopes)
+    if (operation in {"research", "verify_claim", "read_table"} and run.get("profile") != "offline"
+            and result in {"unresolved", "bibliography_only", "passages_for_review", "cited_findings"}
+            and not run.get("available_tables")):
+        located = {p.get("record_id") for p in [*run.get("review_passages", []), *run.get("evidence", [])]}
+        handoffs = _primary_handoffs(run, located)
+        if handoffs:
+            context["primary_sources"] = handoffs
     next_check = _next_check(run, result, run.get("plan", {}).get("language") == "en")
     if next_check:
         context["next_check"] = next_check
@@ -208,6 +266,11 @@ def markdown(run):
                      rec.get("period"), rec.get("locator"), rec.get("attribution")]
             fields = " · ".join(_inline(str(x)) for x in parts if x is not None and x != "")
             lines.append(f"- {_link(rec['title'], rec['url'])} — {fields}")
+            if run["source"] == "openml" and rec.get("field_urls"):
+                for key in ("number_of_instances", "default_target_attribute"):
+                    label = _link(key, rec["field_urls"][key])
+                    value = rec.get(key)
+                    lines.append(f"  - {label} — {_inline(str(value))}" if value is not None else f"  - {label}")
             if rec.get("read_scope") == "licensed_passage":
                 lines.extend([_inline(rec["text"]), _link("License", rec["license_url"])])
                 if rec.get("table", {}).get("note"):
@@ -333,6 +396,7 @@ def markdown(run):
                      f"Matching records in the selected results — {count}."), ""]
     if run.get("records"):
         lines += ["## " + tr("Что открыть", "Sources to open"), ""]
+        handoffs = {item["record_id"]: item for item in context.get("primary_sources", [])}
         for rec in run["records"]:
             origins = ", ".join(PROVIDERS.get(o["provider"], o["provider"]) for o in rec["origins"])
             kind = rec["kind"] if en else TYPES_RU.get(rec["kind"], rec["kind"])
@@ -348,6 +412,15 @@ def markdown(run):
             if rec.get("integrity") not in (None, "unknown"):
                 meta.append(rec["integrity"])
             lines.append(f"- {_link(rec['title'], rec.get('url'))} — {' · '.join(meta)}.")
+            handoff = handoffs.get(rec["record_id"])
+            if handoff:
+                reason = handoff["reason"]
+                details = [tr(*_READING_GAPS.get(reason, (REASONS_RU.get(reason, reason), reason.replace("_", " "))))]
+                if handoff.get("publisher_url") and handoff["publisher_url"] != rec.get("url"):
+                    details.append(_link(tr("Статья по DOI", "Publisher via DOI"), handoff["publisher_url"]))
+                if handoff.get("archive_url") and handoff["archive_url"] != rec.get("url"):
+                    details.append(_link(tr("Копия в PMC", "PMC copy"), handoff["archive_url"]))
+                lines.append("  - " + " · ".join(details))
             for link in rec.get("relations", []):
                 doi = parse_id(link.get("id"))
                 if link.get("direction") == "updated-by" and doi and doi[0] == "doi":

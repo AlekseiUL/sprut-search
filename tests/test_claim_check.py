@@ -62,10 +62,40 @@ class ClaimCheckTests(unittest.TestCase):
         for old, new in changes:
             with self.subTest(change=(old, new)):
                 self.assertEqual(assess(OBSERVATION.replace(old, new), RECORD, [excerpt()])["verdict"], "insufficient")
-        for claim, source in (("Power in group A was 10 mW.", "Power in group A was 10 MW."),
-                              ("Group 2 reduced rainfall by 3%.", "Group 3 reduced rainfall by 2%."),
+        power = assess("Power in group A was 10 mW.", RECORD, [excerpt("Power in group A was 10 MW.")])
+        self.assertEqual((power["verdict"], power["reason"]), ("contradicts", "different_scaled_value"))
+        for claim, source in (("Group 2 reduced rainfall by 3%.", "Group 3 reduced rainfall by 2%."),
                               ("Mean height was 5–12 cm.", "Mean height was 6–12 cm.")):
             self.assertEqual(assess(claim, RECORD, [excerpt(source)])["verdict"], "insufficient")
+
+    def test_si_scale_requires_a_complete_matching_proposition(self):
+        p = excerpt("In group A, mean artificial brightness was 14 μcd/m^(2).")
+        for draft, verdict in (("0.014 mcd/m²", "supports"), ("14 мккд/м²", "supports"),
+                               ("14 мкд/м²", "contradicts"), ("−0.014 mcd/m²", "contradicts")):
+            with self.subTest(draft=draft):
+                result = assess("Mean artificial brightness in group A was " + draft + ".", RECORD, [p])
+                self.assertEqual(result["verdict"], verdict)
+                self.assertEqual(result["evidence"], [p])
+                self.assertEqual(result["quantitative_context"]["unit"], "μcd/m^(2)")
+        for claim in ("In group B, mean artificial brightness was 14 мкд/м².",
+                      "In group A, median artificial brightness was 14 мкд/м².",
+                      "In group A, mean artificial brightness was 14 µg/m².",
+                      "In group A, mean artificial brightness was 0.014000 mcd/m².",
+                      "In group A, mean artificial brightness was 0.014 ± 0.001 mcd/m²."):
+            self.assertEqual(assess(claim, RECORD, [p])["verdict"], "insufficient")
+
+    def test_literal_differences_do_not_prove_coexisting_observations_disagree(self):
+        for draft, source in (
+                ("Some particles were 9 mg.", "Some particles were 1 g."),
+                ("One sample was 5 mg.", "One sample was 1 g."),
+                ("One sample was 2 g.", "One sample was 1 g."),
+                ("In group A, mean mass was 0.01 g.", "In group A, mean mass was 10.1 mg."),
+                ("Mean mass was 10 mg.", "Mean mass was 10.4 mg."),
+                ("Some particles increased in mass.", "Some particles decreased in mass.")):
+            with self.subTest(draft=draft):
+                checked = assess(draft, RECORD, [excerpt(source)])
+                self.assertEqual(checked["verdict"], "insufficient")
+                self.assertEqual(checked["evidence"], [])
 
     def test_direction_distinguishes_no_increase_from_a_reduction(self):
         obs = "In adults, treatment reduced sleep duration by 10%."

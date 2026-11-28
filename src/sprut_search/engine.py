@@ -11,6 +11,7 @@ from threading import Lock
 from .world_bank import Clarification
 from . import __version__, catalog, catalog_routing, interpret, library as shelf, privacy, sources
 from .source_http import bounded_run
+from .source_open_article import run_deposit, use_run_deposits
 from .cancel import checkpoint
 from .discovery import EDUCATION, suggestions
 from .records import compatible, parse_id, reconcile
@@ -105,6 +106,11 @@ def select_candidates(plan, rows, target):
     merged = reconcile(rows)
     if target:
         candidates = [r for r in merged if r.get(target[0]) == target[1]]
+    elif plan.get("named_paper"):
+        key = research_routes.title_key(plan["named_paper"])
+        kinds = {"publication"} if plan.get("exclude_reviews") else {"publication", "review"}
+        candidates = [r for r in merged if r.get("kind") in kinds
+                      and research_routes.title_key(r.get("title", "")) == key]
     else:
         candidates = interpret.ranked(plan, merged)
     for year_key, below in (("year_from", True), ("year_to", False)):
@@ -184,6 +190,7 @@ class Engine:
         return dict(schema_version="1", operation="read_evidence", status="ok" if evidence else "not_found",
                     run_id=run_id, evidence=evidence)
 
+    @use_run_deposits()
     def research(self, question, *, query_en=None, limit=5, profile=None, identifier=None, dry_run=False):
         return _with_answer_context(self._run("research", question, query_en, limit, profile, identifier, dry_run))
 
@@ -193,6 +200,7 @@ class Engine:
     def resolve(self, identifier, *, profile=None):
         return self._run("resolve", identifier, None, 1, profile, identifier, False)
 
+    @use_run_deposits()
     def verify_claim(self, claim, doi, *, locator=None, profile=None):
         """Compare one public statement with the licensed text of one exact DOI."""
         return _with_answer_context(self._article_check("verify_claim", claim, doi, profile, locator=locator))
@@ -381,7 +389,11 @@ class Engine:
                     "Локальная библиотека хранит библиографию.", "This specialist record is in the report. "
                     "The local library stores bibliographic metadata."))
             return result
-        plan = interpret.plan(topic_question, query_en)
+        named = research_routes.named_paper(topic_question) if operation == "research" and not target else None
+        plan = interpret.plan(named[1] if named else topic_question, query_en)
+        if named:
+            # Search for the cited work; match the question's outcome in its prose.
+            plan.update(named_paper=named[0], search_query=named[0], question=topic_question)
         if target and (operation == "resolve" or parse_id(question) or not plan["query_terms"]):
             plan["clarification"] = None
         topic = question + " " + plan["search_query"]
@@ -424,6 +436,8 @@ class Engine:
             for p in providers:
                 if target:
                     request = lambda p=p: sources.resolve(p, target[1])
+                elif p == "crossref" and named:
+                    request = lambda: sources.search_journal_titles(named[0], max(12, 2 * limit))
                 elif p == "europe_pmc" and plan.get("fair_item") and not query_en:
                     request = lambda: sources.search("europe_pmc", plan["search_query"], max(12, 2 * limit),
                                                      plan["kind"], foundational=True)
@@ -432,6 +446,10 @@ class Engine:
                 page = invoke(report, p, method, request, deadline)
                 rows.extend((record, rank) for rank, record in enumerate(page, 1))
         merged, candidates = select_candidates(plan, rows, target)
+        if named and len(candidates) > 1:
+            return dict(report, status="needs_clarification", records=candidates[:limit], clarification=tr(
+                "У нескольких работ совпадает название. Укажите DOI нужной публикации.",
+                "Several works have this title. Which DOI identifies the intended publication?"))
         alternate = plan.get("fallback_query")
         titles = research_terms.pavement_titles(set(plan.get("query_terms", ()))) if operation == "research" else None
         title_search = titles and not any(r.get("licensed_abstract_available") for r in candidates[:3])
@@ -591,8 +609,13 @@ class Engine:
             if report["coverage"][-1]["reason"] in {"editorial_notice", "identity_mismatch"}:
                 return []
         if not passages and allow_abstract and record.get("licensed_abstract_available") and record.get("doi"):
-            passages = invoke(report, "crossref", "read_passages", lambda: sources.read_open_article(record["doi"]),
-                              deadline, record["record_id"])
+            passages = run_deposit(record["doi"])
+            if passages:
+                coverage(report, "crossref", "read_passages", "ok", count=len(passages), record_id=record["record_id"])
+                report["coverage"][-1]["retrieval"] = "same_run_deposit"
+            else:
+                passages = invoke(report, "crossref", "read_passages", lambda: sources.read_open_article(record["doi"]),
+                                  deadline, record["record_id"])
         self._claim_retries.observe_text(report, record.get("doi"), passages)
         return passages
 

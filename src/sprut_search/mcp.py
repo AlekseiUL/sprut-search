@@ -47,23 +47,46 @@ def tool_list():
           "locator": {"type": "string", "minLength": 1, "maxLength": 300,
                       "description": "Exact passage or cell locator copied from a SPRUT result for this DOI. "
                                      "Omit when you have only a DOI or a publisher URL."}, "profile": profile}, ["claim", "doi"]),
+        ("check_quantity", "Compare a quantity copied from a primary source with the value and unit in a draft. "
+         "This local comparison makes zero HTTP requests and does not establish what a paper says.",
+         {"reported": {"type": "string", "minLength": 1, "maxLength": 128,
+                       "description": "One value with its original unit, copied from the source."},
+          "draft": {"type": "string", "minLength": 1, "maxLength": 128,
+                    "description": "The corresponding value and unit as written in the answer."}}, ["reported", "draft"]),
         ("read_table", "Find exact row and column labels in a DOI's licensed JATS tables. Pass just the DOI "
          "to list available labels, then supply both row and column to get an attributable cell with units.",
          {"doi": {**identifier, "description": "Exact DOI of the article."}, "profile": profile,
           **{key: {"type": "string", "minLength": 1, "maxLength": 300} for key in ("row", "column", "table")}}, ["doi"]),
         ("resolve", "Look up the registry entry for a DOI, PMID, PMCID or ERIC ID.",
          {"identifier": identifier, "profile": profile}, ["identifier"]),
-        ("read_evidence", "Read a cited passage by its two handles from this session.",
+        ("read_evidence", "Read a cited passage by its two handles from the same persistent MCP session. "
+         "One-shot clients must use the evidence already included in the original report.",
          {"run_id": handle, "evidence_id": handle}, ["run_id", "evidence_id"]),
         ("catalog", "Read a specialist research index. Discover source names, operations and input examples "
          "with sources_status. Use public values only. Cite the returned record and preserve its scope.",
-         {"source": handle, "method": handle, "value": {"type": "string", "maxLength": 1500},
+         {"source": {**handle, "description": "Source ID from sources_status, such as usgs."},
+          "method": {**handle, "description": "Exact key in sources_status(source).sources[source].operations."},
+          "value": {"type": "string", "maxLength": 1500,
+                    "description": "Public value in the format shown by that operation's example and query_guidance."},
           "profile": profile, "limit": search_fields["limit"], "dry_run": search_fields["dry_run"]},
          ["source", "method"]),
         ("sources_status", "Choose scientific sources by intent, or pass one source ID for guidance on how to query each operation. "
          "Returns accepted example values, access status and evidence. Reads the local registry offline.",
          {"source": handle, "intent": {"type": "string", "enum": list(TASKS)}, "details": {"type": "boolean", "default": False}}, []),
     ]
+    examples = {
+        "research": {"question": "How did reflective pavement affect midday mean radiant temperature?",
+                     "identifier": "10.1088/1748-9326/ab87d4"},
+        "search": {"question": "FAIR guiding principles for scientific data management"},
+        "verify_claim": {"claim": "(meta)data are released with a clear and accessible data usage license",
+                         "doi": "10.1038/sdata.2016.18"},
+        "check_quantity": {"reported": "14 μcd/m²", "draft": "14 мкд/м²"},
+        "read_table": {"doi": "10.1371/journal.pone.0176313"},
+        "resolve": {"identifier": "10.1038/sdata.2016.18"},
+        "read_evidence": {"run_id": "run-id-from-the-same-session", "evidence_id": "evidence-id-from-that-run"},
+        "catalog": {"source": "usgs", "method": "resolve", "value": "ci38457511"},
+        "sources_status": {"source": "usgs"},
+    }
     output = {
         "type": "object",
         "required": ["status"],
@@ -88,7 +111,7 @@ def tool_list():
         types.Tool(
             name=name, description=description,
             inputSchema={"type": "object", "properties": fields, "required": required,
-                         "additionalProperties": False},
+                         "additionalProperties": False, "examples": [examples[name]]},
             outputSchema=output,
             annotations=types.ToolAnnotations(readOnlyHint=True, destructiveHint=False,
                                               openWorldHint=name in ("research", "search", "resolve", "catalog", "read_table", "verify_claim")),
@@ -98,6 +121,8 @@ def tool_list():
 
 
 def create_server(engine):
+    from .quantities import check_quantity
+
     server = Server("sprut-search", version=__version__, instructions=(
         "Use research for a finding, search for a reading list, and resolve for a DOI, PMID, PMCID or ERIC ID. "
         "Use verify_claim selectively for a material dispute about a primary study, and read_table for labelled values. "
@@ -110,7 +135,8 @@ def create_server(engine):
         "Preserve the scientific constraints when adding English terms. Ask the user any returned "
         "clarification, cite evidence URLs and locators for findings, and disclose coverage gaps. "
         "Lead with the answer in the user's language. State whose result it was, under what conditions, "
-        "and how it addresses the question. Preserve the source's units, comparison, uncertainty and "
+        "and how it addresses the question. Use check_quantity on a copied value and its draft rendering, "
+        "including extra explanatory numbers. Preserve the source's units, comparison, uncertainty and "
         "distinction between measured and modelled values when reported. For an abstract passage identify "
         "the abstract. Link each result to its exact location with attribution and license. When a claim "
         "is contradicted, correct the draft using the source. After the first insufficient, stop checking that claim "
@@ -121,7 +147,8 @@ def create_server(engine):
     ))
     methods = {"research": engine.research, "search": engine.search, "resolve": engine.resolve,
                "read_evidence": engine.read_evidence, "sources_status": engine.sources_status,
-               "catalog": engine.catalog, "verify_claim": engine.verify_claim, "read_table": engine.read_table}
+               "catalog": engine.catalog, "verify_claim": engine.verify_claim, "read_table": engine.read_table,
+               "check_quantity": check_quantity}
     engine_lock = Lock()
 
     @server.list_tools()

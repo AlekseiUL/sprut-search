@@ -173,10 +173,10 @@ _RULES = {
         "Copy the slash-separated publication key from the record URL, excluding /rec/ and the file extension."),
     ("openml", "search_name"): (
         "Find registered versions of a dataset whose OpenML name is known.",
-        "Pass its complete dataset name. Matching is case-insensitive and exact. Select the version and numeric ID needed."),
+        "Pass the complete dataset name. Match the version and ID, then read number_of_instances if available. Use resolve on that ID for the case-sensitive target attribute."),
     ("openml", "resolve"): (
         "Check the name and version of an OpenML dataset.",
-        "Give its numeric dataset ID. A task ID identifies a different object."),
+        "Give the numeric dataset ID. Preserve the spelling of default_target_attribute. For the row count, follow field_urls.number_of_instances or use search_name and match the same ID."),
     ("world_bank", "observation"): (
         "Get the value of a named World Bank indicator for one country and year.",
         "Use country ISO3/indicator code/four-digit year. Use SP.POP.TOTL for total population. For any other measure match the series definition, units and group before submitting its code."),

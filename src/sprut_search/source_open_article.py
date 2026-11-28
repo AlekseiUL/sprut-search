@@ -1,6 +1,8 @@
 """Author abstracts deposited by publishers in Crossref's works API."""
 
 import re
+from contextlib import contextmanager
+from contextvars import ContextVar
 from datetime import datetime, timezone
 from xml.etree import ElementTree as ET
 
@@ -10,11 +12,38 @@ from .source_jats import _clean, _grant, _inline_text, _segments, needs_context_
 
 
 _JATS = "http://www.ncbi.nlm.nih.gov/JATS1"
+_RUN_DEPOSITS = ContextVar("sprut_crossref_deposits", default=None)
 _RESTRICTED = re.compile(
     r"©|\bcopyright\b|\ball rights reserved\b|\b(?:reprinted|reproduced|quoted) (?:with|by|from)\b", re.I
 )
 _INLINE_HEADING = re.compile(r"^(background|introduction|objectives?|aims?|methods?|results?|"
                              r"findings|conclusions?|limitations)\s*[:.]\s+", re.I)
+
+
+@contextmanager
+def use_run_deposits():
+    """Reuse permitted source material only within this public research or claim check."""
+    token = _RUN_DEPOSITS.set({})
+    try:
+        yield
+    finally:
+        _RUN_DEPOSITS.reset(token)
+
+
+def remember_deposit(item, record, eligible):
+    deposits = _RUN_DEPOSITS.get()
+    doi = record["doi"]
+    if deposits is None:
+        return
+    if doi in deposits:
+        # Multiple deposits could disagree about a version or grant. Recheck the exact DOI.
+        deposits[doi] = None
+    elif len(deposits) < 32:
+        deposits[doi] = abstract_passages(item, record) if eligible else None
+
+
+def run_deposit(doi):
+    return (_RUN_DEPOSITS.get() or {}).get(doi)
 
 
 def _active_vor_license(item):

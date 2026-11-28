@@ -9,7 +9,7 @@ from .source_fields import _base, _doi, _doi_url, _name, _text, _types, _year
 from .source_special import eric_rows
 from .source_http import BASE, SourceError, fetch, fetch_json
 from .source_jats import parse_passages
-from .source_open_article import abstract_eligible, abstract_passages
+from .source_open_article import abstract_eligible, abstract_passages, remember_deposit
 
 PROVIDERS = tuple(BASE)
 
@@ -47,8 +47,10 @@ def _crossref(item):
             if linked := _text(link.get("id"), 400):
                 record["relations"].append({"type": _text(key, 80), "id": linked})
     _types(record, labels)
-    if abstract_eligible(item, record):
+    eligible = abstract_eligible(item, record)
+    if eligible:
         record["licensed_abstract_available"] = True
+    remember_deposit(item, record, eligible)
     return record
 
 

@@ -57,10 +57,11 @@ ENTRIES = {
             "id title value unit period url", "Attribute the event page. No station or individual-location data.")),
     "openml": source("OpenML", "OpenML Foundation", "https://www.openml.org/apis",
         "https://www.openml.org/terms", ["OpenML datasets"],
-        resolve=operation("61", "Versioned dataset metadata", "OpenML dataset ID", "id title version url",
+        resolve=operation("61", "Versioned dataset metadata and declared target attribute", "OpenML dataset ID",
+              "id title version url source_url default_target_attribute field_urls",
               "Registry facts only. Check upstream dataset rights independently."),
         search_name=operation("iris", "Dataset versions under an exact name", "OpenML dataset name",
-              "id title version url", "Registry facts only. File content and access are outside this operation.")),
+              "id title version url source_url number_of_instances field_urls", "Registry facts only. File content and access are outside this operation.")),
     "gbif": source("GBIF Species API", "Global Biodiversity Information Facility",
         "https://techdocs.gbif.org/en/openapi/", "https://www.gbif.org/terms", ["GBIF"],
         match=operation("Quercus robur", "Exact scientific-name match in the taxonomic backbone", "scientific name",
@@ -221,7 +222,8 @@ def execute(source, operation, value, limit, get):
     if source == "openml":
         if operation == "resolve":
             checked(value, r"[1-9]\d{0,11}", "OpenML numeric ID")
-            data = document(get(api(source, {}, "/" + value)))
+            uri = api(source, {}, "/" + value)
+            data = document(get(uri))
             rows = [] if data is None else [data["data_set_description"]]
         else:
             checked(value, r"[\w .-]{1,120}", "OpenML dataset name")
@@ -233,8 +235,24 @@ def execute(source, operation, value, limit, get):
             ident = str(row["id"] if operation == "resolve" else row["did"])
             if (operation == "resolve" and ident != value) or (operation != "resolve" and row["name"].casefold() != value.casefold()):
                 continue
-            results.append(dict(id=ident, title=row["name"], version=str(row["version"]),
-                                url="https://www.openml.org/d/" + ident, kind="dataset"))
+            checked(ident, r"[1-9]\d{0,11}", "OpenML numeric ID")
+            detail_url = api(source, {}, "/" + ident)
+            record = dict(id=ident, title=row["name"], version=str(row["version"]),
+                          url="https://www.openml.org/d/" + ident, source_url=uri, kind="dataset",
+                          field_urls={"default_target_attribute": detail_url,
+                                      "number_of_instances": api(source, {}, "/qualities/" + ident)})
+            if operation == "resolve":
+                target = row.get("default_target_attribute")
+                if isinstance(target, str) and target.strip():
+                    record["default_target_attribute"] = target
+            else:
+                for quality in row.get("quality") or []:
+                    if quality.get("name") == "NumberOfInstances":
+                        count = str(quality.get("value"))
+                        if re.fullmatch(r"[0-9]{1,20}(?:\.0+)?", count):
+                            record["number_of_instances"] = int(count.partition(".")[0])
+                        break
+            results.append(record)
         return results
     if source == "gbif":
         checked(value, r"[A-Za-z][A-Za-z .()-]{1,130}", "scientific name")

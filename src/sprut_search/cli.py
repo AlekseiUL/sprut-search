@@ -27,6 +27,7 @@ def argument_parser():
         ("research", "Ответ с проверяемыми фрагментами и ссылками"),
         ("search", "Поиск библиографических записей"),
         ("verify-claim", "Сверить одно утверждение с точным DOI"),
+        ("check-quantity", "Локально сравнить величину из источника с величиной в ответе"),
         ("read-table", "Показать подписи таблиц или прочитать точную ячейку по DOI"),
         ("resolve", "Проверка точного DOI, PMID, PMCID или ERIC ID"),
         ("sources", "Источники, методы и условия доступа"),
@@ -34,6 +35,11 @@ def argument_parser():
         ("mcp", "Запустить локальный сервер для агента"),
     ]:
         command = subcommands.add_parser(name, help=summary)
+        if name == "check-quantity":
+            command.add_argument("reported", help="Число и исходная единица из источника")
+            command.add_argument("draft", help="Число и единица из черновика ответа")
+            command.add_argument("--format", choices=("json",), default="json")
+            continue
         command.add_argument("--profile", choices=("offline", "free-only"),
                              help="Границы доступа к источникам")
         if name == "mcp":
@@ -97,6 +103,12 @@ def main(argv=None):
     parser = argument_parser()
     try:
         options = parser.parse_args(argv)
+        if options.command == "check-quantity":
+            from .quantities import check_quantity
+
+            result = check_quantity(options.reported, options.draft)
+            print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
+            return 64 if result["status"] == "invalid_input" else 0
         ceiling = os.environ.get("SPRUT_SEARCH_PROFILE", "free-only")
         if ceiling not in ("offline", "free-only"):
             raise UsageError("SPRUT_SEARCH_PROFILE должен быть offline или free-only")

@@ -15,6 +15,25 @@ _ORIGINAL = re.compile(r"\b(?:оригинал\w*|исходн\w*\s+(?:стат�
 _NAME = r"[A-ZА-ЯЁÀ-ÖØ-Þ][a-zа-яёA-ZÀ-ÿ'’-]{1,45}"
 _NAMES = rf"{_NAME}(?:\s+(?i:and|и|&)\s+{_NAME})?"
 
+_NAMED_PAPER = re.compile(
+    r'\b(?:paper|article|study|стать(?:я|и|е|ю)|работ(?:а|е|ы|у)|исследовани(?:е|и|я))'
+    r'(?:\s+(?:entitled|titled|called|под названием))?\s+'
+    r'(?:“([^”]{8,300})”|«([^»]{8,300})»|"([^"]{8,300})")', re.I)
+
+
+def named_paper(question):
+    """Separate a single explicitly named article from the outcome being asked about."""
+    matches = list(_NAMED_PAPER.finditer(question))
+    if len(matches) != 1:
+        return None
+    match = matches[0]
+    title = next(part for part in match.groups() if part)
+    return title, question[:match.start()] + " " + question[match.end():]
+
+
+def title_key(value):
+    return " ".join(value.casefold().split()).removesuffix(".")
+
 
 def _same_name(expected, observed):
     a, b = romanized(expected), romanized(observed)

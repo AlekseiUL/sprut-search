@@ -1,6 +1,7 @@
 """Read article-body passages only after checking the primary record and its license."""
 
 import re
+import unicodedata
 from collections import Counter
 from xml.etree import ElementTree as ET
 
@@ -47,7 +48,13 @@ def _inline_text(node, depth=0):
         rendered = _inline_text(child, depth + 1)
         if rendered is None:
             return None
-        pieces.extend((rendered, child.tail or ""))
+        tail = child.tail or ""
+        # Some deposits pretty-print an italic SI prefix on its own line.
+        # Keep the printed unit intact only next to a number and a unit token.
+        if (child.tag == "italic" and rendered in {"μ", "µ"} and re.search(r"\d\s*$", pieces[-1])
+                and re.match(r"\s*\n\s*(?:as|cd|m|g|s|l|L|mol|Hz|Pa|A|V|W)(?=\s*(?:[,.;:()/%]|$))", tail)):
+            tail = tail.lstrip()
+        pieces.extend((rendered, tail))
     content = "".join(pieces)
     if node.tag == "xref":
         return f"[ref: {_clean(content)}]" if content.strip() else "[ref]"
@@ -57,7 +64,11 @@ def _inline_text(node, depth=0):
             if re.fullmatch(r"(?:\[ref(?:: [^\[\]]+)?\]|[\s,;–—-])+", content):
                 return content
             return None
-        if not re.fullmatch(r"[\w+−.\-]+", content.strip()):
+        token = content.strip()
+        # A single mathematical glyph, e.g. the solar symbol in M subscript ⊙,
+        # is an atomic index. Keep it verbatim inside the explicit grouping.
+        if not (re.fullmatch(r"[\w+−.\-]+", token) or
+                (len(token) == 1 and unicodedata.category(token) == "Sm")):
             return None
         # A following digit or variable cannot become part of this exponent/index.
         marker = "^" if node.tag == "sup" else "_"

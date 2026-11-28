@@ -9,8 +9,9 @@ from __future__ import annotations
 import re
 import unicodedata
 from collections.abc import Iterable
-from decimal import Decimal
+from decimal import Decimal, DecimalException, localcontext
 
+from .quantities import check_quantity
 from .records import parse_id
 from .interpret import _terms
 from .source_http import SourceError
@@ -20,6 +21,7 @@ from .source_jats import _grant
 _EXPLANATIONS = {
     "same_statement": "The cited location states the claim with its scope and qualifiers.",
     "opposite_direction": "The cited location reports the opposite direction or explicitly negates that change under the same conditions.",
+    "different_scaled_value": "The cited statement gives a different signed value after exact SI unit conversion.",
     "different_value": "The cited location reports a different value for the same stated quantity and conditions.",
     "different_uncertainty": "The cited location reports a different uncertainty for the same estimate, unit and conditions.",
     "conflicting_passages": "The inspected locations disagree on this claim. The difference needs interpretation.",
@@ -35,11 +37,12 @@ _EXPLANATIONS = {
 
 # Keep SI units, chemical formulas, inequalities, subscripts and case-sensitive
 # identifiers distinct. Only the first letter of ordinary sentence-initial
-# words is folded. No unit conversion or implied precision is introduced.
+# words is folded. Unit conversions are restricted to unambiguous scalar literals.
 _DIGIT = r"[+−-]?(?:\d+(?:[.]\d+)?|[.]\d+)(?:[eE][+−-]?\d+)?"
-_MEASURE = re.compile(rf"(?:\b(?:was|were)\s+|\b(?:increased|decreased|reduced|raised|lowered)\s+by\s+"
-                      rf"|\b(?:составил[аои]?|составлял[аои]?)\s+|\s=\s*)"
-                      rf"(?P<estimate>{_DIGIT})(?![\d.,]\d)", re.I)
+_ESTIMATE_LEAD = (r"(?:\b(?:was|were)\s+|\b(?:increased|decreased|reduced|raised|lowered)\s+by\s+"
+                  r"|\b(?:составил[аои]?|составлял[аои]?)\s+|\s=\s*)")
+_MEASURE = re.compile(_ESTIMATE_LEAD + rf"(?P<estimate>{_DIGIT})(?![\d.,]\d)", re.I)
+_QUANTITY_START = re.compile(_ESTIMATE_LEAD + r"(?=[+−.\d-])", re.I)
 _DIRECTION = re.compile(
     r"\b(?:(did not) (increase|decrease|reduce|raise|lower)|"
     r"(increased|raised|decreased|reduced|lowered|higher|lower)|"
@@ -62,6 +65,33 @@ _POPULATION = r"(?:adults|children|adolescents|adult participants|group [A-Z0-9]
 _UNIT = re.compile(r"\s*(%|°[CF]|K|kg|mg|µg|g|mm|cm|km|m|ms|s|h|minutes?|seconds?|days?|years?|"
                    r"mL|L|MPa|kPa|Pa|mW|MW|W)(?![\w/·^⁻])"
                    r"(?!\s+(?:[*/·^]|per\b|(?:m|s|h|kg|km|mol|ha|Hg|K|Pa)(?:\b|[-⁻])))")
+
+
+# A different measurement can coexist with an existential observation, a bound,
+# or a rough estimate, even when all the other words are identical.
+_NONEXCLUSIVE = re.compile(
+    r"[<>≤≥]|\b(?:not|never|some|sometimes|one|any|an|several|a few|at least|at most|no more|no less|"
+    r"less than|more than|up to|approximately|around|about|roughly|between|another|occasionally|"
+    r"не|около|примерно|иногда|один|одна|одно|некоторые)\b|(?:^|, |\b(?:in|for|of|from) )a |"
+    r"\b(?:over|under|below|above)\s+(?=[+−.\d-])",
+    re.I,
+)
+
+
+def _rounding_may_agree(left: str, right: str) -> bool:
+    """Differently rounded reports can describe the same underlying measurement."""
+    try:
+        fine, coarse = sorted((Decimal(left), Decimal(right)), key=lambda d: d.as_tuple().exponent)
+        fine_exp, coarse_exp = fine.as_tuple().exponent, coarse.as_tuple().exponent
+        if fine_exp == coarse_exp:
+            return fine == coarse
+        with localcontext() as ctx:
+            ctx.prec = max(len(fine.as_tuple().digits), len(coarse.as_tuple().digits)) + 3
+            # Include the boundary: the rounding convention may be unspecified.
+            half_step = Decimal((0, (5,), coarse_exp - 1))
+            return abs(fine - coarse) <= half_step
+    except DecimalException:
+        return True  # Outside the arithmetic bounds, defer to manual review.
 
 
 def _form(value: str) -> str:
@@ -108,6 +138,19 @@ def _point_estimate(text: str) -> tuple[str, str] | None:
     return text[:start] + "{value}" + text[end:], text[start:end]
 
 
+def _scaled_measure(claim: str, statement: str) -> dict | None:
+    """Convert a terminal scalar only when its full proposition and population still match."""
+    left, _, left_group = claim.partition(" {population} ")
+    right, _, right_group = statement.partition(" {population} ")
+    if left_group != right_group:
+        return None
+    ours, theirs = list(_QUANTITY_START.finditer(left)), list(_QUANTITY_START.finditer(right))
+    if len(ours) != 1 or len(theirs) != 1 or left[:ours[0].end()] != right[:theirs[0].end()]:
+        return None
+    result = check_quantity(right[theirs[0].end():], left[ours[0].end():])
+    return result if result["status"] == "ok" else None
+
+
 def _compare(claim: str, statement: str) -> str | None:
     claim, statement = _scope_form(claim), _scope_form(statement)
     if claim == statement:
@@ -118,19 +161,35 @@ def _compare(claim: str, statement: str) -> str | None:
             return "same_statement"
         uncertain_scope = re.search(r"\b(?:not|no|never|neither|failed|absence|non.?significant|"
                                     r"не|никогда)\b|[<>≤≥]", ours[0], re.I)
-        if not uncertain_scope and (ours[1] == theirs[1] or not (ours[2] or theirs[2])):
+        if (not uncertain_scope and not _NONEXCLUSIVE.search(ours[0])
+                and (ours[1] == theirs[1] or not (ours[2] or theirs[2]))):
             return "opposite_direction"
+    scaled = _scaled_measure(claim, statement)
+    if scaled and scaled["draft"]["unit"] != scaled["reported"]["unit"]:
+        if scaled["comparison"] == "equivalent":
+            draft = scaled["draft"]["value"]
+            # A unit conversion alone cannot justify extra explicit precision in prose.
+            if "." in draft or "," in draft:
+                draft_digits = Decimal(scaled["draft"]["base_value"]).as_tuple().digits
+                original_digits = Decimal(scaled["reported"]["base_value"]).as_tuple().digits
+                if len(draft_digits) > len(original_digits):
+                    return None
+            return "same_statement"
+        if (scaled["comparison"] == "different_value" and not _NONEXCLUSIVE.search(claim)
+                and not _rounding_may_agree(scaled["draft"]["base_value"], scaled["reported"]["base_value"])):
+            return "different_scaled_value"
     left, right = _point_estimate(claim), _point_estimate(statement)
     if left and right and left[0] == right[0] and left[1] != right[1]:
         # Decimal precision alone cannot establish a contradiction.
-        if Decimal(left[1]) != Decimal(right[1]):
+        if not _NONEXCLUSIVE.search(claim) and not _rounding_may_agree(left[1], right[1]):
             return "different_value"
     if left and right and left[1] == right[1]:
         lrad, rrad = list(_RADIUS.finditer(claim)), list(_RADIUS.finditer(statement))
         if len(lrad) == len(rrad) == 1:
             l, r = lrad[0], rrad[0]
             if (claim[:l.start()] == statement[:r.start()] and claim[l.end():] == statement[r.end():]
-                    and Decimal(l["radius"]) != Decimal(r["radius"])):
+                    and not _NONEXCLUSIVE.search(claim)
+                    and not _rounding_may_agree(l["radius"], r["radius"])):
                 return "different_uncertainty"
     return None
 
@@ -226,10 +285,15 @@ def _quantity_context(claim: str, passage: dict) -> dict:
         radius = _RADIUS.match(after.lstrip())
         unit = _UNIT.match(after.lstrip()[radius.end():] if radius else after)
     population = re.search(rf"\b[Ii]n ({_POPULATION})\b", statement)
-    return {"statement": statement, "point_estimate": estimate["estimate"] if estimate else None,
-            "unit": unit[1] if unit else None, "population_or_group": population[1] if population else None,
-            "plus_minus": radius["radius"] if radius else None,
-            "uncertainty_explicit": bool(_UNCERTAINTY.search(statement))}
+    scaled = _scaled_measure(_scope_form(claim), _scope_form(text))
+    context = {"statement": statement, "point_estimate": estimate["estimate"] if estimate else None,
+               "unit": unit[1] if unit else None, "population_or_group": population[1] if population else None,
+               "plus_minus": radius["radius"] if radius else None,
+               "uncertainty_explicit": bool(_UNCERTAINTY.search(statement))}
+    if scaled:
+        context.update(point_estimate=scaled["reported"]["value"], unit=scaled["reported"]["unit"],
+                       unit_comparison=scaled)
+    return context
 
 
 def _context_mismatch(claim: str, statement: str) -> str | None:
@@ -241,6 +305,9 @@ def _context_mismatch(claim: str, statement: str) -> str | None:
     right, _, right_group = statement.partition(" {population} ")
     if left == right and left_group != right_group and (sep or right_group):
         return "population_mismatch"
+    scaled = _scaled_measure(claim, statement)
+    if scaled and scaled["comparison"] == "different_dimension":
+        return "unit_mismatch"
     # Mask just one unambiguous feature at a time. Never use topic overlap
     # to label an unrelated paragraph as a near miss.
     if (re.sub(r"\b(?:SEM|SD|SE|CI)\b", "{uncertainty}", claim) ==
@@ -268,7 +335,8 @@ def _context_mismatch(claim: str, statement: str) -> str | None:
 
 def _result(reason: str, evidence: list[dict] | None = None) -> dict:
     verdict = {"same_statement": "supports", "opposite_direction": "contradicts",
-               "different_value": "contradicts", "different_uncertainty": "contradicts"}.get(reason, "insufficient")
+               "different_value": "contradicts", "different_scaled_value": "contradicts",
+               "different_uncertainty": "contradicts"}.get(reason, "insufficient")
     return {"verdict": verdict, "reason": reason, "explanation": _EXPLANATIONS[reason],
             "evidence": evidence or []}
 

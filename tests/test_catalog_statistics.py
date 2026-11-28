@@ -67,6 +67,35 @@ class StatisticalRecords(unittest.TestCase):
                         self.assertEqual(r["coverage"][0]["reason"], "credential_required")
             http.assert_not_called()
 
+    def test_openml_target_size_and_field_links_are_version_specific(self):
+        from sprut_search.report import markdown
+        for method, value, payload, field, result in [
+            ("resolve", "23", {"data_set_description": dict(id=23, name="Fixture", version=2,
+                                                           default_target_attribute="Class")},
+             "default_target_attribute", "Class"),
+            ("search_name", "Fixture", {"data": {"dataset": [dict(did=23, name="Fixture", version=2,
+                quality=[dict(name="NumberOfInstances", value="0.0")])]}}, "number_of_instances", 0),
+        ]:
+            with self.subTest(method=method), patch("sprut_search.source_http.fetch",
+                    return_value=json.dumps(payload).encode()) as get:
+                report = catalog.lookup("openml", method, value)
+                record = report["records"][0]
+                self.assertEqual(record[field], result)
+                self.assertEqual(record["field_urls"]["number_of_instances"],
+                                 "https://www.openml.org/api/v1/json/data/qualities/23")
+                self.assertEqual(record["field_urls"]["default_target_attribute"],
+                                 "https://www.openml.org/api/v1/json/data/23")
+                self.assertIn(f"— {result}", markdown(report))
+                get.assert_called_once()
+
+    def test_openml_absent_or_nonintegral_quality_is_not_reported_as_zero(self):
+        for qualities in ([], [{"name": "NumberOfInstances", "value": "1.5"}]):
+            payload = {"data": {"dataset": [dict(did=23, name="Fixture", version=2, quality=qualities)]}}
+            with patch("sprut_search.source_http.fetch", return_value=json.dumps(payload).encode()):
+                rec = catalog.lookup("openml", "search_name", "Fixture")["records"][0]
+                self.assertNotIn("number_of_instances", rec)
+                self.assertNotIn("default_target_attribute", rec)
+
     def test_mismatched_identity_and_unknown_values(self):
         with patch("sprut_search.source_http.fetch", return_value=b'{"data_set_description":{"id":"99"}}'):
             self.assertEqual(catalog.lookup("openml", "resolve", "21")["status"], "empty")

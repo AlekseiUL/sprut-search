@@ -42,7 +42,10 @@ sprut-search search 'Find studies about peer tutoring'
 sprut-search resolve 10.1038/sdata.2016.18
 sprut-search sources --intent statistics
 sprut-search catalog world_bank observation ARM/SP.POP.TOTL/2021
+sprut-search check-quantity '14 μcd/m²' '0.014 mcd/m²'
 ```
+
+When preparing a numerical answer, keep the source’s unit alongside its value. The local `check-quantity` command compares the value in the source with the value in your draft, including a change of prefix. Keep the passage and its link for the scientific interpretation.
 
 ### Use it with an agent
 
@@ -54,7 +57,7 @@ SPRUT runs as a local Model Context Protocol (MCP) server. On the computer where
 | Claude Code | `claude mcp add --scope local --transport stdio sprut-search -- "$PWD/.venv/bin/sprut-search" mcp --stdio` |
 | Hermes Agent | `hermes -p PROFILE mcp add sprut_search --command "$PWD/.venv/bin/sprut-search" --args mcp --stdio` |
 
-In Hermes, replace `PROFILE` with the profile name, select the tools and run `hermes -p PROFILE mcp test sprut_search`. Start a new chat and try the FAIR question above. Agents can use `sources_status` to see which source fits a question and `catalog` to request its record. [Client setup and tested workflows](docs/agents.md)
+In Hermes, replace `PROFILE` with the profile name, select the tools and run `hermes -p PROFILE mcp test sprut_search`. Start a new chat and try the FAIR question above. For a one-shot client, `sprut-search-call help catalog` shows the installed tool’s arguments and a runnable example. Agents can use `sources_status` to see which source fits a question and `catalog` to request its record. [Client setup and tested workflows](docs/agents.md)
 
 ### How to read a result
 
@@ -108,7 +111,10 @@ sprut-search search 'Найди исследования о взаимном о�
 sprut-search resolve 10.1038/sdata.2016.18
 sprut-search sources --intent statistics
 sprut-search catalog world_bank observation ARM/SP.POP.TOTL/2021
+sprut-search check-quantity '14 μcd/m²' '0.014 mcd/m²'
 ```
+
+Сохраняйте единицу из первоисточника рядом с числом. Локальная команда `check-quantity` сравнивает значение в источнике со значением в черновике, в том числе при смене приставки. Для научного вывода приложите фрагмент статьи и ссылку.
 
 ### Как подключить агента
 
@@ -120,7 +126,7 @@ SPRUT работает как локальный сервер MCP. На комп
 | Claude Code | `claude mcp add --scope local --transport stdio sprut-search -- "$PWD/.venv/bin/sprut-search" mcp --stdio` |
 | Hermes Agent | `hermes -p PROFILE mcp add sprut_search --command "$PWD/.venv/bin/sprut-search" --args mcp --stdio` |
 
-В Hermes подставьте имя профиля вместо `PROFILE`, выберите инструменты и выполните `hermes -p PROFILE mcp test sprut_search`. В новом чате задайте вопрос про FAIR из примера выше. Через `sources_status` агент может узнать, какая база подходит для запроса, а через `catalog` — получить запись из этой базы. [Подключение и проверка клиентов](docs/agents.md)
+В Hermes подставьте имя профиля вместо `PROFILE`, выберите инструменты и выполните `hermes -p PROFILE mcp test sprut_search`. В новом чате задайте вопрос про FAIR из примера выше. В разовом клиенте `sprut-search-call help catalog` покажет аргументы установленной операции и готовый пример вызова. Через `sources_status` агент может узнать, какая база подходит для запроса, а через `catalog` — получить запись из этой базы. [Подключение и проверка клиентов](docs/agents.md)
 
 ### Как читать результат
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sprut-search"
-version = "0.2.0.dev4"
+version = "0.2.0.dev5"
 authors = [{name = "AlekseiUL"}]
 description = "Local CLI and MCP server for scientific literature, research data, public statistics and citable evidence"
 readme = "README.md"
@@ -18,6 +18,7 @@ mcp = ["mcp==1.30.0"]
 
 [project.scripts]
 sprut-search = "sprut_search.cli:main"
+sprut-search-call = "sprut_search.mcp_client:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
