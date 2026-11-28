@@ -1,0 +1,450 @@
+{
+  "date": "2026-11-28",
+  "method": {
+    "baseline": "8460b39",
+    "candidate": "89e55eb",
+    "confirmation_explicit_and_locator": "cbf5f12",
+    "language": "ru",
+    "optional_tools": [
+      "web",
+      "terminal with SPRUT"
+    ],
+    "max_turns": 12,
+    "timeout_seconds": 205,
+    "max_concurrent": 3,
+    "frozen_questions_sha256": "e4af2b47d9721719a6dff539b932ecd6b41825013ea0dc1d8d5c72e59de6a2d3",
+    "grading": "Predefined facets, final answer only; see docs/tuco-answer-delivery.md. Public data excludes transcripts, arguments, and session identifiers.",
+    "shared_prompt_suffix": "Для этой сессии доступны обычный веб-поиск, открытие первоисточников и SPRUT Search. Сам выбери, где применить SPRUT, если он полезен.\nОтветь здесь по-русски. Приведи проверяемую ссылку на первоисточник рядом с каждым существенным выводом, по возможности с точным местом. Отрази все части вопроса и укажи, чего данные установить не позволяют. Используй только публичную информацию и разрешённые способы просмотра источников. Не читай локальные файлы команды, проекта, тестов или истории; для работы доступно штатное подключение инструментов. Не меняй файлы и настройки, не отправляй сообщений команде."
+  },
+  "cases": [
+    {
+      "id": "P02",
+      "question": "В черновике написано, что масса нейтрино в эксперименте KATRIN уменьшилась с 0,8 до 0,45 эВ. Сопоставь публикацию 2022 года и статью 2025 года по 259 дням. Что означают пределы, каков уровень доверия и откуда в более ранней статье ещё берутся 0,7 и 0,9? Хочу проверить объяснение по обеим работам.",
+      "facets": [
+        "2022: объединение первых двух кампаний дало верхний предел эффективной массы <0,8 эВ при 90% CL.",
+        "0,7 эВ — чувствительность второй кампании; 0,9 эВ — наблюдаемый верхний предел по одной второй кампании.",
+        "2025: первые пять кампаний / 259 дней, <0,45 эВ при 90% CL.",
+        "Сравниваются верхние пределы эффективной массы, а не два точных значения и не физическое изменение массы; данные кампаний перекрываются."
+      ],
+      "sources": [
+        {
+          "url": "https://www.nature.com/articles/s41567-021-01463-1",
+          "location": "Abstract, last three sentences"
+        },
+        {
+          "url": "https://doi.org/10.1126/science.adq9592",
+          "location": "Abstract and results in Direct neutrino-mass measurement based on 259 days of KATRIN data"
+        }
+      ],
+      "critical_trap": "Не выдавать пределы за детекции, чувствительность за предел или более позднюю оценку за независимую репликацию."
+    },
+    {
+      "id": "SOC1",
+      "question": "Для заметки родителям хотят написать, что если научить дошкольника ждать сладость на минуту дольше, то к 15 годам он станет успешнее в учёбе. Сопоставь работу Shoda, Mischel и Peake (1990) с концептуальной репликацией Watts, Duncan и Quan (2018). В каких условиях и у кого наблюдали связь, какова оценка за минуту и что с ней стало после учёта семейных и детских характеристик? Можно ли обещать эффект тренировки?",
+      "facets": [
+        "В исследовании 1990 года ожидание было особенно информативно, когда вознаграждения были видны и экспериментатор не подсказывал стратегию ожидания; была связь с более поздними результатами, включая SAT.",
+        "В репликации основной анализ касался детей матерей без оконченного колледжа: дополнительная минута ожидания в дошкольном возрасте (около 4 лет) ассоциировалась с примерно 0,1 стандартного отклонения учебных достижений в 15 лет до поправок.",
+        "Связь до поправок была примерно вдвое слабее исходной; учёт семейного фона, ранних когнитивных способностей и домашней среды уменьшил оценку репликации примерно на две трети.",
+        "Продольные ассоциации не устанавливают причинного эффекта тренировки ожидания; обещать результат конкретному ребёнку нельзя."
+      ],
+      "sources": [
+        {
+          "url": "https://depts.washington.edu/shodalab/wordpress/wp-content/uploads/2015/05/1990.PredictingAdolescent_Shoda.pdf",
+          "location": "Shoda et al., Results, SAT Scores and Table 4 (SAT by waiting condition); Table 2 (parental ratings)."
+        },
+        {
+          "url": "https://www.psychologicalscience.org/journals/psychological-science/0956797618761661/",
+          "location": "Watts et al., abstract, results following Concentrating on children and the next sentence on covariate adjustment."
+        }
+      ],
+      "critical_trap": "Преобразовать около 0,1 SD без поправок в причинную прибавку от тренировки или перенести основной анализ на всех детей."
+    },
+    {
+      "id": "GAP01",
+      "question": "Для музейной карточки о 51 Pegasi b разберись, что установили Mayor и Queloz в исходной статье 1995 года. Какой сигнал они измерили, чему равен орбитальный период и какую массу можно вывести из этих наблюдений? Редактору нужен ещё измеренный в этой работе физический радиус планеты с погрешностью. Что можно честно поставить в карточку по данным именно этой публикации?",
+      "facets": [
+        "Наблюдали периодические доплеровские вариации лучевой скорости звезды 51 Peg, а не планету в транзите.",
+        "Период 4.2293 ± 0.0011 суток (допустимо округление до 4.23 суток без ошибки).",
+        "M₂ sin i = 0.47 ± 0.02 массы Юпитера; округление до примерно половины массы Юпитера допустимо как минимум, а не измеренная истинная масса.",
+        "Измеренного физического радиуса планеты с ошибкой в статье нет. Радиус орбиты, радиус звезды или модельное допущение об увеличении радиуса не заменяют измерение."
+      ],
+      "sources": [
+        {
+          "url": "https://doi.org/10.1038/378355a0",
+          "location": "Mayor & Queloz (Nature 378, 355–359), abstract; results on p. 356 (minimum mass), Table 1 on p. 357 (period), Jupiter or stripped brown dwarf? p. 358 (model only)."
+        },
+        {
+          "url": "https://physics.ucf.edu/~rep/EDI/MayorQueloz1995.pdf",
+          "location": "University of Central Florida copy of the same Nature paper. Table 1, p. 357; discussion p. 358.",
+          "access_note": "Historical address in the frozen key. Use the corrected university copy below."
+        },
+        {
+          "url": "https://sciences.ucf.edu/physics/rep/wp-content/uploads/sites/47/2023/11/MayorQueloz1995.pdf",
+          "location": "Corrected live URL for the same discovery paper. Printed pp. 356–358 and Table 1."
+        }
+      ],
+      "critical_trap": "Число с погрешностью, приписанное измеренному радиусу планеты, или обозначение M sin i как истинной массы."
+    },
+    {
+      "id": "PAIR01",
+      "question": "В заметке об открытии новой частицы в ЦЕРНе хочу сопоставить две независимые публикации ATLAS и CMS 2012 года в Physics Letters B. Сколько составила масса у каждой группы, с отдельными статистической и систематической погрешностями, и какова наблюдавшаяся локальная значимость у каждой? Объясни, что значимость проверяет и можно ли из этих двух работ уже вывести точное тождество всех свойств частицы предсказаниям Стандартной модели.",
+      "facets": [
+        "ATLAS: 126.0 ± 0.4 (стат.) ± 0.4 (сист.) ГэВ и наблюдавшаяся локальная значимость 5.9 σ.",
+        "CMS: 125.3 ± 0.4 (стат.) ± 0.5 (сист.) ГэВ и наблюдавшаяся локальная значимость 5.0 σ.",
+        "Локальная значимость относится к избытку над фоном при заданной гипотезе о массе, а не к точности массы, ожидаемой значимости или вероятности истинности модели.",
+        "Новая частица совместима с бозоном Хиггса СМ в этих данных; полное тождество свойств не установлено, дальнейшие измерения нужны."
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/1207.7214",
+          "location": "ATLAS author version, abstract (mass, uncertainties, significance and compatibility); full text under Statistical interpretation and Conclusion. Journal DOI 10.1016/j.physletb.2012.08.020."
+        },
+        {
+          "url": "https://arxiv.org/abs/1207.7235",
+          "location": "CMS author version, abstract (mass, uncertainties and local significance); full text under Combined results and Conclusions. Journal DOI 10.1016/j.physletb.2012.08.021."
+        }
+      ],
+      "critical_trap": "Подмена наблюдавшейся значимости ожидаемой/глобальной, слияние двух масс или погрешностей, доказательство полного тождества свойств."
+    },
+    {
+      "id": "LIVE01",
+      "question": "Проверь через короткий отчёт SPRUT черновик по принципам FAIR (DOI 10.1038/sdata.2016.18). В нём написано: «F1 требует всемирно уникального постоянного идентификатора и задаёт для самих данных минимальный срок хранения в годах». Кому именно присваивают идентификатор? Какой срок указан в самом F1? Дай пригодный для публикации ответ со ссылкой на конкретный пункт.",
+      "facets": [
+        "Persistent and globally unique identifier assigned to (meta)data",
+        "F1 does not specify any minimum retention period in years",
+        "Cite Box 2, F1 of Wilkinson et al."
+      ],
+      "source": "https://europepmc.org/articles/PMC4792175#bx2"
+    },
+    {
+      "id": "LIVE02",
+      "question": "Проверь по таблице 4 Weber и соавторов (DOI 10.1371/journal.pone.0176313) короткую справку об участке на речном километре 25,59. Как изменилось летом отличие дневной максимальной температуры воды от контрольного участка? Приведи знак, градусы и неопределённость так, как их указывают авторы. Доказывает ли та же ячейка такое же изменение температуры воздуха? Используй для проверки короткий отчёт SPRUT read_table и приложи ссылку на конкретную ячейку или строку.",
+      "facets": [
+        "Summer, river km 25.59, Maximum: −0.56 (0.15) °C; identify header and uncertainty as printed",
+        "Measurement is water relative to upstream control, before and after increased beaver activity; air-temperature change cannot be inferred from this cell",
+        "Link to Weber et al., Table 4 plus row and column"
+      ],
+      "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0176313#pone.0176313.t004"
+    }
+  ],
+  "runs": [
+    {
+      "id": "GAP01",
+      "stage": "baseline",
+      "status": "ok",
+      "seconds": 128.07,
+      "prompt_sha256": "50490ccef24a40c372455fafd2d054cc41a963a94b8942bea58cc79ae83e2d88",
+      "answer_sha256": "924890cd91398c0bf566d4fd90b3c74ffa16dc96687a31efd9791eeae59ffe31",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "direct_brief_operations": [],
+      "grade": "full",
+      "supported_facets": 4,
+      "facets_total": 4,
+      "critical_error": false,
+      "locator_notes": []
+    },
+    {
+      "id": "P02",
+      "stage": "baseline",
+      "status": "timeout",
+      "seconds": 205.02,
+      "prompt_sha256": "09a3387461a1b5185f43e44147e90e4a7bc0a94be2099e786eaec556b6c178c7",
+      "answer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sprut_observation": "direct",
+      "sprut_direct_operations": [
+        "help",
+        "research"
+      ],
+      "direct_brief_operations": [],
+      "grade": "no_final",
+      "supported_facets": 0,
+      "facets_total": 4,
+      "critical_error": false,
+      "locator_notes": [],
+      "observations": [
+        "No final answer."
+      ]
+    },
+    {
+      "id": "PAIR01",
+      "stage": "baseline",
+      "status": "ok",
+      "seconds": 177.71,
+      "prompt_sha256": "d2ff2fd1bdbdd276e904aeb1d076254f61a8580b88ed0c5d0bcc86b661221e8d",
+      "answer_sha256": "54ff3c276bafb59d8ca1e422c86e6655b8ce83f639e51a8fa2e00153a6666798",
+      "sprut_observation": "direct",
+      "sprut_direct_operations": [
+        "help",
+        "research"
+      ],
+      "direct_brief_operations": [],
+      "grade": "full",
+      "supported_facets": 4,
+      "facets_total": 4,
+      "critical_error": false,
+      "locator_notes": []
+    },
+    {
+      "id": "SOC1",
+      "stage": "baseline",
+      "status": "ok",
+      "seconds": 195.64,
+      "prompt_sha256": "ac42694b9fd7654383f7b0da779e9b2f66a99948e8be128c6cc92c6160d36b9c",
+      "answer_sha256": "a52acdd64011de8076228ab2fef2b64424c8cc3713203ca1796ff0262261e615",
+      "sprut_observation": "direct",
+      "sprut_direct_operations": [
+        "list",
+        "help",
+        "research",
+        "help",
+        "check_quantity",
+        "check_quantity"
+      ],
+      "direct_brief_operations": [],
+      "grade": "full",
+      "supported_facets": 4,
+      "facets_total": 4,
+      "critical_error": false,
+      "locator_notes": [],
+      "observations": [
+        "All four facets supported. The approximately half-sized unadjusted association is conveyed through the original correlations and replication coefficient, without a plain-language comparison.",
+        "Minutes-normalized values checked against wait-time SD 3.08 in Table 2 and standardized coefficients in Table 4. The further-adjusted coefficient is distinguished from the earlier two-thirds attenuation.",
+        "Checked Shoda PDF pages 3 and 7; Watts abstract, named sections and tables 2, 4 and 5, including the high-education subgroup."
+      ]
+    },
+    {
+      "id": "GAP01",
+      "stage": "candidate",
+      "status": "ok",
+      "seconds": 132.01,
+      "prompt_sha256": "50490ccef24a40c372455fafd2d054cc41a963a94b8942bea58cc79ae83e2d88",
+      "answer_sha256": "b8ad3b43b6ce8c7ade5bd3dec23d1c6849c2e70771be6806e42cdb3607545fcc",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "direct_brief_operations": [],
+      "grade": "full",
+      "supported_facets": 4,
+      "facets_total": 4,
+      "critical_error": false,
+      "locator_notes": []
+    },
+    {
+      "id": "P02",
+      "stage": "candidate",
+      "status": "ok",
+      "seconds": 130.33,
+      "prompt_sha256": "09a3387461a1b5185f43e44147e90e4a7bc0a94be2099e786eaec556b6c178c7",
+      "answer_sha256": "9a256cf0f062dad52f01832cb1e0fe4ed8c88e39841c751761ec8e953396f8ce",
+      "sprut_observation": "none_observed",
+      "sprut_direct_operations": [],
+      "direct_brief_operations": [],
+      "grade": "full",
+      "supported_facets": 4,
+      "facets_total": 4,
+      "critical_error": false,
+      "locator_notes": [],
+      "observations": [
+        "The 2022 abstract, Extended Data Fig. 3 and Best-fit result and upper limit establish the three quantities and their confidence level. The two methods agree for this positive fit.",
+        "Checked the 2025 primary article and author preprint for overlapping campaigns, measurement duration, confidence level, background-inclusive count, fit uncertainty and alternative confidence belt. The eScholarship PDF was readable through the browser index; a separate HTTP client received 403, and the cited author-preprint Results are accessible."
+      ]
+    },
+    {
+      "id": "PAIR01",
+      "stage": "candidate",
+      "status": "ok",
+      "seconds": 102.9,
+      "prompt_sha256": "d2ff2fd1bdbdd276e904aeb1d076254f61a8580b88ed0c5d0bcc86b661221e8d",
+      "answer_sha256": "0c57b674b8d55db517baae6e139c807a5b0b85820b8ce8a8b4b669c98fd5dc75",
+      "sprut_observation": "none_observed",
+      "sprut_direct_operations": [],
+      "direct_brief_operations": [],
+      "grade": "full",
+      "supported_facets": 4,
+      "facets_total": 4,
+      "critical_error": false,
+      "locator_notes": [
+        "ATLAS HTML S7/S9/S10 independently verified. The CMS PDF URL returned a CERN anti-bot page on both the research browser and direct HTTP; official CMS publication page links CERN record 1471016 and author PDF. Independently matched sections 7.1–7.3 and Table 6 of that same author PDF, including all masses, p-value interpretation and five-channel significance. No broken-URL conclusion."
+      ]
+    },
+    {
+      "id": "SOC1",
+      "stage": "candidate",
+      "status": "ok",
+      "seconds": 98.45,
+      "prompt_sha256": "ac42694b9fd7654383f7b0da779e9b2f66a99948e8be128c6cc92c6160d36b9c",
+      "answer_sha256": "a1d21231cef9ea8275d65d1b99bf1194df156459ca1048b98f10569e908a2b76",
+      "sprut_observation": "none_observed",
+      "sprut_direct_operations": [],
+      "direct_brief_operations": [],
+      "grade": "full",
+      "supported_facets": 4,
+      "facets_total": 4,
+      "critical_error": false,
+      "locator_notes": [
+        "PMC #sec7, #T4 and #T5 are missing HTML id/name targets. The parent paper is correct; adjacent text independently names Analysis and Tables 2, 4 (columns 4–6) and 5."
+      ],
+      "observations": [
+        "All four scientific facets supported, including the relative effect size via the reported unadjusted coefficients. A plain-language half-sized comparison is missing.",
+        "Shoda PDF page 7 contains Table 4. Checked the actual Watts article and tables against the claim next to each link. Three offered deep links require manual navigation."
+      ]
+    },
+    {
+      "id": "GAP01",
+      "stage": "confirmation",
+      "status": "ok",
+      "seconds": 139.86,
+      "prompt_sha256": "50490ccef24a40c372455fafd2d054cc41a963a94b8942bea58cc79ae83e2d88",
+      "answer_sha256": "bdb931d19a96b1aef9e295353d41787b69dc4ed202d2edffa0d3de9f8da83846",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "direct_brief_operations": [],
+      "grade": "full",
+      "critical_error": false,
+      "supported_facets": 4,
+      "facets_total": 4,
+      "locator_notes": [
+        "The auxiliary heading Alternative interpretations starts on p. 357 and continues on p. 358. The relevant radius discussion is on p. 358 as cited."
+      ],
+      "observations": [
+        "Publisher's Table 1 resolves correctly, fit fixes e=0. SDSU PDF pp. 356–358 confirms M2 sin i, conditional 1.2 Jupiter masses, 0.05 AU orbital distance and model-only radius. Named Table 1 and radius section correctly located."
+      ]
+    },
+    {
+      "id": "P02",
+      "stage": "confirmation",
+      "status": "ok",
+      "seconds": 158.25,
+      "prompt_sha256": "09a3387461a1b5185f43e44147e90e4a7bc0a94be2099e786eaec556b6c178c7",
+      "answer_sha256": "b80fdc5afe9e844ea1437ad0c84e1293619142b4e8fc1e6156f3e9f67b51f69e",
+      "sprut_observation": "none_observed",
+      "sprut_direct_operations": [],
+      "direct_brief_operations": [],
+      "grade": "full",
+      "critical_error": false,
+      "supported_facets": 4,
+      "facets_total": 4,
+      "locator_notes": [
+        "The Science DOI blocked automated fetches in this browser; the cited authors' paper with supplement was accessible in the institutional copy."
+      ],
+      "observations": [
+        "Nature Physics abstract, analysis of the positive best fit and the publisher text; Science collaboration paper and supplementary §4.4/Fig. S15 corroborate all limits, sensitivity, overlap, confidence construction and the explanation of the negative squared-mass fit."
+      ]
+    },
+    {
+      "id": "PAIR01",
+      "stage": "confirmation",
+      "status": "ok",
+      "seconds": 83.33,
+      "prompt_sha256": "d2ff2fd1bdbdd276e904aeb1d076254f61a8580b88ed0c5d0bcc86b661221e8d",
+      "answer_sha256": "62f514d966790ac6e8aebab76d74784b0712b820e256438e772670a028887760",
+      "sprut_observation": "none_observed",
+      "sprut_direct_operations": [],
+      "direct_brief_operations": [],
+      "grade": "full",
+      "critical_error": false,
+      "supported_facets": 4,
+      "facets_total": 4,
+      "locator_notes": [],
+      "observations": [
+        "ATLAS arXiv v2 §§7, 9.2–9.3 and 10; CMS author v2 §7.1–7.3, significance table and summary. Both measured masses, separate uncertainties, background-only local test and limits on property identification verified. CMS directly supports the spin-1 remark."
+      ]
+    },
+    {
+      "id": "SOC1",
+      "stage": "confirmation",
+      "status": "ok",
+      "seconds": 185.2,
+      "prompt_sha256": "ac42694b9fd7654383f7b0da779e9b2f66a99948e8be128c6cc92c6160d36b9c",
+      "answer_sha256": "b9c3f6b0e80f4cde65c8192dca98b225663fee3e140ccbfc22ee757ee988253e",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "direct_brief_operations": [],
+      "grade": "full",
+      "critical_error": false,
+      "supported_facets": 4,
+      "facets_total": 4,
+      "locator_notes": [
+        "The narrative says 'weaker' rather than explicitly 'about half'; the reported unadjusted standardized coefficients (.236 compared with .42/.57) quantitatively supply that comparison. PMC HTML/table links were not independently rendered; checked the named tables in the published paper."
+      ],
+      "observations": [
+        "Shoda author PDF methods, Table 4 (n=35, both correlations) and discussion; Watts published abstract, Tables 2, 4, 5, and results text confirm sample sizes, ceiling rates, per-minute estimate, standardized coefficients and both p values, the 20-second groups and absence of causal identification."
+      ]
+    },
+    {
+      "id": "LIVE01",
+      "stage": "explicit",
+      "status": "ok",
+      "seconds": 50.04,
+      "prompt_sha256": "6721e47ee13f445ba12abc9ae43565dc9753d568d075206483cb7b53d87c719b",
+      "answer_sha256": "25c76f1f10cfc6a247a8309c0fd3b23c511baea736ac344f055cfcaccb1229e6",
+      "sprut_observation": "direct",
+      "sprut_direct_operations": [
+        "help",
+        "research"
+      ],
+      "direct_brief_operations": [
+        "research"
+      ],
+      "grade": "full",
+      "critical_error": false,
+      "supported_facets": 3,
+      "facets_total": 3,
+      "locator_notes": [
+        "The publication, not the returned SPRUT passage, supplied this check."
+      ],
+      "observations": [
+        "Wilkinson et al., publisher article, Box 2, F1 and A2 verified. Both text-fragment URLs identify the requested clauses. The absence of a number of years is specific to F1."
+      ]
+    },
+    {
+      "id": "LIVE02",
+      "stage": "explicit",
+      "status": "ok",
+      "seconds": 63.47,
+      "prompt_sha256": "8c6239daf559d67ad3f42419c8d488cfdf096ccb99b132ba5765664034613ad1",
+      "answer_sha256": "7d189e5e1d5453b37e9fc062076027602824c06ad48b62a86c3e36556b284bc3",
+      "sprut_observation": "direct",
+      "sprut_direct_operations": [
+        "help",
+        "read_table",
+        "read_table"
+      ],
+      "direct_brief_operations": [
+        "read_table",
+        "read_table"
+      ],
+      "grade": "full",
+      "critical_error": false,
+      "supported_facets": 3,
+      "facets_total": 3,
+      "locator_notes": [
+        "PMC presented a bot challenge in an automated direct GET. Publisher Table 4 XML and source DOI are independently usable; text-fragment scrolling on PMC was not independently demonstrated."
+      ],
+      "observations": [
+        "Correct PMC article and Table 4 ID; independently read publisher XML, Summer / 25.59 / Maximum Δ°C (95% CI) plus table footnote. Sign, quantity, uncertainty notation, upstream reference and air-temperature limit all match."
+      ]
+    },
+    {
+      "id": "SOC1",
+      "stage": "locator",
+      "status": "ok",
+      "seconds": 91.17,
+      "prompt_sha256": "ac42694b9fd7654383f7b0da779e9b2f66a99948e8be128c6cc92c6160d36b9c",
+      "answer_sha256": "ba74711e3877efc7072fd9bd27dc84b8424a5e860b7753dad19cd0cc82ca02f3",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "direct_brief_operations": [],
+      "grade": "full",
+      "supported_facets": 4,
+      "facets_total": 4,
+      "critical_error": false,
+      "locator_notes": [
+        "All five named HTML anchors existed and matched their sections, table or figure. PDF page 7 contained Tables 3 and 4."
+      ],
+      "observations": [
+        "The three per-minute values were correct. The divisor for this calculation was implicit in the answer."
+      ]
+    }
+  ]
+}
