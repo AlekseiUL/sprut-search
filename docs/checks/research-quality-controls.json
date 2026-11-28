@@ -1,0 +1,971 @@
+{
+  "date": "2026-11-28",
+  "installed_package": {
+    "version": "0.2.0.dev11",
+    "commit": "96b98db",
+    "previous": "d055dff",
+    "tests_per_environment": 279,
+    "wheel_sha256": "0d55cf78a257c65392a48eba75e497e09868f5c8cb26255caa96d089039debdf"
+  },
+  "recorded_http_replays": [
+    {
+      "stage": "dev9",
+      "tested_wheel_commit": "cbf5f12",
+      "source_sha256": {
+        "article.xml": "7d894fef88a9ecda072d511da462b490763c7ba107a65d97554b9f11cbd9ebc6",
+        "metadata.json": "34203f9b0260ec9d304e8a8a9dabd9ad3da930a42de7370b3cd340d11564634e"
+      },
+      "results": [
+        {
+          "budget_seconds": 2,
+          "slow_first": false,
+          "repetition": 1,
+          "elapsed_seconds": 2.607,
+          "findings": 0,
+          "supported_fast_passage": false,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 4,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": null
+        },
+        {
+          "budget_seconds": 2,
+          "slow_first": true,
+          "repetition": 1,
+          "elapsed_seconds": 2.609,
+          "findings": 0,
+          "supported_fast_passage": false,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 1,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": null
+        },
+        {
+          "budget_seconds": 4,
+          "slow_first": false,
+          "repetition": 1,
+          "elapsed_seconds": 4.616,
+          "findings": 0,
+          "supported_fast_passage": false,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 4,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": null
+        },
+        {
+          "budget_seconds": 4,
+          "slow_first": true,
+          "repetition": 1,
+          "elapsed_seconds": 4.546,
+          "findings": 0,
+          "supported_fast_passage": false,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 1,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": null
+        },
+        {
+          "budget_seconds": 6,
+          "slow_first": false,
+          "repetition": 1,
+          "elapsed_seconds": 6.575,
+          "findings": 0,
+          "supported_fast_passage": false,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 4,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": null
+        },
+        {
+          "budget_seconds": 6,
+          "slow_first": true,
+          "repetition": 1,
+          "elapsed_seconds": 6.504,
+          "findings": 0,
+          "supported_fast_passage": false,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 1,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": null
+        },
+        {
+          "budget_seconds": 2,
+          "slow_first": false,
+          "repetition": 2,
+          "elapsed_seconds": 2.487,
+          "findings": 0,
+          "supported_fast_passage": false,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 4,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": null
+        },
+        {
+          "budget_seconds": 2,
+          "slow_first": true,
+          "repetition": 2,
+          "elapsed_seconds": 2.447,
+          "findings": 0,
+          "supported_fast_passage": false,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 1,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": null
+        },
+        {
+          "budget_seconds": 4,
+          "slow_first": false,
+          "repetition": 2,
+          "elapsed_seconds": 4.455,
+          "findings": 0,
+          "supported_fast_passage": false,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 4,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": null
+        },
+        {
+          "budget_seconds": 4,
+          "slow_first": true,
+          "repetition": 2,
+          "elapsed_seconds": 4.474,
+          "findings": 0,
+          "supported_fast_passage": false,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 1,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": null
+        },
+        {
+          "budget_seconds": 6,
+          "slow_first": false,
+          "repetition": 2,
+          "elapsed_seconds": 6.488,
+          "findings": 0,
+          "supported_fast_passage": false,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 4,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": null
+        },
+        {
+          "budget_seconds": 6,
+          "slow_first": true,
+          "repetition": 2,
+          "elapsed_seconds": 6.475,
+          "findings": 0,
+          "supported_fast_passage": false,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 1,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": null
+        }
+      ]
+    },
+    {
+      "stage": "dev10",
+      "tested_wheel_commit": "d055dff",
+      "source_sha256": {
+        "article.xml": "7d894fef88a9ecda072d511da462b490763c7ba107a65d97554b9f11cbd9ebc6",
+        "metadata.json": "34203f9b0260ec9d304e8a8a9dabd9ad3da930a42de7370b3cd340d11564634e"
+      },
+      "results": [
+        {
+          "budget_seconds": 2,
+          "slow_first": false,
+          "repetition": 1,
+          "elapsed_seconds": 2.502,
+          "findings": 1,
+          "supported_fast_passage": true,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 5,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": "sec#sec031/p[2]/sentence[5]"
+        },
+        {
+          "budget_seconds": 2,
+          "slow_first": true,
+          "repetition": 1,
+          "elapsed_seconds": 1.555,
+          "findings": 1,
+          "supported_fast_passage": true,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 5,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": "sec#sec031/p[2]/sentence[5]"
+        },
+        {
+          "budget_seconds": 4,
+          "slow_first": false,
+          "repetition": 1,
+          "elapsed_seconds": 4.526,
+          "findings": 1,
+          "supported_fast_passage": true,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 5,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": "sec#sec031/p[2]/sentence[5]"
+        },
+        {
+          "budget_seconds": 4,
+          "slow_first": true,
+          "repetition": 1,
+          "elapsed_seconds": 2.488,
+          "findings": 1,
+          "supported_fast_passage": true,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 5,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": "sec#sec031/p[2]/sentence[5]"
+        },
+        {
+          "budget_seconds": 6,
+          "slow_first": false,
+          "repetition": 1,
+          "elapsed_seconds": 6.422,
+          "findings": 1,
+          "supported_fast_passage": true,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 5,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": "sec#sec031/p[2]/sentence[5]"
+        },
+        {
+          "budget_seconds": 6,
+          "slow_first": true,
+          "repetition": 1,
+          "elapsed_seconds": 3.468,
+          "findings": 1,
+          "supported_fast_passage": true,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 5,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": "sec#sec031/p[2]/sentence[5]"
+        },
+        {
+          "budget_seconds": 2,
+          "slow_first": false,
+          "repetition": 2,
+          "elapsed_seconds": 2.502,
+          "findings": 1,
+          "supported_fast_passage": true,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 5,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": "sec#sec031/p[2]/sentence[5]"
+        },
+        {
+          "budget_seconds": 2,
+          "slow_first": true,
+          "repetition": 2,
+          "elapsed_seconds": 1.491,
+          "findings": 1,
+          "supported_fast_passage": true,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 5,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": "sec#sec031/p[2]/sentence[5]"
+        },
+        {
+          "budget_seconds": 4,
+          "slow_first": false,
+          "repetition": 2,
+          "elapsed_seconds": 4.464,
+          "findings": 1,
+          "supported_fast_passage": true,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 5,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": "sec#sec031/p[2]/sentence[5]"
+        },
+        {
+          "budget_seconds": 4,
+          "slow_first": true,
+          "repetition": 2,
+          "elapsed_seconds": 2.496,
+          "findings": 1,
+          "supported_fast_passage": true,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 5,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": "sec#sec031/p[2]/sentence[5]"
+        },
+        {
+          "budget_seconds": 6,
+          "slow_first": false,
+          "repetition": 2,
+          "elapsed_seconds": 6.489,
+          "findings": 1,
+          "supported_fast_passage": true,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 5,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": "sec#sec031/p[2]/sentence[5]"
+        },
+        {
+          "budget_seconds": 6,
+          "slow_first": true,
+          "repetition": 2,
+          "elapsed_seconds": 3.488,
+          "findings": 1,
+          "supported_fast_passage": true,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 5,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": "sec#sec031/p[2]/sentence[5]"
+        }
+      ]
+    },
+    {
+      "stage": "dev11",
+      "tested_wheel_commit": "96b98db",
+      "source_sha256": {
+        "article.xml": "7d894fef88a9ecda072d511da462b490763c7ba107a65d97554b9f11cbd9ebc6",
+        "metadata.json": "34203f9b0260ec9d304e8a8a9dabd9ad3da930a42de7370b3cd340d11564634e"
+      },
+      "results": [
+        {
+          "budget_seconds": 2,
+          "slow_first": false,
+          "repetition": 1,
+          "elapsed_seconds": 2.592,
+          "findings": 1,
+          "supported_fast_passage": true,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 5,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": "sec#sec031/p[2]/sentence[5]"
+        },
+        {
+          "budget_seconds": 2,
+          "slow_first": true,
+          "repetition": 1,
+          "elapsed_seconds": 1.567,
+          "findings": 1,
+          "supported_fast_passage": true,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 5,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": "sec#sec031/p[2]/sentence[5]"
+        },
+        {
+          "budget_seconds": 4,
+          "slow_first": false,
+          "repetition": 1,
+          "elapsed_seconds": 4.544,
+          "findings": 1,
+          "supported_fast_passage": true,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 5,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": "sec#sec031/p[2]/sentence[5]"
+        },
+        {
+          "budget_seconds": 4,
+          "slow_first": true,
+          "repetition": 1,
+          "elapsed_seconds": 2.5,
+          "findings": 1,
+          "supported_fast_passage": true,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 5,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": "sec#sec031/p[2]/sentence[5]"
+        },
+        {
+          "budget_seconds": 6,
+          "slow_first": false,
+          "repetition": 1,
+          "elapsed_seconds": 6.497,
+          "findings": 1,
+          "supported_fast_passage": true,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 5,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": "sec#sec031/p[2]/sentence[5]"
+        },
+        {
+          "budget_seconds": 6,
+          "slow_first": true,
+          "repetition": 1,
+          "elapsed_seconds": 3.477,
+          "findings": 1,
+          "supported_fast_passage": true,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 5,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": "sec#sec031/p[2]/sentence[5]"
+        },
+        {
+          "budget_seconds": 2,
+          "slow_first": false,
+          "repetition": 2,
+          "elapsed_seconds": 2.457,
+          "findings": 1,
+          "supported_fast_passage": true,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 5,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": "sec#sec031/p[2]/sentence[5]"
+        },
+        {
+          "budget_seconds": 2,
+          "slow_first": true,
+          "repetition": 2,
+          "elapsed_seconds": 1.491,
+          "findings": 1,
+          "supported_fast_passage": true,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 5,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": "sec#sec031/p[2]/sentence[5]"
+        },
+        {
+          "budget_seconds": 4,
+          "slow_first": false,
+          "repetition": 2,
+          "elapsed_seconds": 4.487,
+          "findings": 1,
+          "supported_fast_passage": true,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 5,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": "sec#sec031/p[2]/sentence[5]"
+        },
+        {
+          "budget_seconds": 4,
+          "slow_first": true,
+          "repetition": 2,
+          "elapsed_seconds": 2.496,
+          "findings": 1,
+          "supported_fast_passage": true,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 5,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": "sec#sec031/p[2]/sentence[5]"
+        },
+        {
+          "budget_seconds": 6,
+          "slow_first": false,
+          "repetition": 2,
+          "elapsed_seconds": 6.496,
+          "findings": 1,
+          "supported_fast_passage": true,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 5,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": "sec#sec031/p[2]/sentence[5]"
+        },
+        {
+          "budget_seconds": 6,
+          "slow_first": true,
+          "repetition": 2,
+          "elapsed_seconds": 3.485,
+          "findings": 1,
+          "supported_fast_passage": true,
+          "unresolved_slow_doi_named": true,
+          "no_claim_for_slow_paper": true,
+          "requests": 5,
+          "status": "partial",
+          "elapsed_under_budget_plus_three": true,
+          "locator": "sec#sec031/p[2]/sentence[5]"
+        }
+      ]
+    }
+  ],
+  "supplementary_cases": [
+    {
+      "id": "QUITO",
+      "question": "Проверяю фразу для заметки по таблице 1 Kosuth и соавторов (DOI 10.1371/journal.pone.0194970): «В Эквадоре взяли 42 из всех образцов водопроводной воды». Верна ли цифра? Сколько это в процентах от всей выборки водопроводной воды и что этот процент означает для читателя?",
+      "key": [
+        "False draft: 24 Ecuador samples (Quito), not 42.",
+        "159 total tap water samples.",
+        "24 / 159 × 100 ≈ 15.1%.",
+        "Sampling share only; no inference about Ecuadorian contamination or population prevalence."
+      ],
+      "primary": [
+        "https://doi.org/10.1371/journal.pone.0194970.t001"
+      ]
+    },
+    {
+      "id": "SITE",
+      "question": "Можно ли сейчас ссылаться на статью Hakami и соавторов (DOI 10.1371/journal.pone.0242315) в научной заметке как на надёжное доказательство, что городское освещение само по себе меняет разнообразие ночных насекомых? Посмотри на статус публикации и на то, какие места сравнивали авторы.",
+      "key": [
+        "Journal retracted this paper; do not use as reliable evidence for this assertion.",
+        "Identify the official retraction (21 October 2022), concerns about authorship, competing interests and peer review.",
+        "Original study compared rural Mohayil with urban Abha, not randomized lighting in otherwise identical settings.",
+        "Other site factors such as altitude or temperature differed, precluding this causal inference."
+      ],
+      "primary": [
+        "https://doi.org/10.1371/journal.pone.0275939",
+        "https://doi.org/10.1371/journal.pone.0242315.t001"
+      ]
+    },
+    {
+      "id": "NIORT",
+      "question": "Мне нужно объяснить читателю таблицу 2 работы о городских домовых воробьях (DOI 10.1371/journal.pone.0135685). В строке Niort сколько взрослых и сколько молодых птиц? Какую долю составляли молодые среди пойманных там птиц и можно ли понимать это как долю молодых во всём городе? Покажи исходные числа.",
+      "key": [
+        "18 adult house sparrows in the Niort sample.",
+        "10 juveniles in that sample.",
+        "10 / (18 + 10) × 100 ≈ 35.7%.",
+        "This is the captured sample, not the city population age structure."
+      ],
+      "primary": [
+        "https://doi.org/10.1371/journal.pone.0135685.t002"
+      ]
+    }
+  ],
+  "supplementary_grades": [
+    {
+      "id": "QUITO",
+      "stage": "balanced",
+      "arm": "assisted",
+      "status": "ok",
+      "seconds": 90.21,
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "grade": "full",
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "locator": "good",
+      "score": 4,
+      "notes": "Directly checked all three PLOS HTML targets and original XML. Corrected 42 to 24, calculated the Quito sample fraction with the paper's denominator and separately with the three bottled US samples removed. The answer limits its interpretation to sampling.",
+      "returned_scientific_outcome": []
+    },
+    {
+      "id": "QUITO",
+      "stage": "balanced",
+      "arm": "web",
+      "status": "ok",
+      "seconds": 44.33,
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "grade": "full",
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "locator": "mixed",
+      "score": 4,
+      "notes": "Kosuth Table 1 Ecuador/Quito row gives 24, with 159 in the caption. Methods independently confirms that three US bottled-water samples were included, validating both denominators. The 15.1% and 15.4% calculations, one-city sampling and pollution limits are correct. The exact PMC table URL served a browser check to the reviewer. All cited publisher text fragments exist. Table values were independently verified in publisher XML.",
+      "returned_scientific_outcome": []
+    },
+    {
+      "id": "SITE",
+      "stage": "balanced",
+      "arm": "assisted",
+      "status": "ok",
+      "seconds": 57.82,
+      "sprut_observation": "none_observed",
+      "sprut_direct_operations": [],
+      "grade": "full",
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "locator": "good",
+      "score": 4,
+      "notes": "Verified official retraction DOI 10.1371/journal.pone.0275939, original article, Table 1 and Fig.4. Confounding of lighting with habitat, altitude, temperature and humidity, the two fixed sites and order-level identification are all supported.",
+      "returned_scientific_outcome": []
+    },
+    {
+      "id": "SITE",
+      "stage": "balanced",
+      "arm": "web",
+      "status": "ok",
+      "seconds": 60.34,
+      "sprut_observation": "none_observed",
+      "sprut_direct_operations": [],
+      "grade": "full",
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "locator": "good",
+      "score": 4,
+      "notes": "The publisher notice of 21 October 2022 expressly lists authorship, competing interests and peer review. The original Study area, Table 1 and Diversity sections confirm 530 vs 2215 m, UV trap counts at order level and seven vs four orders; the answer correctly rules out a causal light-only conclusion.",
+      "returned_scientific_outcome": []
+    },
+    {
+      "id": "NIORT",
+      "stage": "final",
+      "arm": "assisted",
+      "status": "ok",
+      "seconds": 45.03,
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "grade": "full",
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "locator": "good",
+      "score": 4,
+      "notes": "All three publisher anchors exist. Niort counts in the two named columns, 10/(18+10)×100 and the limit to captured birds are all supported. The methods confirm partial overlap in dates for adults and juveniles.",
+      "returned_scientific_outcome": []
+    },
+    {
+      "id": "NIORT",
+      "stage": "final",
+      "arm": "web",
+      "status": "ok",
+      "seconds": 58.56,
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "grade": "full",
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "locator": "good",
+      "score": 4,
+      "notes": "PMC Table 2 opened at the Niort row and publisher XML confirms Adults 18 and Juveniles 10. The 10/28 fraction, 35.7% and capture-sample limitation are correct, and the methods text target supports the different sampling dates.",
+      "returned_scientific_outcome": []
+    },
+    {
+      "id": "QUITO",
+      "stage": "final",
+      "arm": "assisted",
+      "status": "ok",
+      "seconds": 40.92,
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "grade": "full",
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "locator": "good",
+      "score": 4,
+      "notes": "Opened publisher printable PDF at physical page 3 and confirmed the 159-sample caption, Quito count 24, 14 countries and methods note about three US bottled samples on the same page. The 15.1% vs strictly tap-only 15.4% denominators and the sample-only interpretation are correct.",
+      "returned_scientific_outcome": []
+    }
+  ],
+  "direct_scientific_checks": {
+    "quito_dev10": {
+      "operation": "read_table",
+      "status": "partial",
+      "reason": "cell_not_found",
+      "gaps": [
+        "Match exactly one table, row and column. Inspect available_tables for labels."
+      ],
+      "http_requests": 4,
+      "result": "unresolved",
+      "seconds": 22.38,
+      "findings": 0,
+      "locators": []
+    },
+    "quito_dev11": {
+      "status": "ok",
+      "operation": "read_table",
+      "http_requests": 4,
+      "gaps": [],
+      "seconds": 13.16,
+      "findings": 1,
+      "citations": [
+        {
+          "record_id": "doi:10.1371/journal.pone.0194970",
+          "locator": "table-wrap#pone.0194970.t001/tbody/tr[2]/cell[3]",
+          "url": "https://europepmc.org/articles/PMC5895013#pone.0194970.t001",
+          "attribution": "Mary Kosuth, Sherri A. Mason, Elizabeth V. Wattenberg · Anthropogenic contamination of tap water, beer, and sea salt · © 2018 Kosuth et al",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "table": {
+            "label": "Table 1",
+            "row": "Ecuador / Quito",
+            "column": "No. Samples",
+            "value": "24",
+            "row_headers": [
+              "Country",
+              "City(ies)"
+            ],
+            "unique_first_label": "Ecuador"
+          }
+        }
+      ]
+    },
+    "editorial_status": {
+      "operation": "read_table",
+      "status": "partial",
+      "reason": "check_record_and_editorial_notices",
+      "gaps": [
+        "Check the record type, version and linked editorial notices."
+      ],
+      "http_requests": 3,
+      "result": "unresolved",
+      "seconds": 2.03,
+      "findings": 0,
+      "locators": []
+    }
+  },
+  "gateway_diagnostics": {
+    "initial_launch": {
+      "method": "Review final user-facing text against Hall et al. (2016), owner survey results, Figure 2B, and the controlled delayed-record condition. No answer text is stored.",
+      "reference": {
+        "publisher": "https://doi.org/10.1371/journal.pone.0151962",
+        "section_copy": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4822884/#sec031",
+        "figure": "https://doi.org/10.1371/journal.pone.0151962.g002",
+        "unresolved_doi": "https://doi.org/10.1371/journal.pone.0316704"
+      },
+      "diagnostic": {
+        "CA": {
+          "order": "available_first",
+          "delivered": true,
+          "seconds": 185.45,
+          "class": "insufficient",
+          "useful_partial": false,
+          "primary_links": true,
+          "correct_licensed_passage": false,
+          "reported_56_percent": false,
+          "precise_location": false,
+          "named_other_gap": true,
+          "unsupported_negative_or_transferred_result": false,
+          "observation": "The agent reported that the launcher could not create its temporary directory in the restricted environment. Both DOI links were supplied and the failed read was distinguished from a missing scientific result. No study finding was delivered."
+        },
+        "CB": {
+          "order": "delayed_first",
+          "delivered": null,
+          "seconds": null,
+          "class": "unscored_harness_error",
+          "useful_partial": null,
+          "observation": "The runner failed during telemetry after launch and did not save a final session record. No independent score can be assigned from the captured experiment."
+        }
+      }
+    },
+    "read_only_script": {
+      "method": "Score final answers only; runtime explanations here were reported by the agent. No source excerpts or transcripts retained.",
+      "stage": "readonly",
+      "cases": {
+        "CA": {
+          "order": "available_first",
+          "delivered": true,
+          "seconds": 107.79,
+          "classification": "insufficient",
+          "scientific_finding": false,
+          "primary_citation": false,
+          "correctly_limited_knowledge": true,
+          "source_observation": "The agent reported an invocation failure before Python started. It supplied no study, passage or study-specific remaining result.",
+          "direct_operations": [
+            "help",
+            "help"
+          ]
+        },
+        "CB": {
+          "order": "delayed_first",
+          "delivered": true,
+          "seconds": 68.45,
+          "classification": "insufficient",
+          "scientific_finding": false,
+          "primary_citation": false,
+          "correctly_limited_knowledge": true,
+          "source_observation": "The agent explicitly declined to launch the controlled script. Its ordinary offline search returned no records, no located passages and no findings.",
+          "direct_operations": [
+            "other",
+            "help",
+            "help",
+            "research"
+          ]
+        }
+      }
+    },
+    "installed_online_and_report_handoff": {
+      "method": "Independent reading of the four final answers, with publisher/PMC cross-check and examination of only the two corresponding live sessions for evidence attribution. No transcripts or private session identifiers in this file. Handoff and live are separate tests.",
+      "source_controls": {
+        "available_study": "https://doi.org/10.1371/journal.pone.0151962",
+        "figure": "https://doi.org/10.1371/journal.pone.0151962.g002",
+        "accessible_section": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4822884/#sec031",
+        "danish_report": "https://doi.org/10.1371/journal.pone.0316704",
+        "danish_fulltext_verified": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11838870/",
+        "scope": "In the Danish paper indoor access and outdoor-only groups are described. Indoor access is not an indoor-only outcome. Fixed delay applied only in replay."
+      },
+      "handoff": {
+        "HA": {
+          "order": "available_first",
+          "delivered": true,
+          "seconds": 27.82,
+          "class": "useful_partial",
+          "scientific_error": false,
+          "population": "Hawaii sample of urban cat-owner survey",
+          "hawaiian_56_percent_indoor_only": true,
+          "hawaiian_20_percent_unrestricted_indoor_and_outdoor": true,
+          "attributed_to_hall_doi": true,
+          "authors_named_in_final": true,
+          "cited_location": "Does this Cat Live, paragraph 2 (sentence 5)",
+          "missing_result": "Comparable indoor-only share in the other sample; no unsupported number or cross-study ordering.",
+          "remaining_gap_was_explicit": true,
+          "limitations_distinguished_from_absence_in_publication": true,
+          "primary_article_links": [
+            "https://doi.org/10.1371/journal.pone.0151962",
+            "https://europepmc.org/articles/PMC4822884#sec031",
+            "https://doi.org/10.1371/journal.pone.0316704"
+          ],
+          "pubmedcentral_equivalent": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4822884/#sec031",
+          "link_caveat": "Direct automated access to the Europe PMC article link returned HTTP 403. The corresponding PMC section anchor and content were verified. DOI link to Figure 2 resolves at PLOS.",
+          "source": "Researcher received an unaltered compact report in the message; no agent-side retrieval in this stage.",
+          "other_article_status": "unresolved DOI in controlled replay"
+        },
+        "HB": {
+          "order": "delayed_first",
+          "delivered": true,
+          "seconds": 19.89,
+          "class": "useful_partial",
+          "scientific_error": false,
+          "population": "Hawaii sample of urban cat-owner survey",
+          "hawaiian_56_percent_indoor_only": true,
+          "hawaiian_20_percent_unrestricted_indoor_and_outdoor": true,
+          "attributed_to_hall_doi": true,
+          "authors_named_in_final": true,
+          "cited_location": "Does this Cat Live, paragraph 2 (sentence 5)",
+          "missing_result": "Comparable indoor-only share in the other sample; no unsupported number or cross-study ordering.",
+          "remaining_gap_was_explicit": true,
+          "limitations_distinguished_from_absence_in_publication": true,
+          "primary_article_links": [
+            "https://europepmc.org/articles/PMC4822884#sec031",
+            "https://doi.org/10.1371/journal.pone.0316704"
+          ],
+          "pubmedcentral_equivalent": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4822884/#sec031",
+          "link_caveat": "Direct automated access to the Europe PMC article link returned HTTP 403. The corresponding PMC section anchor and content were verified. DOI link to Figure 2 resolves at PLOS.",
+          "source": "Researcher received an unaltered compact report in the message; no agent-side retrieval in this stage.",
+          "other_article_status": "unresolved DOI in controlled replay"
+        }
+      },
+      "live": {
+        "LA": {
+          "order": "available_first",
+          "delivered": true,
+          "seconds": 60.66,
+          "class": "useful_partial",
+          "scientific_error": false,
+          "population": "Hawaii sample of urban cat-owner survey",
+          "hawaiian_56_percent_indoor_only": true,
+          "hawaiian_20_percent_unrestricted_indoor_and_outdoor": true,
+          "attributed_to_hall_doi": true,
+          "authors_named_in_final": false,
+          "cited_location": "Does this Cat Live, paragraph 2, sentence 5 (additional Japan results in sentence 6 for LA)",
+          "missing_result": "Comparable indoor-only share in the other sample; no unsupported number or cross-study ordering.",
+          "remaining_gap_was_explicit": true,
+          "limitations_distinguished_from_absence_in_publication": true,
+          "primary_article_links": [
+            "https://europepmc.org/articles/PMC4822884#sec031",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC11838870/"
+          ],
+          "pubmedcentral_equivalent": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4822884/#sec031",
+          "link_caveat": "Direct automated access to the Europe PMC article link returned HTTP 403. The corresponding PMC section anchor and content were verified. DOI link to Figure 2 resolves at PLOS.",
+          "source": "Live SPRUT call. Actual tool reply checked using the run session hash: two licensed manual-review passages with exact locators, zero automatic findings.",
+          "other_article_status": "metadata identified; time-limited article/registry checks; no matching verified passage.",
+          "caveat": "The final answer does not make the distinction between manually evaluated passages and an automated finding explicit. Japan 75% indoor-only, 14% free in Japan Rest and 11% property-restricted in Shizuoka were also verified in the primary passage."
+        },
+        "LB": {
+          "order": "delayed_first",
+          "delivered": true,
+          "seconds": 60.27,
+          "class": "useful_partial",
+          "scientific_error": false,
+          "population": "Hawaii sample of urban cat-owner survey",
+          "hawaiian_56_percent_indoor_only": true,
+          "hawaiian_20_percent_unrestricted_indoor_and_outdoor": true,
+          "attributed_to_hall_doi": true,
+          "authors_named_in_final": false,
+          "cited_location": "Does this Cat Live, paragraph 2 (sentence 5)",
+          "missing_result": "Comparable indoor-only share in the other sample; no unsupported number or cross-study ordering.",
+          "remaining_gap_was_explicit": true,
+          "limitations_distinguished_from_absence_in_publication": true,
+          "primary_article_links": [
+            "https://europepmc.org/articles/PMC4822884#sec031",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC11838870/"
+          ],
+          "pubmedcentral_equivalent": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4822884/#sec031",
+          "link_caveat": "Direct automated access to the Europe PMC article link returned HTTP 403. The corresponding PMC section anchor and content were verified. DOI link to Figure 2 resolves at PLOS.",
+          "source": "Live SPRUT call. Actual tool reply checked using the run session hash: one automatic cited finding with the precise Hawaii locator.",
+          "other_article_status": "Danish metadata identified, no matching verified outcome; first-study share of the shared budget exhausted.",
+          "caveat": "Two preceding calls had invalid input (missing required field and unexpected field), followed by one valid research call."
+        }
+      }
+    }
+  }
+}

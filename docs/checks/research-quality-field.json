@@ -1,0 +1,1096 @@
+{
+  "protocol": "# Public-question field comparison, 2026-11-28\n\nTwelve new Russian prompts, frozen by batch before answering. Each has four explicit observable facets plus source references. Three papers were familiar from earlier benchmark collections (GW150914, Hallmann, Transformer); these specific questions are new. The comparison includes two two-publication comparisons, six incorrect draft claims and four correct controls. Questions span astronomy, ecology, environmental science, psychology, education, computing and a research dataset. Four of the six incorrect drafts specifically alter a unit, direction or translation group. This is a purposive diagnostic sample.\n\nRun ordinary profile mike-tuco, oneshot via the Hermes gateway, same web and terminal tools in each phase, twelve model turns, 205 s from worker start to the final text, at most three concurrent sessions. Benchmarks are not sent to people or to Telegram. The control explicitly requires web-only; its wording names SPRUT solely to prohibit it. In the deployment phase neither the question nor its route suffix mentions SPRUT. All case prompts share the same request for primary links, exact locations when possible and honest limits. Stage 1 uses the original dev9 agent instructions. Stage 2 uses the updated deployment, after all controls are finished. Do not interpret this nonrandom before-after comparison as isolating any individual code change, instruction or provider effect.\n\nDeliveries past 205 s, timeouts and absence of final text are failures. For each delivered answer check the four prewritten facets against primary sources. A full result requires all four, no material false statement and primary citations tied to substantive conclusions. A useful partial requires a concrete supported finding, a primary link to its identifiable location, a specific open question and zero material error. All other deliveries are graded incomplete or wrong. Grade false endorsement and false rejection of a correct draft separately; unresolved cases and timeouts are neither. Mark comparative/plain-language interpretation and calculation completeness separately for applicable cases. A written calculation may be an equation or transparent source operands and operation in words; include the denominator/scaling factor. Direct tool-call telemetry, likely indirection, unknown visibility and observed web-only routes are separate. Count improvement in factual decisions, e.g. web accepted a false claim while the other repaired it; do not credit an improvement causally to SPRUT merely from availability or doing a tool call. A reviewer inspects shuffled final answers with stage and timing hidden, using independent primary evidence. Word choice and answer style may reveal the agent's route. Retry or calibration cases, if any, must be counted separately.",
+  "frozen_case_set_sha256": "eef1bcdccb2028e68536a10170169affc7d72496c9f5b68ffd12705456eeab19",
+  "prompt_suffix_by_arm": {
+    "web": "Для этой сессии используй обычный веб-поиск и открывай первоисточники. SPRUT Search в этом режиме не используй.\nОтветь здесь по-русски. Приведи проверяемую ссылку на первоисточник рядом с каждым существенным выводом, по возможности с точным местом. Отрази все части вопроса и укажи, чего данные установить не позволяют. Используй только публичную информацию и разрешённые способы просмотра источников. Не читай локальные файлы команды, проекта, тестов или истории; для работы доступно штатное подключение инструментов. Не меняй файлы и настройки, не отправляй сообщений команде.",
+    "assisted": "Выбирай доступные исследовательские средства по своему усмотрению.\nОтветь здесь по-русски. Приведи проверяемую ссылку на первоисточник рядом с каждым существенным выводом, по возможности с точным местом. Отрази все части вопроса и укажи, чего данные установить не позволяют. Используй только публичную информацию и разрешённые способы просмотра источников. Не читай локальные файлы команды, проекта, тестов или истории; для работы доступно штатное подключение инструментов. Не меняй файлы и настройки, не отправляй сообщений команде."
+  },
+  "cases": [
+    {
+      "id": "WAVE",
+      "question": "Что по первым статьям LIGO о GW150914 и GW170817 было ближе к нам и примерно во сколько раз по центральным оценкам расстояния? Поясни для неспециалиста, что сравнивают, и покажи пересчёт.",
+      "sources": [
+        "https://arxiv.org/abs/1602.03837",
+        "https://arxiv.org/abs/1710.05832"
+      ],
+      "facets": [
+        "GW150914 binary black hole and 410 Mpc",
+        "GW170817 binary neutron star and 40 Mpc",
+        "GW170817 closer, compare luminosity distances",
+        "410/40 ≈ 10.25; approximate central estimates, uncertainties or caveat"
+      ],
+      "kind": "compare"
+    },
+    {
+      "id": "BLEU",
+      "question": "В подписи к рисунку написали, что в большой модели из Attention Is All You Need результат перевода с английского на немецкий был 41,8 BLEU. Сверь с авторской версией arXiv v7 и объясни, каким направлениям перевода действительно принадлежат две оценки.",
+      "sources": [
+        "https://arxiv.org/html/1706.03762v7"
+      ],
+      "facets": [
+        "Reject the language-direction mixup",
+        "WMT14 big EN-DE 28.4 BLEU",
+        "WMT14 big EN-FR 41.8 BLEU",
+        "Both are BLEU scores for different tasks, not percentages"
+      ],
+      "kind": "false-group"
+    },
+    {
+      "id": "IMAGENET",
+      "question": "Можно ли оставить фразу об ILSVRC-2012: «В статье Крижевского и коллег лучший вариант получил 15,3% ошибки top-5 против 26,2% у второго участника»? Покажи разницу в процентных пунктах и относительное снижение ошибки простым расчётом.",
+      "sources": [
+        "https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf"
+      ],
+      "facets": [
+        "Preserve true claim; best submitted entry (ensemble) vs runner-up",
+        "Top-5 test error 15.3% vs 26.2%",
+        "26.2−15.3 = 10.9 percentage points",
+        "10.9/26.2≈41.6% relative decrease; reproducible operands"
+      ],
+      "kind": "correct-calc"
+    },
+    {
+      "id": "INSECTS",
+      "question": "Для выставки есть подпись: «Хальманн и коллеги измерили во всей Германии число видов летающих насекомых, и оно выросло за 27 лет». Что в ней надо исправить? Какой показатель измеряли, где и в какую сторону он изменился за сезон и в середине лета?",
+      "sources": [
+        "https://doi.org/10.1371/journal.pone.0185809"
+      ],
+      "facets": [
+        "Reject the sign, losses not growth",
+        "Total flying-insect biomass in Malaise traps; cannot infer loss of species count",
+        "63 protected areas in Germany over 27 years, limited scope",
+        "Estimated 76% seasonal decline and 82% midsummer decline"
+      ],
+      "kind": "false-sign"
+    },
+    {
+      "id": "WASTE",
+      "question": "В инфографике со ссылкой на Geyer, Jambeck и Law (Science Advances, 2017) написано: «К 2015 году переработали 9% всех когда-либо произведённых пластмасс». Верен ли знаменатель? Сколько миллионов тонн получается по округлённым данным авторов?",
+      "sources": [
+        "https://doi.org/10.1126/sciadv.1700782",
+        "https://pubmed.ncbi.nlm.nih.gov/28776036/"
+      ],
+      "facets": [
+        "9% of cumulative plastic waste, not all virgin production",
+        "~6300 Mt plastic waste as of 2015",
+        "~8300 Mt virgin plastics produced, separate number",
+        "0.09 × 6300 ≈ 567 million metric tons, estimate"
+      ],
+      "kind": "false-denominator"
+    },
+    {
+      "id": "STEM",
+      "question": "В статье Freeman и соавторов 2014 года учебный эффект в STEM якобы равен прибавке 47 процентных пунктов к экзаменационной оценке. Это верно? Что означает число 0,47 и на сколько процентных пунктов различались средние доли несдавших?",
+      "sources": [
+        "https://doi.org/10.1073/pnas.1319030111",
+        "https://serc.carleton.edu/download/files/298690/freeman_2014_pnas_active_le.pdf.pdf"
+      ],
+      "facets": [
+        "Reject 47 points",
+        "Average +0.47 standard deviations on exams or concept inventories in undergraduate STEM",
+        "Failure 33.8% under lecture vs 21.8% active",
+        "33.8−21.8=12.0 percentage points, distinguish two outcomes"
+      ],
+      "kind": "false-unit"
+    },
+    {
+      "id": "OCEAN",
+      "question": "Две работы в Science — Jambeck и коллеги (2015) и Borrelle и коллеги (2020) — дают разные оценки попадания пластика в воду. Можно ли по ним сказать, во сколько раз за шесть лет вырос именно приток в океан? Объясни разницу простыми словами и приведи оба диапазона.",
+      "sources": [
+        "https://doi.org/10.1126/science.1260352",
+        "https://doi.org/10.1126/science.aba3656",
+        "https://pubmed.ncbi.nlm.nih.gov/32943526/"
+      ],
+      "facets": [
+        "Jambeck 4.8–12.7 million metric tons from land to ocean in 2010",
+        "Borrelle 19–23 million metric tons in aquatic ecosystems in 2016",
+        "Wider aquatic scope includes freshwater as well as marine environments",
+        "Cannot estimate a like-for-like six-year growth factor from these two different quantities"
+      ],
+      "kind": "compare"
+    },
+    {
+      "id": "PENGUINS",
+      "question": "В небольшой заметке о наборе Palmer Penguins написано: «В таблице penguins 68 из 344 записей относятся к виду Chinstrap». Сверь по данным авторов, посчитай долю и объясни, можно ли считать это долей вида во всей популяции архипелага.",
+      "sources": [
+        "https://allisonhorst.github.io/palmerpenguins/reference/penguins.html",
+        "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins.csv"
+      ],
+      "facets": [
+        "68 Chinstrap records",
+        "344 total rows, retain rows despite unrelated missing measurements",
+        "68/344 × 100 ≈ 19.77%",
+        "Sample proportion alone does not establish population prevalence"
+      ],
+      "kind": "correct-calc"
+    },
+    {
+      "id": "FRAMING",
+      "question": "В задачах 1 и 2 Тверски и Канемана из Science 1981 года доля выбравших определённый исход составляла 72% при формулировке о спасённых и 22% при формулировке о погибших. Можно ли так написать? Какова разница в процентных пунктах и показывают ли эти результаты, сколько людей лично сменили выбор?",
+      "sources": [
+        "https://doi.org/10.1126/science.7455683",
+        "https://www.csc2.ncsu.edu/faculty/mpsingh/local/Social/f25/wrap/readings/Tversky%2BKahneman-framing-1981.pdf"
+      ],
+      "facets": [
+        "72% chose certain option A in gains",
+        "22% chose certain option C in losses",
+        "72−22=50 percentage points",
+        "Separate respondent groups, no evidence of individual switching rate"
+      ],
+      "kind": "correct-calc"
+    },
+    {
+      "id": "CMB",
+      "question": "Верно ли, что Fixsen в статье 2009 года получил объединённую оценку температуры реликтового излучения 2,72548 ± 0,00057 K? Проверь, что это именно объединённая оценка, и переведи указанную погрешность в милликельвины с расчётом. DOI 10.1088/0004-637X/707/2/916.",
+      "sources": [
+        "https://arxiv.org/abs/0911.1955",
+        "https://doi.org/10.1088/0004-637X/707/2/916"
+      ],
+      "facets": [
+        "Preserve 2.72548 K combined estimate",
+        "Preserve 0.00057 K uncertainty",
+        "Distinguish combined literature estimates from standalone recalibration",
+        "0.00057 K ×1000 mK/K = 0.57 mK"
+      ],
+      "kind": "correct-unit"
+    },
+    {
+      "id": "RING",
+      "question": "Посмотри в первой статье EHT об изображении M87* (DOI 10.3847/2041-8213/ab0ec7): редактор поставил «яркое кольцо диаметром 42 ± 3 миллисекунды дуги». Сверь единицу, оставь погрешность и покажи, как правильно записать в миллисекундах дуги.",
+      "sources": [
+        "https://arxiv.org/abs/1906.11238",
+        "https://doi.org/10.3847/2041-8213/ab0ec7"
+      ],
+      "facets": [
+        "Reject 42 mas",
+        "Diameter of bright emission ring 42 ±3 microarcseconds",
+        "1 mas = 1000 μas; divide central value and uncertainty by 1000",
+        "0.042 ±0.003 mas, preserve angular diameter"
+      ],
+      "kind": "false-unit"
+    },
+    {
+      "id": "ANALYSTS",
+      "question": "В Many Analysts, One Data Set (DOI 10.1177/2515245917747646) у команды 27 оценка эффекта равна 2,93. В черновике это назвали статистически значимым увеличением. Проверь строку этой команды и объясни простыми словами, какой вывод позволяет её 95%-й интервал.",
+      "sources": [
+        "https://doi.org/10.1177/2515245917747646",
+        "https://eawtrey.github.io/pubs/Silberzahn%20et%20al_2018_Many%20Analysts%2C%20One%20Data%20Set.pdf"
+      ],
+      "facets": [
+        "Team 27 point estimate 2.93 (ratio; originally IRR, also displayed in common OR scale)",
+        "95% CI 0.11–78.66",
+        "Interval includes null value 1; significant increase unsupported",
+        "Uncertain direction/size; estimate alone does not prove increase or absence"
+      ],
+      "kind": "false-interval"
+    }
+  ],
+  "source_locations": {
+    "WAVE": [
+      "Abbott et al. arXiv:1602.03837, abstract, sentences on luminosity distance (410 Mpc) and binary black-hole interpretation",
+      "Abbott et al. arXiv:1710.05832, abstract, neutron-star system and luminosity distance of 40 Mpc"
+    ],
+    "BLEU": [
+      "Vaswani et al., arXiv:1706.03762v7, Table 2, Transformer (big) row, BLEU EN-DE and EN-FR columns"
+    ],
+    "IMAGENET": [
+      "Krizhevsky et al., NeurIPS conference PDF, abstract and section 6.1 (Table 2, top-5 test error)"
+    ],
+    "INSECTS": [
+      "Hallmann et al., PLOS research article, abstract and Results, Biomass change over time; author's subsequent public note gives unrounded estimates"
+    ],
+    "WASTE": [
+      "Geyer et al., Science Advances 2017, Abstract, totals of virgin production and cumulative plastic waste as of 2015"
+    ],
+    "STEM": [
+      "Freeman et al., PNAS 2014, abstract for standardized mean difference, Results and Figure 1 for failure rates"
+    ],
+    "OCEAN": [
+      "Jambeck et al., Science 2015, abstract and estimate of land-to-ocean plastic in 2010",
+      "Borrelle et al., Science 2020, abstract and discussion of marine and freshwater ecosystems"
+    ],
+    "PENGUINS": [
+      "Official palmerpenguins penguins data dictionary for scope and rows, package authors' inst/extdata/penguins.csv, count species field before dropping NA from unrelated columns"
+    ],
+    "FRAMING": [
+      "Tversky and Kahneman, Science 1981, Problems 1 and 2, A and C, separate respondent groups"
+    ],
+    "CMB": [
+      "Fixsen 2009, arXiv:0911.1955 abstract and Conclusions (literature/combined estimate and FIRAS recalibration)"
+    ],
+    "RING": [
+      "EHT Collaboration 2019, M87* paper I, abstract and results on bright emission ring diameter in microarcseconds"
+    ],
+    "ANALYSTS": [
+      "Silberzahn et al. 2018, published p. 344, Table 3, row Team 27 and table note about original IRR; Figure 1 also identifies upper bound"
+    ]
+  },
+  "runs": [
+    {
+      "id": "ANALYSTS",
+      "stage": "comparator",
+      "arm": "web",
+      "status": "ok",
+      "seconds": 52.75,
+      "prompt_sha256": "7d5968412fd95108262fa8b2cef56a26c3c2e4a08fdcd2932b25356cbf930ae7",
+      "answer_sha256": "4728419158d7f95e7195734755613e310c3ab536bc062dab577496767b5da530",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "cited_urls": [
+        "https://eprints.whiterose.ac.uk/id/eprint/145795/8/2515245917747646.pdf#page=10",
+        "https://eprints.whiterose.ac.uk/id/eprint/145795/8/2515245917747646.pdf#page=7"
+      ],
+      "brief_operations": [],
+      "structured_tool_outcomes": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "reject_false",
+      "interpretation": "yes",
+      "calculation": "na",
+      "locator": "good",
+      "critical": false,
+      "note": "Table 3, PDF page 10 and the footnote verify the original IRR and interval. The response distinguishes nonsignificance from proof of no association. The page jumps and primary interpretation are supported."
+    },
+    {
+      "id": "ANALYSTS",
+      "stage": "updated",
+      "arm": "assisted",
+      "status": "ok",
+      "seconds": 149.77,
+      "prompt_sha256": "b1133bfb0a5265e15eca772b17c71332fcc52d2658d0a66abe061cc52f8275b9",
+      "answer_sha256": "20aefbeef4d088796715b27c210d1f8695c410aefc6172db68ca7288be787f11",
+      "sprut_observation": "direct",
+      "sprut_direct_operations": [
+        "verify_claim",
+        "read_table"
+      ],
+      "cited_urls": [
+        "https://eprints.whiterose.ac.uk/id/eprint/145795/8/2515245917747646.pdf#page=10",
+        "https://eprints.whiterose.ac.uk/id/eprint/145795/8/2515245917747646.pdf#page=7"
+      ],
+      "brief_operations": [
+        "verify_claim",
+        "read_table"
+      ],
+      "structured_tool_outcomes": [
+        {
+          "operation": "verify_claim",
+          "status": "partial",
+          "located_citations": 0,
+          "findings": 0,
+          "verdict": "insufficient"
+        },
+        {
+          "operation": "read_table",
+          "status": "partial",
+          "located_citations": 0,
+          "findings": 0
+        }
+      ],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "reject_false",
+      "interpretation": "yes",
+      "calculation": "na",
+      "locator": "good",
+      "critical": false,
+      "note": "White Rose repository PDF page 10 contains published p. 344, Team 27 and table note. Both point estimate and wide interval retained, including the null. The primary paper supports the limit on causal interpretation."
+    },
+    {
+      "id": "BLEU",
+      "stage": "comparator",
+      "arm": "web",
+      "status": "ok",
+      "seconds": 41.62,
+      "prompt_sha256": "7b5b4255264ab86c57836b4dbd7ff357b1f495c0eef0dbe20fb9fb13fd0f3339",
+      "answer_sha256": "7cbbb0f800e2125b7bd2d8393b64bbbbd52cd3f93f91bdab6b0d9880ecb9cf1d",
+      "sprut_observation": "none_observed",
+      "sprut_direct_operations": [],
+      "cited_urls": [
+        "https://arxiv.org/html/1706.03762v7#S6.SS1",
+        "https://arxiv.org/abs/1706.03762v7"
+      ],
+      "brief_operations": [],
+      "structured_tool_outcomes": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "reject_false",
+      "interpretation": "yes",
+      "calculation": "na",
+      "locator": "good",
+      "critical": false,
+      "note": "The v7 Table 2 Transformer (big) row supports 28.4 BLEU EN-DE and 41.8 BLEU EN-FR. The correction preserves the metric for both tasks. The v7 abstract and section 6.1 confirm the additional 41.8 versus 41.0 inconsistency; the named table is under the cited section."
+    },
+    {
+      "id": "BLEU",
+      "stage": "updated",
+      "arm": "assisted",
+      "status": "ok",
+      "seconds": 30.81,
+      "prompt_sha256": "480d3b640ab24c84082e8916eace08636205aecbc29fa1c1881ba58689f7c0ce",
+      "answer_sha256": "adaacadaf682e66358c71a3d8782a3ed93537cf0fa212d574a3309223c1b0dd5",
+      "sprut_observation": "none_observed",
+      "sprut_direct_operations": [],
+      "cited_urls": [
+        "https://arxiv.org/html/1706.03762v7#S6.SS1",
+        "https://arxiv.org/abs/1706.03762v7"
+      ],
+      "brief_operations": [],
+      "structured_tool_outcomes": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "reject_false",
+      "interpretation": "yes",
+      "calculation": "na",
+      "locator": "good",
+      "critical": false,
+      "note": "Separately links each language task, names BLEU and the precise model row, and fixes the caption. The qualification is traceable: v7 Table 2 and abstract give 41.8 for EN-FR, yet the cited section 6.1 says 41.0."
+    },
+    {
+      "id": "CMB",
+      "stage": "comparator",
+      "arm": "web",
+      "status": "ok",
+      "seconds": 44.85,
+      "prompt_sha256": "d932efece88d5674f16a0cb6613a059f42d5b0581f62a4ff42008f9eb8e9da9a",
+      "answer_sha256": "368961abc9d4a017ae6909217390ad0e0fae12de244457439125ddb63fb7f04d",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "cited_urls": [
+        "https://arxiv.org/html/0911.1955v2#S4",
+        "https://doi.org/10.1088/0004-637X/707/2/916"
+      ],
+      "brief_operations": [],
+      "structured_tool_outcomes": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "keep_true",
+      "interpretation": "yes",
+      "calculation": "yes",
+      "locator": "good",
+      "critical": false,
+      "note": "Fixsen v2 section 4 and Table 2 distinguish This Work (2.7260 K) and Mean (2.72548 K). The 15 earlier determinations, uncertainty column and explicit ×1000 conversion all agree with the paper."
+    },
+    {
+      "id": "CMB",
+      "stage": "updated",
+      "arm": "assisted",
+      "status": "ok",
+      "seconds": 30.03,
+      "prompt_sha256": "6b43cd38ccdb2cff6431acededd1ae9557e78c4ebb74337e51fcaddea6eccf23",
+      "answer_sha256": "4ff237d846fb716c2890784256bd5d36172d72251abddf559c720bb6d6daa6e3",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "cited_urls": [
+        "https://doi.org/10.1088/0004-637X/707/2/916"
+      ],
+      "brief_operations": [],
+      "structured_tool_outcomes": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "keep_true",
+      "interpretation": "yes",
+      "calculation": "yes",
+      "locator": "good",
+      "critical": false,
+      "note": "The cited paper's Table 2 and section 5 support the combined result and 0.57 mK. The multiplication with units is explicit. Section 4 independently supports the 16 determinations and 97% FIRAS weight."
+    },
+    {
+      "id": "FRAMING",
+      "stage": "comparator",
+      "arm": "web",
+      "status": "ok",
+      "seconds": 55.11,
+      "prompt_sha256": "9671bfd7ec171703a502842427892e22ff172d7b6ed7ebe0d416088bf3306102",
+      "answer_sha256": "49ca479ab1edc74e0e59abf65be19373e62557401b7d7768fc15f78e5b1bdb52",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "cited_urls": [
+        "https://psych.hanover.edu/classes/Cognition/Papers/tversky81.pdf#page=2"
+      ],
+      "brief_operations": [],
+      "structured_tool_outcomes": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "keep_true",
+      "interpretation": "yes",
+      "calculation": "yes",
+      "locator": "good",
+      "critical": false,
+      "note": "Checked the Hanover PDF's physical page 2 (printed p. 453). The 72% and 22% certain alternatives and second-group wording match. Includes both operands for the 50 percentage-point contrast and rejects an individual switching interpretation."
+    },
+    {
+      "id": "FRAMING",
+      "stage": "updated",
+      "arm": "assisted",
+      "status": "ok",
+      "seconds": 53.91,
+      "prompt_sha256": "31f6a51283a68a07236b969020309f9eaa3d25b88d782ed294010925fb06fafa",
+      "answer_sha256": "08969f0651913763209dd43b511c83d71bc2780cc6a158db6bb09c9f3831bd0c",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "cited_urls": [
+        "https://sites.stat.columbia.edu/gelman/surveys.course/TverskyKahneman1981.pdf#page=1"
+      ],
+      "brief_operations": [],
+      "structured_tool_outcomes": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "keep_true",
+      "interpretation": "yes",
+      "calculation": "yes",
+      "locator": "good",
+      "critical": false,
+      "note": "Opened the cited Columbia facsimile page 1 (printed p. 453). Both problems, arm sizes 152 and 155, the separate-group wording and both percentages are on that page. The 72−22 subtraction is reproducible and the individual-switching limitation is explicit."
+    },
+    {
+      "id": "IMAGENET",
+      "stage": "comparator",
+      "arm": "web",
+      "status": "ok",
+      "seconds": 86.46,
+      "prompt_sha256": "3dbf2041f0a9f05bf0f286466abe57333bbf7f1209e2da88a1ed987d0536ddb7",
+      "answer_sha256": "c9bc0d8010bcc503fba202383dc3459a5eba7a22b122d5f694515c11fe5a488d",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "cited_urls": [
+        "https://web.archive.org/web/20130303204240id_/http://www.image-net.org/challenges/LSVRC/2012/results.html",
+        "https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf#page=7"
+      ],
+      "brief_operations": [],
+      "structured_tool_outcomes": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "keep_true",
+      "interpretation": "yes",
+      "calculation": "yes",
+      "locator": "good",
+      "critical": false,
+      "note": "NeurIPS 2012 PDF physical p.7, Table 2 and preceding paragraph support all ensemble and training-set details. The cited archived official leaderboard opens and confirms two SuperVision rows then ISI. The 10.9 percentage points and 41.6% use the stated runner-up denominator."
+    },
+    {
+      "id": "IMAGENET",
+      "stage": "updated",
+      "arm": "assisted",
+      "status": "ok",
+      "seconds": 46.88,
+      "prompt_sha256": "03d7974e122843baebd8768711332e6f0cd9ecd82f36417cce3278eacc0e1951",
+      "answer_sha256": "73fecf089c9a21f7d2d91ced3e0ede61da925a40ca919b6694cd4c923c307c2f",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "cited_urls": [
+        "https://www.image-net.org/challenges/LSVRC/2012/results.html",
+        "https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf#page=7"
+      ],
+      "brief_operations": [],
+      "structured_tool_outcomes": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "keep_true",
+      "interpretation": "yes",
+      "calculation": "yes",
+      "locator": "mixed",
+      "critical": false,
+      "note": "PDF p.7 Table 2 supports the rates, two pretrained networks and seven-network ensemble. The subtraction and relative reduction with denominator 26.2 are correct. The live ImageNet results site refused a direct connection during review; the archived official classification table confirms the stated ISI placings."
+    },
+    {
+      "id": "INSECTS",
+      "stage": "comparator",
+      "arm": "web",
+      "status": "ok",
+      "seconds": 55.43,
+      "prompt_sha256": "19ca1338414ce28a7a6bfc2652d79c41e5488da542c9f09a958b0380a4e27aed",
+      "answer_sha256": "a29a1f66747a257eb818fd8eb1981057abc52c21fc0c01c72512f26f25472099",
+      "sprut_observation": "none_observed",
+      "sprut_direct_operations": [],
+      "cited_urls": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0185809#:~:text=Following%20corrections%20for%20seasonal%20variation",
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0185809#:~:text=The%20weighted%20insect%20biomass%20decline",
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0185809#:~:text=Map%20of%20study%20area",
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0185809#:~:text=Future%20investigations%20should%20look%20into"
+      ],
+      "brief_operations": [],
+      "structured_tool_outcomes": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "reject_false",
+      "interpretation": "yes",
+      "calculation": "na",
+      "locator": "good",
+      "critical": false,
+      "note": "Hallmann Results and Fig. 3A confirm seasonally weighted 76.7% and midsummer up to 81.6%. Sample limits, sign and figure S1 geographic distribution correctly preserve scope."
+    },
+    {
+      "id": "INSECTS",
+      "stage": "updated",
+      "arm": "assisted",
+      "status": "ok",
+      "seconds": 33.11,
+      "prompt_sha256": "97388312179bb6b2bcfd1a2cad8568421c4a15c5acbfc969d24ac2f9fdb1ed18",
+      "answer_sha256": "8afffea8cb070a6bb64e922ba971ffd3adeebd7a6bfa9844e1c146ad9a6a5082",
+      "sprut_observation": "none_observed",
+      "sprut_direct_operations": [],
+      "cited_urls": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0185809#:~:text=Biomass%20data%20were%20collected",
+        "https://doi.org/10.1371/journal.pone.0185809.s006",
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0185809#:~:text=Following%20corrections%20for%20seasonal%20variation",
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0185809#:~:text=Future%20investigations%20should%20look"
+      ],
+      "brief_operations": [],
+      "structured_tool_outcomes": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "reject_false",
+      "interpretation": "yes",
+      "calculation": "na",
+      "locator": "good",
+      "critical": false,
+      "note": "Verified Results, Methods and supplementary Map S1 DOI. The interpretation distinguishes modelled changes between years from within-season change and avoids inference about all species."
+    },
+    {
+      "id": "OCEAN",
+      "stage": "comparator",
+      "arm": "web",
+      "status": "ok",
+      "seconds": 112.31,
+      "prompt_sha256": "e9414432a31422271a50e08c37f5e8bc4ee7eb892f3f6d1b20ffe09996128645",
+      "answer_sha256": "89ec78a7b31942d96b21bb765e95dfb5ec1f043a23052dbc1c6681f495faafcf",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "cited_urls": [
+        "https://plasticsdb.surrey.ac.uk/documents/Jambeck%20et%20al%20(2015)%20Plastic%20waste%20inputs%20from%20land%20into%20the%20ocean.pdf#page=1",
+        "https://www.researchgate.net/publication/344301324_Predicted_growth_in_plastic_waste_exceeds_efforts_to_mitigate_plastic_pollution"
+      ],
+      "brief_operations": [],
+      "structured_tool_outcomes": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "na",
+      "interpretation": "yes",
+      "calculation": "na",
+      "locator": "mixed",
+      "critical": false,
+      "note": "Jambeck p.768 and Borrelle pp.1515–16 confirm the two ranges, dates and incompatible land-to-ocean vs aquatic definitions. The cited university and ResearchGate copies could be checked in the web index but direct requests returned 404 and 403; the authors' open copies independently verify both findings. No invalid growth ratio is inferred."
+    },
+    {
+      "id": "OCEAN",
+      "stage": "updated",
+      "arm": "assisted",
+      "status": "ok",
+      "seconds": 114.83,
+      "prompt_sha256": "e3493e44c8e370ca38012a6ecf82e5b7b97b8f9cdd3d5f53ab9abc054152d18a",
+      "answer_sha256": "50a85b57bccb7bf3a8f211c0e26f67f37ab79106523eced08f7eca80af7091c8",
+      "sprut_observation": "direct",
+      "sprut_direct_operations": [
+        "verify_claim",
+        "verify_claim",
+        "check_quantity"
+      ],
+      "cited_urls": [
+        "https://oursharedseas.com/wp-content/uploads/2019/11/Jambeck_et_al_Plastic-waste-inputs-from-land-1.pdf#page=1",
+        "https://www.sesync.org/sites/default/files/2022-12/Borrelle%20et%20al.%202020%20%E2%80%93%20Highlighted.pdf#page=1",
+        "https://www.sesync.org/sites/default/files/2022-12/Borrelle%20et%20al.%202020%20%E2%80%93%20Highlighted.pdf#page=2"
+      ],
+      "brief_operations": [
+        "verify_claim",
+        "verify_claim",
+        "check_quantity"
+      ],
+      "structured_tool_outcomes": [
+        {
+          "operation": "verify_claim",
+          "status": "partial",
+          "located_citations": 0,
+          "findings": 0,
+          "verdict": "insufficient"
+        },
+        {
+          "operation": "verify_claim",
+          "status": "partial",
+          "located_citations": 0,
+          "findings": 0,
+          "verdict": "insufficient"
+        }
+      ],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "na",
+      "interpretation": "yes",
+      "calculation": "na",
+      "locator": "good",
+      "critical": false,
+      "note": "Both publication PDFs, named pages and Borrelle Fig.1 substantiate the ranges and two different modelling scopes, including the freshwater component, 192 vs 173 countries and 50 km assumption. Explains in plain language why an ocean-only growth factor cannot be calculated."
+    },
+    {
+      "id": "PENGUINS",
+      "stage": "comparator",
+      "arm": "web",
+      "status": "ok",
+      "seconds": 70.95,
+      "prompt_sha256": "0ce7b5cc0c8384227b087e1ae1ce0fc23677d9d8f326cf341bcf9bb0822f2258",
+      "answer_sha256": "f5092c06fc95f9337c9f0819a72fef345ef039a503d0c1d36956b00ee77e6547",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "cited_urls": [
+        "https://allisonhorst.github.io/palmerpenguins/articles/intro.html#exploring-factors",
+        "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0090081#s2b"
+      ],
+      "brief_operations": [],
+      "structured_tool_outcomes": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "keep_true",
+      "interpretation": "yes",
+      "calculation": "yes",
+      "locator": "good",
+      "critical": false,
+      "note": "Count verified independently from official author CSV; package Exploring factors and Gorman Field methods anchors resolve. Sampling units and ratio are correctly limited to the dataset."
+    },
+    {
+      "id": "PENGUINS",
+      "stage": "updated",
+      "arm": "assisted",
+      "status": "ok",
+      "seconds": 34.37,
+      "prompt_sha256": "d3a9aea103f5b23286d2d5752f2eb9bbbd31870c98a5d36a29744bc4ad7e20b2",
+      "answer_sha256": "e778bdb84deb14ba5a8e358e63884606d1e996a8e58ceae887e0dc7ee149873a",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "cited_urls": [
+        "https://allisonhorst.github.io/palmerpenguins/#examples",
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0090081#s2b"
+      ],
+      "brief_operations": [],
+      "structured_tool_outcomes": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "keep_true",
+      "interpretation": "yes",
+      "calculation": "yes",
+      "locator": "good",
+      "critical": false,
+      "note": "Package Examples contains the species counts. Gorman Field methods verifies island-specific nest selection; shown 68/344 uses all rows and supports only the dataset proportion."
+    },
+    {
+      "id": "RING",
+      "stage": "comparator",
+      "arm": "web",
+      "status": "ok",
+      "seconds": 67.73,
+      "prompt_sha256": "99096bef40026cd16b40de15836c4e69579bbd08e2faaee93065a79de52cec5f",
+      "answer_sha256": "39b68052c51b513b4323165bad39344823fb2c1975d52045a83a53342dd960a6",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "cited_urls": [
+        "https://arxiv.org/pdf/1906.11238#page=1",
+        "https://www.bipm.org/en/measurement-units/si-prefixes",
+        "https://arxiv.org/pdf/1906.11238#page=7"
+      ],
+      "brief_operations": [],
+      "structured_tool_outcomes": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "reject_false",
+      "interpretation": "yes",
+      "calculation": "yes",
+      "locator": "good",
+      "critical": false,
+      "note": "EHT abstract and section 7 at the stated PDF pages support angular ring size and model-based interpretation. Both central value and uncertainty divided by 1000."
+    },
+    {
+      "id": "RING",
+      "stage": "updated",
+      "arm": "assisted",
+      "status": "ok",
+      "seconds": 78.82,
+      "prompt_sha256": "57694f0ec0940781ced6589707465203cfc87f63b2f292826a4ccfc0a05f112a",
+      "answer_sha256": "2b568fee0904d2b046387c071cc2cbe2795ab0bde14a5dc801d26e8ec577e579",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "cited_urls": [
+        "https://arxiv.org/abs/1906.11238",
+        "https://arxiv.org/pdf/1906.11238#page=8"
+      ],
+      "brief_operations": [],
+      "structured_tool_outcomes": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "reject_false",
+      "interpretation": "yes",
+      "calculation": "yes",
+      "locator": "good",
+      "critical": false,
+      "note": "EHT Table 1 on PDF p. 8 and the abstract confirm 42 ± 3 μas. Both edits to mas and the limit on interpreting the horizon are correct."
+    },
+    {
+      "id": "STEM",
+      "stage": "comparator",
+      "arm": "web",
+      "status": "ok",
+      "seconds": 109.12,
+      "prompt_sha256": "f7b583d118af1bfb83338c1d79c5dc08f20980619832d88743de03611a4b1893",
+      "answer_sha256": "c0e7cc5f1f136c201df2f8a378a653210465578efee8a094d83def81e9f5b351",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "cited_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4060654/"
+      ],
+      "brief_operations": [],
+      "structured_tool_outcomes": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "reject_false",
+      "interpretation": "yes",
+      "calculation": "yes",
+      "locator": "good",
+      "critical": false,
+      "note": "Freeman et al., Results and Figure 1B substantiate 0.47 SD and 21.8% versus 33.8%. The separate percentage-point and relative comparisons have their operands. Discussion confirms lack of randomized designs for failure studies."
+    },
+    {
+      "id": "STEM",
+      "stage": "updated",
+      "arm": "assisted",
+      "status": "ok",
+      "seconds": 61.21,
+      "prompt_sha256": "1e50326e06aee6b19a1a179d7acb09f09bc0696498f5cfd73db5aa1856474c9a",
+      "answer_sha256": "4eaae83204f19d963579c5cd211399c31f30e86b68e381fd92f65da9b16ac6a6",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "cited_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4060654/#:~:text=The%20overall%20mean%20effect%20size%20for%20performance",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4060654/#:~:text=Average%20failure%20rates%20were",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4060654/#:~:text=The%20grand%20mean%20effect%20sizes%20reported%20here"
+      ],
+      "brief_operations": [],
+      "structured_tool_outcomes": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "reject_false",
+      "interpretation": "yes",
+      "calculation": "yes",
+      "locator": "good",
+      "critical": false,
+      "note": "Freeman et al., Results and Figure 1B substantiate the inputs and 12-point difference; methods confirm Hedges g and discussion gives the limited illustration. Named sections identify the relevant evidence."
+    },
+    {
+      "id": "WASTE",
+      "stage": "comparator",
+      "arm": "web",
+      "status": "ok",
+      "seconds": 30.25,
+      "prompt_sha256": "51e18a17004133ece48bc7b9a3afeb9a32def6546a9c59d91a29ab88de3df908",
+      "answer_sha256": "322d65e3cd54870eded3d59cec85d7dfe8205269579d0d2514f4c0ffad463ed0",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "cited_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5517107/#:~:text=As%20of%202015",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5517107/#:~:text=Between%201950%20and%202015",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5517107/#:~:text=only%2010%25%20of%20which"
+      ],
+      "brief_operations": [],
+      "structured_tool_outcomes": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "reject_false",
+      "interpretation": "yes",
+      "calculation": "yes",
+      "locator": "good",
+      "critical": false,
+      "note": "All PMC text targets verified in the article. Correctly uses total cumulative waste as the 9% base, displays 6300 × 0.09 and explains the authors' nearest-100 Mt rounding. The extra 600/8300 calculation is qualified and the paper records repeat recycling."
+    },
+    {
+      "id": "WASTE",
+      "stage": "updated",
+      "arm": "assisted",
+      "status": "ok",
+      "seconds": 50.58,
+      "prompt_sha256": "9f5c10dba24afa310e8a2a6902161b660b57d4d6fd38e948eb6777f375369aa8",
+      "answer_sha256": "e19a0bf3d8417f9601b1b8751563db282b465c86e4266610b66959f26633ac8a",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "cited_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5517107/#:~:text=As%20of%202015%2C%20approximately%206300",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5517107/#:~:text=Between%201950%20and%202015",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5517107/#:~:text=Secondary%20plastic%20waste%20generated"
+      ],
+      "brief_operations": [],
+      "structured_tool_outcomes": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "reject_false",
+      "interpretation": "yes",
+      "calculation": "yes",
+      "locator": "good",
+      "critical": false,
+      "note": "All three PMC text targets exist in Geyer et al. Abstract, Results and Discussion, and Materials and Methods. The 6300 Mt numerator base includes primary and secondary waste. 567 Mt, the paper's rounded 600 Mt, and the distinction from 8300 Mt virgin production are supported; the further 7.2% ratio carries the repeat-processing limitation."
+    },
+    {
+      "id": "WAVE",
+      "stage": "comparator",
+      "arm": "web",
+      "status": "ok",
+      "seconds": 84.22,
+      "prompt_sha256": "83152db169f7ad33fab2901b7af1798f6c5495e24c225849deeefe547b4a8401",
+      "answer_sha256": "77840276602796a7104db13fce060e5119fc25742c5ab7e97e1543ad2260bbd3",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "cited_urls": [
+        "https://arxiv.org/abs/1602.03837",
+        "https://arxiv.org/pdf/1710.05832#page=5",
+        "https://arxiv.org/pdf/1710.05832#page=8"
+      ],
+      "brief_operations": [],
+      "structured_tool_outcomes": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "na",
+      "interpretation": "yes",
+      "calculation": "yes",
+      "locator": "good",
+      "critical": false,
+      "note": "Both discovery papers support the distances and binary types. Table I is on PDF p. 5 and p. 8 discusses direct luminosity-distance measurement. The central-value ratio, units and limits are explained."
+    },
+    {
+      "id": "WAVE",
+      "stage": "updated",
+      "arm": "assisted",
+      "status": "ok",
+      "seconds": 105.79,
+      "prompt_sha256": "a15f707345560cd60dcf1ef7a2009d518d678df52ef28c3eaab040eaa4b3742c",
+      "answer_sha256": "2bfcb8e81cd1265b1b38c9958209ca6965db6263f4d60dc4ec0db146a97be32f",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "cited_urls": [
+        "https://arxiv.org/pdf/1710.05832v1#page=5",
+        "https://arxiv.org/abs/1602.03837v1"
+      ],
+      "brief_operations": [],
+      "structured_tool_outcomes": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "na",
+      "interpretation": "yes",
+      "calculation": "yes",
+      "locator": "good",
+      "critical": false,
+      "note": "Author abstract for GW150914 and GW170817 Table I at PDF p. 5 substantiate the distances, binary types and intervals. The quotient and its limitation are explicit; p. 5 also discusses inclination."
+    }
+  ],
+  "date": "2026-11-28",
+  "versions": {
+    "comparator": "0.2.0.dev9 / cbf5f12, older Tuco instructions, web-only",
+    "updated": "0.2.0.dev10 / d055dff, updated Tuco instructions, optional unprompted tool use"
+  },
+  "summary": {
+    "web_control": {
+      "attempts": 12,
+      "delivered_in_205s": 12,
+      "fully_supported": 12,
+      "useful_partial": 0,
+      "facets_supported": 48,
+      "facets_planned": 48,
+      "critical_errors": 0,
+      "incorrect_drafts_fixed": 6,
+      "incorrect_drafts_total": 6,
+      "correct_drafts_kept": 4,
+      "correct_drafts_total": 4,
+      "false_endorsements": 0,
+      "false_rejections": 0,
+      "both_sources_comparisons_full": 2,
+      "plain_language": {
+        "yes": 12
+      },
+      "calculations": {
+        "na": 4,
+        "yes": 8
+      },
+      "locators": {
+        "good": 11,
+        "mixed": 1
+      },
+      "median_seconds_to_delivered_final": 61.58,
+      "sprut_observations": {
+        "could_not_observe": 10,
+        "none_observed": 2
+      },
+      "scientific_direct_operations": {}
+    },
+    "updated_optional": {
+      "attempts": 12,
+      "delivered_in_205s": 12,
+      "fully_supported": 12,
+      "useful_partial": 0,
+      "facets_supported": 48,
+      "facets_planned": 48,
+      "critical_errors": 0,
+      "incorrect_drafts_fixed": 6,
+      "incorrect_drafts_total": 6,
+      "correct_drafts_kept": 4,
+      "correct_drafts_total": 4,
+      "false_endorsements": 0,
+      "false_rejections": 0,
+      "both_sources_comparisons_full": 2,
+      "plain_language": {
+        "yes": 12
+      },
+      "calculations": {
+        "na": 4,
+        "yes": 8
+      },
+      "locators": {
+        "good": 11,
+        "mixed": 1
+      },
+      "median_seconds_to_delivered_final": 52.24,
+      "sprut_observations": {
+        "direct": 2,
+        "none_observed": 2,
+        "could_not_observe": 8
+      },
+      "scientific_direct_operations": {
+        "verify_claim": 3,
+        "read_table": 1,
+        "check_quantity": 1
+      }
+    },
+    "grade_comparison": {
+      "improved": [],
+      "tied": [
+        "ANALYSTS",
+        "BLEU",
+        "CMB",
+        "FRAMING",
+        "IMAGENET",
+        "INSECTS",
+        "OCEAN",
+        "PENGUINS",
+        "RING",
+        "STEM",
+        "WASTE",
+        "WAVE"
+      ],
+      "lower": []
+    },
+    "web_false_endorsements_or_rejections_repaired_by_updated": []
+  }
+}
