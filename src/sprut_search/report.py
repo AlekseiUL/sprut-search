@@ -241,6 +241,8 @@ def answer_context(run):
         if handoffs:
             context["primary_sources"] = handoffs
     next_check = _next_check(run, result, run.get("plan", {}).get("language") == "en")
+    if run.get("missing_evidence_years"):
+        context.update(result="incomplete_comparison", missing_evidence_years=run["missing_evidence_years"])
     compared = run.get("plan", {}).get("comparison_dois")
     if compared:
         rows = _compared_sources(run, compared, context.get("primary_sources", []))
@@ -248,12 +250,13 @@ def answer_context(run):
         if not run["plan"]["dry_run"]:
             has_both = all(row["status"] == "cited_finding" for row in rows)
             context["result"] = "individual_findings" if has_both else "incomplete_comparison"
-            if run["plan"].get("language") == "en":
-                next_check = ("Compare the groups, outcomes and units in each cited study. "
-                              "A passage from one work establishes only that work’s result.")
-            else:
-                next_check = ("Сверьте группы, показатели и единицы каждой работы. "
-                              "Фрагмент одной статьи устанавливает результат только этой статьи.")
+    if context["result"] in {"individual_findings", "incomplete_comparison"}:
+        if run["plan"].get("language") == "en":
+            next_check = ("Compare the groups, outcomes and units in each cited study. "
+                          "A passage from one work establishes only that work’s result.")
+        else:
+            next_check = ("Сверьте группы, показатели и единицы каждой работы. "
+                          "Фрагмент одной статьи устанавливает результат только этой статьи.")
     if next_check:
         context["next_check"] = next_check
     return context

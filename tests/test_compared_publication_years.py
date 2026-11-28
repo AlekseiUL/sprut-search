@@ -4,9 +4,41 @@ from unittest.mock import patch
 from sprut_search import sources
 from sprut_search.engine import Engine
 from sprut_search.interpret import plan
+from test_open_article import deposit
 
 
 class PublicationComparison(unittest.TestCase):
+    def test_only_years_attached_to_publications_are_removed_from_proof_terms(self):
+        for question in ("Compare the 2017 paper with the 2020 article on rain measured in 2017 and 2018.",
+                         "Сопоставь публикацию 2017 года и статью 2020 года о дожде, измеренном в 2017 и 2018."):
+            p = plan(question)
+            self.assertEqual(p["compared_publication_years"], [2017, 2020])
+            self.assertTrue({"2017", "2018"} <= set(p["evidence_terms"]))
+            self.assertNotIn("2020", p["evidence_terms"])
+        hint = "2017 paper and 2020 article on rain measured in 2017 and 2018"
+        self.assertNotIn("2020", plan(question, hint)["query_terms"])
+
+    def test_missing_findings_are_distinct_from_missing_metadata(self):
+        q = "Compare the 2017 paper with the 2020 article on ring diameter."
+        def titles(query, limit, year=None):
+            raw = deposit(DOI=f"10.1234/ring{year}", title=["Ring diameter measurements"],
+                          published={"date-parts": [[year]]},
+                          abstract="<p>The ring diameter increased by 8 μas in our sample.</p>")
+            if year == 2020:
+                raw["license"] = []
+            return [sources._crossref(raw)]
+        with patch.object(sources, "search_journal_titles", side_effect=titles), patch.object(
+                sources, "search", return_value=[]), patch.object(sources, "resolve", return_value=[]):
+            engine = Engine()
+            r = engine.research(q)
+            bib = engine.search(q)
+        self.assertEqual([rec["year"] for rec in r["records"]], [2017, 2020])
+        self.assertEqual((r["status"], r["answer_context"]["result"]), ("partial", "incomplete_comparison"))
+        self.assertEqual(r["answer_context"]["missing_evidence_years"], [2020])
+        self.assertEqual([claim["record_id"] for claim in r["claims"]], ["doi:10.1234/ring2017"])
+        self.assertEqual(bib["status"], "ok")
+        self.assertNotIn("missing_evidence_years", bib)
+
     def test_dates_are_bound_to_publications(self):
         cases = {
             "Сопоставь публикацию 2022 года и статью 2025 года о размере выборки": [2022, 2025],

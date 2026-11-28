@@ -564,8 +564,16 @@ class Engine:
             if missing:
                 report["gaps"].append(tr("Среди выбранных записей отсутствуют публикации за ",
                                          "The selected records do not cover publication years ") + ", ".join(missing) + ".")
-                if report["status"] == "ok":
-                    report["status"] = "partial"
+            if operation == "research" and report.get("answer_scope") != "bibliography_requested":
+                findings = {claim["record_id"] for claim in report["claims"] if claim["evidence_ids"]}
+                covered = {str(r["year"]) for r in report["records"] if r["record_id"] in findings}
+                unconfirmed = [year for year in years if str(year) not in covered]
+                if unconfirmed:
+                    report["missing_evidence_years"] = unconfirmed
+                    report["gaps"].append(tr("Нет подтверждённого фрагментом результата для публикаций за ",
+                                             "No cited finding for publications from ") + ", ".join(map(str, unconfirmed)) + ".")
+            if (missing or report.get("missing_evidence_years")) and report["status"] == "ok":
+                report["status"] = "partial"
         return report
 
     def _compare_dois(self, report, dois, topic, query_en, limit, dry_run):

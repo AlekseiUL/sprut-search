@@ -80,15 +80,17 @@ _YEAR = r"(?:18|19|20)\d{2}"
 _PUB = (r"(?:published|publication years?|papers?|studies|articles?|publications?|"
         r"опубликован\w*|публикаци\w*|стать[яиеюёйхм]*|статей|исследовани\w*)\s+")
 _PAPER_NOUN = r"(?:papers?|articles?|publications?|стать[яиюеёйхм]*|статей|публикаци\w*|работ[ауыье])"
+_DATED_PUBLICATION = re.compile(
+    rf"\b{_PAPER_NOUN}\s+(?:(?:published\s+)?in\s+)?({_YEAR})(?:\s+года)?\b"
+    rf"|\b({_YEAR})\s+{_PAPER_NOUN}\b", re.I)
+_COMPARE = re.compile(r"\b(?:compar\w*|contrast\w*|сравн\w*|сопостав\w*)\b", re.I)
 
 
 def _compared_years(text):
     """Two dated publications, as distinct from two years when observations were made."""
-    if not re.search(r"\b(?:compar\w*|contrast\w*|сравн\w*|сопостав\w*)\b", text, re.I):
+    if not _COMPARE.search(text):
         return []
-    matches = re.finditer(rf"\b{_PAPER_NOUN}\s+(?:(?:published\s+)?in\s+)?({_YEAR})\b"
-                          rf"|\b({_YEAR})\s+{_PAPER_NOUN}\b", text, re.I)
-    years = list(dict.fromkeys(int(m[1] or m[2]) for m in matches))
+    years = list(dict.fromkeys(int(m[1] or m[2]) for m in _DATED_PUBLICATION.finditer(text)))
     return years if len(years) == 2 else []
 
 
@@ -239,6 +241,10 @@ def plan(question: str, query_en: str | None = None) -> dict:
     compared_years = _compared_years(content)
     if compared_years:
         low = high = None
+        # The registry verifies publication dates. Keep any dates attached to the measurements.
+        clean = _DATED_PUBLICATION.sub(" ", content)
+        clean = re.sub(r"^\s*(?:please\s+)?(?:compare|contrast|сравни(?:ть|те)?|сопостав(?:ь|ьте|ить))\b",
+                       " ", clean, flags=re.I)
     kind = "publication"
     publication_about = re.search(r"\b(?:papers?|studies|articles?|publications?|reviews?)\s+"
                                   r"(?:about|on|of|evaluating|comparing)|"
@@ -265,7 +271,11 @@ def plan(question: str, query_en: str | None = None) -> dict:
         clarification = ("Уточните первый и последний годы публикации." if ru
                          else "Which publication years should the search start and end with?")
     if query_en:
-        _, _, search_text = _year_filter(research_terms.exclude_alternatives(" ".join(query_en.split())))
+        search_text = research_terms.exclude_alternatives(" ".join(query_en.split()))
+        if compared_years:
+            search_text = _DATED_PUBLICATION.sub(" ", search_text)
+        else:
+            _, _, search_text = _year_filter(search_text)
     elif item:
         # Principle identifiers are short and ambiguous in general-purpose indexes.
         search_text = "FAIR guiding principles"
