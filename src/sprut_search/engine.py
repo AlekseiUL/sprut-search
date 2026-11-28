@@ -1,0 +1,294 @@
+"""Bounded research runs shared by the CLI and each individual MCP session."""
+import hashlib
+import re
+import sqlite3
+import time
+import uuid
+from collections import OrderedDict
+from datetime import datetime, timezone
+from threading import Lock
+
+from . import __version__, interpret, library as shelf, sources
+from .cancel import checkpoint
+from .discovery import EDUCATION, suggestions
+from .records import compatible, parse_id, reconcile
+from .registry import REGISTRY
+from .question import references_in
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def routes(kind, identifier, topic):
+    if identifier and identifier[0] == "eric":
+        return ["eric"]
+    if identifier:
+        return (["crossref", "europe_pmc", "datacite"] if identifier[0] == "doi"
+                else ["europe_pmc"])
+    if kind == "publication" and EDUCATION.search(topic):
+        return ["eric", "crossref", "europe_pmc"]
+    return ["datacite"] if kind in ("dataset", "software") else ["crossref", "europe_pmc"]
+
+
+def coverage(report, provider, operation, status, *, count=0, reason=None, record_id=None):
+    report["coverage"].append(dict(provider=provider, operation=operation, status=status,
+                                   n_received=count, reason=reason, record_id=record_id,
+                                   called=status != "not_called", checked_at=now()))
+
+
+def invoke(report, provider, operation, request, deadline, record_id=None):
+    checkpoint()
+    if time.monotonic() >= deadline:
+        coverage(report, provider, operation, "not_called", reason="budget_exhausted",
+                 record_id=record_id)
+        return []
+    try:
+        results = request()
+    except sources.SourceError as exc:
+        state = "not_called" if exc.code == "cooldown" else "source_error"
+        coverage(report, provider, operation, state, reason=exc.code, record_id=record_id)
+        return []
+    coverage(report, provider, operation, "ok" if results else "empty",
+             count=len(results), record_id=record_id)
+    return results
+
+
+def final_status(report):
+    coverage_rows = report["coverage"]
+    attempted = [c for c in coverage_rows if c["called"]]
+    if not attempted:
+        return "not_called"
+    if all(c["status"] == "source_error" for c in attempted):
+        return "source_error"
+    if any(c["status"] in ("source_error", "not_called") for c in coverage_rows):
+        return "partial"
+    if not report["records"]:
+        return "empty"
+    if report["operation"] == "research" and not report["claims"] and report.get("answer_scope") != "bibliography_requested":
+        return "partial"
+    return "ok"
+
+
+class Engine:
+    def __init__(self, profile="free-only", library=None):
+        if profile not in ("offline", "free-only"):
+            raise ValueError("Unknown profile")
+        self.profile = profile
+        self.library = library
+        self._evidence = OrderedDict()
+        self._lock = Lock()
+
+    def sources_status(self):
+        return dict(schema_version="1", operation="sources", status="ok", profile=self.profile,
+                    sources=REGISTRY, additional_sources=suggestions(), reviewed_at="2026-11-28")
+
+    def read_evidence(self, run_id, evidence_id):
+        with self._lock:
+            evidence = self._evidence.get(run_id, {}).get(evidence_id)
+        return dict(schema_version="1", operation="read_evidence", status="ok" if evidence else "not_found",
+                    run_id=run_id, evidence=evidence)
+
+    def research(self, question, *, query_en=None, limit=5, profile=None, identifier=None, dry_run=False):
+        return self._run("research", question, query_en, limit, profile, identifier, dry_run)
+
+    def search(self, question, *, query_en=None, limit=5, profile=None, identifier=None, dry_run=False):
+        return self._run("search", question, query_en, limit, profile, identifier, dry_run)
+
+    def resolve(self, identifier, *, profile=None):
+        return self._run("resolve", identifier, None, 1, profile, identifier, False)
+
+    def _run(self, operation, question, query_en, limit, profile, identifier, dry_run):
+        effective = self.profile if profile is None else profile
+        report = dict(schema_version="1", version=__version__, run_id=uuid.uuid4().hex, operation=operation,
+                      checked_at=now(), profile=effective, status="invalid_input", question=None, plan={},
+                      clarification=None, records=[], claims=[], evidence=[], coverage=[], gaps=[])
+        if not isinstance(question, str) or not 1 <= len(question.strip()) <= 1500:
+            report["gaps"].append("Укажите вопрос длиной от 1 до 1500 символов.")
+            return report
+        if query_en is not None and (not isinstance(query_en, str) or not 1 <= len(query_en.strip()) <= 400):
+            report["gaps"].append("Английский поисковый запрос должен содержать от 1 до 400 символов.")
+            return report
+        if type(limit) != int or not 1 <= limit <= 10 or effective not in ("free-only", "offline"):
+            report["gaps"].append("Допустимы 1–10 результатов и профиль free-only или offline.")
+            return report
+        if self.profile == "offline" and effective != "offline":
+            report.update(status="not_called", profile="offline")
+            report["gaps"].append("Владелец процесса разрешил только локальный поиск.")
+            return report
+        report["question"] = question.strip()
+        en = not bool(re.search("[а-яё]", question, re.I))
+        def tr(ru, english):
+            return english if en else ru
+        topic_question = question
+        target = parse_id(identifier if identifier is not None else question)
+        if identifier is None and not target:
+            ids, clean = references_in(question)
+            if len(ids) > 1:
+                report.update(status="needs_clarification", clarification=tr(
+                    "Какой из указанных источников проверить первым?", "Which cited source should I check first?"))
+                return report
+            if ids:
+                target, topic_question = ids[0], clean or question
+        if identifier is not None and not target:
+            report["gaps"].append("Ожидается DOI, PMID, PMCID или номер ERIC.")
+            return report
+        plan = interpret.plan(topic_question, query_en)
+        if target and (operation == "resolve" or parse_id(question) or not plan["query_terms"]):
+            plan["clarification"] = None
+        topic = question + " " + plan["search_query"]
+        providers = routes(plan["kind"], target, topic)
+        if not target:
+            report["additional_sources"] = suggestions(topic)
+        plan.update(providers=providers, identifier=target[1] if target else None,
+                    limit=limit, candidates_per_provider=max(12, 2 * limit), selection="title-overlap+rrf-v1", dry_run=dry_run)
+        report["plan"] = plan
+        method = "resolve" if target else "search"
+        if plan["clarification"]:
+            report.update(status="needs_clarification", clarification=plan["clarification"])
+            return report
+        if dry_run:
+            report["status"] = "ok"
+            for p in providers:
+                coverage(report, p, method, "not_called", reason="dry_run")
+            return report
+
+        deadline = time.monotonic() + 65
+        rows = []
+        if effective == "offline":
+            for p in providers:
+                coverage(report, p, method, "not_called", reason="offline")
+            try:
+                saved, stamp, truncated = shelf.read(self.library, target)
+            except (OSError, sqlite3.Error, ValueError):
+                coverage(report, "local_library", method, "source_error", reason="library_unreadable")
+                report["status"] = "source_error"
+                return report
+            coverage(report, "local_library", method, "ok" if saved else "empty", count=len(saved))
+            report["snapshot_at"] = stamp
+            report["gaps"].append(tr("Офлайн. В библиотеке хранятся только библиографические сведения.",
+                                         "Offline. The local library contains bibliographic records only."))
+            if truncated:
+                report["gaps"].append(f"Поиск ограничен последними {shelf.MAX_OFFLINE_ROWS} записями.")
+            # Recency in the local library is not a provider's relevance ranking.
+            rows = [(record, 1) for record in saved]
+        else:
+            for p in providers:
+                if target:
+                    request = lambda p=p: sources.resolve(p, target[1])
+                elif p == "europe_pmc" and plan.get("fair_item") and not query_en:
+                    request = lambda: sources.search("europe_pmc", plan["search_query"], max(12, 2 * limit),
+                                                     plan["kind"], foundational=True)
+                else:
+                    request = lambda p=p: sources.search(p, plan["search_query"], max(12, 2 * limit), plan["kind"])
+                page = invoke(report, p, method, request, deadline)
+                rows.extend((record, rank) for rank, record in enumerate(page, 1))
+            if self.library and rows:
+                try:
+                    shelf.save(self.library, [row for row, _ in rows], report["checked_at"])
+                except (OSError, sqlite3.Error):
+                    report["gaps"].append(tr("Локальная библиотека недоступна для записи.",
+                                         "The local library could not be updated."))
+
+        merged = reconcile(rows)
+        if target:
+            candidates = [r for r in merged if r.get(target[0]) == target[1]]
+        else:
+            candidates = interpret.ranked(plan, merged)
+        for year_key, below in (("year_from", True), ("year_to", False)):
+            bound = plan.get(year_key)
+            if bound is not None:
+                candidates = [r for r in candidates if str(r.get("year")).isdigit()
+                              and (int(r["year"]) >= bound if below else int(r["year"]) <= bound)]
+        report["records"] = candidates[:limit]
+        if any(r.get("identity_conflict") for r in report["records"]):
+            report["gaps"].append(tr("Расхождение идентификаторов в индексах. Проверьте версии на страницах источников.",
+                                         "The indexes disagree on identifiers. Check the versions at the source."))
+        if operation == "research" and not target and plan.get("discovery_only"):
+            report["answer_scope"] = "bibliography_requested"
+        if operation == "research" and effective != "offline" and not report.get("answer_scope"):
+            # Inspect a few alternatives when the top card lacks a usable passage.
+            report["records"] = candidates[:max(limit, 3)]
+            self._read(report, deadline)
+            supported = {e["record_id"] for e in report["evidence"]}
+            report["records"] = sorted(report["records"], key=lambda r: r["record_id"] not in supported)[:limit]
+        if not report["records"]:
+            if any(c["status"] in ("ok", "empty") for c in report["coverage"]):
+                report["gaps"].append(tr("В просмотренной выборке нет подходящей записи.",
+                                         "No matching record was found in the retrieved sample."))
+            else:
+                report["gaps"].append(tr("Получить выдачу от источников не удалось.",
+                                         "No source returned search results."))
+        elif operation == "research" and not report["claims"] and report.get("answer_scope") != "bibliography_requested":
+            report["gaps"].append(tr("Ни один проверенный фрагмент не подтвердил ответ. Ниже — найденные источники.",
+                                         "The inspected passages did not establish an answer. See the bibliographic records."))
+        if plan["kind"] in ("dataset", "software") and report["records"] and re.search(
+                r"\b(?:open(?:ly)?|free(?:ly)?|открыт\w*|бесплатн\w*)\b", question, re.I):
+            report["unverified_file_access"] = True
+            report["gaps"].append(tr("Найдены карточки-кандидаты. Доступ к файлам и лицензия самого объекта требуют проверки.",
+                                         "These are candidate records. File availability and the object's own license still need verification."))
+        report["counts"] = dict(received=len(rows), unique=len(merged), selected=len(report["records"]),
+                                passages_used=len(report["evidence"]))
+        report["status"] = final_status(report)
+        if effective == "offline":
+            report["status"] = ("partial" if operation == "research" and
+                                report.get("answer_scope") != "bibliography_requested" else "ok") if candidates else "empty"
+        if report["status"] == "ok" and report.get("unverified_file_access"):
+            report["status"] = "partial"
+        return report
+
+    def _read(self, report, deadline):
+        plan = report["plan"]
+        opened = lookups = 0
+        looked_up_titles = set()
+        for record in report["records"]:
+            if opened >= 3 or len(report["claims"]) >= min(plan["limit"], 3):
+                break
+            if record.get("kind") in ("dataset", "software", "retraction", "correction"):
+                continue
+            if record.get("identity_conflict") or record.get("integrity", "unknown") != "unknown":
+                continue
+            # An additional exact crosswalk can locate the open copy of a search hit.
+            title = " ".join(re.findall(r"\w+", record["title"].casefold()))
+            if (not record.get("pmcid") and record.get("doi") and lookups < 2
+                    and not plan["identifier"] and title not in looked_up_titles):
+                looked_up_titles.add(title)
+                lookups += 1
+                doi = record["doi"]
+                more = invoke(report, "europe_pmc", "resolve", lambda: sources.resolve("europe_pmc", doi),
+                              deadline, record["record_id"])
+                match = next((r for r in more if r.get("doi") and r["doi"].lower() == doi
+                              and compatible(record, r) and r.get("pmcid")), None)
+                if match:
+                    record.update(pmcid=match["pmcid"], pmid=match.get("pmid"),
+                                  integrity=match.get("integrity") or record["integrity"])
+                    origin = {"provider": "europe_pmc", "url": match["source_url"]}
+                    if origin not in record["origins"]:
+                        record["origins"].append(origin)
+            if not record.get("pmcid") or record["integrity"] != "unknown":
+                continue
+            opened += 1
+            passages = invoke(report, "europe_pmc", "read_passages",
+                              lambda: sources.read_passages(record["pmcid"], expected_doi=record.get("doi")),
+                              deadline, record["record_id"])
+            best = interpret.select_evidence(plan, record, passages)
+            if best is None:
+                continue
+            locator = best["locator"]
+            fingerprint = "\n".join([record["record_id"], locator, best["text"]])
+            evid = hashlib.sha256(fingerprint.encode()).hexdigest()[:24]
+            evidence = dict(best, evidence_id=evid, record_id=record["record_id"],
+                            read_scope="fulltext_passage", checked_at=now())
+            report["evidence"].append(evidence)
+            record.update(read_scope="fulltext_passage", access="open", reuse="licensed_passage",
+                          license_url=best["license_url"], attribution=best["attribution"])
+            summary = interpret.summarize(plan, best)
+            report["claims"].append(dict(claim_id=f"C{len(report['claims'])+1}", text=summary,
+                                         kind="excerpt" if summary == best["text"] else "paraphrase",
+                                         record_id=record["record_id"], evidence_ids=[evid],
+                                         url=best["url"], locator=locator))
+        if report["evidence"]:
+            with self._lock:
+                self._evidence[report["run_id"]] = {e["evidence_id"]: e for e in report["evidence"]}
+                if len(self._evidence) > 32:
+                    self._evidence.popitem(last=False)
