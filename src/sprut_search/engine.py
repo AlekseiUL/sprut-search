@@ -70,6 +70,20 @@ def final_status(report):
     return "ok"
 
 
+def select_candidates(plan, rows, target):
+    merged = reconcile(rows)
+    if target:
+        candidates = [r for r in merged if r.get(target[0]) == target[1]]
+    else:
+        candidates = interpret.ranked(plan, merged)
+    for year_key, below in (("year_from", True), ("year_to", False)):
+        bound = plan.get(year_key)
+        if bound is not None:
+            candidates = [r for r in candidates if str(r.get("year")).isdigit()
+                          and (int(r["year"]) >= bound if below else int(r["year"]) <= bound)]
+    return merged, candidates
+
+
 class Engine:
     def __init__(self, profile="free-only", library=None):
         if profile not in ("offline", "free-only"):
@@ -141,7 +155,7 @@ class Engine:
         if not target:
             report["additional_sources"] = suggestions(topic)
         plan.update(providers=providers, identifier=target[1] if target else None,
-                    limit=limit, candidates_per_provider=max(12, 2 * limit), selection="title-overlap+rrf-v1", dry_run=dry_run)
+                    limit=limit, candidates_per_provider=max(12, 2 * limit), selection="context-and-title+rrf-v2", dry_run=dry_run)
         report["plan"] = plan
         method = "resolve" if target else "search"
         if plan["clarification"]:
@@ -183,23 +197,23 @@ class Engine:
                     request = lambda p=p: sources.search(p, plan["search_query"], max(12, 2 * limit), plan["kind"])
                 page = invoke(report, p, method, request, deadline)
                 rows.extend((record, rank) for rank, record in enumerate(page, 1))
-            if self.library and rows:
-                try:
-                    shelf.save(self.library, [row for row, _ in rows], report["checked_at"])
-                except (OSError, sqlite3.Error):
-                    report["gaps"].append(tr("Локальная библиотека недоступна для записи.",
-                                         "The local library could not be updated."))
+        merged, candidates = select_candidates(plan, rows, target)
+        alternate = plan.get("fallback_query")
+        if (alternate and not candidates and effective != "offline" and not target
+                and any(c["provider"] == "crossref" and c["status"] in ("ok", "empty")
+                        for c in report["coverage"])):
+            page = invoke(report, "crossref", "search_alternate",
+                          lambda: sources.search("crossref", alternate, plan["candidates_per_provider"], plan["kind"]),
+                          deadline)
+            rows.extend((record, rank) for rank, record in enumerate(page, 1))
+            merged, candidates = select_candidates(plan, rows, target)
 
-        merged = reconcile(rows)
-        if target:
-            candidates = [r for r in merged if r.get(target[0]) == target[1]]
-        else:
-            candidates = interpret.ranked(plan, merged)
-        for year_key, below in (("year_from", True), ("year_to", False)):
-            bound = plan.get(year_key)
-            if bound is not None:
-                candidates = [r for r in candidates if str(r.get("year")).isdigit()
-                              and (int(r["year"]) >= bound if below else int(r["year"]) <= bound)]
+        if self.library and effective != "offline" and rows:
+            try:
+                shelf.save(self.library, [row for row, _ in rows], report["checked_at"])
+            except (OSError, sqlite3.Error):
+                report["gaps"].append(tr("Локальная библиотека недоступна для записи.",
+                                         "The local library could not be updated."))
         report["records"] = candidates[:limit]
         if any(r.get("identity_conflict") for r in report["records"]):
             report["gaps"].append(tr("Расхождение идентификаторов в индексах. Проверьте версии на страницах источников.",
@@ -219,9 +233,19 @@ class Engine:
             else:
                 report["gaps"].append(tr("Получить выдачу от источников не удалось.",
                                          "No source returned search results."))
-        elif operation == "research" and not report["claims"] and report.get("answer_scope") != "bibliography_requested":
-            report["gaps"].append(tr("Ни один проверенный фрагмент не подтвердил ответ. Ниже — найденные источники.",
-                                         "The inspected passages did not establish an answer. See the bibliographic records."))
+        elif (operation == "research" and effective != "offline" and not report["claims"]
+              and report.get("answer_scope") != "bibliography_requested"):
+            reads = [c for c in report["coverage"] if c["operation"] == "read_passages"]
+            if any(c["status"] == "ok" for c in reads):
+                gap = tr("Среди прочитанных фрагментов не найдено подтверждения с нужными условиями.",
+                         "None of the retrieved passages established an answer under the requested conditions.")
+            elif reads:
+                reasons = ", ".join(sorted({c["reason"] or c["status"] for c in reads}))
+                gap = tr("Не удалось получить пригодный фрагмент", "No usable passage was retrieved") + f" ({reasons})."
+            else:
+                gap = tr("Для проверенных карточек не удалось открыть подходящий первоисточник через Europe PMC.",
+                         "No eligible full text could be opened through Europe PMC for the records checked.")
+            report["gaps"].append(gap)
         if plan["kind"] in ("dataset", "software") and report["records"] and re.search(
                 r"\b(?:open(?:ly)?|free(?:ly)?|открыт\w*|бесплатн\w*)\b", question, re.I):
             report["unverified_file_access"] = True

@@ -51,7 +51,7 @@ For Hermes, replace `PROFILE` with your existing research profile, confirm the t
 
 Most article questions go to Crossref and Europe PMC. Education questions can also use ERIC. Data and software searches go to DataCite. OpenML and the USGS Earthquake Catalog are additional links for manual exploration. [Source guide, in Russian](docs/discovery.md)
 
-`search` returns bibliographic records. `research` can inspect up to three works. SPRUT requests 12–20 candidates per index, depending on the result limit. Ranking uses words in titles and positions in the original result lists. Publication-year filters apply to this sample. For specialized Russian questions, agents can supply English terms via `query_en`. Keep the population, outcome, comparison and other constraints when translating a query.
+`search` returns bibliographic records. `research` can inspect up to three works. Each search requests 12–20 candidates. SPRUT ranks titles using the question and the original index positions. For questions about reflective pavements and pedestrian heat, an empty selection can trigger one additional Crossref query using broader terms. The passage still has to support the requested outcome and conditions. Publication-year filters apply to this sample. For specialized Russian questions, agents can supply English terms via `query_en`. Keep the population, outcome, comparison and other constraints when translating a query.
 
 ```sh
 sprut-search sources
@@ -61,6 +61,8 @@ sprut-search research 'What does F1 mean in FAIR?' --limit 1 --out fair-run
 sprut-search resolve 10.7910/DVN/A9LPY7 --library bibliography.sqlite
 sprut-search resolve 10.7910/DVN/A9LPY7 --library bibliography.sqlite --profile offline
 ```
+
+**Private questions.** Before calling SPRUT, turn a question containing names, unpublished measurements or internal IDs into a public scientific question. Pass only that version in every argument. A DOI embedded in `question` can trigger a live lookup even when `query_en` is set. If external search is forbidden, use `--profile offline` with a saved CLI library and skip web search. If removing private details would change the question, ask which terms may be shared.
 
 SPRUT keeps queries and results in memory by default. Live providers receive the search terms or identifier. Your chat host has its own retention policy. With `--library`, SPRUT saves bibliographic metadata to SQLite. Offline topic search covers the 2,000 most recent records, and exact lookups cover the full library. With `--out`, a new directory contains `report.md`, `run.json` (including the question), `sources.csv`, `coverage.json` and `evidence.jsonl`.
 
@@ -131,7 +133,7 @@ sprut-search research 'Что означает F1 в принципах FAIR?'
 
 Большинство вопросов о статьях идут в Crossref и Europe PMC, образовательные темы также в ERIC, поиск данных и ПО — в DataCite. Для некоторых тем SPRUT даёт ссылки на OpenML и каталог землетрясений USGS для ручной проверки. [Описание источников](docs/discovery.md)
 
-`search` подбирает карточки. `research` может прочитать фрагменты до трёх работ. Программа запрашивает у каждой базы 12–20 кандидатов в зависимости от лимита результатов. При ранжировании учитываются слова в заголовках и места в исходной выдаче. Фильтры года публикации применяются к этой выборке. Для узкой русскоязычной темы агент может передать английские термины через `query_en`. При переводе важно сохранить условия вопроса, в том числе выборку, сравнение и измеряемый результат.
+`search` подбирает карточки. `research` может прочитать фрагменты до трёх работ. Каждый поисковый запрос возвращает до 12–20 кандидатов в зависимости от лимита. SPRUT оценивает заголовки с учётом вопроса и позиции работы в выдаче базы. Если отбор пуст, для вопросов о дорожном покрытии и тепловой нагрузке пешехода возможен ещё один запрос в Crossref с более широкими терминами. Для вывода по-прежнему нужен фрагмент с нужным показателем и условиями. Фильтры года публикации применяются к этой выборке. Для узкой русскоязычной темы агент может передать английские термины через `query_en`. При переводе важно сохранить условия вопроса, в том числе выборку, сравнение и измеряемый результат.
 
 ```sh
 sprut-search sources
@@ -141,6 +143,8 @@ sprut-search research 'Что означает F1 в принципах FAIR?' -
 sprut-search resolve 10.7910/DVN/A9LPY7 --library bibliography.sqlite
 sprut-search resolve 10.7910/DVN/A9LPY7 --library bibliography.sqlite --profile offline
 ```
+
+**Частные вопросы.** До вызова SPRUT переформулируйте вопрос с именами, неопубликованными измерениями или внутренними ID в общедоступных научных терминах. Во всех аргументах передавайте только эту формулировку. DOI из поля `question` может уйти в индекс даже при заполненном `query_en`. При запрете внешнего поиска используйте `--profile offline` с сохранённой библиотекой CLI и пропустите веб-поиск. Если удаление деталей меняет смысл, уточните у человека допустимые термины.
 
 По умолчанию SPRUT хранит вопросы и результаты в памяти. При живом поиске базы получают поисковые слова или идентификатор. У хоста чата свои правила хранения. Через `--library` можно сохранить библиографические сведения в SQLite. Офлайн-поиск по теме просматривает 2000 последних записей, точное разрешение ищет ID по всей библиотеке. Выгрузка `--out` создаёт новую папку с `report.md`, `run.json` (в том числе вопросом), `sources.csv`, `coverage.json` и `evidence.jsonl`.
 

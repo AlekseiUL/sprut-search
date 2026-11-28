@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from collections.abc import Iterable
+from . import research_terms
 
 
 # Only search scaffolding is removed. Unknown subject words survive in the query.
@@ -23,7 +24,9 @@ references overview sources links examine investigate whether provide summarize
 данный тему теме известны известно известного последние свежие обзор обзоры обзоров доступные
 между ими них же какие-либо либо нибудь разница что-нибудь сколько насколько именно опубликованные
 открытые открытых доступные доступных мне понять том них информацию источники ссылками ссылки
-сможешь хотелось нужны объясни подобрать привести сделай подготовь приведи сравни между
+сможешь хотелось нужны объясни подобрать привести сделай подготовь приведи сравни между ли
+над под при среди когда показали показывают показало выяснили установили изучали именно
+идёт речь меняют меняется изменяют меняет действительно непосредственно
 """.split())
 
 # These small retrieval glosses are deliberately not a general translation service.
@@ -57,7 +60,10 @@ effects effect impact impacts affect affects influence influences relationship a
 associations associated compare compares comparison versus vs explain means mean meaning
 definition evidence literature methods method results result response role dataset datasets
 increase increases decrease decreases improve improves reduce reduces change changes
-software data found reported showed код софт означают означает работает работают разница отношении
+software data found reported showed help helps alter alters measure measured
+evaluate assess affecting changing demonstrate directly
+код софт означают означает работает работают разница отношении меняет меняют
+меняется изменяет изменяют изменяется может могут повышает повышают снижает снижают
 """.split())
 _MATCH_STOP = _STOP | _RELATION
 _BROAD = {"science", "technology", "ai", "ии", "biology", "health", "что-то", "something",
@@ -90,11 +96,12 @@ def _norm(term: str) -> str:
 
 def _terms(text: str) -> set[str]:
     # Split hyphenated terms for matching while preserving them in the public query.
-    words = _tokens(text.replace("-", " ").replace("–", " "))
+    words = _tokens(research_terms.canonical(text).replace("-", " "))
     return {_norm(word) for word in words if word.casefold() not in _MATCH_STOP}
 
 
 def _gloss(text: str) -> str:
+    text = research_terms.gloss(text)
     for pattern, replacement in _GLOSSES:
         text = re.sub(pattern, replacement, text, flags=re.I)
     return text
@@ -143,9 +150,15 @@ def _fair_item(question: str) -> str | None:
 
 
 def _without_formatting(text: str) -> str:
-    return re.sub(r"\b(?:in (?:one|a single|two) sentences?|in plain (?:english|language)|"
-                  r"в (?:одном предложении|двух предложениях)|простыми словами|ответь кратко|"
-                  r"briefly|кратко)\b", " ", text, flags=re.I)
+    formatting = (r"in (?:one|a single|two) sentences?|in plain (?:english|language)|"
+                  r"в (?:одном предложении|двух предложениях)|простыми словами|ответь кратко|briefly|кратко")
+    citation_request = (r"(?:приведи(?:те)?|укажи(?:те)?|дай(?:те)?|покажи(?:те)?|назови(?:те)?)\s+"
+                        r"(?:(?:прям\w*|точн\w*|конкретн\w*|первичн\w*)\s+)?"
+                        r"(?:источник\w*|первоисточник\w*|ссылк\w*|doi|место\s+(?:у\s+авторов|в\s+(?:тексте|статье)))"
+                        r"(?:\s+на\s+(?:статью|публикацию|источник|первоисточник))?|"
+                        r"(?:cite|give|provide|include)\s+(?:the\s+|a\s+|your\s+)?"
+                        r"(?:(?:primary|original|exact)\s+)?(?:sources?|references?|citations?|doi|links?)")
+    return re.sub(r"\b(?:" + formatting + "|" + citation_request + r")\b", " ", text, flags=re.I)
 
 
 def _required_terms(text: str) -> list[str]:
@@ -158,7 +171,7 @@ def _required_terms(text: str) -> list[str]:
     if match:
         outcome = re.split(r"\b(?:in|among|during|with|compared|versus|у|в|при|среди)\b",
                            match[1], maxsplit=1, flags=re.I)[0]
-        words = [w for w in _tokens(outcome) if w.casefold() not in _MATCH_STOP]
+        words = [w for w in _tokens(research_terms.canonical(outcome)) if w.casefold() not in _MATCH_STOP]
         if words:
             required.add(_norm(words[-1]))
     # Proper names next to an explicit location preposition. Ignore grammatical
@@ -166,6 +179,17 @@ def _required_terms(text: str) -> list[str]:
     for match in re.finditer(r"\b(?:in|across|within|в|во)\s+([A-ZА-ЯЁ][\w-]*)", text):
         required.update(_terms(match[1]))
     return sorted(required)
+
+
+def _effect_subject(text: str) -> set[str]:
+    match = re.search(r"\b(?:does|do|did|can|could|will|как)\s+(.+?)\s+"
+                      r"(?:affect|impact|influence|increase|decrease|reduce|improve|alter|change|"
+                      r"help|effect|меня\w*|измен\w*|повыш\w*|снижа\w*)\b|"
+                      r"\b(?:effects?|impact|influence)\s+of\s+(.+?)\s+on\b", text, re.I)
+    if not match:
+        return set()
+    subject = _terms(match[1] or match[2])
+    return {term for term in subject if not re.search("[а-яё]", term)}
 
 
 def _discovery_only(text: str) -> bool:
@@ -194,7 +218,7 @@ def plan(question: str, query_en: str | None = None) -> dict:
     """Plan a public bibliographic query. Clarify missing topics before calling any API."""
     text = " ".join(question.split())
     ru = bool(re.search(r"[А-Яа-яЁё]", text))
-    content = _without_formatting(text)
+    content = research_terms.exclude_alternatives(_without_formatting(text))
     item = _fair_item(content)
     low, high, clean = _year_filter(content)
     kind = "publication"
@@ -207,7 +231,8 @@ def plan(question: str, query_en: str | None = None) -> dict:
     elif not publication_about and re.search(r"\b(?:software|source code|open.source tools?|research code|"
                    r"исходн\w*\s+код\w*|программн\w*\s+обеспечени\w*|научн\w*\s+по)\b", clean, re.I):
         kind = "software"
-    terms = _terms(_gloss(clean) if ru else clean)
+    original = _gloss(clean) if ru else clean
+    terms = _terms(original)
     clarification = None
     if (not terms or terms <= _BROAD or
             (len(terms) == 1 and next(iter(terms)) in {"f1", "fair"})):
@@ -222,12 +247,12 @@ def plan(question: str, query_en: str | None = None) -> dict:
         clarification = ("Уточните первый и последний годы публикации." if ru
                          else "Which publication years should the search start and end with?")
     if query_en:
-        _, _, search_text = _year_filter(" ".join(query_en.split()))
+        _, _, search_text = _year_filter(research_terms.exclude_alternatives(" ".join(query_en.split())))
     elif item:
         # Principle identifiers are short and ambiguous in general-purpose indexes.
         search_text = "FAIR guiding principles"
     else:
-        search_text = _gloss(clean) if ru else clean
+        search_text = original
     # The provider already receives a type filter, so don't require the words
     # "dataset" or "software" to occur in an actual product's bibliographic title.
     if kind in {"dataset", "software"}:
@@ -237,6 +262,16 @@ def plan(question: str, query_en: str | None = None) -> dict:
     # Keep case for acronyms and remove repeated search terms.
     search_query = " ".join(dict.fromkeys(keywords))
     query_terms = sorted(_terms(search_query))
+    # query_en controls what is sent publicly. Locally, a short agent hint must
+    # never remove an intervention, population, comparator or condition from proof.
+    untranslated = sorted(word for word in terms if re.search("[а-яё]", word)) if ru else []
+    measurement = research_terms.requires_measurement(original)
+    if ru and query_en:
+        proof_terms = terms | set(query_terms)
+    else:
+        proof_terms = terms
+    subject = _effect_subject(original) or _effect_subject(search_text)
+    required = set(_required_terms(search_text)) | set(_required_terms(original))
     if not query_terms and not clarification:
         clarification = ("Какие предметные слова, объект или явление должны войти в поиск?" if ru else
                          "Which subject words, object or phenomenon should the search include?")
@@ -246,7 +281,12 @@ def plan(question: str, query_en: str | None = None) -> dict:
         "discovery_only": _discovery_only(text),
         "fair_item": item, "foundational_query": bool(item and not query_en),
         "query_terms": query_terms,
-        "required_terms": [] if item else _required_terms(search_text),
+        "required_terms": [] if item else sorted(required),
+        "subject_terms": [] if item else sorted(subject),
+        "evidence_terms": sorted(proof_terms),
+        "untranslated_terms": [] if item else untranslated,
+        "requires_direct_measurement": measurement,
+        "fallback_query": None if item else research_terms.pavement_fallback(set(query_terms)),
     }
 
 
@@ -260,6 +300,10 @@ def ranked(query_plan: dict, records: Iterable[dict]) -> list[dict]:
     terms = set(query_plan["query_terms"])
     if not terms or query_plan["clarification"]:
         return []
+    scope = set(query_plan.get("evidence_terms", terms))
+    scoped_mrt = {"pavement", "mrt"} <= scope
+    subject = set(query_plan.get("subject_terms", ()))
+    required = set(query_plan.get("required_terms", ()))
     scored = []
     for record in records:
         kind = query_plan["kind"]
@@ -268,13 +312,21 @@ def ranked(query_plan: dict, records: Iterable[dict]) -> list[dict]:
             continue
         if kind == "publication" and record_kind in {"dataset", "software", "other"}:
             continue
-        title = _terms(record.get("title") or "")
+        raw_title = record.get("title") or ""
+        title = _terms(raw_title)
         overlap = len(title & terms)
-        if not set(query_plan.get("required_terms", ())) <= title:
+        if not research_terms.pavement_candidate(scope, title, raw_title):
+            continue
+        if {"outdoor", "indoor"} & scope and "outdoor" in scope and "indoor" not in scope:
+            if "indoor" in title and "outdoor" not in title:
+                continue
+        if not scoped_mrt and len(subject & title) < min(2, len(subject)):
+            continue
+        if not scoped_mrt and not required <= title:
             continue
         if query_plan.get("fair_item") and not {"fair", "principle"} <= title:
             continue
-        if overlap < min(2, len(terms)) or overlap * 2 < len(terms):
+        if not scoped_mrt and (overlap < min(2, len(terms)) or overlap * 2 < len(terms)):
             continue
         # For the wording of a named principle, prioritize a primary publication
         # from the separate foundational search before aggregating general lists.
@@ -283,7 +335,8 @@ def ranked(query_plan: dict, records: Iterable[dict]) -> list[dict]:
                           record.get("integrity", "unknown") != "unknown"))
         original_rank = ((record.get("source_ranks") or {}).get("europe_pmc", 1000)
                          if query_plan.get("foundational_query") else 0)
-        scored.append((secondary, original_rank, -overlap, -_rrf(record),
+        scoped_metric = int(scoped_mrt and "mrt" in title)
+        scored.append((secondary, original_rank, -scoped_metric, -overlap, -_rrf(record),
                        str(record.get("record_id") or record.get("id") or ""), record))
     return [entry[-1] for entry in sorted(scored, key=lambda entry: entry[:-1])]
 
@@ -303,10 +356,15 @@ def _observed_relationship(text: str, terms: set[str]) -> bool:
                      r"neither\b.*?\b(?:was|were) (?:assessed|measured|evaluated|examined)|"
                      r"не (?:изучал\w*|оценивал\w*|проверял\w*|измерял\w*))\b", sentence, re.I):
             continue
-        if re.search(r"\b(?:we (?:aim|hypothesiz|sought|speculat|propos)\w*|"
-                     r"(?:our|the) (?:aim|hypothesis|objective))\b", sentence, re.I):
+        if re.search(r"\b(?:we (?:aim|hypothesi[sz]|sought|speculat|propos|expect|anticipat|predict)\w*|"
+                     r"(?:our|the|a|this|its) (?:aim|goal|purpose|hypothesis|objective)|"
+                     r"expected|hypothesi[sz]ed|anticipated|predicted|"
+                     r"(?:assess\w*|test\w*|determin\w*|investigat\w*|evaluat\w*) (?:whether|if)|"
+                     r"(?:might|could|would|may) (?:be (?:improved|reduced|higher|lower)|improve|reduce)|"
+                     r"ожида(?:ли|лось)|предполагал\w*|целью)\b", sentence, re.I):
             continue
         if re.search(r"\b(?:increased|decreased|reduced|improved|associated|differed|correlated|"
+                     r"raised|lowered|cooled|warmed|declined|fell|rose|"
                      r"(?:was|were|had) (?:significantly )?(?:lower|higher)|no (?:difference|effect)|"
                      r"did not (?:affect|differ|change)|увеличил\w*|уменьшил\w*|повысил\w*|"
                      r"снизил\w*|различал\w*|(?:был\w*|стал\w*) (?:выше|ниже))\b", sentence, re.I):
@@ -326,7 +384,10 @@ def select_evidence(query_plan: dict, record: dict, passages: Iterable[dict]) ->
     item = query_plan.get("fair_item")
     if item and not {"fair", "principle"} <= _terms(title):
         return None
-    terms = set(query_plan["query_terms"])
+    terms = set(query_plan.get("evidence_terms", query_plan["query_terms"]))
+    direct = query_plan.get("requires_direct_measurement")
+    if direct:
+        terms -= {"direct", "fieldwork", "measurement", "observation"}
     if query_plan["clarification"] or not terms:
         return None
     question = query_plan["question"]
@@ -335,6 +396,7 @@ def select_evidence(query_plan: dict, record: dict, passages: Iterable[dict]) ->
                  r"на сколько|насколько|сколько|размер\w* эффект\w*|процент\w*)\b", question, re.I):
         return None
     causal = bool(re.search(r"\b(?:affect\w*|effect\w*|impact\w*|influence\w*|reduc\w*|"
+                            r"help\w*|alter\w*|change\w*|измен\w*|меня\w*|повыш\w*|"
                             r"increas\w*|decreas\w*|improv\w*|higher|lower|"
                             r"associat\w*|relationship|compar\w*|влия\w*|эффект\w*|связан\w*|"
                             r"сравн\w*|улучш\w*|снижа\w*)\b", question, re.I))
@@ -352,6 +414,8 @@ def select_evidence(query_plan: dict, record: dict, passages: Iterable[dict]) ->
             return passage
         words = _terms(text)
         if not terms <= words:
+            continue
+        if direct and not research_terms.measured_in_source(text, "mrt" if "mrt" in terms else None):
             continue
         if causal and not _observed_relationship(text, terms):
             continue
