@@ -1,4 +1,6 @@
 """Read-only repository, dataset and citation metadata. No file, asset or code downloads."""
+import csv
+import io
 import os
 import re
 from urllib.parse import quote
@@ -189,22 +191,34 @@ def github(op, value, limit, get):
 
 def opencitations(op, value, limit, get):
     d = doi(value)
-    r = data(get, OC + op + "/doi:" + quote(d, safe="/"))
-    if r is None:
+    endpoint = url(OC + op + "/doi:" + quote(d, safe="/"), format="csv")
+    raw = get(endpoint, headers={"Accept": "text/csv"})
+    if raw is None:
         return []
+    # The API has no page-size parameter. CSV avoids repeating field names on
+    # every edge of heavily cited works; transport limits apply to the whole body.
     out = []
-    for edge in r:
-        citing = {s[4:].lower() for s in edge["citing"].split() if s.lower().startswith("doi:")}
-        cited = {s[4:].lower() for s in edge["cited"].split() if s.lower().startswith("doi:")}
-        if d not in (citing if op == "references" else cited):
-            continue
-        ident = require(r"\d+-\d+", edge["oci"], "Open Citation Identifier")
-        # An endpoint may return OpenCitations Meta IDs without a DOI on one side.
-        out.append(card(ident, edge["citing"] + " → " + edge["cited"],
-                        "https://w3id.org/oc/index/ci/" + ident, "citation", attribution="OpenCitations",
-                        citing=edge["citing"], cited=edge["cited"]))
-        if len(out) == limit:
-            break
+    try:
+        reader = csv.DictReader(io.StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
+        fields = reader.fieldnames or []
+        if any(fields.count(key) != 1 for key in ("oci", "citing", "cited")):
+            raise ValueError("Unrecognized citation table")
+        for edge in reader:
+            if None in edge or any(v is None for v in edge.values()):
+                raise ValueError("Incomplete citation row")
+            citing = {s[4:].lower() for s in edge["citing"].split() if s.lower().startswith("doi:")}
+            cited = {s[4:].lower() for s in edge["cited"].split() if s.lower().startswith("doi:")}
+            if d not in (citing if op == "references" else cited):
+                continue
+            ident = require(r"\d+-\d+", edge["oci"], "Open Citation Identifier")
+            # A citation can identify the opposite work only by its OpenCitations Meta ID.
+            out.append(card(ident, edge["citing"] + " → " + edge["cited"],
+                            "https://w3id.org/oc/index/ci/" + ident, "citation", attribution="OpenCitations",
+                            citing=edge["citing"], cited=edge["cited"]))
+            if len(out) == limit:
+                break
+    except csv.Error as exc:
+        raise SourceError("opencitations", "invalid_response") from exc
     return out
 
 

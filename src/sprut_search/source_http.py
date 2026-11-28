@@ -89,6 +89,7 @@ def _retry_after(value):
 
 
 def _read_limited(response, provider, size, deadline):
+    expected_length = getattr(response, "length", None)
     data = bytearray()
     while len(data) <= size:
         checkpoint()
@@ -96,6 +97,10 @@ def _read_limited(response, provider, size, deadline):
             raise SourceError(provider, "timeout")
         part = response.read1(min(65536, size + 1 - len(data)))
         if not part:
+            # HTTPResponse.read1() can return EOF before the advertised Content-Length.
+            # Route truncated bodies through the ordinary bounded connection retry.
+            if isinstance(expected_length, int) and len(data) < expected_length:
+                raise http.client.IncompleteRead(b"", expected_length - len(data))
             return bytes(data)
         data.extend(part)
     raise SourceError(provider, "response_too_large")

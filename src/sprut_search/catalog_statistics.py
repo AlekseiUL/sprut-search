@@ -6,6 +6,7 @@ import re
 from datetime import date, datetime, timedelta, timezone
 from urllib.parse import quote, urlencode
 
+from . import world_bank
 from .source_http import SourceError
 
 
@@ -39,7 +40,7 @@ ENTRIES = {
         "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation",
         "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets", ["World Bank", "Всемирный банк"],
         observation=operation("GEO/SP.POP.TOTL/2020", "Country/period observation in a named indicator series",
-            "ISO3/indicator/year", "id title value unit period url", "Attribute the indicator and World Bank; consult series-specific rights.")),
+            "Country name (English or Russian) or ISO3, followed by /indicator/year", "id title value unit period url", "Attribute the indicator and World Bank; consult series-specific rights.")),
     "us_treasury": source("US Treasury Fiscal Data", "US Treasury Fiscal Service",
         "https://fiscaldata.treasury.gov/api-documentation/", "https://fiscaldata.treasury.gov/api-documentation/",
         ["Fiscal Data", "US Treasury"],
@@ -111,21 +112,13 @@ def country_code(text, get):
         return text.upper()
     # Resolve a country against the provider's own catalogue without sending the
     # question to that endpoint. Reject competing names rather than picking one.
-    russian = bool(re.search("[А-Яа-яЁё]", text))
-    path = "/ru/country" if russian else "/country"
-    raw = document(get(api("world_bank", {"format": "json", "per_page": 350}, path)))
+    raw = document(get(api("world_bank", {"format": "json", "per_page": 350}, "/country")))
     if not raw or len(raw) != 2 or not isinstance(raw[1], list):
         raise SourceError("world_bank", "country_catalog_unavailable")
-    def words(s):
-        parts = re.findall(r"[^\W\d_]+", s.casefold())
-        if russian:
-            parts = [re.sub(r"(?:ией|ию|ия|ии|ую|ая|ой|ах|ам|ы|е|у)$", "", p) if len(p) > 4 else p for p in parts]
-        return " " + " ".join(parts) + " "
-    question = words(text)
-    matches = [r["id"] for r in raw[1] if r.get("region", {}).get("id") != "NA" and words(r["name"]) in question]
+    matches = world_bank.country_ids(text, raw[1])
     if len(matches) != 1:
         raise SourceError("world_bank", "specify_one_ISO3_country")
-    return checked(matches[0], r"[A-Z]{3}", "country ISO3")
+    return checked(matches.pop(), r"[A-Z]{3}", "country ISO3")
 
 
 def execute(source, operation, value, limit, get):

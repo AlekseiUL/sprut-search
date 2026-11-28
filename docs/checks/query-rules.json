@@ -1,0 +1,195 @@
+{
+  "version": "0.2.0.dev1",
+  "wheel_sha256": "46e266b609f25a7f4f94c223a876cbb6967094a022a8dfbaecc963b91b81584e",
+  "python": "3.13.12",
+  "mcp_sdk": "1.30.0",
+  "calls": [
+    {
+      "tool": "research",
+      "arguments": {
+        "question": "Сколько человек жило в Армении в 2021 году?"
+      },
+      "status": "ok",
+      "http": 2,
+      "checked_at": "2026-11-28T12:58:51+00:00",
+      "source": "world_bank",
+      "record": {
+        "id": "ARM/SP.POP.TOTL/2021",
+        "title": "Population, total — Armenia",
+        "value": 2962300,
+        "period": "2021",
+        "url": "https://api.worldbank.org/v2/country/ARM/indicator/SP.POP.TOTL?format=json&date=2021",
+        "unit": "people"
+      }
+    },
+    {
+      "tool": "research",
+      "arguments": {
+        "question": "What was the population of Portugal in 2017?"
+      },
+      "status": "ok",
+      "http": 2,
+      "checked_at": "2026-11-28T12:58:51+00:00",
+      "source": "world_bank",
+      "record": {
+        "id": "PRT/SP.POP.TOTL/2017",
+        "title": "Population, total — Portugal",
+        "value": 10300300,
+        "period": "2017",
+        "url": "https://api.worldbank.org/v2/country/PRT/indicator/SP.POP.TOTL?format=json&date=2017",
+        "unit": "people"
+      }
+    },
+    {
+      "tool": "research",
+      "arguments": {
+        "question": "Какова численность населения Армении?"
+      },
+      "status": "needs_clarification",
+      "http": 0,
+      "checked_at": "2026-11-28T12:58:52+00:00",
+      "clarification": "За какой год нужно значение?"
+    },
+    {
+      "tool": "research",
+      "arguments": {
+        "question": "What was the rural population of Portugal in 2017 according to the World Bank?"
+      },
+      "status": "needs_clarification",
+      "http": 0,
+      "checked_at": "2026-11-28T12:58:52+00:00",
+      "clarification": "Which World Bank measure and units do you need? Its series name or code is enough."
+    },
+    {
+      "tool": "research",
+      "arguments": {
+        "question": "Сколько человек жило в Армении в 2021 году?",
+        "profile": "offline"
+      },
+      "status": "not_called",
+      "http": 0,
+      "checked_at": "2026-11-28T12:58:52+00:00",
+      "source": "world_bank"
+    },
+    {
+      "tool": "catalog",
+      "arguments": {
+        "source": "openml",
+        "method": "search_name",
+        "value": "iris",
+        "limit": 1
+      },
+      "status": "ok",
+      "http": 1,
+      "checked_at": "2026-11-28T12:58:52+00:00",
+      "source": "openml",
+      "record": {
+        "id": "61",
+        "title": "iris",
+        "version": "1",
+        "url": "https://www.openml.org/d/61"
+      }
+    },
+    {
+      "tool": "CLI catalog",
+      "arguments": {
+        "source": "openml",
+        "method": "search_name",
+        "value": "blood-transfusion-service-center"
+      },
+      "status": "ok",
+      "http": 1,
+      "checked_at": "2026-11-28T12:59:30+00:00",
+      "records": [
+        {
+          "id": "1464",
+          "title": "blood-transfusion-service-center",
+          "version": "1",
+          "url": "https://www.openml.org/d/1464"
+        },
+        {
+          "id": "46913",
+          "title": "blood-transfusion-service-center",
+          "version": "2",
+          "url": "https://www.openml.org/d/46913"
+        }
+      ]
+    },
+    {
+      "tool": "CLI catalog",
+      "arguments": {
+        "source": "opencitations",
+        "method": "citations",
+        "value": "10.21105/joss.00024"
+      },
+      "status": "ok",
+      "http": 1,
+      "checked_at": "2026-11-28T12:59:30+00:00",
+      "records": [
+        {
+          "id": "06010012266-06501816888",
+          "title": "omid:br/06010012266 openalex:W4413365391 doi:10.3847/1538-4357/adec85 → omid:br/06501816888 openalex:W2413988422 doi:10.21105/joss.00024",
+          "url": "https://w3id.org/oc/index/ci/06010012266-06501816888",
+          "citing": "omid:br/06010012266 openalex:W4413365391 doi:10.3847/1538-4357/adec85",
+          "cited": "omid:br/06501816888 openalex:W2413988422 doi:10.21105/joss.00024"
+        }
+      ]
+    },
+    {
+      "tool": "CLI catalog",
+      "arguments": {
+        "source": "nasa_ntrs",
+        "method": "search",
+        "value": "sunshield"
+      },
+      "status": "ok",
+      "http": 1,
+      "checked_at": "2026-11-28T12:59:31+00:00",
+      "records": [
+        {
+          "id": "20020084568",
+          "title": "Parametric Study of the Effect of Membrane Tension on Sunshield Dynamics",
+          "url": "https://ntrs.nasa.gov/citations/20020084568"
+        },
+        {
+          "id": "20030020805",
+          "title": "Thermal-Structural Analysis of Sunshield Membranes",
+          "url": "https://ntrs.nasa.gov/citations/20030020805"
+        },
+        {
+          "id": "19990107385",
+          "title": "Initial Evaluation of Space Environmental Effects on the NGST Sunshield",
+          "url": "https://ntrs.nasa.gov/citations/19990107385"
+        }
+      ]
+    }
+  ],
+  "tools": [
+    "research",
+    "search",
+    "resolve",
+    "read_evidence",
+    "catalog",
+    "sources_status"
+  ],
+  "intents": 22,
+  "sources": 97,
+  "operations_with_rules_and_examples": 133,
+  "checked_at": "2026-11-28T12:58:52+00:00",
+  "unit_tests": [
+    {
+      "python": "3.10.19",
+      "tests": 164,
+      "skips": 0,
+      "repetitions": 2,
+      "installed_from": "wheel"
+    },
+    {
+      "python": "3.13.12",
+      "tests": 164,
+      "skips": 0,
+      "repetitions": 2,
+      "installed_from": "wheel"
+    }
+  ]
+}

@@ -180,6 +180,25 @@ class TransportTests(unittest.TestCase):
             source_http._read_limited(io.BytesIO(b"123"), "crossref", 2, float("inf"))
         self.assertEqual(source_http._read_limited(io.BytesIO(b"12"), "crossref", 2, float("inf")), b"12")
 
+    @patch.object(source_http.time, "sleep")
+    @patch.object(source_http, "build_opener")
+    def test_premature_eof_retries_within_the_existing_budget(self, build, sleep):
+        def truncated():
+            response = io.BytesIO(b"partial")
+            response.length = 20
+            return response
+
+        url = source_http.BASE["crossref"]
+        opener = build.return_value.open
+        opener.side_effect = [truncated(), io.BytesIO(b"complete")]
+        self.assertEqual(source_http.fetch("crossref", url), b"complete")
+        self.assertEqual(opener.call_count, 2)
+        opener.reset_mock()
+        opener.side_effect = [truncated(), truncated()]
+        with self.assertRaisesRegex(SourceError, "unavailable"):
+            source_http.fetch("crossref", url)
+        self.assertEqual(opener.call_count, 2)
+
     @patch.object(source_http, "build_opener")
     def test_429_honours_retry_after_across_calls(self, build):
         url = source_http.BASE["crossref"]

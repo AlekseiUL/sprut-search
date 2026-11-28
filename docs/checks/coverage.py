@@ -3,6 +3,7 @@ from collections import Counter
 from pathlib import Path
 
 from sprut_search.catalog import PRIORITY, entries, status
+from sprut_search.query_guidance import for_operation
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -39,7 +40,8 @@ def table():
         "Run an operation with `sprut-search catalog SOURCE OPERATION 'INPUT' --limit 1 --format json`. "
         "Agents use the same arguments with the MCP tool `catalog`. Full-text citations have a locator and licence. "
         "Structured observations have units when supplied and keep the source and time period.", "",
-        "| Source and aliases | Operation and example | What it returns | Status and evidence |",
+        "Choose a task with `sprut-search sources --intent statistics` or consult the [bilingual query guide](query-guide.md).", "",
+        "| Source and aliases | Operation and example | When to use it and how to ask | Status and evidence |",
         "|---|---|---|---|"]
     for key, entry in sorted(sources.items()):
         aliases = ", ".join(str(a) for a in entry["aliases"] if a != entry["name"])
@@ -49,8 +51,9 @@ def table():
             links = " · ".join(s for s in [link("API", op.get("docs_url") or entry["docs_url"]),
                                       link("terms", op.get("terms_url") or entry["terms_url"]), proof] if s)
             note = clean(op["note"]) if not op["status"].startswith("verified") else ""
+            guide = for_operation(key, op_name, op)
             lines.append(f"| {title} | `{clean(op_name)}` · `{clean(op['example'])}` | "
-                         f"{clean(op['material'])} | `{op['status']}` {note} {links} |")
+                         f"{clean(guide['when'])} {clean(guide['how'])} | `{op['status']}` {note} {links} |")
     return "\n".join(lines) + "\n"
 
 

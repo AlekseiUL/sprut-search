@@ -8,12 +8,15 @@ from collections import OrderedDict
 from datetime import datetime, timezone
 from threading import Lock
 
+from .world_bank import Clarification
 from . import __version__, catalog, catalog_routing, interpret, library as shelf, privacy, sources
 from .source_http import bounded_run
 from .cancel import checkpoint
 from .discovery import EDUCATION, suggestions
 from .records import compatible, parse_id, reconcile
 from .registry import REGISTRY
+from .search_tasks import TASKS
+from .query_guidance import for_operation
 from .question import references_in
 
 
@@ -100,23 +103,52 @@ class Engine:
         self._evidence = OrderedDict()
         self._lock = Lock()
 
-    def sources_status(self, source=None, details=False):
-        specialist = catalog.entries()
-        directory = {**REGISTRY, **{k: dict(v, capabilities=list(v["operations"]), status=catalog.status(v))
-                                    for k, v in specialist.items()}}
-        if source:
-            source = catalog.source_id(source, directory) or source
-        if source and source not in directory:
-            return dict(schema_version="1", operation="sources", status="invalid_input", profile=self.profile,
-                        sources={}, gaps=["Unknown source ID. List sources to see available IDs."])
-        if source:
-            directory = {source: directory[source]}
-        elif not details:
-            directory = {key: entry if key in REGISTRY else
-                         {k: entry[k] for k in ("name", "status", "docs_url", "capabilities")}
-                         for key, entry in directory.items()}
-        return dict(schema_version="1", operation="sources", status="ok", profile=self.profile,
-                    sources=directory, reviewed_at="2026-11-28")
+    def sources_status(self, source=None, details=False, intent=None):
+        directory = catalog.entries()
+        report = dict(schema_version="1", operation="sources", status="ok", profile=self.profile,
+                      sources={}, reviewed_at="2026-11-28")
+        selected = {}
+        if intent is not None:
+            if source is not None or not isinstance(intent, str) or intent not in TASKS:
+                return dict(report, status="invalid_input", intents=list(TASKS),
+                            gaps=["Choose one known intent or one source."])
+            task = TASKS[intent]
+            report.update(intent=intent, workflow=task.workflow)
+            for operation in task.operations:
+                key, method = operation.split(".")
+                selected.setdefault(key, []).append(method)
+        elif source is not None:
+            key = catalog.source_id(source, directory)
+            if key is None:
+                return dict(report, status="invalid_input", gaps=["Unknown source ID. List sources to see available IDs."])
+            selected[key] = directory[key]["operations"]
+        else:
+            selected = {key: entry["operations"] for key, entry in directory.items()}
+            report["intents"] = list(TASKS)
+
+        for key, methods in selected.items():
+            entry = directory[key]
+            result = dict(name=entry["name"], docs_url=entry["docs_url"], status=catalog.status(entry),
+                          capabilities=list(methods))
+            if source is not None or details or intent is not None or key in REGISTRY:
+                if intent is None or details:
+                    result = dict(entry, **result)
+                else:
+                    result["terms_url"] = entry["terms_url"]
+                subset = {}
+                for method in methods:
+                    op = entry["operations"][method]
+                    if intent is not None and not details:
+                        fields = ["example", "identifiers", "status", "delivery"]
+                        if op["status"] != "verified_default":
+                            fields += ["access", "note"]
+                        descriptor = {field: op[field] for field in fields if field in op}
+                    else:
+                        descriptor = op
+                    subset[method] = dict(descriptor, query_guidance=for_operation(key, method, op))
+                result["operations"] = subset
+            report["sources"][key] = result
+        return report
 
     def catalog(self, source, method, value="", *, profile=None, limit=3, dry_run=False):
         effective = self.profile if profile is None else profile
@@ -189,7 +221,14 @@ class Engine:
             report["gaps"].append("Ожидается DOI, PMID, PMCID или номер ERIC.")
             return report
         routed_question = question + " " + identifier if catalog_identifier and identifier not in question else question
-        specific = None if target else catalog_routing.route(routed_question, catalog.entries())
+        try:
+            specific = None if target else catalog_routing.route(routed_question, catalog.entries())
+        except Clarification as exc:
+            if not catalog_identifier:
+                report.update(status="needs_clarification", clarification=str(exc))
+                return report
+            specific = None
+        inferred_route = specific
         if catalog_identifier and not specific:
             specific = catalog_routing.route(identifier)
         if specific and specific[1] in catalog.entries().get(specific[0], {}).get("operations", {}):
@@ -199,9 +238,9 @@ class Engine:
                           answer_scope="catalog_record", clarification=None)
             if result["coverage"][0]["reason"] == "specify_one_ISO3_country":
                 result.update(status="needs_clarification", clarification=tr(
-                    "Какой трёхбуквенный код страны использовать для этой серии?",
-                    "Which three-letter country code should I use for this series?"))
-            if catalog_identifier and result["status"] == "ok" and not catalog_routing.route(routed_question):
+                    "Уточните одну страну для этого значения. Можно указать её название или трёхбуквенный код.",
+                    "Which one country should I use? Its name or three-letter code is enough."))
+            if catalog_identifier and result["status"] == "ok" and not inferred_route:
                 result["status"] = "partial"
                 result["gaps"].append(tr("Подтверждена запись реестра. Для вывода об эффекте нужен первоисточник.",
                                          "The registry record was verified. An effect claim requires evidence from the primary study."))

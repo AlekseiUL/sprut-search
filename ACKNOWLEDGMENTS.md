@@ -8,6 +8,10 @@
 
 Условия работы с метаданными, отрывками и внешними файлами описаны в [политике источников](docs/sources.md). Лицензия собственного кода находится в [LICENSE](LICENSE).
 
+## Названия стран / Country names
+
+Русские названия стран взяты из Unicode CLDR 48.0.0. SPRUT использует их, чтобы сопоставить страну в вопросе с официальным справочником Всемирного банка. Эта подборка распространяется по Unicode License v3, собственный код SPRUT — по MIT. [Данные CLDR](https://github.com/unicode-org/cldr-json/blob/48.0.0/cldr-json/cldr-localenames-full/main/ru/territories.json) · [Лицензия данных](src/sprut_search/data/LICENSE-UNICODE.txt)
+
 ## Обложка
 
 Идею спрута, чьи щупальца соединяют научные базы, предложил Алексей. Обложка создана для SPRUT Search встроенным ImageGen. [Иллюстрация](docs/assets/sprut-search.webp)

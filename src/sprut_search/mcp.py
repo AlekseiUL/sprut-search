@@ -10,6 +10,7 @@ from mcp.server.stdio import stdio_server
 
 from . import __version__
 from .catalog import local_display
+from .search_tasks import TASKS
 from .cancel import checkpoint, current_cancel_event
 
 
@@ -43,8 +44,9 @@ def tool_list():
          {"source": handle, "method": handle, "value": {"type": "string", "maxLength": 1500},
           "profile": profile, "limit": search_fields["limit"], "dry_run": search_fields["dry_run"]},
          ["source", "method"]),
-        ("sources_status", "List sources or pass one source ID to see its operations, required inputs and evidence.",
-         {"source": handle, "details": {"type": "boolean", "default": False}}, []),
+        ("sources_status", "Choose scientific sources by intent, or pass one source ID for guidance on how to query each operation. "
+         "Returns accepted example values, access status and evidence. Reads the local registry offline.",
+         {"source": handle, "intent": {"type": "string", "enum": list(TASKS)}, "details": {"type": "boolean", "default": False}}, []),
     ]
     output = {
         "type": "object",
@@ -75,7 +77,11 @@ def tool_list():
 
 def create_server(engine):
     server = Server("sprut-search", version=__version__, instructions=(
-        "Use research for an open scientific question and resolve for an exact identifier. "
+        "Use research for a finding, search for a reading list, and resolve for a DOI, PMID, PMCID or ERIC ID. "
+        "For a dataset, release, observation or specialist lookup use sources_status with an intent or source. "
+        "Pick the operation matching the requested object, follow its query_guidance and input example, "
+        "then call catalog with the public value. Keep versions and units. A registration or title alone "
+        "cannot establish a study finding. "
         "Use public wording in every argument. Omit personal or unpublished details before calling any "
         "online tool. For offline-only requests use profile=offline and skip external web search. "
         "Preserve the scientific constraints when adding English terms. Ask the user any returned "

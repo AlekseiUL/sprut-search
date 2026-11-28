@@ -2,6 +2,8 @@
 import re
 from urllib.parse import urlencode
 
+from . import world_bank
+
 
 def manual_url(source, value):
     # Only construct a browser link. Nothing visits it as part of the lookup.
@@ -70,13 +72,8 @@ def route(question, directory=None):
         if repo:
             method = "latest_release" if re.search(r"releases?|релиз\w*|выпуск\w*", text, flags) else "resolve"
             return "github", method, repo[1].rstrip(".,;")
-    if re.search(r"World Bank|Всемирн\w+ банк\w*", text, flags):
-        series = re.search(r"\b([A-Z]{1,5}(?:\.[A-Z0-9]{1,10})+)\b", text)
-        year = re.search(r"\b((?:18|19|20)\d{2})\b", text)
-        if series and year:
-            country = re.search(r"\b([A-Z]{3})\b", text.replace(series[0], ""))
-            country_value = country[1] if country else text
-            return "world_bank", "observation", f"{country_value}/{series[1]}/{year[1]}"
+    if observation := world_bank.route(text):
+        return observation
     if re.search(r"US Treasury|Fiscal Data", text, flags) and re.search(r"exchange|валют\w*|курс\w*", text, flags):
         day = re.search(r"\b\d{4}-\d{2}-\d{2}\b", text)
         return "us_treasury", "observation", day[0] if day else "latest"

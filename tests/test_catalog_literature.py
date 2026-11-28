@@ -138,9 +138,27 @@ class LiteratureTests(unittest.TestCase):
         self.assertNotIn("owner",repr(record))
 
     def test_reference_must_be_on_correct_end_of_citation(self):
-        edge = {"cited":"doi:10.12345/book", "citing":"doi:10.12345/other","oci":"888-999"}
-        self.assertEqual(execute("opencitations","references","10.12345/book",response([edge])),[])
-        self.assertEqual(execute("opencitations","citations","10.12345/book",response([edge]))[0]["id"],"888-999")
+        get = Mock(return_value=(
+            b"oci,citing,cited,creation,timespan,journal_sc,author_sc\r\n"
+            b"888-999,omid:br/3 doi:10.12345/other,omid:br/5 doi:10.12345/book,2021-01-02,P1Y,no,no\r\n"
+        ))
+        self.assertEqual(execute("opencitations", "references", "10.12345/book", get), [])
+        incoming = execute("opencitations", "citations", "10.12345/book", get)
+        self.assertEqual(incoming[0]["id"], "888-999")
+        self.assertEqual(incoming[0]["citing"], "omid:br/3 doi:10.12345/other")
+        self.assertEqual(incoming[0]["cited"], "omid:br/5 doi:10.12345/book")
+        self.assertTrue(get.call_args.args[0].endswith("/citations/doi:10.12345/book?format=csv"))
+        self.assertEqual(get.call_args.kwargs["headers"]["Accept"], "text/csv")
+
+    def test_citation_table_distinguishes_empty_from_invalid(self):
+        variants = [(b"oci,citing,cited\r\n", "empty"), (b"<html>maintenance</html>", "source_error"),
+                    (b"oci,citing,cited\r\n123-456,doi:10.12345/sample", "source_error"),
+                    (b'oci,citing,cited\r\n"unterminated', "source_error")]
+        for raw, expected in variants:
+            with self.subTest(raw=raw), patch("sprut_search.source_http.fetch", return_value=raw):
+                report = lookup("opencitations", "references", "10.12345/sample")
+                self.assertEqual(report["status"], expected)
+                self.assertEqual(report["records"], [])
 
     def test_arxiv_preprint_is_distinct_from_associated_journal_publication(self):
         raw = b'''<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">

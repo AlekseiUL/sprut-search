@@ -70,12 +70,21 @@ def markdown(run):
         return "\n".join([*lines, "", f"{run['status']} · {run['checked_at']}"])
     if run["operation"] == "sources":
         lines = ["# Источники SPRUT Search", ""]
+        if run.get("workflow"):
+            lines.extend([run["workflow"], ""])
+        if run.get("intents"):
+            lines.extend(["--intent · " + ", ".join(run["intents"]), ""])
+        lines.extend(run.get("gaps", []))
         for key, source in run["sources"].items():
             lines.append(f"- {_link(key, source['docs_url'])} — {', '.join(source['capabilities'])} "
                          f"({_inline(source.get('status', 'verified_default'))}).")
-            if len(run["sources"]) == 1:
+            if run.get("intent") or len(run["sources"]) == 1:
                 for method, op in source.get("operations", {}).items():
-                    lines.append(f"  - {_inline(method)} ({_inline(op['status'])}) · {_inline(op['example'])} · {_inline(op['note'])}")
+                    guide = op["query_guidance"]
+                    lines.append(f"  - `{method}` ({op['status']}) · {guide['when']} {guide['how']} "
+                                 f"Пример — `{op['example']}`.")
+                    if not op["status"].startswith("verified"):
+                        lines.append(f"    {_inline(op['note'])}")
         for extra in run.get("additional_sources", []):
             lines.append(f"- {_link(extra['name'], extra['url'])} — {extra['purpose']} (ручной поиск).")
         return "\n".join(lines)

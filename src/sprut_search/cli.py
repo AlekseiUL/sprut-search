@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .catalog import local_display
 from .engine import Engine
+from .search_tasks import TASKS
 
 
 class UsageError(Exception):
@@ -38,7 +39,9 @@ def argument_parser():
             continue
         command.add_argument("--format", choices=("markdown", "json"), default="markdown")
         if name == "sources":
-            command.add_argument("--source", help="Показать методы одного источника и проверенные примеры")
+            select = command.add_mutually_exclusive_group()
+            select.add_argument("--source", help="Показать, когда и как обращаться к одному источнику")
+            select.add_argument("--intent", choices=tuple(TASKS), help="Выбрать источники по цели поиска")
             command.add_argument("--details", action="store_true", help="Полный реестр операций и условий")
         if name == "catalog":
             command.add_argument("source", help="Имя источника из sources")
@@ -72,7 +75,7 @@ def run_command(engine, options):
         return engine.catalog(options.source, options.method, options.value, limit=options.limit,
                                 dry_run=options.dry_run)
     else:
-        return engine.sources_status(source=options.source, details=options.details)
+        return engine.sources_status(source=options.source, details=options.details, intent=options.intent)
 
 
 def main(argv=None):
