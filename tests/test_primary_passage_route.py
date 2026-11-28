@@ -86,6 +86,7 @@ class PassageRouteTests(unittest.TestCase):
         self.assertIn(source["archive_url"], rendered)
         # A located result for a different publication cannot hide this reading gap.
         run["review_passages"] = [{"record_id": "doi:10.1234/another"}]
+        run["available_tables"] = [{"doi": "10.1234/another", "label": "Table 1"}]
         self.assertEqual(answer_context(run)["primary_sources"], [source])
 
 

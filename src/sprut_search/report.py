@@ -207,7 +207,7 @@ def answer_context(run):
     context = dict(result=result, findings=findings, evidence_scopes=scopes)
     if (operation in {"research", "verify_claim", "read_table"} and run.get("profile") != "offline"
             and result in {"unresolved", "bibliography_only", "passages_for_review", "cited_findings"}
-            and not run.get("available_tables")):
+            and not (operation == "read_table" and run.get("available_tables"))):
         located = {p.get("record_id") for p in [*run.get("review_passages", []), *run.get("evidence", [])]}
         handoffs = _primary_handoffs(run, located)
         if handoffs:
