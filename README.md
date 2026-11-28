@@ -12,6 +12,10 @@ SPRUT Search is a local research tool for people and AI agents. Ask a question i
 
 For this question SPRUT found Wilkinson et al., Box 2, item F1. The principle calls for a globally unique and persistent identifier for data and metadata. You can follow the link and check the wording yourself. [Primary source](https://europepmc.org/articles/PMC4792175#bx2)
 
+A field study of reflective pavements shows how to get from an open question to a checkable answer. The walkthrough follows the source from discovery to a specific sentence, then tests what happens when the proposed effect is reversed. [Worked research answer and reproducible calls](docs/answer-workflow.md)
+
+A five-question pilot tested whether adding SPRUT to a web review corrected errors in an existing draft. The four available drafts already had all twelve target facts right. Both reviews improved the same citation. Both SPRUT reviews that finished were accurate, and two more timed out. [Blind pilot and completion rates](docs/answer-pilot.md)
+
 ### Install and try it
 
 You need Python 3.10+ and, for live searches, internet access. Start in a local copy of this repository. These macOS/Linux commands install the CLI and its optional agent interface (MCP) in one environment.
@@ -105,6 +109,10 @@ SPRUT Search — локальный инструмент научного пои
 > Что означает F1 в принципах FAIR? Объясни в одном предложении и покажи, где это написано.
 
 На этом вопросе SPRUT нашёл статью Wilkinson и соавторов, блок 2, пункт F1. Согласно этому пункту, данным и метаданным присваивают глобально уникальный и постоянный идентификатор. По ссылке можно сверить формулировку. [Первоисточник](https://europepmc.org/articles/PMC4792175#bx2)
+
+На примере отражающих покрытий можно проследить весь путь от открытого вопроса до конкретного предложения в научной работе и увидеть, как меняется вердикт при подмене направления эффекта. [Пример ответа и воспроизводимые вызовы](docs/answer-workflow.md#от-открытого-вопроса-до-проверяемого-ответа)
+
+В пилоте на пяти новых вопросах проверили, помогает ли SPRUT исправлять ошибки в черновике веб-агента. Все 12 проверяемых фактов в четырёх полученных черновиках уже были верны. Одну ссылку уточнили оба варианта агента. Две проверки со SPRUT завершились точным ответом, ещё две исчерпали лимит времени. [Слепая оценка и доля завершённых ответов](docs/answer-pilot.md)
 
 ### Установка и первый вопрос
 

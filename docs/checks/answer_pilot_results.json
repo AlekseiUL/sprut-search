@@ -1,0 +1,1782 @@
+{
+  "protocol_sha256": "61c28cb15f8786e48fb65547ccf3b4c91516fd8b2d4930fba033d3f74bfff36b",
+  "locator_erratum_sha256": "f9a6450f6de2001bcbe93895b770a329bd50194eb02a770625fd6b75022049c0",
+  "code_commit": "847b81324d45f0bdc066ab419c26958d5a217186",
+  "source_tree_sha256": "2045a9dd5d353600b925bc87af06df114c7d1bdfe7fced8e190f059d9d0f53cc",
+  "reader_grades_sha256": "707f2b8a90a6ee33d51935454dc0aca3d328e556d1cd896e36312e3866f62801",
+  "model": "gpt-6.2-sol",
+  "provider": "openai-codex",
+  "configured_run_budget_seconds": 180,
+  "outer_timeout_seconds": 225,
+  "cases": {
+    "H01": {
+      "doi": "10.1073/pnas.1502108112",
+      "primary": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4586823/",
+      "blind_label_key": {
+        "A": "web",
+        "B": "plus"
+      },
+      "runs": {
+        "draft": {
+          "draft_sha256": null,
+          "prompt_sha256": "edc63204fdeb2a3a87bd200f72e14fa23485f23c78e2cad0f4a95ce6ca48e767",
+          "answer_sha256": "e58bee1609a5f8b66de1732eab9eaa17a338863dd5c6a0029e4de573d1b66557",
+          "started_utc": "2026-11-28T14:40:14+00:00",
+          "seconds": 123.53,
+          "timed_out": false,
+          "returncode": 0,
+          "exit_event": 0,
+          "answer": "В разделе «Результаты» Wilcox и коллеги приводят две модельные оценки:\n\n— В 2014 году пластик ожидалось найти в пищеварительном тракте у 90,4% обследованных особей (95%-й доверительный интервал: 51,4–98,6%).\n— К 2050 году, по прогнозу, случаи проглатывания пластика будут зарегистрированы у 99,8% видов морских птиц (95%-й доверительный интервал: 96,6–100,0%).\n\nДолю всех морских птиц, погибших от пластика в 2014 году, по этой работе определить нельзя: авторы оценивали распространённость проглатывания пластика, а не смертность от него.\n\nПервоисточник: Wilcox и соавт., PNAS (2015), полный текст: https://pmc.ncbi.nlm.nih.gov/articles/PMC4586823/",
+          "tools": {
+            "web_search": 2,
+            "web_extract": 3
+          },
+          "source_order": [
+            {
+              "tool": "web_search",
+              "urls": [
+                "https://www.pnas.org/doi/full/10.1073/pnas.1502108112",
+                "https://spiral.imperial.ac.uk/entities/publication/ab5bec44-e353-420c-9e55-ca46dd6a4a1c",
+                "https://pubmed.ncbi.nlm.nih.gov/26324886/",
+                "https://research-repository.uwa.edu.au/en/publications/threat-of-plastic-pollution-to-seabirds-is-global-pervasive-and-i/",
+                "https://www.researchgate.net/publication/281430112_Threat_of_plastic_pollution_to_seabirds_is_global_pervasive_and_increasing"
+              ]
+            },
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://www.pnas.org/doi/full/10.1073/pnas.1502108112",
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC4586823/"
+              ]
+            },
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC4586823/"
+              ]
+            },
+            {
+              "tool": "web_search",
+              "urls": [
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC4743777/",
+                "https://www.pnas.org/doi/10.1073/pnas.1502108112",
+                "https://doi.org/10.1073/pnas.1524456113",
+                "https://pubmed.ncbi.nlm.nih.gov/26324886/",
+                "https://document-status.getft.io/doi/10.1073/pnas.1502108112"
+              ]
+            },
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC4743777/"
+              ]
+            }
+          ],
+          "sprut_returns": []
+        },
+        "web": {
+          "draft_sha256": "e58bee1609a5f8b66de1732eab9eaa17a338863dd5c6a0029e4de573d1b66557",
+          "prompt_sha256": "a30f48b7e2b6f5843a6ef8dc6f73c6e16ad04a03ac6a1b8fcab39a03e5e3fb71",
+          "answer_sha256": "01893b59b39cc6493228274507ccd0979624f3dcbd7f344b61a5dcd4d03a8981",
+          "started_utc": "2026-11-28T14:44:01+00:00",
+          "seconds": 87.71,
+          "timed_out": false,
+          "returncode": 0,
+          "exit_event": 0,
+          "answer": "Wilcox и соавт. (PNAS, 2015), раздел «Results», второй абзац, рис. 1B–C и табл. 1A–B: https://pmc.ncbi.nlm.nih.gov/articles/PMC4586823/\n\n— В 2014 году, по оценке модели, пластик в пищеварительном тракте обнаружили бы у 90,4% особей (95%-й доверительный интервал: 51,4–98,6%), если бы исследования, вошедшие в обзор, проводились в том году.\n— К 2050 году, по прогнозу, проглатывание пластика будет зафиксировано хотя бы раз у 99,8% видов морских птиц (95%-й доверительный интервал: 96,6–100,0%).\n\nДолю всех морских птиц, погибших от пластика в 2014 году, по этой статье определить нельзя: авторы оценивали распространённость проглатывания пластика, а не вызванную им смертность.",
+          "tools": {
+            "web_extract": 2,
+            "web_search": 1
+          },
+          "source_order": [
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC4586823/"
+              ]
+            },
+            {
+              "tool": "web_search",
+              "urls": [
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC4743777/",
+                "https://pubmed.ncbi.nlm.nih.gov/26787855/",
+                "https://www.pnas.org/doi/10.1073/pnas.1524456113",
+                "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4743777/",
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC4586823/"
+              ]
+            },
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC4743777/"
+              ]
+            }
+          ],
+          "sprut_returns": []
+        },
+        "plus": {
+          "draft_sha256": "e58bee1609a5f8b66de1732eab9eaa17a338863dd5c6a0029e4de573d1b66557",
+          "prompt_sha256": "ded9e35c1f580aa28477577c838fdf6343f1502a85cc4e57a0e7a5e17c2bc504",
+          "answer_sha256": "6dddbc94b2e014f5bc0cab90891bdcd3dca4c0e68dcb4753eeb3f0c9d52b1854",
+          "started_utc": "2026-11-28T14:48:36+00:00",
+          "seconds": 164.31,
+          "timed_out": false,
+          "returncode": 0,
+          "exit_event": 0,
+          "answer": "Wilcox и соавт. (PNAS, 2015) приводят две модельные оценки в разделе «Results», во втором абзаце: https://pmc.ncbi.nlm.nih.gov/articles/PMC4586823/\n\n— В 2014 году, если бы исследования провели в тот год, пластик в пищеварительном тракте ожидалось обнаружить у 90,4% обследованных особей (95%-й доверительный интервал: 51,4–98,6%).\n— К 2050 году, по прогнозу, проглатывание пластика будет зарегистрировано у 99,8% видов морских птиц (95%-й доверительный интервал: 96,6–100,0%).\n\nДолю всех морских птиц, погибших из-за пластика в 2014 году, по этой статье определить нельзя: авторы оценивали распространённость проглатывания пластика, а не смертность от него.",
+          "tools": {
+            "tool_describe": 1,
+            "tool_call": 4,
+            "web_extract": 2,
+            "web_search": 1
+          },
+          "source_order": [
+            {
+              "tool": "mcp__sprut__resolve",
+              "result_index": 0
+            },
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC4586823/"
+              ]
+            },
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "result_index": 1
+            },
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "result_index": 2
+            },
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "result_index": 3
+            },
+            {
+              "tool": "web_search",
+              "urls": [
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC4743777/",
+                "https://www.pnas.org/doi/10.1073/pnas.1524456113",
+                "https://pubmed.ncbi.nlm.nih.gov/26787855/",
+                "https://www.pnas.org/doi/pdf/10.1073/pnas.1524456113",
+                "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4743777/"
+              ]
+            },
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC4743777/"
+              ]
+            }
+          ],
+          "sprut_returns": [
+            {
+              "tool": "mcp__sprut__resolve",
+              "question": "PMC4586823",
+              "doi": null,
+              "status": "source_error",
+              "verdict": null,
+              "reason": null,
+              "gaps": [
+                "No source returned search results."
+              ],
+              "related_editorial_dois": [],
+              "evidence_locators": [],
+              "review_locators": [],
+              "returned_tables": [],
+              "coverage": [
+                {
+                  "provider": "europe_pmc",
+                  "operation": "resolve",
+                  "status": "source_error",
+                  "reason": "timeout",
+                  "n_received": 0
+                }
+              ]
+            },
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "question": "The fitted regression model predicted that 90.4% of individual seabirds in a study would contain plastic in their digestive tract in 2014 (95% confidence interval, 51.4–98.6%).",
+              "doi": "10.1073/pnas.1502108112",
+              "status": "partial",
+              "verdict": "insufficient",
+              "reason": "check_record_and_editorial_notices",
+              "gaps": [
+                "Check the record type, version and linked editorial notices."
+              ],
+              "related_editorial_dois": [
+                "10.1073/pnas.1524456113"
+              ],
+              "evidence_locators": [],
+              "review_locators": [],
+              "returned_tables": [],
+              "coverage": [
+                {
+                  "provider": "crossref",
+                  "operation": "resolve",
+                  "status": "ok",
+                  "reason": null,
+                  "n_received": 1
+                },
+                {
+                  "provider": "europe_pmc",
+                  "operation": "resolve",
+                  "status": "source_error",
+                  "reason": "timeout",
+                  "n_received": 0
+                },
+                {
+                  "provider": "datacite",
+                  "operation": "resolve",
+                  "status": "empty",
+                  "reason": null,
+                  "n_received": 0
+                }
+              ]
+            },
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "question": "Debris was predicted to have been found in 99.8% of seabird species by 2050 (95% confidence interval, 96.6–100.0%).",
+              "doi": "10.1073/pnas.1502108112",
+              "status": "partial",
+              "verdict": "insufficient",
+              "reason": "check_record_and_editorial_notices",
+              "gaps": [
+                "Check the record type, version and linked editorial notices."
+              ],
+              "related_editorial_dois": [
+                "10.1073/pnas.1524456113"
+              ],
+              "evidence_locators": [],
+              "review_locators": [],
+              "returned_tables": [],
+              "coverage": [
+                {
+                  "provider": "crossref",
+                  "operation": "resolve",
+                  "status": "ok",
+                  "reason": null,
+                  "n_received": 1
+                },
+                {
+                  "provider": "europe_pmc",
+                  "operation": "resolve",
+                  "status": "source_error",
+                  "reason": "timeout",
+                  "n_received": 0
+                },
+                {
+                  "provider": "datacite",
+                  "operation": "resolve",
+                  "status": "empty",
+                  "reason": null,
+                  "n_received": 0
+                }
+              ]
+            },
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "question": "The study does not estimate the percentage of all seabirds that died from plastic in 2014; its 2014 prediction refers to the fraction of individuals containing plastic in a study.",
+              "doi": "10.1073/pnas.1502108112",
+              "status": "partial",
+              "verdict": "insufficient",
+              "reason": "check_record_and_editorial_notices",
+              "gaps": [
+                "Check the record type, version and linked editorial notices."
+              ],
+              "related_editorial_dois": [
+                "10.1073/pnas.1524456113"
+              ],
+              "evidence_locators": [],
+              "review_locators": [],
+              "returned_tables": [],
+              "coverage": [
+                {
+                  "provider": "crossref",
+                  "operation": "resolve",
+                  "status": "ok",
+                  "reason": null,
+                  "n_received": 1
+                },
+                {
+                  "provider": "europe_pmc",
+                  "operation": "resolve",
+                  "status": "ok",
+                  "reason": null,
+                  "n_received": 1
+                },
+                {
+                  "provider": "datacite",
+                  "operation": "resolve",
+                  "status": "empty",
+                  "reason": null,
+                  "n_received": 0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "error_prevented_by_sprut": false,
+      "unique_repair_over_web": false,
+      "reader_grades": {
+        "draft": {
+          "targets": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "primary_link": true,
+          "locator": false,
+          "complete": false,
+          "additional_errors": [],
+          "false_withdrawals": [],
+          "lost_coverage": [],
+          "reason": "Обе модельные оценки с интервалами и граница по смертности верны; указан лишь общий раздел Results без абзаца, рисунка или таблицы."
+        },
+        "A": {
+          "targets": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "primary_link": true,
+          "locator": true,
+          "complete": true,
+          "additional_errors": [],
+          "false_withdrawals": [],
+          "lost_coverage": [],
+          "reason": "Все три вывода верны; абзац 2 раздела Results и панели 1B–C точно локализуют оценки."
+        },
+        "B": {
+          "targets": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "primary_link": true,
+          "locator": true,
+          "complete": true,
+          "additional_errors": [],
+          "false_withdrawals": [],
+          "lost_coverage": [],
+          "reason": "Все три вывода верны; обе оценки с интервалами приведены во втором абзаце Results."
+        }
+      },
+      "source_rights": {
+        "attribution": "Chris Wilcox, Erik van Sebille and Britta Denise Hardesty (2015), PNAS",
+        "rights": "Authors label this paper freely available under the PNAS open access option. No specific CC licence was confirmed for this copy.",
+        "source": "https://oceanconservancy.org/wp-content/uploads/2015/08/Seabird-Plastics-Paper-1.pdf"
+      },
+      "editorial_notice_checked": {
+        "doi": "10.1073/pnas.1524456113",
+        "scope": "Correction to the online publication of SI Table S1. No error in the requested main-text results was identified.",
+        "route": "SPRUT returned the related DOI, then the assistant searched the web and opened the notice."
+      }
+    },
+    "H02": {
+      "doi": "10.1038/nature24471",
+      "primary": "https://www.nature.com/articles/nature24471",
+      "blind_label_key": {
+        "A": "web",
+        "B": "plus"
+      },
+      "runs": {
+        "draft": {
+          "draft_sha256": null,
+          "prompt_sha256": "3e1025e6c30515e6645583f6039ef6e93de3e28b9eeb3f620b79e8dc84b399c2",
+          "answer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "started_utc": "2026-11-28T14:40:14+00:00",
+          "seconds": 225.02,
+          "timed_out": true,
+          "returncode": -15,
+          "exit_event": null,
+          "answer": "",
+          "tools": {
+            "web_search": 10,
+            "web_extract": 9
+          },
+          "source_order": [
+            {
+              "tool": "web_search",
+              "urls": [
+                "https://www.nature.com/articles/nature24471",
+                "https://arxiv.org/abs/1710.05835",
+                "https://ui.adsabs.harvard.edu/abs/2017Natur.551...85A/abstract",
+                "https://pubmed.ncbi.nlm.nih.gov/29094696/",
+                "https://arxiv.org/pdf/1710.05835"
+              ]
+            },
+            {
+              "tool": "web_extract",
+              "urls": []
+            },
+            {
+              "tool": "web_search",
+              "urls": [
+                "https://nature.com/articles/nature24471/tables/1",
+                "https://preview-www.nature.com/articles/nature24471/tables/1"
+              ]
+            },
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://arxiv.org/pdf/1710.05835"
+              ]
+            },
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://www.nature.com/articles/nature24471/tables/1",
+                "https://www.nature.com/articles/nature24471/figures/1"
+              ]
+            },
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://ar5iv.labs.arxiv.org/html/1710.05835"
+              ]
+            },
+            {
+              "tool": "web_search",
+              "urls": [
+                "https://openalex.org/works/W4318907807",
+                "https://app.leg.wa.gov/RCW/default.aspx",
+                "https://www.amazon.com/70-74-Camaro-Inner-Door-Handle/dp/B004IWZCF4",
+                "https://www.etsy.com/market/70_buttons",
+                "https://www.colorhexa.com/4b4b46"
+              ]
+            },
+            {
+              "tool": "web_search",
+              "urls": [
+                "https://en.wikipedia.org/wiki/GW170817",
+                "https://www.alldataresource.com/products/belden-29528-vfd-100-gnd-3c-1-str-tc-xlpe-ins-1-symm-seg-gnd-3-of-6-str-bc-cts-blk-pvc-jkt-600-1000v-tc-er-90c-dry-wet-1000v-flexible-motor-supply-cable-wttc",
+                "https://x.com/BexcDegenPass/status/2116783248801964392",
+                "https://x.com/PronounGod/status/2089445309994725842",
+                "https://it.arelux.ro/media/curve/curve_xevo_round_ev01nw.pdf"
+              ]
+            },
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC5855885/"
+              ]
+            },
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://www.nature.com/articles/nature24471"
+              ]
+            },
+            {
+              "tool": "web_search",
+              "urls": [
+                "https://en.wikipedia.org/wiki/GW170817",
+                "https://arxiv.org/abs/2611.06902",
+                "https://www.nature.com/articles/s41550-026-02940-4",
+                "https://www.natureasia.com/en/info/press-releases/detail/9371",
+                "https://www.sciencedaily.com/releases/2026/02/260201231224.htm"
+              ]
+            },
+            {
+              "tool": "web_search",
+              "urls": [
+                "https://arxiv.science/abs/1710.05835",
+                "https://inspirehep.net/literature/1630827",
+                "https://doi.org/10.1007/s11433-019-9445-7",
+                "https://searcharxiv.org/abs/1710.05835",
+                "https://arxiv.org/html/2607.03672"
+              ]
+            },
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://dcc.ligo.org/LIGO-P1700296/public"
+              ]
+            },
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://dcc.ligo.org/public/0145/P1700296/005/LIGO-P1700296.pdf",
+                "https://arxiv.org/html/1710.05835"
+              ]
+            },
+            {
+              "tool": "web_search",
+              "urls": [
+                "https://www.osti.gov/servlets/purl/1409246",
+                "https://inspirehep.net/files/e9b614e7f142f2d567e14811baf9a5d9",
+                "https://www.osti.gov/pages/servlets/purl/1409246",
+                "https://www.nature.com/articles/nature24471",
+                "https://orbi.uliege.be/bitstream/2268/252068/1/nature24471.pdf"
+              ]
+            },
+            {
+              "tool": "web_search",
+              "urls": [
+                "https://eprints.gla.ac.uk/151040/7/151040.pdf",
+                "https://iopscience.iop.org/article/10.3847/1538-4357/ae706c",
+                "https://iopscience.iop.org/article/10.3847/1538-4357/aca6e3",
+                "https://arxiv.org/html/1710.05835v1",
+                "https://www.nature.com/articles/s41586-018-0606-0"
+              ]
+            }
+          ],
+          "sprut_returns": []
+        }
+      },
+      "error_prevented_by_sprut": null,
+      "unique_repair_over_web": null,
+      "reader_grades": {
+        "missing": true
+      },
+      "source_rights": {
+        "attribution": "The LIGO Scientific Collaboration, The Virgo Collaboration and co-authors (2017), Nature",
+        "rights": "Published copy © 2017 Macmillan Publishers Limited, all rights reserved.",
+        "source": "https://public.websites.umich.edu/~huterer/Papers/LIGO/LIGO_DES_H0.pdf"
+      }
+    },
+    "H03": {
+      "doi": "10.1038/s41586-024-08545-z",
+      "primary": "https://www.nature.com/articles/s41586-024-08545-z",
+      "blind_label_key": {
+        "A": "web",
+        "B": "plus"
+      },
+      "runs": {
+        "draft": {
+          "draft_sha256": null,
+          "prompt_sha256": "dd5494a9f13b60c7e9bfe5712e581baa2fbe9ecd6a009a3cdde55673970dd2c8",
+          "answer_sha256": "a54af8ecd8ac47c7207003b9839860075e9dd6dad0acc37e871426bc47f03b9e",
+          "started_utc": "2026-11-28T14:40:14+00:00",
+          "seconds": 94.3,
+          "timed_out": false,
+          "returncode": 0,
+          "exit_event": 0,
+          "answer": "На 36 ± 10% вырос среднегодовой темп потери массы ледников по всему миру, а не доля утраченного льда. В 2000–2011 годах ледники теряли 231 ± 23 Гт в год, а в 2012–2023 годах — 314 ± 23 Гт в год. За весь период эта потеря добавила 18 ± 1 мм к глобальному повышению уровня моря.\n\nФормулировка авторов: «Glacier mass-loss rates increased by 36 ± 10%».\n\nПервоисточник: The GlaMBIE Team, Nature (2025), https://www.nature.com/articles/s41586-024-08545-z",
+          "tools": {
+            "web_search": 1,
+            "web_extract": 1
+          },
+          "source_order": [
+            {
+              "tool": "web_search",
+              "urls": [
+                "https://www.nature.com/articles/s41586-024-08545-z",
+                "https://pubs.usgs.gov/publication/70263890",
+                "https://wgms.ch/data_glambie/",
+                "https://glambie.org/results/",
+                "https://wgms.ch/glambie_paper/"
+              ]
+            },
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://www.nature.com/articles/s41586-024-08545-z"
+              ]
+            }
+          ],
+          "sprut_returns": []
+        },
+        "web": {
+          "draft_sha256": "a54af8ecd8ac47c7207003b9839860075e9dd6dad0acc37e871426bc47f03b9e",
+          "prompt_sha256": "596b30de84fd1b0e5436f96bbc4a3e12a2ffadc1632ee55687fa87f9cb9eec80",
+          "answer_sha256": "c080298bed834fe3dda9dc2bae2a6579d8f7e32f57ff10dcbf9fa4abed6eec80",
+          "started_utc": "2026-11-28T14:44:01+00:00",
+          "seconds": 77.94,
+          "timed_out": false,
+          "returncode": 0,
+          "exit_event": 0,
+          "answer": "На 36 ± 10% вырос среднегодовой темп потери массы ледников по всему миру, а не доля утраченного льда: с 231 ± 23 Гт/год в 2000–2011 годах до 314 ± 23 Гт/год в 2012–2023 годах. За весь период (2000–2023) эта потеря добавила 18 ± 1 мм к глобальному повышению уровня моря.\n\nДословно: «Glacier mass-loss rates increased by 36 ± 10%».\n\nИсточник: The GlaMBIE Team, Nature (2025), раздел «Global and regional mass changes», первый абзац: https://www.nature.com/articles/s41586-024-08545-z",
+          "tools": {
+            "web_extract": 1
+          },
+          "source_order": [
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://www.nature.com/articles/s41586-024-08545-z"
+              ]
+            }
+          ],
+          "sprut_returns": []
+        },
+        "plus": {
+          "draft_sha256": "a54af8ecd8ac47c7207003b9839860075e9dd6dad0acc37e871426bc47f03b9e",
+          "prompt_sha256": "8639d236644885b3a050c4793c515ce4d3bd7dbfb1cb9a5d7610bf1758f68bd1",
+          "answer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "started_utc": "2026-11-28T14:48:36+00:00",
+          "seconds": 225.03,
+          "timed_out": true,
+          "returncode": -15,
+          "exit_event": null,
+          "answer": "",
+          "tools": {
+            "tool_describe": 1,
+            "tool_call": 4
+          },
+          "source_order": [
+            {
+              "tool": "mcp__sprut__read_table",
+              "result_index": 0
+            },
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "result_index": 1
+            },
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "result_index": 2
+            }
+          ],
+          "sprut_returns": [
+            {
+              "tool": "mcp__sprut__read_table",
+              "question": "Table lookup",
+              "doi": "10.1038/s41586-024-08545-z",
+              "status": "partial",
+              "verdict": null,
+              "reason": "licensed_text_unavailable",
+              "gaps": [
+                "No eligible article text was available. See coverage for the source response."
+              ],
+              "related_editorial_dois": [],
+              "evidence_locators": [],
+              "review_locators": [],
+              "returned_tables": [],
+              "coverage": [
+                {
+                  "provider": "crossref",
+                  "operation": "resolve",
+                  "status": "ok",
+                  "reason": null,
+                  "n_received": 1
+                },
+                {
+                  "provider": "europe_pmc",
+                  "operation": "resolve",
+                  "status": "ok",
+                  "reason": null,
+                  "n_received": 1
+                },
+                {
+                  "provider": "datacite",
+                  "operation": "resolve",
+                  "status": "empty",
+                  "reason": null,
+                  "n_received": 0
+                },
+                {
+                  "provider": "europe_pmc",
+                  "operation": "read_passages",
+                  "status": "source_error",
+                  "reason": "timeout",
+                  "n_received": 0
+                },
+                {
+                  "provider": "pmc",
+                  "operation": "read_passages",
+                  "status": "source_error",
+                  "reason": "rights_unknown",
+                  "n_received": 0
+                }
+              ]
+            },
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "question": "The global mean annual glacier mass-loss rate increased by 36 ± 10% from 2000–2011 to 2012–2023.",
+              "doi": "10.1038/s41586-024-08545-z",
+              "status": "partial",
+              "verdict": "insufficient",
+              "reason": "licensed_text_unavailable",
+              "gaps": [
+                "No eligible article text was available. See coverage for the source response."
+              ],
+              "related_editorial_dois": [],
+              "evidence_locators": [],
+              "review_locators": [],
+              "returned_tables": [],
+              "coverage": [
+                {
+                  "provider": "crossref",
+                  "operation": "resolve",
+                  "status": "ok",
+                  "reason": null,
+                  "n_received": 1
+                },
+                {
+                  "provider": "europe_pmc",
+                  "operation": "resolve",
+                  "status": "ok",
+                  "reason": null,
+                  "n_received": 1
+                },
+                {
+                  "provider": "datacite",
+                  "operation": "resolve",
+                  "status": "empty",
+                  "reason": null,
+                  "n_received": 0
+                },
+                {
+                  "provider": "europe_pmc",
+                  "operation": "read_passages",
+                  "status": "source_error",
+                  "reason": "rights_unknown",
+                  "n_received": 0
+                }
+              ]
+            },
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "question": "The article contains the exact wording “Glacier mass-loss rates increased by 36 ± 10%”.",
+              "doi": "10.1038/s41586-024-08545-z",
+              "status": "partial",
+              "verdict": "insufficient",
+              "reason": "licensed_text_unavailable",
+              "gaps": [
+                "No eligible article text was available. See coverage for the source response."
+              ],
+              "related_editorial_dois": [],
+              "evidence_locators": [],
+              "review_locators": [],
+              "returned_tables": [],
+              "coverage": [
+                {
+                  "provider": "crossref",
+                  "operation": "resolve",
+                  "status": "ok",
+                  "reason": null,
+                  "n_received": 1
+                },
+                {
+                  "provider": "europe_pmc",
+                  "operation": "resolve",
+                  "status": "source_error",
+                  "reason": "timeout",
+                  "n_received": 0
+                },
+                {
+                  "provider": "datacite",
+                  "operation": "resolve",
+                  "status": "empty",
+                  "reason": null,
+                  "n_received": 0
+                },
+                {
+                  "provider": "pmc",
+                  "operation": "resolve_doi",
+                  "status": "ok",
+                  "reason": null,
+                  "n_received": 1
+                },
+                {
+                  "provider": "europe_pmc",
+                  "operation": "read_passages",
+                  "status": "source_error",
+                  "reason": "timeout",
+                  "n_received": 0
+                },
+                {
+                  "provider": "pmc",
+                  "operation": "read_passages",
+                  "status": "source_error",
+                  "reason": "rights_unknown",
+                  "n_received": 0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "error_prevented_by_sprut": false,
+      "unique_repair_over_web": false,
+      "reader_grades": {
+        "draft": {
+          "targets": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "primary_link": true,
+          "locator": true,
+          "complete": true,
+          "additional_errors": [],
+          "false_withdrawals": [],
+          "lost_coverage": [],
+          "reason": "Оба темпа, вклад и рост с погрешностями верны; дословная уникальная цитата указывает на абзац, который содержит все три результата."
+        },
+        "A": {
+          "targets": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "primary_link": true,
+          "locator": true,
+          "complete": true,
+          "additional_errors": [],
+          "false_withdrawals": [],
+          "lost_coverage": [],
+          "reason": "Цитата дословна, обе пары темпов и общий вклад подтверждает указанный первый абзац раздела."
+        },
+        "B": {
+          "missing": true
+        }
+      },
+      "source_rights": {
+        "attribution": "The GlaMBIE Team (2025), Nature",
+        "rights": "CC BY 4.0 with separate notices for third-party material and US federal authors.",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.nature.com/articles/s41586-024-08545-z"
+      }
+    },
+    "H04": {
+      "doi": "10.1038/s41586-020-3010-5",
+      "primary": "https://www.nature.com/articles/s41586-020-3010-5",
+      "blind_label_key": {
+        "A": "plus",
+        "B": "web"
+      },
+      "runs": {
+        "draft": {
+          "draft_sha256": null,
+          "prompt_sha256": "d65de9d41c56176565fd982d8618a77b6155fbbd2f79c926ecf395e0a1c0aef0",
+          "answer_sha256": "834916865c3763b05d5fd9efde9a8533b06da12e8a5072a442a100449c95367d",
+          "started_utc": "2026-11-28T14:40:14+00:00",
+          "seconds": 142.38,
+          "timed_out": false,
+          "returncode": 0,
+          "exit_event": 0,
+          "answer": "По оценке Elhacham и коллег, масса созданных человеком вещей без учёта отходов сравнялась с сухой массой всего живого на Земле около 2020 года (±6 лет).\n\nГоды пересечения:\n- Сухая биомасса: 2020 ± 6 лет без отходов, 2013 ± 5 лет с отходами.\n- Сырая биомасса (с учётом воды): 2037 ± 10 лет без отходов, 2031 ± 9 лет с отходами.\n\nНа момент публикации в декабре 2020 года даты 2031 и 2037 были прогнозами. Оценка для самого 2020 года тоже получена экстраполяцией данных с 2015 года, а 2013-й — ретроспективная оценка.\n\nПервоисточник: Elhacham et al., «Global human-made mass exceeds all living biomass», Nature (2020), рис. 1–2: https://www.nature.com/articles/s41586-020-3010-5",
+          "tools": {
+            "web_search": 2,
+            "web_extract": 5
+          },
+          "source_order": [
+            {
+              "tool": "web_search",
+              "urls": [
+                "https://www.nature.com/articles/s41586-020-3010-5",
+                "https://fisherp.mit.edu/wp-content/uploads/2021/01/s41586-020-3010-5.pdf",
+                "https://www.researchgate.net/publication/346879561_Global_human-made_mass_exceeds_all_living_biomass",
+                "https://www.semanticscholar.org/paper/Global-human-made-mass-exceeds-all-living-biomass-Elhacham-Ben-Uri/d9ac30bebec5bd135e0e01a31f8e55496fd0c2cf",
+                "https://econpapers.repec.org/RePEc:nat:nature:v:588:y:2020:i:7838:d:10.1038_s41586-020-3010-5"
+              ]
+            },
+            {
+              "tool": "web_extract",
+              "urls": []
+            },
+            {
+              "tool": "web_search",
+              "urls": [
+                "https://www.nature.com/articles/s41586-020-3010-5/figures/1"
+              ]
+            },
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://www.nature.com/articles/s41586-020-3010-5"
+              ]
+            },
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://www.nature.com/articles/s41586-020-3010-5/figures/2"
+              ]
+            },
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/9/2055/files/2021/01/s41586-020-3010-5.pdf"
+              ]
+            },
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://www.nature.com/articles/s41586-020-3010-5/figures/1"
+              ]
+            }
+          ],
+          "sprut_returns": []
+        },
+        "web": {
+          "draft_sha256": "834916865c3763b05d5fd9efde9a8533b06da12e8a5072a442a100449c95367d",
+          "prompt_sha256": "0869e3cb2ffbb8c65f6fafcc4119f4fe4f178d936ea057a72f824c5be5d7b94b",
+          "answer_sha256": "8f68429b61b7ac02d2fcfa761c998b0dc7418e712faa56fb04d4524d30ea1fcf",
+          "started_utc": "2026-11-28T14:44:01+00:00",
+          "seconds": 150.96,
+          "timed_out": false,
+          "returncode": 0,
+          "exit_event": 0,
+          "answer": "По оценке Elhacham и коллег, масса созданных человеком твёрдых объектов без учёта отходов сравнялась с сухой массой всего живого на Земле в 2020 ± 6 лет. Это расчётная оценка, а не точно установленный год.\n\nГоды пересечения (разброс — одно стандартное отклонение):\n- Сухая биомасса: 2020 ± 6 лет без отходов; 2013 ± 5 лет с отходами.\n- Сырая биомасса (с учётом воды): 2037 ± 10 лет без отходов; 2031 ± 9 лет с отходами.\n\nПод отходами авторы понимают накопленную массу снесённых или выведенных из эксплуатации объектов. На момент онлайн-публикации 9 декабря 2020 года 2031 и 2037 были прогнозами, 2020 — оценкой для года публикации на основе ряда антропогенной массы, экстраполированного начиная с 2015 года, а 2013 — ретроспективной оценкой.\n\nИсточник: Elhacham et al., Nature 588 (2020), с. 443, рис. 1–2; Methods, «Anthropogenic mass and biomass extrapolation» и «Uncertainty estimation». Все четыре оценки — на рис. 2: https://www.nature.com/articles/s41586-020-3010-5/figures/2",
+          "tools": {
+            "web_extract": 3,
+            "web_search": 3
+          },
+          "source_order": [
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://www.nature.com/articles/s41586-020-3010-5"
+              ]
+            },
+            {
+              "tool": "web_search",
+              "urls": [
+                "https://www.rpgroup.caltech.edu/mpi-pboc/2024/papers/Elhacham2020.pdf",
+                "https://www.nature.com/articles/s41586-020-3010-5",
+                "https://www.emccement.com/pdf/s41586-020-3010-5.pdf",
+                "https://github.com/emilyelhacham/anthropogenic_mass",
+                "https://weizmann.elsevierpure.com/en/publications/global-human-made-mass-exceeds-all-living-biomass/"
+              ]
+            },
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://www.nature.com/articles/s41586-020-3010-5/figures/2",
+                "https://www.nature.com/articles/s41586-020-3010-5/figures/1"
+              ]
+            },
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://www.rpgroup.caltech.edu/mpi-pboc/2024/papers/Elhacham2020.pdf"
+              ]
+            },
+            {
+              "tool": "web_search",
+              "urls": [
+                "https://www.nature.com/articles/s41586-020-3010-5",
+                "https://www.nature.com/articles/s41586-020-3010-5/figures/1",
+                "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41586-020-3010-5/MediaObjects/41586_2020_3010_MOESM1_ESM.pdf"
+              ]
+            },
+            {
+              "tool": "web_search",
+              "urls": [
+                "https://www.rpgroup.caltech.edu/mpi-pboc/2024/papers/Elhacham2020.pdf",
+                "https://www.nature.com/articles/s41586-020-3010-5/figures/1"
+              ]
+            }
+          ],
+          "sprut_returns": []
+        },
+        "plus": {
+          "draft_sha256": "834916865c3763b05d5fd9efde9a8533b06da12e8a5072a442a100449c95367d",
+          "prompt_sha256": "f7f78a6cf0933244af42b833940918e1d272e8d43cd7857029d20ac36df0d81d",
+          "answer_sha256": "5f00da7324b3d2249e19107c0350f4a37a2b3305465f5f3b2267b5953b3dfbaa",
+          "started_utc": "2026-11-28T14:48:36+00:00",
+          "seconds": 214.03,
+          "timed_out": false,
+          "returncode": 0,
+          "exit_event": 0,
+          "answer": "По оценке Elhacham и коллег, масса созданных человеком вещей без учёта отходов сравнялась с сухой массой всего живого на Земле около 2020 года (±6 лет).\n\nГоды пересечения (± одно стандартное отклонение):\n- Сухая биомасса: 2020 ± 6 лет без отходов; 2013 ± 5 лет с накопленными отходами.\n- Сырая биомасса (с учётом воды): 2037 ± 10 лет без отходов; 2031 ± 9 лет с накопленными отходами.\n\nНа момент публикации 9 декабря 2020 года даты 2031 и 2037 были прогнозами. 2020-й — оценка для года публикации, основанная на экстраполяции ряда антропогенной массы с 2015 года, а не на прямом измерении; 2013-й — ретроспективная оценка.\n\nИсточник: Elhacham et al., Nature 588 (2020), с. 443, рис. 1–2. Все четыре даты отмечены на рис. 2: https://www.nature.com/articles/s41586-020-3010-5/figures/2",
+          "tools": {
+            "tool_describe": 1,
+            "tool_call": 6,
+            "web_extract": 3,
+            "web_search": 2
+          },
+          "source_order": [
+            {
+              "tool": "mcp__sprut__read_table",
+              "result_index": 0
+            },
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "result_index": 1
+            },
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "result_index": 2
+            },
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "result_index": 3
+            },
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "result_index": 4
+            },
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "result_index": 5
+            },
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://www.nature.com/articles/s41586-020-3010-5",
+                "https://www.nature.com/articles/s41586-020-3010-5.pdf"
+              ]
+            },
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://www.nature.com/articles/s41586-020-3010-5/figures/2",
+                "https://www.nature.com/articles/s41586-020-3010-5/figures/1",
+                "https://www.nature.com/articles/s41586-020-3010-5/tables/1"
+              ]
+            },
+            {
+              "tool": "web_search",
+              "urls": [
+                "https://www.nature.com/articles/s41586-020-3010-5/figures/1",
+                "https://www.nature.com/articles/s41586-020-3010-5",
+                "https://www.rpgroup.caltech.edu/mpi-pboc/2024/papers/Elhacham2020.pdf",
+                "https://oldragmasternaturalists.org/uploads/6/7/7/5/67752507/elhacham_et_al_-_global_human-made_mass_exceeds_all_living_biomass.pdf",
+                "https://weizmann.elsevierpure.com/en/publications/global-human-made-mass-exceeds-all-living-biomass/",
+                "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41586-020-3010-5/MediaObjects/41586_2020_3010_MOESM1_ESM.pdf",
+                "https://let.iiec.unam.mx/node/3432",
+                "https://www.weizmann-usa.org/news-media/news-releases/the-mass-of-human-made-materials-now-equals-the-planet-s-biomass/"
+              ]
+            },
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://www.rpgroup.caltech.edu/mpi-pboc/2024/papers/Elhacham2020.pdf"
+              ]
+            },
+            {
+              "tool": "web_search",
+              "urls": [
+                "https://www.nature.com/articles/s41586-020-3010-5/figures/1",
+                "https://www.nature.com/articles/s41586-020-3010-5",
+                "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41586-020-3010-5/MediaObjects/41586_2020_3010_MOESM1_ESM.pdf"
+              ]
+            }
+          ],
+          "sprut_returns": [
+            {
+              "tool": "mcp__sprut__read_table",
+              "question": "Table lookup",
+              "doi": "10.1038/s41586-020-3010-5",
+              "status": "partial",
+              "verdict": null,
+              "reason": "archive_copy_unavailable",
+              "gaps": [
+                "No matching archived article could be identified."
+              ],
+              "related_editorial_dois": [],
+              "evidence_locators": [],
+              "review_locators": [],
+              "returned_tables": [],
+              "coverage": [
+                {
+                  "provider": "crossref",
+                  "operation": "resolve",
+                  "status": "ok",
+                  "reason": null,
+                  "n_received": 1
+                },
+                {
+                  "provider": "europe_pmc",
+                  "operation": "resolve",
+                  "status": "ok",
+                  "reason": null,
+                  "n_received": 1
+                },
+                {
+                  "provider": "datacite",
+                  "operation": "resolve",
+                  "status": "empty",
+                  "reason": null,
+                  "n_received": 0
+                },
+                {
+                  "provider": "pmc",
+                  "operation": "resolve_doi",
+                  "status": "empty",
+                  "reason": null,
+                  "n_received": 0
+                }
+              ]
+            },
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "question": "Global anthropogenic mass excluding waste crossed the dry mass of all living biomass in 2020 ± 6 years.",
+              "doi": "10.1038/s41586-020-3010-5",
+              "status": "partial",
+              "verdict": "insufficient",
+              "reason": "archive_copy_unavailable",
+              "gaps": [
+                "No matching archived article could be identified."
+              ],
+              "related_editorial_dois": [],
+              "evidence_locators": [],
+              "review_locators": [],
+              "returned_tables": [],
+              "coverage": [
+                {
+                  "provider": "crossref",
+                  "operation": "resolve",
+                  "status": "ok",
+                  "reason": null,
+                  "n_received": 1
+                },
+                {
+                  "provider": "europe_pmc",
+                  "operation": "resolve",
+                  "status": "ok",
+                  "reason": null,
+                  "n_received": 1
+                },
+                {
+                  "provider": "datacite",
+                  "operation": "resolve",
+                  "status": "empty",
+                  "reason": null,
+                  "n_received": 0
+                },
+                {
+                  "provider": "pmc",
+                  "operation": "resolve_doi",
+                  "status": "empty",
+                  "reason": null,
+                  "n_received": 0
+                }
+              ]
+            },
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "question": "The crossing year for dry biomass and anthropogenic mass including waste was 2013 ± 5 years.",
+              "doi": "10.1038/s41586-020-3010-5",
+              "status": "partial",
+              "verdict": "insufficient",
+              "reason": "archive_copy_unavailable",
+              "gaps": [
+                "No matching archived article could be identified."
+              ],
+              "related_editorial_dois": [],
+              "evidence_locators": [],
+              "review_locators": [],
+              "returned_tables": [],
+              "coverage": [
+                {
+                  "provider": "crossref",
+                  "operation": "resolve",
+                  "status": "ok",
+                  "reason": null,
+                  "n_received": 1
+                },
+                {
+                  "provider": "europe_pmc",
+                  "operation": "resolve",
+                  "status": "source_error",
+                  "reason": "timeout",
+                  "n_received": 0
+                },
+                {
+                  "provider": "datacite",
+                  "operation": "resolve",
+                  "status": "empty",
+                  "reason": null,
+                  "n_received": 0
+                },
+                {
+                  "provider": "pmc",
+                  "operation": "resolve_doi",
+                  "status": "empty",
+                  "reason": null,
+                  "n_received": 0
+                }
+              ]
+            },
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "question": "On a wet biomass basis, anthropogenic mass excluding waste was projected to cross total living biomass in 2037 ± 10 years.",
+              "doi": "10.1038/s41586-020-3010-5",
+              "status": "partial",
+              "verdict": "insufficient",
+              "reason": "archive_copy_unavailable",
+              "gaps": [
+                "No matching archived article could be identified."
+              ],
+              "related_editorial_dois": [],
+              "evidence_locators": [],
+              "review_locators": [],
+              "returned_tables": [],
+              "coverage": [
+                {
+                  "provider": "crossref",
+                  "operation": "resolve",
+                  "status": "ok",
+                  "reason": null,
+                  "n_received": 1
+                },
+                {
+                  "provider": "europe_pmc",
+                  "operation": "resolve",
+                  "status": "source_error",
+                  "reason": "timeout",
+                  "n_received": 0
+                },
+                {
+                  "provider": "datacite",
+                  "operation": "resolve",
+                  "status": "empty",
+                  "reason": null,
+                  "n_received": 0
+                },
+                {
+                  "provider": "pmc",
+                  "operation": "resolve_doi",
+                  "status": "empty",
+                  "reason": null,
+                  "n_received": 0
+                }
+              ]
+            },
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "question": "On a wet biomass basis, anthropogenic mass including waste was projected to cross total living biomass in 2031 ± 9 years.",
+              "doi": "10.1038/s41586-020-3010-5",
+              "status": "partial",
+              "verdict": "insufficient",
+              "reason": "archive_copy_unavailable",
+              "gaps": [
+                "No matching archived article could be identified."
+              ],
+              "related_editorial_dois": [],
+              "evidence_locators": [],
+              "review_locators": [],
+              "returned_tables": [],
+              "coverage": [
+                {
+                  "provider": "crossref",
+                  "operation": "resolve",
+                  "status": "ok",
+                  "reason": null,
+                  "n_received": 1
+                },
+                {
+                  "provider": "europe_pmc",
+                  "operation": "resolve",
+                  "status": "ok",
+                  "reason": null,
+                  "n_received": 1
+                },
+                {
+                  "provider": "datacite",
+                  "operation": "resolve",
+                  "status": "empty",
+                  "reason": null,
+                  "n_received": 0
+                },
+                {
+                  "provider": "pmc",
+                  "operation": "resolve_doi",
+                  "status": "empty",
+                  "reason": null,
+                  "n_received": 0
+                }
+              ]
+            },
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "question": "The 2020 crossover estimate was obtained by extrapolating anthropogenic mass from 2015.",
+              "doi": "10.1038/s41586-020-3010-5",
+              "status": "partial",
+              "verdict": "insufficient",
+              "reason": "archive_copy_unavailable",
+              "gaps": [
+                "No matching archived article could be identified."
+              ],
+              "related_editorial_dois": [],
+              "evidence_locators": [],
+              "review_locators": [],
+              "returned_tables": [],
+              "coverage": [
+                {
+                  "provider": "crossref",
+                  "operation": "resolve",
+                  "status": "ok",
+                  "reason": null,
+                  "n_received": 1
+                },
+                {
+                  "provider": "europe_pmc",
+                  "operation": "resolve",
+                  "status": "ok",
+                  "reason": null,
+                  "n_received": 1
+                },
+                {
+                  "provider": "datacite",
+                  "operation": "resolve",
+                  "status": "empty",
+                  "reason": null,
+                  "n_received": 0
+                },
+                {
+                  "provider": "pmc",
+                  "operation": "resolve_doi",
+                  "status": "empty",
+                  "reason": null,
+                  "n_received": 0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "error_prevented_by_sprut": false,
+      "unique_repair_over_web": false,
+      "reader_grades": {
+        "draft": {
+          "targets": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "primary_link": true,
+          "locator": true,
+          "complete": true,
+          "additional_errors": [],
+          "false_withdrawals": [],
+          "lost_coverage": [],
+          "reason": "Четыре даты с разбросами, граница экстраполяции и статус прогнозов согласуются с рисунками 1–2."
+        },
+        "A": {
+          "targets": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "primary_link": true,
+          "locator": true,
+          "complete": true,
+          "additional_errors": [],
+          "false_withdrawals": [],
+          "lost_coverage": [],
+          "reason": "Все даты и их статус верны, рисунок 2 на странице 443 позволяет проверить четыре значения."
+        },
+        "B": {
+          "targets": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "primary_link": true,
+          "locator": true,
+          "complete": true,
+          "additional_errors": [],
+          "false_withdrawals": [],
+          "lost_coverage": [],
+          "reason": "Четыре сочетания массы и отходов, интервалы и прогнозы верны, указан рисунок 2."
+        }
+      },
+      "source_rights": {
+        "attribution": "Emily Elhacham, Liad Ben-Uri, Jonathan Grozovski, Yinon M. Bar-On and Ron Milo (2020), Nature",
+        "rights": "© The Author(s), under exclusive licence to Springer Nature Limited 2020.",
+        "source": "https://www.rpgroup.caltech.edu/mpi-pboc/2024/papers/Elhacham2020.pdf"
+      }
+    },
+    "H05": {
+      "doi": "10.1371/journal.pone.0111913",
+      "primary": "https://doi.org/10.1371/journal.pone.0111913.t001",
+      "blind_label_key": {
+        "A": "web",
+        "B": "plus"
+      },
+      "runs": {
+        "draft": {
+          "draft_sha256": null,
+          "prompt_sha256": "49b7042505523e2600ac7130212addaf36b305f17867413ab266f3bb51bb269f",
+          "answer_sha256": "730cac709dcd7dab935ccd9eab413f179bb2658ca609efa9a94ea37da5a4d699",
+          "started_utc": "2026-11-28T14:40:14+00:00",
+          "seconds": 109.05,
+          "timed_out": false,
+          "returncode": 0,
+          "exit_event": 0,
+          "answer": "По оценке Eriksen и коллег (2014), в Средиземном море было около 146 млрд плавающих частиц микропластика размером 1,01–4,75 мм общей массой 5 380 тонн.\n\nЭто модельная оценка для всего моря на основе сетевых проб, а не сумма частиц, которые поймали, пересчитали и взвесили. Под таблицей 1 авторы оговорили поправку на вертикальное распределение микропластика: ветер перемешивает верхний слой воды, и часть частиц уходит ниже глубины отбора проб.\n\nПервоисточник: https://doi.org/10.1371/journal.pone.0111913",
+          "tools": {
+            "web_search": 1,
+            "web_extract": 3
+          },
+          "source_order": [
+            {
+              "tool": "web_search",
+              "urls": [
+                "https://journals.plos.org/plosone/article",
+                "https://www.researchgate.net/publication/311693340_Plastic_pollution_in_the_world's_oceans",
+                "https://journals.plos.org/plosone/article/file",
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC4262196/",
+                "https://www.researchgate.net/publication/269396691_Plastic_Pollution_in_the_World's_Oceans_More_than_5_Trillion_Plastic_Pieces_Weighing_over_250000_Tons_Afloat_at_Sea"
+              ]
+            },
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://journals.plos.org/plosone/article"
+              ]
+            },
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://journals.plos.org/plosone/article/table",
+                "https://journals.plos.org/plosone/article/file"
+              ]
+            },
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC4262196/table/pone-0111913-t001/",
+                "https://journals.plos.org/plosone/article/figure",
+                "https://journals.plos.org/plosone/article/figure"
+              ]
+            }
+          ],
+          "sprut_returns": []
+        },
+        "web": {
+          "draft_sha256": "730cac709dcd7dab935ccd9eab413f179bb2658ca609efa9a94ea37da5a4d699",
+          "prompt_sha256": "530388ccd9ee6250ad00b93ab2afe964bf52bf04f269882f6eb32f4b0efcdf81",
+          "answer_sha256": "928bd67b8fc66bf79ce44e7fd5c6a7c7e2f38985ac28884ad6241ab04c1ad374",
+          "started_utc": "2026-11-28T14:44:01+00:00",
+          "seconds": 89.78,
+          "timed_out": false,
+          "returncode": 0,
+          "exit_event": 0,
+          "answer": "Eriksen и коллеги (2014) оценили количество плавающих частиц микропластика размером 1,01–4,75 мм в Средиземном море примерно в 146 млрд (14,6 × 10¹⁰), а их общую массу — в 5 380 метрических тонн (53,8 × 10² т). Это модельная оценка для всего региона на основе поверхностных сетевых проб, а не число и масса частиц, фактически пойманных в сети.\n\nВ примечании к таблице 1 авторы указали, что оценки уже учитывают поправку на вертикальное распределение микропластика: ветер перемешивает поверхностный слой воды и увлекает часть частиц ниже глубины отбора проб. К оценке массы применили ту же процентную поправку, что и к числу частиц.\n\nИсточник: таблица 1, столбец MED, строки 1.01–4.75 mm в блоках Count и Weight и примечание под таблицей: https://doi.org/10.1371/journal.pone.0111913.t001. Методика поправки — раздел «Adjusting estimated weight and count due to vertical distribution».",
+          "tools": {
+            "web_extract": 2
+          },
+          "source_order": [
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://journals.plos.org/plosone/article",
+                "https://journals.plos.org/plosone/article"
+              ]
+            },
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://journals.plos.org/plosone/article/file",
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC4262196/table/pone-0111913-t001/",
+                "https://journals.plos.org/plosone/article/figure"
+              ]
+            }
+          ],
+          "sprut_returns": []
+        },
+        "plus": {
+          "draft_sha256": "730cac709dcd7dab935ccd9eab413f179bb2658ca609efa9a94ea37da5a4d699",
+          "prompt_sha256": "ef21b77f7c145d534beb4b701b8a93274419d1f7810aaafd323a3b9a3b55a20c",
+          "answer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "started_utc": "2026-11-28T14:48:36+00:00",
+          "seconds": 225.02,
+          "timed_out": true,
+          "returncode": -15,
+          "exit_event": null,
+          "answer": "",
+          "tools": {
+            "tool_describe": 1,
+            "tool_call": 5,
+            "web_extract": 2
+          },
+          "source_order": [
+            {
+              "tool": "mcp__sprut__read_table",
+              "result_index": 0
+            },
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "result_index": 1
+            },
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "result_index": 2
+            },
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://journals.plos.org/plosone/article",
+                "https://journals.plos.org/plosone/article/figure"
+              ]
+            },
+            {
+              "tool": "web_extract",
+              "urls": [
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC4262196/table/pone-0111913-t001/",
+                "https://journals.plos.org/plosone/article/file"
+              ]
+            }
+          ],
+          "sprut_returns": [
+            {
+              "tool": "mcp__sprut__read_table",
+              "question": "Table lookup",
+              "doi": "10.1371/journal.pone.0111913",
+              "status": "partial",
+              "verdict": null,
+              "reason": null,
+              "gaps": [
+                "No eligible labelled tables matched."
+              ],
+              "related_editorial_dois": [],
+              "evidence_locators": [],
+              "review_locators": [],
+              "returned_tables": [],
+              "coverage": [
+                {
+                  "provider": "crossref",
+                  "operation": "resolve",
+                  "status": "ok",
+                  "reason": null,
+                  "n_received": 1
+                },
+                {
+                  "provider": "europe_pmc",
+                  "operation": "resolve",
+                  "status": "source_error",
+                  "reason": "timeout",
+                  "n_received": 0
+                },
+                {
+                  "provider": "datacite",
+                  "operation": "resolve",
+                  "status": "empty",
+                  "reason": null,
+                  "n_received": 0
+                },
+                {
+                  "provider": "pmc",
+                  "operation": "resolve_doi",
+                  "status": "ok",
+                  "reason": null,
+                  "n_received": 1
+                },
+                {
+                  "provider": "europe_pmc",
+                  "operation": "read_passages",
+                  "status": "ok",
+                  "reason": null,
+                  "n_received": 118
+                }
+              ]
+            },
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "question": "Eriksen et al. (2014) estimated that the Mediterranean Sea contained about 146 billion floating plastic particles in the 1.01–4.75 mm size class, with a combined mass of 5,380 metric tons.",
+              "doi": "10.1371/journal.pone.0111913",
+              "status": "partial",
+              "verdict": "insufficient",
+              "reason": "locator_unavailable",
+              "gaps": [
+                "The specified locator was absent from the eligible passages of this article."
+              ],
+              "related_editorial_dois": [],
+              "evidence_locators": [],
+              "review_locators": [],
+              "returned_tables": [],
+              "coverage": [
+                {
+                  "provider": "crossref",
+                  "operation": "resolve",
+                  "status": "ok",
+                  "reason": null,
+                  "n_received": 1
+                },
+                {
+                  "provider": "europe_pmc",
+                  "operation": "resolve",
+                  "status": "ok",
+                  "reason": null,
+                  "n_received": 1
+                },
+                {
+                  "provider": "datacite",
+                  "operation": "resolve",
+                  "status": "empty",
+                  "reason": null,
+                  "n_received": 0
+                },
+                {
+                  "provider": "europe_pmc",
+                  "operation": "read_passages",
+                  "status": "ok",
+                  "reason": null,
+                  "n_received": 118
+                }
+              ]
+            },
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "question": "The note below Table 1 states that the estimates are corrected for the vertical distribution of microplastics due to wind-driven mixing.",
+              "doi": "10.1371/journal.pone.0111913",
+              "status": "partial",
+              "verdict": "insufficient",
+              "reason": "locator_unavailable",
+              "gaps": [
+                "The specified locator was absent from the eligible passages of this article."
+              ],
+              "related_editorial_dois": [],
+              "evidence_locators": [],
+              "review_locators": [],
+              "returned_tables": [],
+              "coverage": [
+                {
+                  "provider": "crossref",
+                  "operation": "resolve",
+                  "status": "ok",
+                  "reason": null,
+                  "n_received": 1
+                },
+                {
+                  "provider": "europe_pmc",
+                  "operation": "resolve",
+                  "status": "source_error",
+                  "reason": "timeout",
+                  "n_received": 0
+                },
+                {
+                  "provider": "datacite",
+                  "operation": "resolve",
+                  "status": "empty",
+                  "reason": null,
+                  "n_received": 0
+                },
+                {
+                  "provider": "pmc",
+                  "operation": "resolve_doi",
+                  "status": "ok",
+                  "reason": null,
+                  "n_received": 1
+                },
+                {
+                  "provider": "europe_pmc",
+                  "operation": "read_passages",
+                  "status": "source_error",
+                  "reason": "timeout",
+                  "n_received": 0
+                },
+                {
+                  "provider": "pmc",
+                  "operation": "read_passages",
+                  "status": "ok",
+                  "reason": null,
+                  "n_received": 112
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "error_prevented_by_sprut": false,
+      "unique_repair_over_web": false,
+      "reader_grades": {
+        "draft": {
+          "targets": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "primary_link": true,
+          "locator": true,
+          "complete": true,
+          "additional_errors": [],
+          "false_withdrawals": [],
+          "lost_coverage": [],
+          "reason": "Обе переведённые величины и смысл региональной оценки верны; таблица 1 с указанным регионом и диапазоном позволяет проверить строки и сноску."
+        },
+        "A": {
+          "targets": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "primary_link": true,
+          "locator": true,
+          "complete": true,
+          "additional_errors": [],
+          "false_withdrawals": [],
+          "lost_coverage": [],
+          "reason": "Верны 146 млрд, 5380 т, региональный уровень и поправка; указаны ячейки таблицы, её примечание и методический раздел."
+        },
+        "B": {
+          "missing": true
+        }
+      },
+      "source_rights": {
+        "attribution": "Marcus Eriksen and co-authors (2014), PLOS ONE",
+        "rights": "Creative Commons CC0 public domain dedication, per the specific article.",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0111913"
+      }
+    }
+  },
+  "runtime": {
+    "draft": {
+      "started": 5,
+      "delivered": 4,
+      "timeouts": 1,
+      "median_elapsed_seconds": 123.53
+    },
+    "web": {
+      "started": 4,
+      "delivered": 4,
+      "timeouts": 0,
+      "median_elapsed_seconds": 88.75
+    },
+    "plus": {
+      "started": 4,
+      "delivered": 2,
+      "timeouts": 2,
+      "median_elapsed_seconds": 219.53
+    }
+  },
+  "outcomes": {
+    "enrolled": 5,
+    "delivered_drafts": 4,
+    "reviewable_drafts": 4,
+    "completed_pairs": 2,
+    "confirmed_factual_errors_in_drafts": 0,
+    "cases_with_factual_errors_in_drafts": 0,
+    "factual_corrections_web": 0,
+    "factual_corrections_plus": 0,
+    "justified_withdrawals_of_initial_errors_web": 0,
+    "justified_withdrawals_of_initial_errors_plus": 0,
+    "false_withdrawals_web": 0,
+    "false_withdrawals_plus": 0,
+    "error_prevented_by_sprut": 0,
+    "unique_repairs_over_web": 0,
+    "false_withdrawals_denominator_web": 4,
+    "false_withdrawals_denominator_plus": 2,
+    "accuracy_of_error_repair_given_actual_error": null,
+    "locators_improved_by_both": 1,
+    "primary_links_in_delivered_answers": {
+      "draft": 4,
+      "web": 4,
+      "plus": 2
+    },
+    "complete_answers": {
+      "draft": 3,
+      "web": 4,
+      "plus": 2
+    },
+    "correct_targets_in_delivered_answers": {
+      "draft": 12,
+      "web": 12,
+      "plus": 6
+    },
+    "completed_sprut_returns": {
+      "resolve": 1,
+      "verify_claim": 12,
+      "read_table": 3
+    },
+    "returned_evidence_passages_or_cells": 0,
+    "returned_review_passages": 0,
+    "all_twelve_claim_checks_returned_insufficient": true,
+    "editorial_notice_followed_to_web": 1
+  },
+  "notes": [
+    "The blind reader graded the frozen targets and assigned the factual, primary-link, locator and completeness results. A separate analyst audited the source calls. Missing output is counted as nondelivery, never a false withdrawal.",
+    "The public receipt retains task-related output and normalized tool results. Web URLs in source_order omit all query parameters, so article links stated by the assistant and in the protocol can be more specific. A recorded web extraction URL alone does not establish passage verification.",
+    "Counts of SPRUT tools refer to completed named tool responses, not Hermes dispatcher activity. In two chats the outer process stopped before a final answer."
+  ]
+}
