@@ -19,6 +19,7 @@ from .search_tasks import TASKS
 from .query_guidance import for_operation
 from .question import references_in
 from . import article_tables, claim_check, research_routes, research_terms
+from .claim_retry import ClaimRetryHistory
 
 
 def _with_answer_context(report):
@@ -122,6 +123,7 @@ class Engine:
         self.library = library
         self._evidence = OrderedDict()
         self._lock = Lock()
+        self._claim_retries = ClaimRetryHistory()
 
     def sources_status(self, source=None, details=False, intent=None):
         directory = catalog.entries()
@@ -200,13 +202,13 @@ class Engine:
         return _with_answer_context(self._article_check("read_table", "Table lookup", doi, profile,
                                                         row=row, column=column, table=table))
 
-    @bounded_run
     def _article_check(self, operation, question, doi, profile, *, locator=None, row=None,
                        column=None, table=None):
         effective = self.profile if profile is None else profile
         target = parse_id(doi)
         empty = dict(schema_version="1", operation=operation, status="invalid_input", question=None,
-                     profile=effective, checked_at=now(), coverage=[], records=[], claims=[], gaps=[], evidence=[])
+                     profile=effective, checked_at=now(), coverage=[], records=[], claims=[], gaps=[], evidence=[],
+                     http_requests=0)
         if operation == "verify_claim":
             empty["verdict"] = "insufficient"
         if (effective not in ("offline", "free-only") or not target or target[0] != "doi"
@@ -221,15 +223,26 @@ class Engine:
             effective = "offline"
         if effective != "offline" and privacy.private_input(*values):
             return dict(empty, status="needs_clarification", clarification=privacy.clarify(question))
+
+        def check():
+            return self._check_article_source(operation, question, target[1], effective,
+                                              locator=locator, row=row, column=column, table=table)
+
+        if operation == "verify_claim" and effective == "free-only":
+            return self._claim_retries.check(target[1], question, locator, check)
+        return check()
+
+    @bounded_run
+    def _check_article_source(self, operation, question, doi, effective, *, locator, row, column, table):
         deadline = time.monotonic() + 65
-        report = self.resolve(target[1], profile=effective)
-        report.update(operation=operation, question=question.strip(), doi=target[1])
+        report = self.resolve(doi, profile=effective)
+        report.update(operation=operation, question=question.strip(), doi=doi)
         report["plan"]["language"] = "ru" if re.search("[а-яё]", question, re.I) else "en"
         if operation == "verify_claim":
             report["verdict"] = "insufficient"
         if effective == "offline":
             return dict(report, status="partial", reason="offline_metadata_only")
-        matches = [r for r in report["records"] if r.get("doi") == target[1]]
+        matches = [r for r in report["records"] if r.get("doi") == doi]
         if len(matches) != 1 or matches[0].get("identity_conflict"):
             return dict(report, status="partial", reason="exact_record_unavailable",
                         gaps=[*report["gaps"], "An unambiguous matching DOI record is required."])
@@ -238,7 +251,7 @@ class Engine:
             return dict(report, status="partial", reason="check_record_and_editorial_notices",
                         gaps=[*report["gaps"], "Check the record type, version and linked editorial notices."])
         if not record.get("pmcid"):
-            ids = invoke(report, "pmc", "resolve_doi", lambda: sources.pmc_id(target[1]), deadline, record["record_id"])
+            ids = invoke(report, "pmc", "resolve_doi", lambda: sources.pmc_id(doi), deadline, record["record_id"])
             if len(ids) == 1:
                 record["pmcid"] = ids[0]
         if not record.get("pmcid") and not (operation == "verify_claim" and record.get("licensed_abstract_available")):
@@ -580,6 +593,7 @@ class Engine:
         if not passages and allow_abstract and record.get("licensed_abstract_available") and record.get("doi"):
             passages = invoke(report, "crossref", "read_passages", lambda: sources.read_open_article(record["doi"]),
                               deadline, record["record_id"])
+        self._claim_retries.observe_text(report, record.get("doi"), passages)
         return passages
 
     def _add_evidence(self, report, record, best):

@@ -59,9 +59,28 @@ class ScientificAnswerTests(TestCase):
                    claims=[], review_passages=[passage])
         context = answer_context(run)
         self.assertEqual((context["result"], context["findings"], context["evidence_scopes"]), ("unresolved", [], {}))
+        self.assertIn("Finish the answer", context["next_check"])
+        self.assertIn("more precise SPRUT locator", context["next_check"])
         text = markdown(run)
         self.assertLess(text.index("insufficient"), text.index("For manual comparison"))
-        self.assertIn(passage["url"], text)
+        self.assertLess(text.index(passage["url"]), text.index("Next check"))
+
+    def test_inaccessible_text_and_repeated_check_keep_the_original_gap(self):
+        run = run_with_passage()
+        run.update(operation="verify_claim", status="partial", claims=[], evidence=[], verdict="insufficient",
+                   reason="licensed_text_unavailable", gaps=["No eligible article text was available."])
+        first = answer_context(run)
+        self.assertIn("independently checked primary sources", first["next_check"])
+        self.assertNotIn("locator", first["next_check"])
+        self.assertNotIn("0 new network requests", markdown(run))
+        run.update(retry={"suppressed": True, "scope": "source_access"}, http_requests=0)
+        self.assertEqual(answer_context(run), first)
+        text = markdown(run)
+        self.assertIn("insufficient", text)
+        self.assertIn("0 new network requests", text)
+        self.assertIn(run["gaps"][0], text)
+        run.update(profile="offline", plan={"language": "ru"})
+        self.assertIn("локальной копии", answer_context(run)["next_check"])
 
     def test_abstract_reading_leads_preserve_manual_status_and_parent_context_once(self):
         run = run_with_passage()

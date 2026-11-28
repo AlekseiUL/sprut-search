@@ -146,6 +146,17 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                 original = await session.call_tool("read_evidence", {
                     "run_id": report["run_id"], "evidence_id": ev["evidence_id"]})
                 self.assertEqual(original.structuredContent["evidence"], ev)
+                # A continuing agent conversation gets the original unresolved check back
+                # without spending more of its answer budget on the same lookup.
+                arguments = {"claim": "The orchard observations applied everywhere all year.", "doi": "10.1234/orchard"}
+                initial = (await session.call_tool("verify_claim", arguments)).structuredContent
+                repeated = await session.call_tool("verify_claim", arguments)
+                self.assertFalse(repeated.isError)
+                self.assertEqual(initial["verdict"], "insufficient")
+                self.assertEqual(repeated.structuredContent["verdict"], "insufficient")
+                self.assertEqual(repeated.structuredContent["reason"], initial["reason"])
+                self.assertEqual(repeated.structuredContent["http_requests"], 0)
+                self.assertTrue(repeated.structuredContent["retry"]["suppressed"])
                 tables = await session.call_tool("read_table", {"doi": "10.1234/orchard"})
                 self.assertEqual(tables.structuredContent["available_tables"], [])
                 wrong = await session.call_tool("verify_claim", {"claim": "A sample claim", "out": "/tmp/file"})

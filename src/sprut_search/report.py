@@ -69,6 +69,27 @@ def _next_check(run, result, en):
         return run.get("clarification")
     if result in {"invalid_input", "search_plan", "bibliography_requested", "catalog_record"}:
         return None
+    if run["operation"] == "verify_claim" and result == "unresolved":
+        if run.get("profile") == "offline":
+            return tr("Завершите ответ по доступной локальной копии. Если в ней нет нужного места, укажите пробел.",
+                      "Finish from an accessible local copy. If the relevant passage is unavailable, state the gap.")
+        if run.get("reason") in {"archive_copy_unavailable", "licensed_text_unavailable"}:
+            return tr("Текст для этой проверки недоступен. Завершите ответ по независимо проверенным первоисточникам "
+                      "и укажите пробел. Новую первичную работу можно проверить по её DOI.",
+                      "The text for this check is unavailable. Finish from independently checked primary sources "
+                      "and state the gap. A new primary study can be checked under its own DOI.")
+        if run.get("reason") in {"check_record_and_editorial_notices", "editorial_status", "editorial_notice"}:
+            action = tr("Учтите исправления издателя при оценке этой версии.",
+                        "Consider the publisher’s editorial notices when assessing this version.")
+        elif run.get("review_passages") or run.get("nearby_locations") or run.get("evidence"):
+            action = tr("Сверьте указанные места вручную. Сохраните группу, сравнение, показатель и единицы.",
+                        "Compare the indicated passages yourself. Keep the group, comparison, outcome and units.")
+        else:
+            action = tr("Используйте уже проверенные первоисточники.", "Use primary sources you have already checked.")
+        return action + tr(" Завершите ответ и укажите, что осталось неясным. Повтор оправдан только с более точным "
+                           "локатором SPRUT для этой статьи. Новую первичную работу проверяйте по её DOI.",
+                           " Finish the answer and state what remains unresolved. Recheck only with a more precise "
+                           "SPRUT locator for this paper. Check a new primary study under its own DOI.")
     if run.get("profile") == "offline":
         return tr("Сверьте вопрос с разрешённой локальной копией статьи.",
                   "Check the question against an accessible local copy of the paper.")
@@ -95,11 +116,6 @@ def _next_check(run, result, en):
         if not run.get("records"):
             return tr("Уточните DOI, название работы или поисковые термины для объекта и показателя.",
                       "Supply a DOI or title, or refine the search terms for the population and outcome.")
-        if run["operation"] == "verify_claim":
-            return tr("Откройте результаты статьи по DOI и найдите полную фразу или ячейку с теми же условиями. "
-                      "Повторите проверку с её точным местом.",
-                      "Open the results for this DOI and find the complete statement or cell under the same "
-                      "conditions. Repeat the check with its exact location.")
         return tr("Откройте доступную версию указанной работы и найдите в результатах абзац или строку таблицы "
                   "с показателем и условиями из вопроса.",
                   "Open an accessible version of a listed paper. Find a results paragraph or table row that "
@@ -251,6 +267,9 @@ def markdown(run):
         lines += [tr("Проверка тезиса", "Claim check") + " — " + tr(names[run["verdict"]], run["verdict"]), ""]
         if run.get("explanation"):
             lines.extend([_inline(run["explanation"]), ""])
+        if run.get("retry", {}).get("suppressed"):
+            lines.extend([tr("Использованы сведения из предыдущей проверки в этой сессии. Новых сетевых запросов — 0.",
+                             "This call used an earlier check from this session and made 0 new network requests."), ""])
     if context.get("findings") and run["operation"] == "research":
         evidence = {e["evidence_id"]: e for e in run["evidence"]}
         claims = {c["claim_id"]: c for c in run["claims"]}
@@ -274,8 +293,6 @@ def markdown(run):
         elif run.get("reason"):
             reason = run["reason"]
             lines.extend([tr("Причина", "Reason") + " — " + _inline(REASONS_RU.get(reason, reason) if not en else reason), ""])
-    if context.get("next_check") and result != "needs_clarification":
-        lines.extend([tr("Следующий шаг", "Next check") + " — " + _inline(context["next_check"]), ""])
     if run.get("review_passages"):
         lines += ["## " + tr("Для самостоятельной проверки", "For manual comparison"), ""]
         for passage in run["review_passages"]:
@@ -283,6 +300,8 @@ def markdown(run):
     elif run.get("nearby_locations"):
         for place in run["nearby_locations"]:
             lines.extend([_link(place["locator"], place["url"]), ""])
+    if context.get("next_check") and result != "needs_clarification":
+        lines.extend([tr("Следующий шаг", "Next check") + " — " + _inline(context["next_check"]), ""])
     if run.get("available_tables") and not run.get("cell"):
         lines += ["## " + tr("Таблицы", "Tables"), ""]
         for table in run["available_tables"]:
