@@ -1,0 +1,179 @@
+{
+  "transport": "MCP stdio, fresh installed Python wheels; each version used one server process",
+  "claim": "Mean radiant temperature over reflective pavement was 4 °C higher in every neighborhood throughout the year.",
+  "narrow_claim": "Mean radiant temperature over reflective pavement was 4 °C higher during midday.",
+  "locator": "abstract/p[1]/sentence[9]",
+  "previous_pilot_access_control": "First two distinct verify_claim inputs of H04 in answer_pilot_results.json",
+  "versions": {
+    "0.2.0.dev3": {
+      "commit": "197976d",
+      "calls": [
+        {
+          "step": "overgeneral_claim",
+          "verdict": "insufficient",
+          "reason": "no_matching_statement",
+          "http_requests": 5,
+          "seconds": 2.719,
+          "checked_at": "2026-11-28T15:06:20+00:00",
+          "run_id": "25f4de37596046329ddd0071433e2aa3",
+          "evidence": [],
+          "leads": [
+            "abstract/p[1]/sentence[9]",
+            "abstract/p[1]/sentence[11]"
+          ],
+          "doi": "10.1088/1748-9326/ab87d4"
+        },
+        {
+          "step": "same_request",
+          "verdict": "insufficient",
+          "reason": "no_matching_statement",
+          "http_requests": 5,
+          "seconds": 20.257,
+          "checked_at": "2026-11-28T15:06:23+00:00",
+          "run_id": "3267814f30d845048c08d252f725ce2c",
+          "evidence": [],
+          "leads": [
+            "abstract/p[1]/sentence[9]",
+            "abstract/p[1]/sentence[11]"
+          ],
+          "doi": "10.1088/1748-9326/ab87d4"
+        },
+        {
+          "step": "original_claim_at_returned_location",
+          "verdict": "insufficient",
+          "reason": "no_matching_statement",
+          "http_requests": 5,
+          "seconds": 3.26,
+          "checked_at": "2026-11-28T15:06:43+00:00",
+          "run_id": "ea562fc3ce53490d990b5be0f80651d1",
+          "evidence": [],
+          "leads": [
+            "abstract/p[1]/sentence[9]"
+          ],
+          "doi": "10.1088/1748-9326/ab87d4"
+        },
+        {
+          "step": "separate_source_scoped_claim",
+          "verdict": "supports",
+          "reason": "same_statement",
+          "http_requests": 5,
+          "seconds": 2.788,
+          "checked_at": "2026-11-28T15:06:46+00:00",
+          "run_id": "f23b47d0499c4bc28f2d626004fee845",
+          "evidence": [
+            "abstract/p[1]/sentence[9]"
+          ],
+          "leads": [],
+          "doi": "10.1088/1748-9326/ab87d4"
+        }
+      ]
+    },
+    "0.2.0.dev4": {
+      "commit": "8a8097d",
+      "calls": [
+        {
+          "step": "overgeneral_claim",
+          "verdict": "insufficient",
+          "reason": "no_matching_statement",
+          "http_requests": 5,
+          "seconds": 2.527,
+          "checked_at": "2026-11-28T15:11:42+00:00",
+          "run_id": "4aaf2efd109b4d69b0bcfbc08b80477b",
+          "evidence": [],
+          "leads": [
+            "abstract/p[1]/sentence[9]",
+            "abstract/p[1]/sentence[11]"
+          ],
+          "doi": "10.1088/1748-9326/ab87d4"
+        },
+        {
+          "step": "same_request",
+          "verdict": "insufficient",
+          "reason": "no_matching_statement",
+          "http_requests": 0,
+          "seconds": 0.006,
+          "checked_at": "2026-11-28T15:11:42+00:00",
+          "run_id": "4aaf2efd109b4d69b0bcfbc08b80477b",
+          "evidence": [],
+          "leads": [
+            "abstract/p[1]/sentence[9]",
+            "abstract/p[1]/sentence[11]"
+          ],
+          "doi": "10.1088/1748-9326/ab87d4",
+          "retry": {
+            "suppressed": true,
+            "scope": "claim",
+            "previous_run_id": "4aaf2efd109b4d69b0bcfbc08b80477b",
+            "previous_http_requests": 5,
+            "coverage_from_previous_run": true,
+            "previous_reason": "no_matching_statement",
+            "checked_locator": null,
+            "requested_locator": null
+          }
+        },
+        {
+          "step": "original_claim_at_returned_location",
+          "verdict": "insufficient",
+          "reason": "no_matching_statement",
+          "http_requests": 5,
+          "seconds": 20.235,
+          "checked_at": "2026-11-28T15:11:45+00:00",
+          "run_id": "045d638cf48644908762a4f3ca465d0a",
+          "evidence": [],
+          "leads": [
+            "abstract/p[1]/sentence[9]"
+          ],
+          "doi": "10.1088/1748-9326/ab87d4"
+        },
+        {
+          "step": "separate_source_scoped_claim",
+          "verdict": "supports",
+          "reason": "same_statement",
+          "http_requests": 5,
+          "seconds": 7.396,
+          "checked_at": "2026-11-28T15:12:05+00:00",
+          "run_id": "fd153853d4ba4da0a36e9ee4334d91c3",
+          "evidence": [
+            "abstract/p[1]/sentence[9]"
+          ],
+          "leads": [],
+          "doi": "10.1088/1748-9326/ab87d4"
+        },
+        {
+          "step": "distinct_claim_same_access_1",
+          "verdict": "insufficient",
+          "reason": "archive_copy_unavailable",
+          "http_requests": 4,
+          "seconds": 18.377,
+          "checked_at": "2026-11-28T15:12:13+00:00",
+          "run_id": "76b056edab9e4129b8dae847bc0eec1a",
+          "evidence": [],
+          "leads": [],
+          "doi": "10.1038/s41586-020-3010-5"
+        },
+        {
+          "step": "distinct_claim_same_access_2",
+          "verdict": "insufficient",
+          "reason": "archive_copy_unavailable",
+          "http_requests": 0,
+          "seconds": 0.011,
+          "checked_at": "2026-11-28T15:12:13+00:00",
+          "run_id": "29e0ee6179d346c8a00a55d8d3867177",
+          "evidence": [],
+          "leads": [],
+          "doi": "10.1038/s41586-020-3010-5",
+          "retry": {
+            "suppressed": true,
+            "scope": "source_access",
+            "previous_run_id": "76b056edab9e4129b8dae847bc0eec1a",
+            "previous_http_requests": 4,
+            "coverage_from_previous_run": true,
+            "previous_reason": "archive_copy_unavailable",
+            "checked_locator": null,
+            "requested_locator": null
+          }
+        }
+      ]
+    }
+  }
+}
