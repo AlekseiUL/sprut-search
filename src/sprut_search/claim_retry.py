@@ -73,7 +73,7 @@ class ClaimRetryHistory:
                 if previous[1] == key[1]:
                     # Any actual coordinate in the article can narrow the check, even
                     # when it came from an external JATS copy instead of a displayed lead.
-                    if not locator or (locations is not None and locator not in locations):
+                    if not locator or not locations or locator not in locations:
                         return _replay(report, "location", question, previous[2], locator)
                     break
             result = fetch()
