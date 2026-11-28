@@ -1,0 +1,470 @@
+{
+  "schema_version": 1,
+  "checked_utc": "2026-11-28",
+  "entrypoint": "PYTHONPATH=src .venv/bin/python -m sprut_search catalog SOURCE OPERATION EXAMPLE --limit 1 --format json",
+  "scope": "Native adapters via the shared CLI and bounded HTTP transport. Exact-ID lookup, topic search and article passage checks are separate. Returned field names, identifiers, locations and license URLs are included; raw provider records and full text are omitted.",
+  "operations": {
+    "eric.search": {
+      "operation": "eric.search",
+      "example": "peer tutoring",
+      "checked_at": "2026-11-28T12:15:58+00:00",
+      "docs_url": "https://eric.ed.gov/pdf/Using_ERIC_API_for_Research_Topics.pdf",
+      "terms_url": "https://ies.ed.gov/learn/blog/changes-eric-selection-policy",
+      "status": "ok",
+      "elapsed_s": 0.55,
+      "http_requests": 1,
+      "called": true,
+      "hosts": [
+        "api.ies.ed.gov"
+      ],
+      "reason": null,
+      "returned": 1,
+      "observed": [
+        {
+          "id": "EJ1017589",
+          "url": "https://eric.ed.gov/?id=EJ1017589",
+          "kind": "publication",
+          "fields": [
+            "attribution",
+            "authors",
+            "eric",
+            "id",
+            "integrity",
+            "kind",
+            "origins",
+            "provider",
+            "read_scope",
+            "record_id",
+            "title",
+            "url",
+            "year"
+          ],
+          "locator": null,
+          "license_url": null
+        }
+      ],
+      "catalog_status": "verified_default"
+    },
+    "eric.resolve_eric": {
+      "operation": "eric.resolve_eric",
+      "example": "ED288854",
+      "checked_at": "2026-11-28T12:15:58+00:00",
+      "docs_url": "https://eric.ed.gov/pdf/Using_ERIC_API_for_Research_Topics.pdf",
+      "terms_url": "https://ies.ed.gov/learn/blog/changes-eric-selection-policy",
+      "status": "ok",
+      "elapsed_s": 0.58,
+      "http_requests": 1,
+      "called": true,
+      "hosts": [
+        "api.ies.ed.gov"
+      ],
+      "reason": null,
+      "returned": 1,
+      "observed": [
+        {
+          "id": "ED288854",
+          "url": "https://eric.ed.gov/?id=ED288854",
+          "kind": "publication",
+          "fields": [
+            "attribution",
+            "authors",
+            "eric",
+            "id",
+            "integrity",
+            "kind",
+            "origins",
+            "provider",
+            "read_scope",
+            "record_id",
+            "title",
+            "url",
+            "year"
+          ],
+          "locator": null,
+          "license_url": null
+        }
+      ],
+      "catalog_status": "verified_default"
+    },
+    "crossref.search": {
+      "operation": "crossref.search",
+      "example": "solar cell stability",
+      "checked_at": "2026-11-28T12:15:58+00:00",
+      "docs_url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+      "terms_url": "https://www.crossref.org/services/metadata-retrieval/",
+      "status": "ok",
+      "elapsed_s": 0.72,
+      "http_requests": 1,
+      "called": true,
+      "hosts": [
+        "api.crossref.org"
+      ],
+      "reason": null,
+      "returned": 1,
+      "observed": [
+        {
+          "id": "10.1021/cm051320q.s001",
+          "url": "https://doi.org/10.1021/cm051320q.s001",
+          "kind": "other",
+          "fields": [
+            "attribution",
+            "doi",
+            "id",
+            "integrity",
+            "kind",
+            "origins",
+            "provider",
+            "read_scope",
+            "record_id",
+            "relations",
+            "title",
+            "url"
+          ],
+          "locator": null,
+          "license_url": null
+        }
+      ],
+      "catalog_status": "verified_default"
+    },
+    "crossref.resolve_doi": {
+      "operation": "crossref.resolve_doi",
+      "example": "10.1038/sdata.2016.18",
+      "checked_at": "2026-11-28T12:15:58+00:00",
+      "docs_url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+      "terms_url": "https://www.crossref.org/services/metadata-retrieval/",
+      "status": "ok",
+      "elapsed_s": 0.73,
+      "http_requests": 1,
+      "called": true,
+      "hosts": [
+        "api.crossref.org"
+      ],
+      "reason": null,
+      "returned": 1,
+      "observed": [
+        {
+          "id": "10.1038/sdata.2016.18",
+          "url": "https://doi.org/10.1038/sdata.2016.18",
+          "kind": "publication",
+          "fields": [
+            "attribution",
+            "authors",
+            "doi",
+            "id",
+            "integrity",
+            "kind",
+            "origins",
+            "provider",
+            "read_scope",
+            "record_id",
+            "relations",
+            "title",
+            "url",
+            "year"
+          ],
+          "locator": null,
+          "license_url": null
+        }
+      ],
+      "catalog_status": "verified_default"
+    },
+    "datacite.search": {
+      "operation": "datacite.search",
+      "example": "astronomy",
+      "checked_at": "2026-11-28T12:15:59+00:00",
+      "docs_url": "https://support.datacite.org/docs/api",
+      "terms_url": "https://support.datacite.org/docs/harvesting-datacite-doi-metadata",
+      "status": "ok",
+      "elapsed_s": 0.78,
+      "http_requests": 1,
+      "called": true,
+      "hosts": [
+        "api.datacite.org"
+      ],
+      "reason": null,
+      "returned": 1,
+      "observed": [
+        {
+          "id": "10.5281/zenodo.24626599",
+          "url": "https://doi.org/10.5281/zenodo.24626599",
+          "kind": "publication",
+          "fields": [
+            "attribution",
+            "authors",
+            "doi",
+            "id",
+            "integrity",
+            "kind",
+            "origins",
+            "provider",
+            "read_scope",
+            "record_id",
+            "relations",
+            "title",
+            "url",
+            "year"
+          ],
+          "locator": null,
+          "license_url": null
+        }
+      ],
+      "catalog_status": "verified_default"
+    },
+    "datacite.resolve_doi": {
+      "operation": "datacite.resolve_doi",
+      "example": "10.7910/DVN/TXTQAL",
+      "checked_at": "2026-11-28T12:16:00+00:00",
+      "docs_url": "https://support.datacite.org/docs/api",
+      "terms_url": "https://support.datacite.org/docs/harvesting-datacite-doi-metadata",
+      "status": "ok",
+      "elapsed_s": 0.42,
+      "http_requests": 1,
+      "called": true,
+      "hosts": [
+        "api.datacite.org"
+      ],
+      "reason": null,
+      "returned": 1,
+      "observed": [
+        {
+          "id": "10.7910/dvn/txtqal",
+          "url": "https://doi.org/10.7910/dvn/txtqal",
+          "kind": "dataset",
+          "fields": [
+            "attribution",
+            "authors",
+            "doi",
+            "id",
+            "integrity",
+            "kind",
+            "origins",
+            "provider",
+            "read_scope",
+            "record_id",
+            "title",
+            "url",
+            "version",
+            "year"
+          ],
+          "locator": null,
+          "license_url": null
+        }
+      ],
+      "catalog_status": "verified_default"
+    },
+    "europe_pmc.search": {
+      "operation": "europe_pmc.search",
+      "example": "FAIR guiding principles",
+      "checked_at": "2026-11-28T12:15:59+00:00",
+      "docs_url": "https://europepmc.org/RestfulWebService",
+      "terms_url": "https://europepmc.org/Copyright",
+      "status": "ok",
+      "elapsed_s": 0.46,
+      "http_requests": 1,
+      "called": true,
+      "hosts": [
+        "www.ebi.ac.uk"
+      ],
+      "reason": null,
+      "returned": 1,
+      "observed": [
+        {
+          "id": "10.31222/osf.io/8tzq5_v2",
+          "url": "https://doi.org/10.31222/osf.io/8tzq5_v2",
+          "kind": "preprint",
+          "fields": [
+            "attribution",
+            "authors",
+            "doi",
+            "id",
+            "integrity",
+            "kind",
+            "open_access",
+            "origins",
+            "provider",
+            "read_scope",
+            "record_id",
+            "title",
+            "url",
+            "year"
+          ],
+          "locator": null,
+          "license_url": null
+        }
+      ],
+      "catalog_status": "verified_default"
+    },
+    "europe_pmc.resolve_doi": {
+      "operation": "europe_pmc.resolve_doi",
+      "example": "10.1038/sdata.2016.18",
+      "checked_at": "2026-11-28T12:15:59+00:00",
+      "docs_url": "https://europepmc.org/RestfulWebService",
+      "terms_url": "https://europepmc.org/Copyright",
+      "status": "ok",
+      "elapsed_s": 0.42,
+      "http_requests": 1,
+      "called": true,
+      "hosts": [
+        "www.ebi.ac.uk"
+      ],
+      "reason": null,
+      "returned": 1,
+      "observed": [
+        {
+          "id": "10.1038/sdata.2016.18",
+          "url": "https://doi.org/10.1038/sdata.2016.18",
+          "kind": "publication",
+          "fields": [
+            "attribution",
+            "authors",
+            "doi",
+            "id",
+            "integrity",
+            "kind",
+            "open_access",
+            "origins",
+            "pmcid",
+            "pmid",
+            "provider",
+            "read_scope",
+            "record_id",
+            "title",
+            "url",
+            "year"
+          ],
+          "locator": null,
+          "license_url": null
+        }
+      ],
+      "catalog_status": "verified_default"
+    },
+    "europe_pmc.resolve_pmid": {
+      "operation": "europe_pmc.resolve_pmid",
+      "example": "26978244",
+      "checked_at": "2026-11-28T12:16:00+00:00",
+      "docs_url": "https://europepmc.org/RestfulWebService",
+      "terms_url": "https://europepmc.org/Copyright",
+      "status": "ok",
+      "elapsed_s": 0.4,
+      "http_requests": 1,
+      "called": true,
+      "hosts": [
+        "www.ebi.ac.uk"
+      ],
+      "reason": null,
+      "returned": 1,
+      "observed": [
+        {
+          "id": "26978244",
+          "url": "https://doi.org/10.1038/sdata.2016.18",
+          "kind": "publication",
+          "fields": [
+            "attribution",
+            "authors",
+            "doi",
+            "id",
+            "integrity",
+            "kind",
+            "open_access",
+            "origins",
+            "pmcid",
+            "pmid",
+            "provider",
+            "read_scope",
+            "record_id",
+            "title",
+            "url",
+            "year"
+          ],
+          "locator": null,
+          "license_url": null
+        }
+      ],
+      "catalog_status": "verified_default"
+    },
+    "europe_pmc.resolve_pmcid": {
+      "operation": "europe_pmc.resolve_pmcid",
+      "example": "PMC4792175",
+      "checked_at": "2026-11-28T12:16:00+00:00",
+      "docs_url": "https://europepmc.org/RestfulWebService",
+      "terms_url": "https://europepmc.org/Copyright",
+      "status": "ok",
+      "elapsed_s": 8.79,
+      "http_requests": 1,
+      "called": true,
+      "hosts": [
+        "www.ebi.ac.uk"
+      ],
+      "reason": null,
+      "returned": 1,
+      "observed": [
+        {
+          "id": "PMC4792175",
+          "url": "https://doi.org/10.1038/sdata.2016.18",
+          "kind": "publication",
+          "fields": [
+            "attribution",
+            "authors",
+            "doi",
+            "id",
+            "integrity",
+            "kind",
+            "open_access",
+            "origins",
+            "pmcid",
+            "pmid",
+            "provider",
+            "read_scope",
+            "record_id",
+            "title",
+            "url",
+            "year"
+          ],
+          "locator": null,
+          "license_url": null
+        }
+      ],
+      "catalog_status": "verified_default"
+    },
+    "europe_pmc.read_licensed_passage": {
+      "operation": "europe_pmc.read_licensed_passage",
+      "example": "PMC4792175#boxed-text#bx2/p[2]",
+      "checked_at": "2026-11-28T12:16:09+00:00",
+      "docs_url": "https://europepmc.org/RestfulWebService",
+      "terms_url": "https://europepmc.org/Copyright",
+      "status": "ok",
+      "elapsed_s": 16.23,
+      "http_requests": 1,
+      "called": true,
+      "hosts": [
+        "www.ebi.ac.uk"
+      ],
+      "reason": null,
+      "returned": 1,
+      "observed": [
+        {
+          "id": "PMC4792175",
+          "url": "https://europepmc.org/articles/PMC4792175#bx2",
+          "kind": "passage",
+          "fields": [
+            "attribution",
+            "id",
+            "kind",
+            "license_url",
+            "locator",
+            "origins",
+            "provider",
+            "read_scope",
+            "record_id",
+            "text",
+            "title",
+            "url"
+          ],
+          "locator": "boxed-text#bx2/p[2]",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "catalog_status": "verified_default"
+    }
+  }
+}
