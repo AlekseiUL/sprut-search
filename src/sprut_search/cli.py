@@ -26,6 +26,8 @@ def argument_parser():
     for name, summary in [
         ("research", "Ответ с проверяемыми фрагментами и ссылками"),
         ("search", "Поиск библиографических записей"),
+        ("verify-claim", "Сверить одно утверждение с точным DOI"),
+        ("read-table", "Показать подписи таблиц или прочитать точную ячейку по DOI"),
         ("resolve", "Проверка точного DOI, PMID, PMCID или ERIC ID"),
         ("sources", "Источники, методы и условия доступа"),
         ("catalog", "Запросить конкретную операцию научного каталога"),
@@ -59,6 +61,15 @@ def argument_parser():
             command.add_argument("--id", dest="identifier", help="Ограничить поиск точным идентификатором")
             command.add_argument("--limit", type=int, default=5, help="Число результатов от 1 до 10")
             command.add_argument("--dry-run", action="store_true", help="Показать план до поиска")
+        if name in ("verify-claim", "read-table"):
+            command.add_argument("doi", help="DOI публикации")
+        if name == "verify-claim":
+            command.add_argument("claim", help="Одно проверяемое утверждение на языке источника")
+            command.add_argument("--locator", help="Точное место в тексте или таблице")
+        if name == "read-table":
+            command.add_argument("--table", help="Подпись, например Table 1")
+            command.add_argument("--row", help="Точный заголовок строки")
+            command.add_argument("--column", help="Точный заголовок столбца")
         if name == "resolve":
             command.add_argument("identifier", help="DOI, PMID, PMCID или ERIC ID")
     return parser
@@ -69,6 +80,10 @@ def run_command(engine, options):
         method = engine.research if options.command == "research" else engine.search
         return method(options.question, query_en=options.query_en, identifier=options.identifier,
                       limit=options.limit, dry_run=options.dry_run)
+    elif options.command == "verify-claim":
+        return engine.verify_claim(options.claim, options.doi, locator=options.locator)
+    elif options.command == "read-table":
+        return engine.read_table(options.doi, table=options.table, row=options.row, column=options.column)
     elif options.command == "resolve":
         return engine.resolve(options.identifier)
     elif options.command == "catalog":

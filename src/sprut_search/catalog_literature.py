@@ -72,7 +72,7 @@ ENTRIES = {
                  search=op("FAIR guiding principles", "topic", fields=NCBI_FIELDS, docs=PUBMED, cap="one ESearch + one ESummary, 3 requests/second shared with PubMed"),
                  resolve=op("PMC4792175", "PMCID", fields=NCBI_FIELDS, docs=PUBMED),
                  passage=op("PMC4792175#boxed-text#bx2/p[2]", "PMCID#exact JATS locator", "licensed passage",
-                            fields=("text","locator","license_url","attribution","version"), cap="one OAI-PMH GetRecord, one exact passage, at most 650 characters",
+                            fields=("text","locator","license_url","attribution","version","table"), cap="one OAI-PMH GetRecord, one exact passage, at most 650 characters",
                             reuse="Verified CC BY or CC0 article text, original authors and license retained.",
                             note="Reads the PMC archive independently through OAI-PMH, checking article identity and article-level rights.")),
     "biorxiv": entry("bioRxiv", "bioRxiv", "https://api.biorxiv.org/", "https://www.biorxiv.org/about-biorxiv",

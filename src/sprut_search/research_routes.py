@@ -1,0 +1,265 @@
+"""Bounded lookup of an explicitly requested original paper and its replication."""
+import re
+import sqlite3
+import time
+from urllib.parse import quote, urlencode
+
+from . import library as shelf, sources
+from .question import references_in
+from .records import parse_id, reconcile
+from .research_terms import romanized
+
+_REPLICATION = re.compile(r"\b(?:репликаци\w*|replications?)\b", re.I)
+_ORIGINAL = re.compile(r"\b(?:оригинал\w*|исходн\w*\s+(?:стать\w*|работ\w*|исследован\w*)|"
+                       r"перв\w*\s+(?:работ\w*|исследован\w*|стать\w*)|original(?:\s+(?:paper|study|article|work|experiment))?)\b", re.I)
+_NAME = r"[A-ZА-ЯЁÀ-ÖØ-Þ][a-zа-яёA-ZÀ-ÿ'’-]{1,45}"
+_NAMES = rf"{_NAME}(?:\s+(?i:and|и|&)\s+{_NAME})?"
+
+
+def _same_name(expected, observed):
+    a, b = romanized(expected), romanized(observed)
+    if a == b:
+        return True
+    if not re.search("[а-яё]", expected, re.I):
+        return False
+    # Limited transcription of Germanic names in Russian and common case endings.
+    variants = {a, a.replace("gei", "hei").replace("yu", "ue")}
+    return any(b in (v, v.removesuffix("a"), v.removesuffix("om")) for v in variants)
+
+
+def _authors(clause, text_before):
+    direct = re.match(rf"\s*[,:(]?\s*(?:(?i:by|of|автор[а-я]*)\s+)?({_NAMES})", clause)
+    preceding = re.search(rf"\b({_NAMES})(?:['’]s)?\s*$", text_before)
+    match = direct or preceding
+    return re.split(r"\s+(?:and|и|&)\s+", match[1], flags=re.I) if match else []
+
+
+def replication_plan(question, query_en=None):
+    replica = _REPLICATION.search(question)
+    original = _ORIGINAL.search(question)
+    if not replica or not original:
+        return None
+    if re.search(r"\b(?:DNA|RNA|ДНК|РНК|genome|viral|database|геном\w*|вирусн\w*)\s+replication\b|"
+                 r"\bрепликаци\w*\s+(?:ДНК|РНК|геном\w*|баз\w*)\b", question, re.I):
+        return None
+    if re.search(r"\b(?:original (?:research|data|experiments|studies)|replications|исходн\w* данн\w*)\b", question, re.I):
+        return None
+    ru = bool(re.search("[а-яё]", question, re.I))
+    prompt = ("Уточните название, автора или DOI каждой из двух работ и укажите, где оригинал и где репликация."
+              if ru else "Which original study and replication should I check? Give the title, author or DOI of each.")
+    pair = {"language": "ru" if ru else "en", "clarification": None,
+            "search_terms": " ".join((query_en or "").split())}
+    markers = sorted([(original, "original"), (replica, "replication")], key=lambda item: item[0].start())
+    for i, (marker, role) in enumerate(markers):
+        end = markers[i+1][0].start() if i+1 < len(markers) else len(question)
+        clause = question[marker.end():end]
+        ids, clean = references_in(clause)
+        authors = _authors(clean, question[:marker.start()])
+        title = re.search(r'[«“"]([^»”"]{4,160})[»”"]', clean)
+        dated = clean[:title.start()] + clean[title.end():] if title else clean
+        year = re.search(r"\b(?:19|20)\d{2}\b", dated)
+        key = ids[0][1] if len(ids) == 1 and ids[0][0] == "doi" else None
+        if (ids and not key) or not (key or authors or title):
+            pair["clarification"] = prompt
+        pair[role] = {"role": role, "authors": authors, "year": int(year[0]) if year else None,
+                      "identifier": key, "query": title[1] if title else "", "title": bool(title)}
+    if len(_REPLICATION.findall(question)) > 1 or (pair["original"]["identifier"] and
+            pair["original"]["identifier"] == pair["replication"]["identifier"]):
+        pair["clarification"] = prompt
+    return pair
+
+
+def _rows(spec, hints=()):
+    if spec["identifier"]:
+        url = sources.BASE["crossref"] + "/" + quote(spec["identifier"], safe="/")
+        singleton = True
+    else:
+        params = {"rows": 12, "filter": "type:journal-article"}
+        # Query.author keeps terms scoped to author fields, especially for a replication.
+        if spec["authors"]:
+            params["query.author"] = " ".join(romanized(name) for name in spec["authors"])
+        if spec["query"]:
+            params["query.title"] = spec["query"]
+        elif spec["role"] == "replication":
+            params["query.title"] = "replication"
+        if hints:
+            params["query.bibliographic"] = " ".join(hints)
+        if spec["year"]:
+            year = spec["year"]
+            params["filter"] += f",from-pub-date:{year}-01-01,until-pub-date:{year}-12-31"
+        url = sources.BASE["crossref"] + "?" + urlencode(params)
+        singleton = False
+    raw = sources.fetch_json("crossref", url)
+    if not raw:
+        return []
+    try:
+        items = [raw["message"]] if singleton else raw["message"]["items"]
+        result = []
+        for item in items:
+            card = sources._crossref(item)
+            if not card or (spec["identifier"] and card["doi"] != spec["identifier"]):
+                continue
+            if item.get("subtitle"):
+                card["title"] += ": " + sources._text(item["subtitle"][0], 300)
+            card["_references"] = {doi for ref in item.get("reference", [])
+                                   if (doi := sources._doi(ref.get("DOI")))}
+            result.append(card)
+        return result
+    except (KeyError, TypeError, AttributeError, ValueError, IndexError):
+        raise sources.SourceError("crossref", "invalid_response") from None
+
+
+def _matches(spec, row):
+    if row.get("kind") not in ("publication", "preprint") or row.get("identity_conflict"):
+        return False
+    if spec["identifier"]:
+        return spec["identifier"] == row.get("doi")
+    if spec["year"] and spec["year"] != row.get("year"):
+        return False
+    words = {w for name in row.get("authors", []) for w in re.findall(r"[^\W\d_]+", name)}
+    if not all(any(_same_name(name, word) for word in words) for name in spec["authors"]):
+        return False
+    title = row.get("title", "").casefold()
+    if spec["title"] and spec["query"].casefold() not in title:
+        return False
+    return spec["role"] != "replication" or bool(_REPLICATION.search(title))
+
+
+def _title_reference(row):
+    title = re.sub(r"['’]s\s*\(", " (", row["title"])
+    return re.search(rf"(?i:\breplication\s+of\s+)({_NAMES})\s*\(((?:19|20)\d{{2}})\)", title)
+
+
+def _linked(original, replica):
+    for left, right, relation in ((original, replica, "isreplicatedby"), (replica, original, "isreplicationof")):
+        if any(re.sub(r"[-_ ]", "", str(r.get("type", ""))).lower() == relation
+               and parse_id(r.get("id")) == ("doi", right["doi"]) for r in left.get("relations", [])):
+            return "publisher_relation"
+    named = _title_reference(replica)
+    if not named or int(named[2]) != original.get("year"):
+        return None
+    words = {w.casefold() for name in original["authors"] for w in re.findall(r"[^\W\d_]+", name)}
+    names = {w.casefold() for w in re.split(r"\s+(?:and|&)\s+", named[1], flags=re.I)}
+    cited = original["doi"] in replica.get("_references", set()) or any(
+        r.get("type") == "references" and parse_id(r.get("id")) == ("doi", original["doi"])
+        for r in replica.get("relations", []))
+    if names <= words and cited:
+        return "replication_title_and_cited_doi"
+    return None
+
+
+def paired_report(report, pair, *, limit, dry_run, library, invoke, coverage):
+    en = pair["language"] == "en"
+    roles = ("replication", "original")
+    report.update(plan=dict(pair, providers=["crossref"], search_query=report["question"], dry_run=dry_run),
+                  answer_scope="study_pair", study_pair={})
+    def tr(ru, eng):
+        return eng if en else ru
+    if pair["clarification"]:
+        report.update(status="needs_clarification", clarification=pair["clarification"])
+        return report
+    if limit < 2:
+        report.update(status="needs_clarification", clarification=tr("Для двух записей укажите limit не меньше 2.",
+                                                                    "Use a limit of at least two for a pair of records."))
+        return report
+    offline = report["profile"] == "offline"
+    if dry_run or offline:
+        for role in roles:
+            coverage(report, "crossref", role, "not_called", reason="dry_run" if dry_run else "offline")
+    if dry_run:
+        report["status"] = "ok"
+        return report
+    saved = []
+    if offline:
+        try:
+            saved, stamp, truncated = shelf.read(library)
+        except (OSError, sqlite3.Error, ValueError):
+            coverage(report, "local_library", "search", "source_error", reason="library_unreadable")
+            report["status"] = "source_error"
+            return report
+        report["snapshot_at"] = stamp
+        coverage(report, "local_library", "search", "ok" if saved else "empty", count=len(saved))
+        if truncated:
+            report["gaps"].append(tr("Поиск ограничен последними записями библиотеки.",
+                                     "The search covered the most recent library records."))
+    deadline = time.monotonic() + 65
+    matches = {}
+    for role in roles:
+        spec = dict(pair[role])
+        hints = [pair["search_terms"]] if pair.get("search_terms") else []
+        if role == "original" and len(matches["replication"]) == 1:
+            ref = _title_reference(matches["replication"][0])
+            if ref:
+                hints.extend([ref[1], ref[2]])
+                if not spec["identifier"]:
+                    # Use the authors' spelling when it matches every surname supplied in the question.
+                    cited = re.split(r"\s+(?:and|&)\s+", ref[1], flags=re.I)
+                    if spec["authors"] and all(any(_same_name(a, b) for b in cited) for a in spec["authors"]):
+                        spec["authors"] = cited
+                        if not spec["year"]:
+                            spec["year"] = int(ref[2])
+        rows = saved if offline else invoke(report, "crossref", role, lambda: _rows(spec, hints), deadline)
+        matches[role] = [row for row in rows if _matches(spec, row)]
+        if role == "replication" and not spec["identifier"] and pair["original"]["authors"]:
+            named = []
+            for candidate in matches[role]:
+                ref = _title_reference(candidate)
+                if ref and all(any(_same_name(name, word) for word in ref[1].split())
+                               for name in pair["original"]["authors"]):
+                    named.append(candidate)
+            if named:
+                matches[role] = named
+
+    # A very common name in a large local shelf is not enough to choose a study.
+    bounded = all(len(rows) <= 20 for rows in matches.values())
+    linked = [(original, replica, how) for original in (matches["original"] if bounded else []) for replica in matches["replication"]
+              if original["doi"] != replica["doi"] and (how := _linked(original, replica))]
+    if len(linked) == 1:
+        original, replica, how = linked[0]
+        matches = {"original": [original], "replication": [replica]}
+        report["study_pair"]["relationship"] = how
+        if how == "replication_title_and_cited_doi":
+            link = {"type": "references", "id": original["doi"], "source": replica["source_url"]}
+            if link not in replica["relations"]:
+                replica["relations"].append(link)
+    ambiguous = False
+    retained = []
+    for role in ("original", "replication"):
+        by_doi = {row["doi"]: row for row in matches[role] if row.get("doi")}
+        if len(by_doi) == 1:
+            row = next(iter(by_doi.values()))
+            retained.append((row, 1))
+            report["study_pair"][role] = "doi:" + row["doi"]
+        elif len(by_doi) > 1:
+            ambiguous = True
+    report["records"] = reconcile(retained)
+    if library and not offline and retained:
+        try:
+            shelf.save(library, [r for r, _ in retained], report["checked_at"])
+        except (OSError, sqlite3.Error, ValueError):
+            report["gaps"].append(tr("Не удалось обновить локальную библиотеку.", "Could not update the local library."))
+    if ambiguous:
+        report.update(status="needs_clarification", clarification=tr(
+            "Нашлось несколько подходящих работ. Уточните название или DOI оригинала и репликации.",
+            "Several papers fit. Please give the titles or DOIs of the original and replication."))
+    elif not retained:
+        attempted = [row for row in report["coverage"] if row["called"]]
+        if not attempted:
+            report["status"] = "not_called"
+        elif all(row["status"] == "source_error" for row in attempted):
+            report["status"] = "source_error"
+        elif any(row["status"] == "source_error" for row in attempted):
+            report["status"] = "partial"
+        else:
+            report["status"] = "empty"
+        report["gaps"].append(tr("В полученных записях точного совпадения нет.", "No matching study in the retrieved records."))
+    else:
+        linked_pair = bool(report["study_pair"].get("relationship"))
+        report["status"] = "ok" if report["operation"] == "search" and linked_pair else "partial"
+        if not linked_pair:
+            report["gaps"].append(tr("Связь оригинала и репликации по просмотренным данным не подтверждена.",
+                                     "The retrieved metadata did not establish the replication relationship."))
+        if report["operation"] == "research":
+            report["gaps"].append(tr("Для сравнения результатов нужны подтверждающие фрагменты из каждой работы.",
+                                     "A comparison of results requires a supporting passage from each study."))
+    return report

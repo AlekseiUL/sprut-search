@@ -7,6 +7,7 @@ from xml.etree.ElementTree import ParseError
 
 from . import __version__, catalog_routing, privacy, source_http
 from .cancel import checkpoint
+from .world_bank import Clarification
 
 local_display = ContextVar("sprut_local_display", default=False)
 
@@ -133,6 +134,9 @@ def lookup(source, method, value="", *, profile="free-only", limit=3, dry_run=Fa
                 projected.append(row)
             report["records"] = projected
             report["status"] = "ok" if report["records"] else "empty"
+        except Clarification as exc:
+            reason = "ambiguous_event"
+            report.update(status="needs_clarification", clarification=str(exc))
         except source_http.SourceError as exc:
             reason = exc.code
             report["status"] = "source_error" if called else "not_called"

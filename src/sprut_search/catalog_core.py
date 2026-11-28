@@ -37,7 +37,7 @@ def _entry(source, definition):
     operations = {}
     for method in definition["capabilities"]:
         reading = method == "read_licensed_passage"
-        extra = ("text","locator","attribution","license_url") if reading else _SOURCE_FIELDS[source]
+        extra = ("text","locator","attribution","license_url","table") if reading else _SOURCE_FIELDS[source]
         operations[method] = dict(
             status="verified_default" if method in _VERIFIED.get(source, ()) else "implemented_unverified",
             material="licensed article passage" if reading else "bibliographic record",

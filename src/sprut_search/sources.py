@@ -1,5 +1,6 @@
 """Public metadata lookups. Only projected bibliographic fields leave these adapters."""
 
+import json
 import re
 from urllib.parse import quote, urlencode
 
@@ -216,3 +217,27 @@ def read_passages(pmcid, *, expected_doi=None):
     if raw is None:
         raise SourceError(provider, "full_text_unavailable")
     return parse_passages(raw, pmcid, expected_doi)
+
+def pmc_id(doi):
+    """Cross-check the DOI before accepting a public PMC archive identifier."""
+    endpoint = "https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/"
+    query = urlencode(dict(ids=doi, idtype="doi", format="json", tool="sprut-search"))
+    raw = fetch("pmc", endpoint + "?" + query, prefixes=[endpoint])
+    if raw is None:
+        return []
+    try:
+        payload = json.loads(raw)
+        rows = payload["records"]
+        if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+            raise ValueError
+    except (ValueError, TypeError, KeyError, UnicodeError):
+        raise SourceError("pmc", "invalid_response") from None
+    ids = set()
+    for row in rows:
+        pmcid = parse_id(row.get("pmcid"))
+        if (row.get("live") not in (False, "false") and pmcid and pmcid[0] == "pmcid"
+                and parse_id(row.get("doi")) == ("doi", doi)):
+            ids.add(pmcid[1])
+    if len(ids) > 1:
+        raise SourceError("pmc", "identity_mismatch")
+    return list(ids)

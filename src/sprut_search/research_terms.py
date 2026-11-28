@@ -3,6 +3,16 @@ import re
 import unicodedata
 
 
+_CYRILLIC_LATIN = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъыьэюя",
+                           "a b v g d e e zh z i i k l m n o p r s t u f kh ts ch sh shch _ y _ e yu ya".split()))
+
+
+def romanized(word):
+    """Normalize a public place or author name for matching across alphabets."""
+    value = "".join(_CYRILLIC_LATIN.get(c, c) for c in word.casefold()).replace("_", "")
+    return "".join(c for c in unicodedata.normalize("NFKD", value) if not unicodedata.combining(c))
+
+
 # The long phrases go first. Public API queries use ordinary scientific terminology.
 _GLOSSES = (
     (r"(?:средн\w*\s+(?:радиационн\w*|лучист\w*|радиантн\w*)\s+температур\w*|"
@@ -25,6 +35,7 @@ _GLOSSES = (
     (r"(?:на\s+(?:прямом\s+)?солнце|под\s+прям\w*\s+солнечн\w*\s+луч\w*|"
      r"без\s+тени|солнечн\w*\s+(?:погод\w*|дн\w*))", "sunlight"),
     (r"(?:дн[её]м|дневн\w*\s+время)", "daytime"),
+    (r"летом|летн(?:ий|яя|ее|ие|их|ем|его|ей|юю|ими)", "summer"),
     (r"жарк\w*\s+(?:день|дн\w*)", "hot days"),
     (r"городск\w*", "urban"),
     (r"(?:теплов\w*|термическ\w*)\s+комфорт\w*", "thermal comfort"),

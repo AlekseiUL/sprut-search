@@ -1,0 +1,312 @@
+"""Compare a specific assertion with attributable, licensed text of the same work.
+
+The rules recognize a complete statement, an explicit opposite direction, or a
+different reported point estimate with the same surrounding statement. Partial
+word overlap, a matched number or an LLM's translation cannot decide a verdict.
+"""
+from __future__ import annotations
+
+import re
+import unicodedata
+from collections.abc import Iterable
+from decimal import Decimal
+
+from .records import parse_id
+from .source_http import SourceError
+from .source_jats import _grant
+
+
+_EXPLANATIONS = {
+    "same_statement": "The cited location states the claim with its scope and qualifiers.",
+    "opposite_direction": "The cited location reports the opposite direction or explicitly negates that change under the same conditions.",
+    "different_value": "The cited location reports a different value for the same stated quantity and conditions.",
+    "different_uncertainty": "The cited location reports a different uncertainty for the same estimate, unit and conditions.",
+    "conflicting_passages": "The inspected locations disagree on this claim. The difference needs interpretation.",
+    "identity_unconfirmed": "The supplied record does not identify one unambiguous article DOI.",
+    "editorial_status": "An editorial notice or publication status requires review before using this version as evidence.",
+    "no_eligible_passage": "No attributable passage with a verified identity, license and locator was available.",
+    "locator_unavailable": "The specified locator was absent from the eligible passages of this article.",
+    "population_mismatch": "The located statement names a different population or group.",
+    "unit_mismatch": "The located measurement uses a different unit. No conversion was assumed.",
+    "uncertainty_mismatch": "The located statement uses a different uncertainty convention or includes uncertainty missing from the claim.",
+    "no_matching_statement": "The inspected text did not establish the full claim, including its scope, units, uncertainty and direction. A matching topic alone is insufficient.",
+}
+
+# Keep SI units, chemical formulas, inequalities, subscripts and case-sensitive
+# identifiers distinct. Only the first letter of ordinary sentence-initial
+# words is folded. No unit conversion or implied precision is introduced.
+_DIGIT = r"[+−-]?(?:\d+(?:[.]\d+)?|[.]\d+)(?:[eE][+−-]?\d+)?"
+_MEASURE = re.compile(rf"(?:\b(?:was|were)\s+|\b(?:increased|decreased|reduced|raised|lowered)\s+by\s+"
+                      rf"|\b(?:составил[аои]?|составлял[аои]?)\s+|\s=\s*)"
+                      rf"(?P<estimate>{_DIGIT})(?![\d.,]\d)", re.I)
+_DIRECTION = re.compile(
+    r"\b(?:(did not) (increase|decrease|reduce|raise|lower)|"
+    r"(increased|raised|decreased|reduced|lowered|higher|lower)|"
+    r"(повысил[аои]?|увеличил[аои]?|понизил[аои]?|снизил[аои]?|выше|ниже))\b", re.I)
+_POSITIVE = {"increase", "raise", "increased", "raised", "higher", "выше"}
+_HEDGE = re.compile(
+    r"\b(?:whether|hypothes\w*|could|might|may|would|expect\w*|probably|perhaps|planned|"
+    r"we aimed|our aim|expected to|assuming|if|suggest\w*|we predict\w*|speculat\w*|"
+    r"предполож\w*|ожида\w*|возможно|гипотез\w*|если|планировал\w*)\b", re.I)
+_INELIGIBLE_SECTION = re.compile(
+    r"\b(?:background|introduction|references|acknowledg\w*|bibliography|objectives?|"
+    r"hypothesis|limitations|previous studies|введение|литература|гипотез\w*)\b", re.I)
+_SENTENCES = re.compile(r"(?<=[.!?])\s+(?=[A-ZА-ЯЁ(])")
+_UNCERTAINTY = re.compile(r"±|\b(?:CI|SD|SE|SEM|confidence intervals?|credible intervals?|"
+                         r"standard (?:errors?|deviations?)|доверительн\w* интервал\w*)\b")
+_RADIUS = re.compile(rf"±\s*(?P<radius>{_DIGIT})(?![\d.,]\d)")
+_FIRST_WORD = re.compile(r"^(?:The|An?|In|On|At|From|During|For|With|Compared|Each|Mean|Median|"
+                         r"Group|Treatment|Control|Table|Data|Water|Mulch|All|We|В|При|Средн\w+)\b")
+_POPULATION = r"(?:adults|children|adolescents|adult participants|group [A-Z0-9]+|the (?:control|treatment) group)"
+_UNIT = re.compile(r"\s*(%|°[CF]|K|kg|mg|µg|g|mm|cm|km|m|ms|s|h|minutes?|seconds?|days?|years?|"
+                   r"mL|L|MPa|kPa|Pa|mW|MW|W)(?![\w/·^⁻])")
+
+
+def _form(value: str) -> str:
+    text = unicodedata.normalize("NFC", value.strip()).replace("−", "-")
+    text = re.sub(r"\s+", " ", text).strip()
+    text = re.sub(r"(?<=\d)\s+(?:percent|per cent)\b", "%", text)
+    text = re.sub(r"\s*±\s*", " ± ", text)
+    text = re.sub(r"(\d)\s+%", r"\1%", text)
+    return _FIRST_WORD.sub(lambda m: m[0].lower(), text).strip().removesuffix(".").strip()
+
+
+def _scope_form(text: str) -> str:
+    """Keep the same explicit population when it moved within a simple clause."""
+    match = re.fullmatch(rf"in ({_POPULATION}), ([^,;]+)", text)
+    if match:
+        return _form(match[2]) + " {population} " + match[1]
+    match = re.fullmatch(rf"([^,;]+?) in ({_POPULATION})( (?:was|were) .+)?", text)
+    if match:
+        return _form(match[1] + (match[3] or "")) + " {population} " + match[2]
+    return text
+
+
+def _direction_frame(text: str) -> tuple[str, str, bool] | None:
+    hits = list(_DIRECTION.finditer(text))
+    if len(hits) != 1:
+        return None
+    m = hits[0]
+    word = (m[2] or m[3] or m[4]).lower()
+    direction = "up" if word in _POSITIVE or word.startswith(("повысил", "увеличил")) else "down"
+    # Merely failing to increase does not imply a decrease (or vice versa).
+    shape = "{comparative}" if word in {"higher", "lower", "выше", "ниже"} and not m[1] else "{change}"
+    return text[:m.start()] + shape + text[m.end():], direction, bool(m[1])
+
+
+def _point_estimate(text: str) -> tuple[str, str] | None:
+    matches = list(_MEASURE.finditer(text))
+    if len(matches) != 1:
+        return None
+    start, end = matches[0].span("estimate")
+    # The first number of an interval, count range or clock is not an
+    # independently reported point estimate.
+    if re.match(r"\s*(?:[-–—:/]|to\b|and\b)", text[end:]):
+        return None
+    return text[:start] + "{value}" + text[end:], text[start:end]
+
+
+def _compare(claim: str, statement: str) -> str | None:
+    claim, statement = _scope_form(claim), _scope_form(statement)
+    if claim == statement:
+        return "same_statement"
+    ours, theirs = _direction_frame(claim), _direction_frame(statement)
+    if ours and theirs and ours[0] == theirs[0]:
+        if ours[1:] == theirs[1:]:
+            return "same_statement"
+        uncertain_scope = re.search(r"\b(?:not|no|never|neither|failed|absence|non.?significant|"
+                                    r"не|никогда)\b|[<>≤≥]", ours[0], re.I)
+        if not uncertain_scope and (ours[1] == theirs[1] or not (ours[2] or theirs[2])):
+            return "opposite_direction"
+    left, right = _point_estimate(claim), _point_estimate(statement)
+    if left and right and left[0] == right[0] and left[1] != right[1]:
+        # Decimal precision alone cannot establish a contradiction.
+        if Decimal(left[1]) != Decimal(right[1]):
+            return "different_value"
+    if left and right and left[1] == right[1]:
+        lrad, rrad = list(_RADIUS.finditer(claim)), list(_RADIUS.finditer(statement))
+        if len(lrad) == len(rrad) == 1:
+            l, r = lrad[0], rrad[0]
+            if (claim[:l.start()] == statement[:r.start()] and claim[l.end():] == statement[r.end():]
+                    and Decimal(l["radius"]) != Decimal(r["radius"])):
+                return "different_uncertainty"
+    return None
+
+
+def _eligible(record: dict, passage: dict) -> bool:
+    if not all(isinstance(passage.get(key), str) and passage[key].strip()
+               for key in ("text", "locator", "url", "license", "license_url", "attribution")):
+        return False
+    doi = parse_id(record.get("doi"))
+    if passage.get("doi") and parse_id(passage["doi"]) != doi:
+        return False
+    pmcid = parse_id(passage.get("pmcid"))
+    if passage.get("pmcid") and (not pmcid or pmcid[0] != "pmcid" or pmcid != parse_id(record.get("pmcid"))):
+        return False
+    if not passage.get("doi") and not pmcid:
+        return False
+    try:
+        label, _ = _grant(passage["license_url"])
+    except SourceError:
+        return False
+    return label == passage["license"]
+
+
+def _statement_candidate(text: str) -> bool:
+    if (_HEDGE.search(text) or "?" in text or "[ref" in text or
+            text.endswith(("…", "...")) or any(char in text for char in ('"', "«", "»", "“", "”"))):
+        return False
+    return len(re.findall(r"[^\W\d_]+", text)) >= 3
+
+
+def _table_match(claim: str, passage: dict) -> str | None:
+    table = passage.get("table", {})
+    # The caption retains the time point and other conditions. The row and
+    # column distinguish groups, outcomes, units and uncertainty conventions.
+    fields = ("caption", "row", "column", "value")
+    if not all(isinstance(table.get(k), str) and table[k].strip() for k in fields):
+        return None
+    parts = claim.split("|")
+    if len(parts) == 5:
+        if not table.get("note") or _form(parts[4]) != _form(table["note"]):
+            return None
+        parts.pop()
+    if len(parts) != len(fields):
+        return None
+    if any(_form(part) != _form(table[key]) for key, part in zip(fields[:3], parts[:3])):
+        return None
+    value, observed = _form(parts[3]), _form(table["value"])
+    if value == observed:
+        return "same_statement"
+    # A discrepancy between explicitly labelled numeric values is meaningful
+    # only if the rest, including signs, units and uncertainty, still matches.
+    return _compare("value was " + value, "value was " + observed)
+
+
+def _statements(text: str) -> list[str]:
+    sentences = _SENTENCES.split(text)
+    # Numbered assertions (e.g. 'F1. (meta)data ...') may look like two
+    # sentences. Always consider a full eligible paragraph before its parts.
+    return [text, *sentences] if len(sentences) > 1 else [text]
+
+
+def _reason(claim: str, passage: dict) -> set[str]:
+    if passage.get("kind") == "table_cell":
+        match = _table_match(claim, passage)
+        return {match} if match else set()
+    text = passage["text"]
+    if _INELIGIBLE_SECTION.search(passage.get("section") or "") or not _statement_candidate(text):
+        return set()
+    sentences = _SENTENCES.split(text)
+    # Do not cut a qualifying/reversing follow-up out of the quoted paragraph.
+    if len(sentences) > 1 and re.search(r"\b(?:however|but|except|only|incorrect|contrary|"
+                                       r"overstat\w*|mislead\w*|did not hold|was false|"
+                                       r"not (?:the case|supported|observed|confirmed|reproduc\w*)|"
+                                       r"однако|но|только|кроме|ошибоч\w*)\b", text, re.I):
+        return set()
+    return {match for sentence in _statements(text) if (match := _compare(claim, _form(sentence)))}
+
+
+def _quantity_context(claim: str, passage: dict) -> dict:
+    table = passage.get("table") if passage.get("kind") == "table_cell" else None
+    if table:
+        # A column header such as 'mean (kg), SD' is preserved verbatim. Its
+        # notation must travel with the cell, even if no unit can be parsed.
+        return {k: table[k] for k in ("row_headers", "row", "column", "value", "caption", "note") if k in table}
+    statement = next(s for s in _statements(passage["text"]) if _compare(claim, _form(s)))
+    text = _form(statement)
+    estimates = list(_MEASURE.finditer(text))
+    estimate = estimates[0] if len(estimates) == 1 else None
+    unit = radius = None
+    if estimate:
+        after = text[estimate.end("estimate"):]
+        radius = _RADIUS.match(after.lstrip())
+        unit = _UNIT.match(after.lstrip()[radius.end():] if radius else after)
+    population = re.search(rf"\b[Ii]n ({_POPULATION})\b", statement)
+    return {"statement": statement, "point_estimate": estimate["estimate"] if estimate else None,
+            "unit": unit[1] if unit else None, "population_or_group": population[1] if population else None,
+            "plus_minus": radius["radius"] if radius else None,
+            "uncertainty_explicit": bool(_UNCERTAINTY.search(statement))}
+
+
+def _context_mismatch(claim: str, statement: str) -> str | None:
+    """Explain close misses without using a different population or unit as proof."""
+    claim, statement = _scope_form(claim), _scope_form(statement)
+    if claim == statement:
+        return None
+    left, sep, left_group = claim.partition(" {population} ")
+    right, _, right_group = statement.partition(" {population} ")
+    if left == right and left_group != right_group and (sep or right_group):
+        return "population_mismatch"
+    # Mask just one unambiguous feature at a time. Never use topic overlap
+    # to label an unrelated paragraph as a near miss.
+    if (re.sub(r"\b(?:SEM|SD|SE|CI)\b", "{uncertainty}", claim) ==
+            re.sub(r"\b(?:SEM|SD|SE|CI)\b", "{uncertainty}", statement)):
+        return "uncertainty_mismatch"
+
+    def unit_frame(s: str) -> str:
+        estimates = list(_MEASURE.finditer(s))
+        if len(estimates) != 1:
+            return s
+        start = estimates[0].end()
+        radius = re.match(rf"\s*±\s*{_DIGIT}", s[start:])
+        if radius:
+            start += radius.end()
+        m = _UNIT.match(s[start:])
+        return s[:start] + "{unit}" + s[start+m.end():] if m else s
+    if unit_frame(claim) == unit_frame(statement):
+        return "unit_mismatch"
+    # An estimate can be omitted from a paraphrase, but this checker cannot
+    # silently discard the author's explicitly stated uncertainty.
+    if _RADIUS.sub("", claim).split() == _RADIUS.sub("", statement).split():
+        return "uncertainty_mismatch"
+    return None
+
+
+def _result(reason: str, evidence: list[dict] | None = None) -> dict:
+    verdict = {"same_statement": "supports", "opposite_direction": "contradicts",
+               "different_value": "contradicts", "different_uncertainty": "contradicts"}.get(reason, "insufficient")
+    return {"verdict": verdict, "reason": reason, "explanation": _EXPLANATIONS[reason],
+            "evidence": evidence or []}
+
+
+def assess(claim: str, record: dict, passages: Iterable[dict], *, locator: str | None = None) -> dict:
+    """Compare the claim against this work only, using the source's language."""
+    doi = parse_id(record.get("doi")) if record else None
+    if not doi or doi[0] != "doi" or record.get("identity_conflict"):
+        return _result("identity_unconfirmed")
+    if record.get("integrity", "unknown") != "unknown" or record.get("kind") in {
+            "retraction", "correction", "dataset", "software"}:
+        return _result("editorial_status")
+    eligible = [p for p in passages if _eligible(record, p)]
+    if not eligible:
+        return _result("no_eligible_passage")
+    if locator is not None and not any(p["locator"] == locator for p in eligible):
+        return _result("locator_unavailable")
+    normalized = _form(claim)
+    if not _statement_candidate(normalized):
+        return _result("no_matching_statement")
+    matches = [(reason, p) for p in eligible for reason in sorted(_reason(normalized, p))]
+    supporting = next((p for r, p in matches if r == "same_statement"), None)
+    opposing = next((p for r, p in matches if r != "same_statement"), None)
+    if supporting is not None and opposing is not None:
+        return _result("conflicting_passages", [supporting, opposing])
+    for reason, p in matches:
+        if locator is None or locator == p["locator"]:
+            result = _result(reason, [p])
+            if p.get("kind") == "table_cell":
+                result["scope"] = "reported_table_cell"
+            if p.get("kind") == "table_cell" or re.search(r"\d", normalized):
+                result["quantitative_context"] = _quantity_context(normalized, p)
+            return result
+    for p in eligible:
+        if (locator and locator != p["locator"] or p.get("kind") == "table_cell" or
+                _INELIGIBLE_SECTION.search(p.get("section") or "") or not _statement_candidate(p["text"])):
+            continue
+        for statement in _statements(p["text"]):
+            reason = _context_mismatch(normalized, _form(statement))
+            if reason:
+                result = _result(reason)
+                result["nearby_locations"] = [{k: p[k] for k in ("locator", "url")}]
+                return result
+    return _result("no_matching_statement")

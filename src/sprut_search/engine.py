@@ -18,6 +18,7 @@ from .registry import REGISTRY
 from .search_tasks import TASKS
 from .query_guidance import for_operation
 from .question import references_in
+from . import article_tables, research_routes
 
 
 def now():
@@ -171,6 +172,93 @@ class Engine:
     def resolve(self, identifier, *, profile=None):
         return self._run("resolve", identifier, None, 1, profile, identifier, False)
 
+    def verify_claim(self, claim, doi, *, locator=None, profile=None):
+        """Compare one public statement with the licensed text of one exact DOI."""
+        return self._article_check("verify_claim", claim, doi, profile, locator=locator)
+
+    def read_table(self, doi, *, row=None, column=None, table=None, profile=None):
+        """List labelled tables or return a single cell with its original axes."""
+        return self._article_check("read_table", "Table lookup", doi, profile,
+                                   row=row, column=column, table=table)
+
+    @bounded_run
+    def _article_check(self, operation, question, doi, profile, *, locator=None, row=None,
+                       column=None, table=None):
+        from . import claim_check
+        effective = self.profile if profile is None else profile
+        target = parse_id(doi)
+        empty = dict(schema_version="1", operation=operation, status="invalid_input", question=None,
+                     profile=effective, checked_at=now(), coverage=[], records=[], claims=[], gaps=[], evidence=[])
+        if operation == "verify_claim":
+            empty["verdict"] = "insufficient"
+        if (effective not in ("offline", "free-only") or not target or target[0] != "doi"
+                or not isinstance(question, str) or not 1 <= len(question.strip()) <= 1500
+                or any(s is not None and (not isinstance(s, str) or not 1 <= len(s.strip()) <= 300)
+                       for s in (locator, row, column, table)) or (row is None) != (column is None)):
+            return dict(empty, gaps=["Supply one DOI and a public claim or matching row and column labels."])
+        if self.profile == "offline" and effective != "offline":
+            return dict(empty, profile="offline", status="not_called", gaps=["Offline profile."])
+        values = (question, doi, locator, row, column, table)
+        if any(privacy.requires_offline(v) for v in values):
+            effective = "offline"
+        if effective != "offline" and privacy.private_input(*values):
+            return dict(empty, status="needs_clarification", clarification=privacy.clarify(question))
+        deadline = time.monotonic() + 65
+        report = self.resolve(target[1], profile=effective)
+        report.update(operation=operation, question=question.strip(), doi=target[1])
+        report["plan"]["language"] = "ru" if re.search("[а-яё]", question, re.I) else "en"
+        if operation == "verify_claim":
+            report["verdict"] = "insufficient"
+        if effective == "offline":
+            return dict(report, status="partial", reason="offline_metadata_only")
+        matches = [r for r in report["records"] if r.get("doi") == target[1]]
+        if len(matches) != 1 or matches[0].get("identity_conflict"):
+            return dict(report, status="partial", reason="exact_record_unavailable",
+                        gaps=[*report["gaps"], "An unambiguous matching DOI record is required."])
+        record = matches[0]
+        if record["integrity"] != "unknown" or record["kind"] in ("correction", "retraction", "dataset", "software"):
+            return dict(report, status="partial", reason="check_record_and_editorial_notices",
+                        gaps=[*report["gaps"], "Check the record type, version and linked editorial notices."])
+        if not record.get("pmcid"):
+            ids = invoke(report, "pmc", "resolve_doi", lambda: sources.pmc_id(target[1]), deadline, record["record_id"])
+            if len(ids) == 1:
+                record["pmcid"] = ids[0]
+        if not record.get("pmcid"):
+            return dict(report, status="partial", reason="archive_copy_unavailable",
+                        gaps=[*report["gaps"], "No matching archived article could be identified."])
+        passages = self._passages(report, record, deadline)
+        if not passages:
+            return dict(report, status="partial", reason="licensed_text_unavailable",
+                        gaps=[*report["gaps"], "No eligible article text was available. See coverage for the source response."])
+        if operation == "verify_claim":
+            decision = claim_check.assess(question, record, passages, locator=locator)
+            selected = decision.pop("evidence")
+            report.update(decision)
+            if decision["verdict"] == "insufficient":
+                report["gaps"].append(decision["explanation"])
+            report["status"] = "partial" if decision["verdict"] == "insufficient" else "ok"
+        else:
+            headings = article_tables.headings(passages)
+            report["available_tables"] = [h for h in headings if not table or h["label"].casefold().rstrip(".")
+                                          == table.strip().casefold().rstrip(".")]
+            if row is None:
+                report["status"] = "ok" if report["available_tables"] else "partial"
+                if not report["available_tables"]:
+                    report["gaps"].append("No eligible labelled tables matched.")
+                return report
+            selected = article_tables.select_cell(passages, row, column, table)
+            if len(selected) != 1:
+                reason = "ambiguous_cell" if selected else "cell_not_found"
+                return dict(report, status="partial", reason=reason, gaps=[*report["gaps"],
+                            "Match exactly one table, row and column. Inspect available_tables for labels."])
+            report["cell"] = selected[0]["table"]
+            report["status"] = "ok"
+        for item in selected:
+            self._add_evidence(report, record, item)
+        report["counts"]["passages_used"] = len(report["evidence"])
+        self._remember(report)
+        return report
+
     @bounded_run
     def _run(self, operation, question, query_en, limit, profile, identifier, dry_run):
         effective = self.profile if profile is None else profile
@@ -199,6 +287,11 @@ class Engine:
         en = not bool(re.search("[а-яё]", question, re.I))
         def tr(ru, english):
             return english if en else ru
+        if identifier is None and operation in ("research", "search"):
+            pair = research_routes.replication_plan(question, query_en)
+            if pair is not None:
+                return research_routes.paired_report(report, pair, limit=limit, dry_run=dry_run,
+                                                     library=self.library, invoke=invoke, coverage=coverage)
         topic_question = question
         target = parse_id(identifier if identifier is not None else question)
         nct_tokens = re.findall(r"\bNCT[\w-]+\b", question + " " + str(identifier or ""), re.I)
@@ -235,7 +328,7 @@ class Engine:
             result = self.catalog(*specific, profile=effective, limit=limit, dry_run=dry_run)
             result.update(run_id=report["run_id"], question=report["question"], operation=operation,
                           plan=dict(providers=[specific[0]], language="en" if en else "ru", dry_run=dry_run),
-                          answer_scope="catalog_record", clarification=None)
+                          answer_scope="catalog_record", clarification=result.get("clarification"))
             if result["coverage"][0]["reason"] == "specify_one_ISO3_country":
                 result.update(status="needs_clarification", clarification=tr(
                     "Уточните одну страну для этого значения. Можно указать её название или трёхбуквенный код.",
@@ -409,32 +502,46 @@ class Engine:
             if not record.get("pmcid") or record["integrity"] != "unknown":
                 continue
             opened += 1
-            passages = invoke(report, "europe_pmc", "read_passages",
-                              lambda: sources.read_passages(record["pmcid"], expected_doi=record.get("doi")),
-                              deadline, record["record_id"])
-            if (not passages and not tried_pmc_copy and report["coverage"][-1]["reason"]
-                    in ("timeout", "unavailable", "fulltext_unavailable")):
+            passages = self._passages(report, record, deadline, allow_mirror=not tried_pmc_copy)
+            if report["coverage"][-1]["provider"] == "pmc":
                 tried_pmc_copy = True
-                passages = invoke(report, "pmc", "read_passages",
-                                  lambda: sources.read_pmc_copy(record["pmcid"], expected_doi=record.get("doi")),
-                                  deadline, record["record_id"])
+            for table in article_tables.headings(passages):
+                report.setdefault("available_tables", []).append(dict(table, doi=record.get("doi")))
             best = interpret.select_evidence(plan, record, passages)
             if best is None:
                 continue
             represented_versions.update(versions)
-            locator = best["locator"]
-            fingerprint = "\n".join([record["record_id"], locator, best["text"]])
-            evid = hashlib.sha256(fingerprint.encode()).hexdigest()[:24]
-            evidence = dict(best, evidence_id=evid, record_id=record["record_id"],
-                            read_scope="fulltext_passage", checked_at=now())
-            report["evidence"].append(evidence)
-            record.update(read_scope="fulltext_passage", access="open", reuse="licensed_passage",
-                          license_url=best["license_url"], attribution=best["attribution"])
-            summary = interpret.summarize(plan, best)
+            self._add_evidence(report, record, best)
+        self._remember(report)
+
+    def _passages(self, report, record, deadline, allow_mirror=True):
+        passages = invoke(report, "europe_pmc", "read_passages",
+                          lambda: sources.read_passages(record["pmcid"], expected_doi=record.get("doi")),
+                          deadline, record["record_id"])
+        if (not passages and allow_mirror and report["coverage"][-1]["reason"] in
+                ("timeout", "unavailable", "fulltext_unavailable", "full_text_unavailable")):
+            passages = invoke(report, "pmc", "read_passages",
+                              lambda: sources.read_pmc_copy(record["pmcid"], expected_doi=record.get("doi")),
+                              deadline, record["record_id"])
+        return passages
+
+    def _add_evidence(self, report, record, best):
+        locator = best["locator"]
+        fingerprint = "\n".join([record["record_id"], locator, best["text"]])
+        evid = hashlib.sha256(fingerprint.encode()).hexdigest()[:24]
+        evidence = dict(best, evidence_id=evid, record_id=record["record_id"],
+                        read_scope="fulltext_passage", checked_at=now())
+        report["evidence"].append(evidence)
+        record.update(read_scope="fulltext_passage", access="open", reuse="licensed_passage",
+                      license_url=best["license_url"], attribution=best["attribution"])
+        if report["operation"] == "research":
+            summary = interpret.summarize(report["plan"], best)
+            kind = best.get("kind", "excerpt" if summary == best["text"] else "paraphrase")
             report["claims"].append(dict(claim_id=f"C{len(report['claims'])+1}", text=summary,
-                                         kind="excerpt" if summary == best["text"] else "paraphrase",
-                                         record_id=record["record_id"], evidence_ids=[evid],
+                                         kind=kind, record_id=record["record_id"], evidence_ids=[evid],
                                          url=best["url"], locator=locator))
+
+    def _remember(self, report):
         if report["evidence"]:
             with self._lock:
                 self._evidence[report["run_id"]] = {e["evidence_id"]: e for e in report["evidence"]}

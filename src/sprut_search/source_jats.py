@@ -5,6 +5,7 @@ from collections import Counter
 from xml.etree import ElementTree as ET
 
 from .source_http import SourceError
+from . import article_tables
 
 _XLINK = "{http://www.w3.org/1999/xlink}href"
 _CC = re.compile(
@@ -36,7 +37,7 @@ def _plain(node):
 
 def _inline_text(node, depth=0):
     """Keep scientific notation explicit; skip paragraphs with unsupported markup."""
-    title = depth == 0 and node.tag in {"title", "article-title"}
+    title = depth == 0 and node.tag in {"title", "article-title", "label", "th", "td"}
     if depth > 64 or (not title and node.tag not in _INLINE):
         return None
     if node.tag == "break":
@@ -193,9 +194,9 @@ def _segments(text):
 
 
 def _collect(root, pmcid):
-    # Only traverse authored prose. Figures, captions, tables, quotations,
-    # reference lists, nested articles and supplements are outside this scope.
+    # Keep prose and explicitly labelled table cells separate. Never follow references.
     results = []
+    table_results = []
     url = "https://europepmc.org/articles/" + pmcid
 
     def walk(node, path, anchor, section, depth=0):
@@ -207,6 +208,24 @@ def _collect(root, pmcid):
         element_id = node.get("id", "")
         if _SAFE_ID.fullmatch(element_id):
             anchor, path = element_id, node.tag + "#" + element_id
+        if node.tag == "table-wrap":
+            if len(table_results) >= 800:
+                return
+            def render(n):
+                if n is None or (n.tag in {"td", "th"} and len(n.findall("p")) > 1):
+                    return ""
+                return _clean(_inline_text(n) or "")
+            for item, suffix in article_tables.cells(node, render):
+                location = section + " " + item["table"]["caption"]
+                if re.search(r"\b(methods?|procedures?|protocols?|materials|experimental setup)\b", location, re.I):
+                    continue
+                if re.search(r"\b[ACGTUNacgtun]{16,}\b", item["text"] + " " + item["table"].get("note", "")):
+                    continue
+                table_results.append(dict(item, locator=path + suffix, section=section,
+                                          url=url + ("#" + anchor if anchor else "")))
+                if len(table_results) >= 800:
+                    break
+            return
         if node.tag == "p":
             text = _inline_text(node)
             if text is None:
@@ -223,14 +242,14 @@ def _collect(root, pmcid):
         counts = Counter()
         for child in node:
             counts[child.tag] += 1
-            if child.tag in _GROUPS or child.tag == "p":
+            if child.tag in _GROUPS or child.tag in {"p", "table-wrap"}:
                 walk(child, f"{path}/{child.tag}[{counts[child.tag]}]", anchor, title[:300] or section, depth + 1)
 
     for name in ("body", "floats-group"):
         container = root.find(name)
         if container is not None:
             walk(container, name, "", "")
-    return results
+    return results + table_results
 
 
 def parse_passages(raw, pmcid, expected_doi=None):
@@ -253,7 +272,14 @@ def parse_passages(raw, pmcid, expected_doi=None):
     meta = root.find("front/article-meta")
     if meta is None:
         raise SourceError(_PROVIDER, "identity_mismatch")
-    ids = {n.get("pub-id-type"): (n.text or "").strip() for n in meta.findall("article-id")}
+    identifiers = meta.findall("article-id")
+    for kinds in ({"doi"}, {"pmc", "pmcid"}):
+        values = {(n.text or "").strip().casefold() for n in identifiers if n.get("pub-id-type") in kinds}
+        if "pmc" in kinds:
+            values = {v.removeprefix("pmc") for v in values}
+        if len(values) > 1:
+            raise SourceError(_PROVIDER, "identity_mismatch")
+    ids = {n.get("pub-id-type"): (n.text or "").strip() for n in identifiers}
     article_pmc = (ids.get("pmcid") or ids.get("pmc") or "").upper()
     if article_pmc.isdigit():
         article_pmc = "PMC" + article_pmc

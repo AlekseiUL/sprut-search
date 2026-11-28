@@ -62,6 +62,8 @@ def markdown(run):
             lines.append(f"- {_link(rec['title'], rec['url'])} — {fields}")
             if rec.get("read_scope") == "licensed_passage":
                 lines.extend([_inline(rec["text"]), _link("License", rec["license_url"])])
+                if rec.get("table", {}).get("note"):
+                    lines.append(_inline(rec["table"]["note"]))
         lines.extend("- " + _inline(gap) for gap in run["gaps"])
         if run.get("source_url") and not run["records"]:
             lines.append(_link(run["source"], run["source_url"]))
@@ -100,6 +102,24 @@ def markdown(run):
         if plan.get("identifier"):
             lines.append("ID — " + _inline(plan["identifier"]))
         lines.append(tr("Источники", "Sources") + " — " + ", ".join(plan.get("providers", [])))
+    if run.get("verdict"):
+        names = {"supports": "подтверждает", "contradicts": "противоречит", "insufficient": "недостаточно сведений"}
+        lines += [tr("Проверка тезиса", "Claim check") + " — " + tr(names[run["verdict"]], run["verdict"]), ""]
+        if run.get("explanation"):
+            lines.extend([_inline(run["explanation"]), ""])
+    if run["operation"] in ("verify_claim", "read_table"):
+        for ev in run.get("evidence", []):
+            lines.extend([_inline(ev["text"]), _link(ev["locator"], ev["url"]) + " · " +
+                          _inline(ev["attribution"]) + " · " + _link(ev["license"], ev["license_url"]), ""])
+            if ev.get("table", {}).get("note"):
+                lines.extend([_inline(ev["table"]["note"]), ""])
+    if run.get("available_tables"):
+        lines += ["## " + tr("Таблицы", "Tables"), ""]
+        for table in run["available_tables"]:
+            lines.extend([_link(table["label"], table["url"]) + " — " + _inline(table["caption"]),
+                          tr("Строки", "Rows") + " — " + _inline(" · ".join(table["rows"])),
+                          tr("Столбцы", "Columns") + " — " + _inline(" · ".join(table["columns"])),
+                          _inline(table["attribution"]) + " · " + _link("License", table["license_url"]), ""])
     if run.get("claims"):
         lines += ["## " + tr("Что известно", "Findings"), ""]
         evidence = {e["evidence_id"]: e for e in run["evidence"]}

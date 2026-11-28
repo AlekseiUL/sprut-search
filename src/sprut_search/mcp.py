@@ -35,6 +35,16 @@ def tool_list():
          "If needs_clarification, ask the user the returned question.", search_fields, ["question"]),
         ("search", "Find relevant papers, datasets or software with source links. "
          "Return bibliographic records.", search_fields, ["question"]),
+        ("verify_claim", "Check one public factual assertion against the licensed primary article identified by its DOI. "
+         "Prefer a single statement in the source language. Return supports, contradicts or insufficient; "
+         "cite only the returned evidence. A metadata match cannot establish a result.",
+         {"claim": {**question, "description": "One specific public assertion, including conditions, units and uncertainty."},
+          "doi": {**identifier, "description": "Exact DOI of the study."},
+          "locator": {"type": "string", "minLength": 1, "maxLength": 300}, "profile": profile}, ["claim", "doi"]),
+        ("read_table", "Find exact row and column labels in a DOI's licensed JATS tables. Pass just the DOI "
+         "to list available labels, then supply both row and column to get an attributable cell with units.",
+         {"doi": {**identifier, "description": "Exact DOI of the article."}, "profile": profile,
+          **{key: {"type": "string", "minLength": 1, "maxLength": 300} for key in ("row", "column", "table")}}, ["doi"]),
         ("resolve", "Look up the registry entry for a DOI, PMID, PMCID or ERIC ID.",
          {"identifier": identifier, "profile": profile}, ["identifier"]),
         ("read_evidence", "Read a cited passage by its two handles from this session.",
@@ -54,6 +64,7 @@ def tool_list():
         "properties": {
             "status": {"type": "string"},
             "run_id": {"type": "string"},
+            "verdict": {"type": "string", "enum": ["supports", "contradicts", "insufficient"]},
             "records": {"type": "array", "items": {"type": "object"},
                         "description": "Bibliographic records including source links."},
             "claims": {"type": "array", "items": {"type": "object"},
@@ -69,7 +80,7 @@ def tool_list():
                          "additionalProperties": False},
             outputSchema=output,
             annotations=types.ToolAnnotations(readOnlyHint=True, destructiveHint=False,
-                                              openWorldHint=name in ("research", "search", "resolve", "catalog")),
+                                              openWorldHint=name in ("research", "search", "resolve", "catalog", "read_table", "verify_claim")),
         )
         for name, description, fields, required in definitions
     ]
@@ -78,6 +89,7 @@ def tool_list():
 def create_server(engine):
     server = Server("sprut-search", version=__version__, instructions=(
         "Use research for a finding, search for a reading list, and resolve for a DOI, PMID, PMCID or ERIC ID. "
+        "Use verify_claim for a precise assertion and DOI, and read_table for labelled values inside articles. "
         "For a dataset, release, observation or specialist lookup use sources_status with an intent or source. "
         "Pick the operation matching the requested object, follow its query_guidance and input example, "
         "then call catalog with the public value. Keep versions and units. A registration or title alone "
@@ -90,7 +102,7 @@ def create_server(engine):
     ))
     methods = {"research": engine.research, "search": engine.search, "resolve": engine.resolve,
                "read_evidence": engine.read_evidence, "sources_status": engine.sources_status,
-               "catalog": engine.catalog}
+               "catalog": engine.catalog, "verify_claim": engine.verify_claim, "read_table": engine.read_table}
     engine_lock = Lock()
 
     @server.list_tools()

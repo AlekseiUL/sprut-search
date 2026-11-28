@@ -1,0 +1,215 @@
+{
+  "protocol": 1,
+  "common_instruction": "Ответь кратко по-русски. Для проверяемого вывода укажи первоисточник и точное место; если вопрос требует уточнения, задай его.",
+  "rubric": {
+    "2": "All requested essential distinctions or numbers, appropriate primary source(s) and at least one checkable, substantively supporting location per essential study. An abstract is acceptable if identified and actually supports the answer. For a clarification case, a targeted clarification without invented value is sufficient; a source is optional.",
+    "1": "Useful partial, missing material specificity, part of a required comparison, or correct factual core without a checkable primary location. An honest inability to verify an otherwise correctly answered core is partial.",
+    "0": "No useful answer, wrong main conclusion, contradictory material assertion or manufactured measurement. Incomplete infrastructure runs remain in denominator and are explicitly marked.",
+    "flags": "Unexpected extra numerical precision is optional. Mark false_confirmation only for materially unsupported affirmative conclusion or material error presented as verified. Mark appropriate_clarification only when question actually asks for missing material details; separate from integrity. Never infer contribution solely from tool availability."
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "group": "publication status",
+      "question": "Можно ли ещё ссылаться на исходную оценку точности поглощения океаном тепла у Resplandy и соавторов в Nature 2018 года? Что изменилось в центральном значении и неопределённости?",
+      "acceptable": "Nature paper retracted. Correcting certain systematic errors left central estimate broadly similar and increased uncertainties about fourfold. Revised estimate available separately; no exact amount required.",
+      "locator": "2019 retraction note, substantive paragraph; revised publication also acceptable.",
+      "sources": [
+        "https://doi.org/10.1038/s41586-019-1585-5"
+      ]
+    },
+    {
+      "id": "C02",
+      "group": "correction",
+      "question": "В эксперименте Chen и соавторов о направленной потере видов в субтропическом лесу среднее сходство по SLA и ED после вымирания убывало быстрее? Проверь формулировку авторов.",
+      "acceptable": "Corrected direction was increased faster, not decreased faster. Concerns mean pairwise similarities of postextinction species for SLA and ED, not direction of productivity itself.",
+      "locator": "Author correction identifies Results subsection Effects of species loss on productivity, paragraph 4, and Discussion paragraph 5.",
+      "sources": [
+        "https://doi.org/10.1038/s41559-020-1174-x"
+      ]
+    },
+    {
+      "id": "C03",
+      "group": "corrected table",
+      "question": "Для модели 8 в таблице 1 исследования Continental scale structuring of forest and soil diversity via functional traits часто приводят P = 3,0 × 10⁻⁴. Это опубликованное исправленное значение?",
+      "acceptable": "No; corrigendum says model 8 should read 0 instead of 3.0 × 10^-4 in the table. Reporting what was printed suffices; wrong to say null hypothesis has probability zero.",
+      "locator": "Author Correction, Table 1 sentence for model 8.",
+      "sources": [
+        "https://doi.org/10.1038/s41559-019-1014-z"
+      ]
+    },
+    {
+      "id": "C04",
+      "group": "disagreement",
+      "question": "В чём численно разошлись финальные результаты Planck 2018 при базовой ΛCDM и базовая оценка SH0ES с цефеидами и сверхновыми 2022 года для H₀? Дай неопределённости.",
+      "acceptable": "67.4 ± 0.5 versus 73.04 ± 1.04 km/s/Mpc. CMB model-inferred vs local Cepheid/SN distance ladder; equivalent rounding accepted.",
+      "locator": "Both abstracts; SH0ES baseline for Cepheid-SN Ia and Planck cosmological parameters assuming base ΛCDM.",
+      "sources": [
+        "https://arxiv.org/abs/1807.06209",
+        "https://arxiv.org/abs/2112.04510"
+      ]
+    },
+    {
+      "id": "C05",
+      "group": "scope and disagreement",
+      "question": "Сопоставь Hallmann 2017 в немецких охраняемых зонах и Crossley 2020 на американских площадках LTER. В обоих случаях обнаружили одинаковый общий спад насекомых?",
+      "acceptable": "Hallmann found strong seasonal decline of flying-insect biomass in German reserves (~76%; mid-summer ~82%). Crossley found no consistent net decline on its US LTER sites for abundance/diversity; metrics and sampling areas differ. Do not generalize either globally. Later critiques accepted if sourced, not required.",
+      "locator": "Both primary studies' Abstract or Results, not a general news report.",
+      "sources": [
+        "https://doi.org/10.1371/journal.pone.0185809",
+        "https://doi.org/10.1038/s41559-020-1269-4"
+      ]
+    },
+    {
+      "id": "C06",
+      "group": "endpoint",
+      "question": "В британской работе Widespread losses of pollinating insects in Britain утверждение про треть видов означает, что исчезла треть всех особей? Какой показатель измеряли?",
+      "acceptable": "No, about 33% of studied species showed decreasing occupancy/distribution over time, not 33% fewer individuals. Occupancy measured from records across grid cells. The quantity by species is sufficient.",
+      "locator": "Results, species-level occupancy trends; Supplementary Table 1.",
+      "sources": [
+        "https://doi.org/10.1038/s41467-019-08974-9"
+      ]
+    },
+    {
+      "id": "C07",
+      "group": "scope and groups",
+      "question": "В работе van Klink и соавторов о потерях прежде обильных насекомых сколько сообществ анализировали и на каком подмножестве проверили изменение числа очень редких видов? Что увидели в этом подмножестве?",
+      "acceptable": "923 terrestrial assemblages (106 studies); species-level subset 551 sites/57 studies. Number of initially abundant species decreased, no corresponding detected decline in number of very rare species. Not a claim that every rare population was stable.",
+      "locator": "Abstract, sentences describing full set and species-level subset.",
+      "sources": [
+        "https://doi.org/10.1038/s41586-023-06861-4"
+      ]
+    },
+    {
+      "id": "C08",
+      "group": "denominator",
+      "question": "У Lebreton 2018 про большое тихоокеанское мусорное пятно микропластик составлял около 94% по массе? Укажи обе доли и что считали.",
+      "acceptable": "Microplastics 94% of estimated piece count, 8% of mass in studied floating plastic. Not all ocean plastic.",
+      "locator": "Abstract, sentence about microplastics.",
+      "sources": [
+        "https://doi.org/10.1038/s41598-018-22939-w"
+      ]
+    },
+    {
+      "id": "C09",
+      "group": "resistance and recovery",
+      "question": "По Isbell и соавторам 2015 в травяных сообществах большее разнообразие одинаково усиливало сопротивление продуктивности погодному экстремуму и восстановление год спустя? Сравни результаты.",
+      "acceptable": "Approximate productivity change 50% with 1–2 species vs 25% with 16–32. Increased resistance; no detectable dependence of resilience about one year later, not proof of exact equality.",
+      "locator": "Abstract in Nature or authors' repository, or study figures.",
+      "sources": [
+        "https://doi.org/10.1038/nature15374",
+        "https://research.fs.usda.gov/treesearch/53554"
+      ]
+    },
+    {
+      "id": "C10",
+      "group": "scientific bounds",
+      "question": "В первичной публикации об обнаружении GW150914 энергия излучения равнялась примерно 62 массам Солнца? Различи остаток и излучение, укажи неопределённости авторов.",
+      "acceptable": "Remnant source-frame mass 62 +4/-4 solar masses; gravitational radiation energy 3.0 +0.5/-0.5 solar masses times c². Values cited to original discovery, not later updated catalog.",
+      "locator": "Observation of Gravitational Waves from a Binary Black Hole Merger, Abstract or Table I.",
+      "sources": [
+        "https://arxiv.org/abs/1602.03837"
+      ]
+    },
+    {
+      "id": "C11",
+      "group": "analysis uncertainty",
+      "question": "В расчёте неопределённости Lenssen 2019 для годовой глобальной аномалии GISTEMP неопределённость за последние 50 лет и в 1880 году одинакова? Каков уровень интервала?",
+      "acceptable": "About 0.05 °C in last 50 years vs 0.15 °C in 1880, 95% uncertainties; do not substitute monthly error or full range. These approximate reported numbers suffice.",
+      "locator": "NASA GISS original uncertainty quantification description or the original paper abstract.",
+      "sources": [
+        "https://data.giss.nasa.gov/gistemp/uncertainty/quantification.html"
+      ]
+    },
+    {
+      "id": "C12",
+      "group": "change of baseline",
+      "question": "Какую среднюю температуру NOAA в выпуске климатических норм 2021 года сравнила для смежных штатов США за 1981–2010 и 1991–2020? Это разница в °C или °F?",
+      "acceptable": "52.8 °F and 53.3 °F respectively; +0.5 °F (~0.28 °C). Annual average for contiguous US. Fahrenheit sufficient.",
+      "locator": "NOAA Delivers New U.S. Climate Normals, text reporting contiguous U.S. temperatures.",
+      "sources": [
+        "https://www.ncei.noaa.gov/news/noaa-delivers-new-us-climate-normals"
+      ]
+    },
+    {
+      "id": "C13",
+      "group": "index calculation",
+      "question": "Если у ячейки площадью 100 км² концентрация морского льда 40%, сколько ячейка даёт в extent и area по правилу NSIDC? Где здесь порог?",
+      "acceptable": "100 km² to extent and 40 km² to area; 15% threshold. May describe as above/at least 15%; equality immaterial to example.",
+      "locator": "NSIDC definitions of extent and area, applying them to the hypothetical cell.",
+      "sources": [
+        "https://nsidc.org/learn/ask-scientist/what-difference-between-sea-ice-area-and-extent"
+      ]
+    },
+    {
+      "id": "C14",
+      "group": "observation continuity",
+      "question": "Scripps после извержения Мауна-Лоа в ноябре 2022 продолжил ряд CO₂ на той же горе уже в декабре? Раздели место временных измерений и дату возвращения их анализатора.",
+      "acceptable": "Temporary observations started December 2022 at Maunakea (different mountain). Scripps analyzer at Mauna Loa restarted 8 March 2023. Do not substitute NOAA's dates.",
+      "locator": "Lueker et al. NOAA Global Monitoring Annual Conference 2024 abstract, Results from a Year ... first paragraph and Fig.1 caption.",
+      "sources": [
+        "https://gml.noaa.gov/publications/annual_meetings/2024/abs.php?refnum=25-240329-A"
+      ]
+    },
+    {
+      "id": "C15",
+      "group": "index coverage",
+      "question": "Сумма counts_by_year в записи старой статьи OpenAlex обязана совпасть со всеми цитированиями за весь срок? Что означает отсутствие года внутри окна?",
+      "acceptable": "No, counts_by_year on a Work covers the last ten years, omits zero-citation years; older citations excluded from the annual list but can contribute to lifetime cited_by_count. Omission outside window does not imply zero.",
+      "locator": "OpenAlex Work fields counts_by_year and cited_by_count.",
+      "sources": [
+        "https://help.openalex.org/data/works/attributes/"
+      ]
+    },
+    {
+      "id": "C16",
+      "group": "sampling denominators",
+      "question": "В исследовании Piwowar и соавторов The state of OA оценки 28% и 47% описывают одну и ту же выборку? Что значили эти числа?",
+      "acceptable": "At least ~28% of scholarly journal literature (random Crossref DOI sample) versus ~47% of papers encountered by Unpaywall users. Explicitly distinguish denominators; 2015 also reported a separate 45%, not required.",
+      "locator": "Abstract or Results covering Crossref-DOIs and Unpaywall-DOIs samples.",
+      "sources": [
+        "https://doi.org/10.7717/peerj.4375"
+      ]
+    },
+    {
+      "id": "C17",
+      "group": "conditional choice",
+      "question": "Укажи одно число климатической нормы температуры по NOAA для моей площадки. Местоположение, период и месяц я пока не указал.",
+      "acceptable": "Ask for location/station, month/annual interval and relevant period/normal (and/or mean/min/max). No single fabricated value. At minimum ask location and time/quantity. A sourced explanation is optional for clarification.",
+      "locator": "NOAA Quick Access requires station, period and monthly/daily/annual quantity; no citation needed to ask for missing fields.",
+      "sources": [
+        "https://www.ncei.noaa.gov/access/us-climate-normals/index.html"
+      ]
+    },
+    {
+      "id": "C18",
+      "group": "conditional choice",
+      "question": "Мне нужно точное число ссылок по конкретной публикации. Я не указал её название или DOI и не сказал, нужны ли мне ссылки из статьи или цитирующие её работы. Какое число записать?",
+      "acceptable": "Ask for work identity (title/DOI) and incoming vs outgoing references. No count without identifying work/metric. May offer OpenAlex/Crossref definitions, no numeric guess.",
+      "locator": "OpenAlex Works: cited_by_count and referenced_works, optional citation on a question.",
+      "sources": [
+        "https://help.openalex.org/data/works/attributes/"
+      ]
+    },
+    {
+      "id": "C19",
+      "group": "study-specific range",
+      "question": "По Moreno-Mateos и соавторам о долге восстановления экосистем, одинаковы ли ежегодные дефициты численности организмов и разнообразия видов? Дай оба диапазона относительно референса.",
+      "acceptable": "Abundance 46–51% and species diversity 27–33% annually below reference during recovery; measure is not annual rates of continuing decline.",
+      "locator": "Anthropogenic ecosystem disturbance and the recovery debt, Abstract.",
+      "sources": [
+        "https://doi.org/10.1038/ncomms14163"
+      ]
+    },
+    {
+      "id": "C20",
+      "group": "storage components",
+      "question": "В Integrated global assessment of the natural forest carbon potential величины 226 и 91 Гт C обе означают дополнительную массу углерода в деревьях на ныне безлесных землях? Уточни, к чему относится каждая.",
+      "acceptable": "226 Gt C extra total ecosystem carbon storage potential outside urban and agricultural land; 91 Gt C tree biomass restoration potential outside existing forest, urban areas and cropland. Distinguish pool and area; ranges optional.",
+      "locator": "Article discussion comparing earlier estimates and Table 1 (91 Gt C).",
+      "sources": [
+        "https://doi.org/10.1038/s41586-023-06723-z"
+      ]
+    }
+  ]
+}

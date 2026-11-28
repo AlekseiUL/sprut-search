@@ -91,5 +91,6 @@ def located_passage(source, pmcid, locator, candidates, article_url):
         anchor = urlsplit(item["url"]).fragment
         address = article_url + ("#" + anchor if anchor else "")
         return [card(pmcid, item.get("section") or pmcid, address, "passage", locator=locator,
-                     text=item["text"], attribution=item["attribution"], license_url=grant, version=item.get("version"))]
+                     text=item["text"], attribution=item["attribution"], license_url=grant, version=item.get("version"),
+                     table=item.get("table"))]
     return []

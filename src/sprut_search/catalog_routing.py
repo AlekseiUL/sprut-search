@@ -1,8 +1,64 @@
 """Choose a specialist operation only when the input supplies its required identifiers."""
 import re
+from datetime import date
 from urllib.parse import urlencode
 
 from . import world_bank
+
+
+_MONTHS = (
+    ("january", "января"), ("february", "февраля"), ("march", "марта"), ("april", "апреля"),
+    ("may", "мая"), ("june", "июня"), ("july", "июля"), ("august", "августа"),
+    ("september", "сентября"), ("october", "октября"), ("november", "ноября"), ("december", "декабря"),
+)
+_MONTH_NUMBER = {word: i for i, names in enumerate(_MONTHS, 1) for word in names}
+_MONTH = "|".join(_MONTH_NUMBER)
+_DAY = re.compile(rf"\b(?:\d{{4}}-\d{{2}}-\d{{2}}|\d{{1,2}}\s+(?:{_MONTH})\s+\d{{4}}|"
+                  rf"(?:{_MONTH})\s+\d{{1,2}},?\s+\d{{4}})\b", re.I)
+_PLACE_WORD = r"[A-ZА-ЯЁ][a-zа-яёÀ-ÿ-]+"
+
+
+def _event_route(text):
+    if not re.search(r"\b(?:earthquake|землетрясени\w*)\b", text, re.I):
+        return None
+    if re.search(r"\b(?:papers?|stud(?:y|ies)|research|caus\w*|risk|hazard|prediction|"
+                 r"исследован\w*|стать[яеию]|риск\w*|прогноз\w*|последств\w*)\b", text, re.I):
+        return None
+    if not re.search(r"\b(?:magnitude|time|UTC|origin|record|магнитуд\w*|врем\w*|запис\w*)\b", text, re.I):
+        return None
+    if re.search(r"\b(?:aftershocks?|foreshocks?|frequency|sequence|probabilit\w*|статистик\w*|"
+                 r"повторн\w* толч\w*|афтершок\w*|форшок\w*|частот\w*|вероятност\w*)\b", text, re.I):
+        return None
+    ru = bool(re.search("[а-яё]", text, re.I))
+    prompt = ("Укажите одну дату UTC и название места землетрясения, как в USGS, либо ID события."
+              if ru else "Please give one UTC date and the event's place name as used by USGS, or its event ID.")
+    dates = list(_DAY.finditer(text))
+    if len(dates) != 1:
+        raise world_bank.Clarification(prompt)
+    stamp = dates[0][0].lower().replace(",", "")
+    try:
+        if "-" in stamp:
+            day = date.fromisoformat(stamp)
+        else:
+            a, b, year = stamp.split()
+            month, num = (a, b) if a in _MONTH_NUMBER else (b, a)
+            day = date(int(year), _MONTH_NUMBER[month], int(num))
+    except ValueError:
+        raise world_bank.Clarification(prompt) from None
+    cleaned = _DAY.sub(" ", text)
+    # Only accept name phrases next to the event noun or a location preposition.
+    # Arbitrary words from the surrounding question never become a location.
+    places = []
+    for pattern in (rf"(?i:\b(?:earthquake|землетрясени\w*)\s+(?:(?:near|in|at|в|на)\s+)?)({_PLACE_WORD}(?:\s+{_PLACE_WORD})*)",
+                    rf"\b({_PLACE_WORD}(?:\s+{_PLACE_WORD})*)\s+(?i:earthquake)\b",
+                    rf"(?i:\b(?:near|in|off|в|на)\s+)({_PLACE_WORD}(?:\s+{_PLACE_WORD})*)"):
+        for match in re.finditer(pattern, cleaned):
+            name = match[1].strip()
+            if name not in places:
+                places.append(name)
+    if not places:
+        raise world_bank.Clarification(prompt)
+    return "usgs", "search", f"{day.isoformat()}/place:{', '.join(places)}"
 
 
 def manual_url(source, value):
@@ -65,6 +121,8 @@ def route(question, directory=None):
         event = re.search(r"\b((?:official|us|ak|nc|ci|nn|hv|uw|pr)[a-z0-9_-]*\d[a-z0-9_-]*)\b", text, flags)
         if event:
             return "usgs", "resolve", event[1]
+        if event_search := _event_route(text):
+            return event_search
     if re.search(r"\bgithub\b", text, flags):
         repo = re.search(r"(?<![\w/.-])([A-Za-z0-9][\w.-]{0,38}/[\w.-]+)", text)
         if url := re.search(r"github\.com/([\w.-]+/[\w.-]+)", text, flags):

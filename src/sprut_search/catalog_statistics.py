@@ -3,10 +3,12 @@ import json
 import math
 import os
 import re
+import unicodedata
 from datetime import date, datetime, timedelta, timezone
 from urllib.parse import quote, urlencode
 
 from . import world_bank
+from .research_terms import romanized
 from .source_http import SourceError
 
 
@@ -51,7 +53,7 @@ ENTRIES = {
         ["ComCat", "USGS"],
         resolve=operation("official20110311054624120_30", "Earthquake event, UTC origin time and magnitude", "ComCat event ID",
             "id title value unit period url", "Attribute USGS ComCat and the event author; magnitude may be revised."),
-        search=operation("2011-03-11/8", "Earthquakes in a UTC day above a minimum magnitude", "YYYY-MM-DD/minimum magnitude",
+        search=operation("2011-03-11/8", "Earthquakes on a UTC day by magnitude or place", "YYYY-MM-DD/minimum magnitude or YYYY-MM-DD/place:name",
             "id title value unit period url", "Attribute the event page. No station or individual-location data.")),
     "openml": source("OpenML", "OpenML Foundation", "https://www.openml.org/apis",
         "https://www.openml.org/terms", ["OpenML datasets"],
@@ -107,6 +109,22 @@ def api(source, params, tail=""):
     return BASES[source][0] + tail + ("?" + urlencode(params, doseq=True) if params else "")
 
 
+_COUNTRIES = {"чили": "chile", "японии": "japan", "япония": "japan", "турции": "turkey",
+              "индонезии": "indonesia", "непале": "nepal", "мексике": "mexico",
+              "китае": "china", "сша": "usa", "италии": "italy"}
+_DAY_LIMIT = 1500
+
+
+def _place_words(text):
+    words = re.findall(r"[^\W\d_]+", unicodedata.normalize("NFC", text.casefold()))
+    folded = set()
+    for word in words:
+        word = romanized(_COUNTRIES.get(word, word))
+        if word not in ("the", "of", "in"):
+            folded.add(word)
+    return folded
+
+
 def country_code(text, get):
     if re.fullmatch("[A-Za-z]{3}", text):
         return text.upper()
@@ -155,20 +173,36 @@ def execute(source, operation, value, limit, get):
             for row in data["data"] if (not day or row["record_date"] == day) and row.get("exchange_rate") not in ("null", None)]
     if source == "usgs":
         params = {"format": "geojson"}
+        location = None
         if operation == "resolve":
             params["eventid"] = checked(value, r"[A-Za-z0-9_-]{3,65}", "ComCat event ID")
         else:
             day, threshold = value.split("/")
             day = date.fromisoformat(day)
-            magnitude = float(threshold)
-            if not math.isfinite(magnitude) or not -2 <= magnitude <= 10:
-                raise ValueError("minimum magnitude")
             params.update(starttime=day.isoformat(), endtime=(day + timedelta(days=1)).isoformat(),
-                          minmagnitude=magnitude, limit=limit, orderby="time-asc")
+                          limit=limit, orderby="time-asc")
+            if threshold.startswith("place:"):
+                name = threshold[6:]
+                if not re.fullmatch(r"[^\W\d_][\w ,.'’-]{1,119}", name):
+                    raise ValueError("USGS place name")
+                location = _place_words(name)
+                if not location:
+                    raise ValueError("USGS place name")
+                params.update(limit=_DAY_LIMIT + 1, eventtype="earthquake")
+            else:
+                magnitude = float(threshold)
+                if not math.isfinite(magnitude) or not -2 <= magnitude <= 10:
+                    raise ValueError("minimum magnitude")
+                params["minmagnitude"] = magnitude
         data = document(get(api(source, params)))
         if data is None:
             return []
         rows = [data] if operation == "resolve" else data["features"]
+        clarify = ("Уточните ID события USGS или название ближайшего населённого пункта."
+                   if re.search("[а-яё]", value, re.I)
+                   else "Which USGS event ID or more specific place should I use?")
+        if location and len(rows) > _DAY_LIMIT:
+            raise world_bank.Clarification(clarify)
         results = []
         for row in rows:
             props = row["properties"]
@@ -177,8 +211,12 @@ def execute(source, operation, value, limit, get):
             when = datetime.fromtimestamp(props["time"]/1000, timezone.utc)
             if operation == "search" and when.date() != day:
                 continue
+            if location and not location <= _place_words(props.get("place") or props["title"]):
+                continue
             results.append(dict(id=row["id"], title=props["title"], url=props["url"], kind="event",
                                 value=props["mag"], unit=props.get("magType") or "magnitude", period=when.isoformat()))
+        if location and len(results) > 1:
+            raise world_bank.Clarification(clarify)
         return results
     if source == "openml":
         if operation == "resolve":

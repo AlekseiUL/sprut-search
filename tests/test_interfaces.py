@@ -87,7 +87,8 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
         async with create_connected_server_and_client_session(create_server(engine)) as client:
             listing = await client.list_tools()
             self.assertEqual({tool.name for tool in listing.tools},
-                             {"research", "search", "resolve", "read_evidence", "sources_status", "catalog"})
+                             {"research", "search", "resolve", "read_evidence", "sources_status", "catalog",
+                              "verify_claim", "read_table"})
             for tool in listing.tools:
                 self.assertTrue(tool.annotations.readOnlyHint)
                 self.assertFalse(tool.inputSchema["additionalProperties"])
@@ -124,6 +125,31 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                 missing = await session.call_tool("read_evidence", {
                     "run_id": "previous-session", "evidence_id": "unknown"})
                 self.assertEqual(missing.structuredContent["status"], "not_found")
+
+    async def test_claim_and_read_evidence_through_stdio(self):
+        from mcp import ClientSession, StdioServerParameters
+        from mcp.client.stdio import stdio_client
+
+        source = Path(cli.__file__).resolve().parents[1]
+        fixture = Path(__file__).with_name("stdio_fixture.py").resolve()
+        params = StdioServerParameters(command=sys.executable, args=[str(fixture), "mcp", "--stdio"],
+                                       env={"PYTHONPATH": str(source)})
+        async with stdio_client(params) as (incoming, outgoing):
+            async with ClientSession(incoming, outgoing) as session:
+                await session.initialize()
+                checked = await session.call_tool("verify_claim", {
+                    "doi": "10.1234/orchard", "claim": "Each orchard plot used three independent thermometers."})
+                self.assertFalse(checked.isError)
+                report = checked.structuredContent
+                self.assertEqual(report["verdict"], "supports")
+                ev, = report["evidence"]
+                original = await session.call_tool("read_evidence", {
+                    "run_id": report["run_id"], "evidence_id": ev["evidence_id"]})
+                self.assertEqual(original.structuredContent["evidence"], ev)
+                tables = await session.call_tool("read_table", {"doi": "10.1234/orchard"})
+                self.assertEqual(tables.structuredContent["available_tables"], [])
+                wrong = await session.call_tool("verify_claim", {"claim": "A sample claim", "out": "/tmp/file"})
+                self.assertTrue(wrong.isError)
 
     async def test_cancelled_request_cannot_start_another_provider_call(self):
         from mcp import types

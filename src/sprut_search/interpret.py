@@ -352,12 +352,28 @@ def _clean_text(passage: dict) -> str:
     return " ".join((passage.get("text") or "").split())
 
 
-def _observed_relationship(text: str, terms: set[str]) -> bool:
+def _observed_relationship(text: str, terms: set[str], subject: set[str]) -> bool:
     # The subject and result need to occur together. A nearby outcome from
     # another investigation cannot turn a protocol or a question into evidence.
-    for sentence in re.split(r"(?<=[.!?])\s+", text):
+    clauses = re.split(r"(?<=[.!?;])\s+|,\s*(?:and|but|yet|и|но)\s+|"
+                       r"\b(?:whereas|while|although|тогда как)\b", text, flags=re.I)
+    for sentence in clauses:
         if not terms <= _terms(sentence):
             continue
+        # Mentioning the missing exposure in the same clause as a different
+        # treatment's effect does not establish an effect of that exposure.
+        absent = re.search(r"\b(?:no|without|absence of|без)\s+([\w -]+?)(?=[,.;:]|\s+and\s+|$)",
+                           research_terms.canonical(sentence), re.I)
+        if absent and subject & _terms(absent[1]):
+            continue
+        active = re.search(r"\b(?:increased|decreased|reduced|raised|lowered|improved)\b", sentence, re.I)
+        if active and subject:
+            actor = re.split(r"[,;]|\band\b", sentence[:active.start()], flags=re.I)[-1]
+            # Permit effects expressed from the outcome's perspective (e.g.
+            # 'MRT increased over reflective pavement'). A named third actor
+            # after a scope clause cannot inherit the preceding treatment.
+            if not subject <= _terms(actor) and not subject <= _terms(sentence[active.end():]):
+                continue
         if re.search(r"\b(?:not (?:assessed|examined|measured|evaluated|investigated|tested)|"
                      r"did not (?:assess|examine|measure|evaluate|investigate|test)|"
                      r"neither\b.*?\b(?:was|were) (?:assessed|measured|evaluated|examined)|"
@@ -376,6 +392,29 @@ def _observed_relationship(text: str, terms: set[str]) -> bool:
                      r"did not (?:affect|differ|change)|увеличил\w*|уменьшил\w*|повысил\w*|"
                      r"снизил\w*|различал\w*|(?:был\w*|стал\w*) (?:выше|ниже))\b", sentence, re.I):
             return True
+    return False
+
+
+def _counted_noun(question: str) -> str | None:
+    """Recognize counts of items actually used in one study's methods."""
+    match = re.search(r"\bhow many ([\w -]+?) (?:were|was) "
+                      r"(?:used|installed|deployed|enrolled|sampled|measured|recorded)\b",
+                      question, re.I)
+    if not match:
+        return None
+    noun = _norm(match[1].split()[-1])
+    return None if noun in {"study", "paper", "article", "trial", "publication"} else noun
+
+
+def _has_count(text: str, noun: str, terms: set[str]) -> bool:
+    cardinal = r"(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)"
+    counted = rf"\b{cardinal}\s+(?:(?:independent|separate|individual|calibrated)\s+)*(\w+)"
+    for sentence in re.split(r"(?<=[.!?;])\s+", text):
+        if terms <= _terms(sentence) and not re.search(
+                r"\b(?:might|may|could|would|should|planned|expected|not|no|target|hypothesis)\b",
+                sentence, re.I):
+            if any(_norm(m[1]) == noun for m in re.finditer(counted, sentence, re.I)):
+                return True
     return False
 
 
@@ -398,8 +437,9 @@ def select_evidence(query_plan: dict, record: dict, passages: Iterable[dict]) ->
     if query_plan["clarification"] or not terms:
         return None
     question = query_plan["question"]
+    counted = _counted_noun(question)
     # An arbitrary paragraph cannot establish a pooled or quantitatively comparable estimate.
-    if re.search(r"\b(?:how (?:much|many)|by what (?:percent\w*|amount)|effect size|"
+    if not counted and re.search(r"\b(?:how (?:much|many)|by what (?:percent\w*|amount)|effect size|"
                  r"на сколько|насколько|сколько|размер\w* эффект\w*|процент\w*)\b", question, re.I):
         return None
     causal = bool(re.search(r"\b(?:affect\w*|effect\w*|impact\w*|influence\w*|reduc\w*|"
@@ -422,9 +462,11 @@ def select_evidence(query_plan: dict, record: dict, passages: Iterable[dict]) ->
         words = _terms(text)
         if not terms <= words:
             continue
+        if counted and not _has_count(text, counted, terms):
+            continue
         if direct and not research_terms.measured_in_source(text, "mrt" if "mrt" in terms else None):
             continue
-        if causal and not _observed_relationship(text, terms):
+        if causal and not _observed_relationship(text, terms, set(query_plan.get("subject_terms", ()))):
             continue
         section = str(passage.get("section") or "").casefold()
         if causal and re.search(r"\b(?:methods?|protocol|background|introduction|eligibility|aims?)\b",
