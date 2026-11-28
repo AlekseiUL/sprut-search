@@ -12,9 +12,11 @@
 
 Русские названия стран взяты из Unicode CLDR 48.0.0. SPRUT использует их, чтобы сопоставить страну в вопросе с официальным справочником Всемирного банка. Эта подборка распространяется по Unicode License v3, собственный код SPRUT — по MIT. [Данные CLDR](https://github.com/unicode-org/cldr-json/blob/48.0.0/cldr-json/cldr-localenames-full/main/ru/territories.json) · [Лицензия данных](src/sprut_search/data/LICENSE-UNICODE.txt)
 
-## Обложка
+## Cover artwork / Обложка
 
-Идею спрута, чьи щупальца соединяют научные базы, предложил Алексей. Обложка создана для SPRUT Search встроенным ImageGen. [Иллюстрация](docs/assets/sprut-search.webp)
+Aleksei proposed the octopus and its radial network of sources. The project illustration was generated with ImageGen. Six labels identify examples from the [source catalog](docs/coverage.md).
+
+Идею спрута и расходящейся от него сети источников предложил Алексей. Обложка создана для SPRUT Search встроенным ImageGen. Подписи отмечают шесть примеров из [полного каталога](docs/coverage.md). [Иллюстрация](docs/assets/sprut-search.webp)
 
 <details>
 <summary>Запрос для первой версии</summary>
