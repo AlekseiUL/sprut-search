@@ -65,6 +65,22 @@ sprut-search research 'Что означает F1 в принципах FAIR?' -
 
 ## Проверенные клиенты
 
+### 0.2.0.dev4 · 28 ноября 2026
+
+Codex CLI 0.159.3 (`codex exec --ephemeral`) и Hermes Agent 0.23.1 (`hermes chat --oneshot`) работали в отдельных временных профилях с одним и тем же wheel, собранным из `7626449`, и MCP SDK 1.30.0. По явной просьбе обе модели вызвали `research` и дважды `verify_claim` через stdio. Вопрос касался средней радиационной температуры над отражающим покрытием в полдень в исследовании Middel и соавторов.
+
+| Что вернул сервер | Codex CLI | Hermes Agent |
+|---|---|---|
+| `research` с DOI статьи | `partial`, 1 работа, 2 фрагмента для чтения, 0 цитируемых выводов | То же |
+| `verify_claim` для «на 4 °C выше», без локатора на входе | `supports` | `supports` |
+| `verify_claim` для «на 4 °C ниже», без локатора на входе | `contradicts` | `contradicts` |
+
+Оба клиента показали в итоговом ответе локатор `abstract/p[1]/sentence[9]` для обеих проверок. Источник — девятое предложение авторской аннотации. Claude Code 2.1.332 обнаружил сервер и 8 инструментов. Проверку с моделью Claude в этой серии пропустили. [Middel et al.](https://doi.org/10.1088/1748-9326/ab87d4) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+**English.** On 28 November 2026, live Codex CLI and Hermes sessions each made the three requested MCP calls using the installed 0.2.0.dev4 wheel. The research query returned one record and two passages for review. Given only the DOI and claim, both clients reported `supports` for 4 °C higher midday mean radiant temperature and `contradicts` for 4 °C lower at the same abstract sentence. Claude Code connected and listed eight tools. Its native model was outside this check. [Middel et al., abstract, sentence 9](https://doi.org/10.1088/1748-9326/ab87d4)
+
+### 0.1.0 · 28 ноября 2026
+
 28 ноября 2026 года, macOS 27.2.1 (arm64), SPRUT Search 0.1.0, Python MCP SDK 1.30.0. Проверки шли в отдельных временных профилях.
 
 | Клиент | Как проверяли | Результат |
