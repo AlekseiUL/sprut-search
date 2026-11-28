@@ -3,11 +3,13 @@ import os
 import re
 import threading
 import time
+from decimal import Decimal, InvalidOperation
 from urllib.parse import quote, urlsplit
 from xml.etree import ElementTree as ET
 
-from .catalog_literature_common import card, data, doi, located_passage, optional_doi, require, url, xml, year
+from .catalog_literature_common import card, data, doi, located_passage, optional_doi, passage_in_scope, require, safe_link, url, xml, year
 from .source_http import SourceError
+from .source_fields import _types
 from .source_jats import parse_passages
 
 ARXIV = "https://export.arxiv.org/api/query"
@@ -15,6 +17,7 @@ EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 OAI = "https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/"
 OPENAIRE = "https://api.openaire.eu/graph/v4/research-products"
 OPENALEX = "https://api.openalex.org/works"
+OPENALEX_BUDGET = "https://api.openalex.org/rate-limit"
 DOAJ = "https://doaj.org/api/"
 BXR = "https://api.biorxiv.org/details/"
 _ARXIV_ID = r"(?:\d{4}\.\d{4,5}|[a-z][a-z.-]*/\d{7})(?:v[1-9]\d*)?"
@@ -62,9 +65,21 @@ def arxiv(op, value, limit, get):
         if op == "resolve" and target not in (ident, re.sub(r"v\d+$", "", ident)):
             continue
         v = re.search(r"v\d+$", ident)
+        arxiv_ns = "{http://arxiv.org/schemas/atom}"
+        related = optional_doi(entry.findtext(arxiv_ns + "doi"))
+        relations = []
+        if related:
+            # arXiv's author-supplied DOI often belongs to a journal publication.
+            # The versioned arXiv identifier is the identity of this preprint.
+            bare = re.sub(r"v\d+$", "", ident).lower()
+            if related == "10.48550/arxiv." + bare:
+                kind = "concept_doi"
+            else:
+                kind = "journal_version_doi" if entry.findtext(arxiv_ns + "journal_ref") else "associated_doi"
+            relations.append(dict(type=kind, id=related))
         out.append(card(ident, entry.findtext(atom + "title"), "https://arxiv.org/abs/" + ident,
                         "preprint", version=v[0] if v else None, year=year(entry.findtext(atom + "published")),
-                        doi=optional_doi(entry.findtext("{http://arxiv.org/schemas/atom}doi"))))
+                        relations=relations or None))
     return out[:limit]
 
 
@@ -102,16 +117,24 @@ def ncbi(source, op, value, limit, get):
         identifier = ("PMC" if source == "pmc" else "") + uid
         landing = ("https://pmc.ncbi.nlm.nih.gov/articles/" if source == "pmc" else
                    "https://pubmed.ncbi.nlm.nih.gov/") + identifier + "/"
-        d = next((optional_doi(a["value"]) for a in row.get("articleids", []) if a["idtype"] == "doi"), None)
-        identifiers = {source if source == "pmc" else "pmid": identifier}
+        ids_by_type = {"pmid": set(), "pmcid": set(), "doi": set()}
+        primary = "pmcid" if source == "pmc" else "pmid"
+        ids_by_type[primary].add(identifier)
         for item in row.get("articleids") or []:
             key, val = item.get("idtype"), str(item.get("value") or "")
             if key == "pubmed" and re.fullmatch(r"[1-9]\d*", val):
-                identifiers["pmid"] = val
+                ids_by_type["pmid"].add(val)
             if key == "pmc" and re.fullmatch(r"PMC[1-9]\d*", val):
-                identifiers["pmc"] = val
-        out.append(card(identifier, row["title"], landing, doi=d, year=year(row.get("pubdate")),
-                        pmid=identifiers.get("pmid"), pmcid=identifiers.get("pmc")))
+                ids_by_type["pmcid"].add(val)
+            if key == "doi" and (d := optional_doi(val)):
+                ids_by_type["doi"].add(d)
+        conflict = any(len(values) > 1 for values in ids_by_type.values())
+        crosswalk = {k: next(iter(values)) for k, values in ids_by_type.items() if len(values) == 1 and not conflict}
+        crosswalk[primary] = identifier
+        hit = card(identifier, row["title"], landing, year=year(row.get("pubdate")),
+                   identity_conflict=True if conflict else None, integrity="unknown", **crosswalk)
+        _types(hit, row.get("pubtype") or [])
+        out.append(hit)
     return out
 
 
@@ -120,29 +143,68 @@ def pmc_passage(value, get):
     ident = require(r"PMC[1-9]\d{0,12}", ident.upper(), "PMC identifier")
     if not sep or not re.fullmatch(r"[\w:#./\[\]-]{1,210}", locator):
         raise ValueError("Expected PMCID#exact-JATS-locator")
+    rows = pmc_article_passages(ident, get)
+    return located_passage("pmc", ident, locator, rows, f"https://pmc.ncbi.nlm.nih.gov/articles/{ident}/")
+
+
+def pmc_article_passages(ident, get, expected_doi=None):
+    """Read the exact PMC OAI donor record and preserve versioned, licensed attribution."""
+    ident = require(r"PMC[1-9]\d{0,12}", ident.upper(), "PMC identifier")
+    if expected_doi is not None:
+        expected_doi = doi(expected_doi)
     oai_id = "oai:pubmedcentral.nih.gov:" + ident[3:]
     raw = get(url(OAI, verb="GetRecord", metadataPrefix="pmc", identifier=oai_id),
               headers={"Accept": "application/xml"})
     if raw is None:
         return []
-    tree = xml(raw, "pmc")
+    try:
+        tree = xml(raw, "pmc")
+    except (ET.ParseError, ValueError, LookupError):
+        raise SourceError("pmc", "invalid_xml") from None
     ns = "{http://www.openarchives.org/OAI/2.0/}"
     error = tree.find(ns + "error")
     if error is not None:
         if error.get("code") == "idDoesNotExist":
             return []
         raise SourceError("pmc", "fulltext_unavailable")
-    record = tree.find(ns + "GetRecord/" + ns + "record")
-    if record is None or record.findtext(ns + "header/" + ns + "identifier") != oai_id:
+    records = tree.findall(ns + "GetRecord/" + ns + "record")
+    if len(records) != 1 or records[0].findtext(ns + "header/" + ns + "identifier") != oai_id:
         raise SourceError("pmc", "identity_mismatch")
+    record = records[0]
+    if record.find(ns + "header").get("status") == "deleted":
+        return []
     meta = record.find(ns + "metadata")
     if meta is None or len(meta) != 1:
         raise SourceError("pmc", "fulltext_unavailable")
+    ids = meta[0].findall("{*}front/{*}article-meta/{*}article-id")
+    article_ids = set()
+    article_dois = set()
+    versions = set()
+    for element in ids:
+        key, val = element.get("pub-id-type"), (element.text or "").strip()
+        if key in ("pmc", "pmcid"):
+            article_ids.add(val.upper().removeprefix("PMC"))
+        elif key == "doi":
+            article_dois.add(val.lower())
+        elif key == "pmcid-ver":
+            versions.add(val)
+    if article_ids != {ident[3:]} or len(article_dois) > 1:
+        raise SourceError("pmc", "identity_mismatch")
     try:
-        candidates = parse_passages(ET.tostring(meta[0], encoding="utf-8"), ident)
+        candidates = parse_passages(ET.tostring(meta[0], encoding="utf-8"), ident, expected_doi)
     except SourceError as e:
         raise SourceError("pmc", e.code) from None
-    return located_passage("pmc", ident, locator, candidates, f"https://pmc.ncbi.nlm.nih.gov/articles/{ident}/")
+    out = []
+    version = next(iter(versions)) if len(versions) == 1 else ""
+    for item in candidates:
+        if not passage_in_scope(item):
+            continue
+        anchor = urlsplit(item["url"]).fragment
+        item["url"] = f"https://pmc.ncbi.nlm.nih.gov/articles/{ident}/" + ("#" + anchor if anchor else "")
+        if re.fullmatch(ident + r"\.[1-9]\d*", version):
+            item["version"] = version
+        out.append(item)
+    return out
 
 
 def biorxiv(source, value, limit, get):
@@ -157,13 +219,16 @@ def biorxiv(source, value, limit, get):
             continue
         v = str(x.get("version") or "")
         landing = f"https://www.{source}.org/content/{quote(d, safe='/')}" + (f"v{v}" if v.isdigit() else "")
+        published = optional_doi(x.get("published"))
+        # A bioRxiv/medRxiv DOI identifies a manuscript across deposited versions.
         out.append(card(d + ("v" + v if v else ""), x["title"], landing, "preprint",
-                        doi=d, year=year(x.get("date")), version=v))
+                        doi=d, year=year(x.get("date")), version=v,
+                        relations=[dict(type="is_preprint_of", id=published)] if published and published != d else None))
     return out[:limit]
 
 
 def openaire(op, value, limit, get):
-    params = {"pageSize": limit, "select": "id,mainTitle,type,publicationDate,pids,version"}
+    params = {"pageSize": limit, "select": "id,mainTitle,type,publicationDate,pids,version,projects"}
     target = doi(value) if op == "resolve" else None
     if target:
         params["filter"] = "ids.doi:" + target
@@ -177,17 +242,48 @@ def openaire(op, value, limit, get):
         dois = {optional_doi(p.get("value")) for p in row.get("pids") or [] if p.get("scheme") == "doi"} - {None}
         if target and target not in dois:
             continue
-        d = target or (next(iter(dois)) if len(dois) == 1 else None)
+        d = next(iter(dois)) if len(dois) == 1 else None
+        relations = [dict(type="member_doi", id=member) for member in sorted(dois)[:10]] if len(dois) > 1 else []
+        relations.extend(dict(type="funded_by", id=p["id"]) for p in (row.get("projects") or [])[:10] if p.get("id"))
         ident = row["id"]
         address = "https://explore.openaire.eu/search/result?id=" + quote(ident, safe="")
         out.append(card(ident, row["mainTitle"], address, row["type"], doi=d, year=year(row.get("publicationDate")),
-                        version=row.get("version"), attribution="OpenAIRE Graph (CC BY 4.0)",
+                        version=row.get("version"), matched_doi=target if len(dois) > 1 else None,
+                        member_doi_count=len(dois) if len(dois) > 1 else None, relations=relations or None,
+                        attribution="OpenAIRE Graph (CC BY 4.0)",
                         license_url="https://creativecommons.org/licenses/by/4.0/"))
     return out
 
 
+def _free_search_key(get):
+    key = os.getenv("SPRUT_OPENALEX_KEY")
+    if not key:
+        raise SourceError("openalex", "key_required")
+    if os.getenv("SPRUT_OPENALEX_FREE_ACCOUNT") != "1":
+        raise SourceError("openalex", "free_account_confirmation_required")
+    headers = {"Authorization": "Bearer " + key}
+    payload = data(get, OPENALEX_BUDGET, headers=headers)
+    try:
+        budget = payload["rate_limit"]
+        daily, remaining, prepaid, search_cost = (Decimal(str(v)) for v in (
+            budget["daily_budget_usd"], budget["daily_remaining_usd"], budget["prepaid_balance_usd"],
+            budget["endpoint_costs_usd"]["search"]))
+        # The provider's published free personal allowance is $1/day. A modified
+        # plan, unknown budget or prepaid balance needs a new review.
+        free = all(v.is_finite() for v in (daily, remaining, prepaid, search_cost)) and (
+            daily == 1 and prepaid == 0 and 0 < search_cost <= remaining <= daily)
+    except (TypeError, KeyError, InvalidOperation):
+        free = False
+    if not free:
+        raise SourceError("openalex", "free_budget_unverified")
+    return headers
+
+
 def openalex(op, value, limit, get):
-    fields = {"select":"id,title,doi,publication_year,type"}
+    # A reference list can be very large. Read it only for the one work the caller resolved.
+    fields = {"select": "id,title,doi,publication_year,type"}
+    if op == "resolve":
+        fields["select"] += ",referenced_works,best_oa_location"
     identifier = requested_doi = None
     if op == "resolve":
         if re.fullmatch(r"W[1-9]\d{0,15}", value.upper()):
@@ -199,7 +295,8 @@ def openalex(op, value, limit, get):
         payload = data(get, url(OPENALEX + "/" + suffix, **fields))
         rows = [payload] if payload else []
     else:
-        payload = data(get, url(OPENALEX, search=value, per_page=limit, **fields))
+        headers = _free_search_key(get) if op == "search_free_key" else None
+        payload = data(get, url(OPENALEX, search=value, per_page=limit, **fields), headers=headers)
         rows = payload["results"] if payload is not None else []
     out = []
     for row in rows[:limit]:
@@ -207,8 +304,15 @@ def openalex(op, value, limit, get):
         d = optional_doi(row.get("doi"))
         if not re.fullmatch(r"W[1-9]\d*", ident) or (identifier and identifier != ident) or (requested_doi and d != requested_doi):
             continue
+        refs = [dict(type="references", id=ref.rsplit("/", 1)[-1]) for ref in row.get("referenced_works") or []
+                if isinstance(ref, str) and re.fullmatch(r"https://openalex\.org/W[1-9]\d*", ref)]
+        oa = row.get("best_oa_location") or {}
+        landing = safe_link(oa.get("landing_page_url"))
         out.append(card(ident, row["title"], "https://openalex.org/" + ident, row.get("type") or "publication",
-                        doi=d, year=row.get("publication_year")))
+                        doi=d, year=row.get("publication_year"), relations=refs[:10] or None,
+                        indexed_reference_count=len(refs) if "referenced_works" in row else None,
+                        oa_location=dict(url=landing, version=oa.get("version"), reported_license=oa.get("license"))
+                        if oa.get("is_oa") and landing else None))
     return out
 
 

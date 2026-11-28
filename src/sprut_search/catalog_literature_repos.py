@@ -17,7 +17,7 @@ UNPAYWALL = "https://api.unpaywall.org/v2/"
 
 
 def zenodo(op, value, limit, get):
-    if op == "resolve":
+    if op in ("resolve", "file_manifest"):
         target = require(r"[1-9]\d{0,14}", value, "Zenodo record number")
         r = data(get, ZENODO + "/" + target)
         rows = [r] if r and str(r["id"]) == target else []
@@ -29,46 +29,96 @@ def zenodo(op, value, limit, get):
         m = r["metadata"]
         ident = require(r"[1-9]\d*", str(r["id"]), "record number")
         typ = m.get("resource_type") or {}
-        version_doi = optional_doi(r.get("doi"))
+        record_doi = optional_doi(r.get("doi"))
         concept_doi = optional_doi(r.get("conceptdoi"))
-        out.append(card(ident, m["title"], "https://zenodo.org/records/" + ident,
-                        typ.get("type") or "research_object", doi=version_doi, concept_doi=concept_doi,
-                        version_doi=version_doi if version_doi != concept_doi else None,
-                        version=m.get("version"), year=year(m.get("publication_date"))))
+        version_doi = record_doi if record_doi == "10.5281/zenodo." + ident and record_doi != concept_doi else None
+        release = dict(version=m.get("version"), version_doi=version_doi, concept_doi=concept_doi)
+        landing = "https://zenodo.org/records/" + ident
+        if op == "file_manifest":
+            for f in (r.get("files") or [])[:limit]:
+                file_id = str(f.get("id") or "")
+                if not re.fullmatch(r"[a-zA-Z0-9-]{1,64}", file_id) or not f.get("key"):
+                    continue
+                out.append(card(ident + "#" + file_id, f["key"], landing, "file_manifest_entry",
+                                size_bytes=f.get("size"), checksum=f.get("checksum"), file_access=m.get("access_right"),
+                                record_license=(m.get("license") or {}).get("id"), **release))
+            continue
+        relations = []
+        if record_doi and record_doi not in (version_doi, concept_doi):
+            # A depositor can supply an existing DOI. It does not establish a Zenodo release identity.
+            relations.append(dict(type="associated_doi", id=record_doi))
+        if concept_doi:
+            relations.append(dict(type="is_version_of", id=concept_doi))
+        for related in m.get("related_identifiers") or []:
+            d = optional_doi(related.get("identifier"))
+            if related.get("scheme") == "doi" and d and related.get("relation"):
+                relations.append(dict(type=related["relation"], id=d))
+                if len(relations) == 10:
+                    break
+        out.append(card(ident, m["title"], landing, typ.get("type") or "research_object",
+                        doi=version_doi, year=year(m.get("publication_date")), relations=relations or None, **release))
     return out
 
 
 def hal(op, value, limit, get):
     criterion = value
+    target = revision = None
     if op == "resolve":
-        require(r"[a-z][a-z0-9-]{0,45}-\d{6,12}", value, "HAL record ID")
-        criterion = f'halId_s:"{value}"'
-    r = data(get, url(HAL, q=criterion, rows=limit, wt="json", fl="halId_s,title_s,doiId_s,producedDateY_i,version_i"))
+        require(r"[a-z][a-z0-9-]{0,45}-\d{6,12}(?:v[1-9]\d*)?", value, "HAL record ID, optionally versioned")
+        target, _, revision = value.rpartition("v") if re.search(r"v\d+$", value) else (value, "", "")
+        criterion = f'halId_s:"{target}"'
+        if revision:
+            criterion += " AND version_i:" + revision
+    r = data(get, url(HAL, q=criterion, rows=limit, wt="json", fl="halId_s,title_s,doiId_s,producedDateY_i,version_i,docType_s"))
     if r is None:
         return []
     out = []
     for x in r["response"]["docs"][:limit]:
         ident = x["halId_s"]
-        if op == "resolve" and value != ident:
+        version = str(x["version_i"]) if x.get("version_i") else None
+        if target and (target != ident or (revision and revision != version)):
             continue
-        out.append(card(ident, x["title_s"][0], "https://hal.science/" + quote(ident, safe=""),
-                        doi=optional_doi(x.get("doiId_s")), year=x.get("producedDateY_i"),
-                        version=str(x["version_i"]) if x.get("version_i") else None))
+        native = ident + "v" + version if version else ident
+        typ = x.get("docType_s")
+        related = optional_doi(x.get("doiId_s"))
+        out.append(card(native, x["title_s"][0], "https://hal.science/" + quote(native, safe=""),
+                        {"THESE":"thesis", "HDR":"habilitation", "COMM":"conference_paper",
+                         "POSTER":"poster", "SOFTWARE":"software", "REPORT":"report"}.get(typ, "publication"),
+                        year=x.get("producedDateY_i"), version=version, provider_type=typ,
+                        relations=[dict(type="associated_doi", id=related)] if related else None))
     return out
 
 
 def dataverse(op, value, limit, get):
-    if op == "resolve":
-        target = doi(value)
-        r = data(get, url(DATAVERSE + "datasets/:persistentId/versions/:latest-published", persistentId="doi:" + target))
+    if op in ("resolve", "file_manifest"):
+        handle, separator, pin = value.partition("#")
+        target = doi(handle)
+        label = require(r"[1-9]\d*\.\d+", pin, "published Dataverse version (e.g. 1.0)") if separator else ":latest-published"
+        r = data(get, url(DATAVERSE + "datasets/:persistentId/versions/" + label, persistentId="doi:" + target))
         if r is None:
             return []
         m = r["data"]
         if optional_doi(m.get("datasetPersistentId")) != target or m.get("versionState") != "RELEASED":
             return []
+        version = f"{m['versionNumber']}.{m['versionMinorNumber']}"
+        if separator and version != pin:
+            return []
+        landing = url("https://dataverse.harvard.edu/dataset.xhtml", persistentId="doi:" + target, version=version)
+        if op == "file_manifest":
+            out = []
+            for member in (m.get("files") or [])[:limit]:
+                f = member.get("dataFile") or {}
+                if type(f.get("id")) is not int or not member.get("label"):
+                    continue
+                cs = f.get("checksum") or {}
+                out.append(card(target + "#" + version + "/" + str(f["id"]), member["label"], landing,
+                                "file_manifest_entry", version=version, dataset_doi=target,
+                                size_bytes=f.get("filesize"), restricted=member.get("restricted"),
+                                checksum=cs["type"].lower() + ":" + cs["value"] if cs.get("type") and cs.get("value") else None,
+                                record_license=(m.get("license") or {}).get("rightsIdentifier")))
+            return out
         title = next((f["value"] for f in m["metadataBlocks"]["citation"]["fields"] if f["typeName"] == "title"), None)
-        return [card(target, title, link_doi(target), "dataset", doi=target,
-                     year=year(m.get("releaseTime")), version=f"{m['versionNumber']}.{m['versionMinorNumber']}")]
+        return [card(target, title, landing, "dataset", doi=target, year=year(m.get("releaseTime")), version=version)]
     r = data(get, url(DATAVERSE + "search", q=value, type="dataset", per_page=limit, sort="score", order="desc"))
     if r is None:
         return []
@@ -151,7 +201,8 @@ def opencitations(op, value, limit, get):
         ident = require(r"\d+-\d+", edge["oci"], "Open Citation Identifier")
         # An endpoint may return OpenCitations Meta IDs without a DOI on one side.
         out.append(card(ident, edge["citing"] + " → " + edge["cited"],
-                        "https://w3id.org/oc/index/ci/" + ident, "citation", attribution="OpenCitations"))
+                        "https://w3id.org/oc/index/ci/" + ident, "citation", attribution="OpenCitations",
+                        citing=edge["citing"], cited=edge["cited"]))
         if len(out) == limit:
             break
     return out
@@ -188,6 +239,10 @@ def unpaywall(value, get):
     if not r or optional_doi(r.get("doi")) != d:
         return []
     best = r.get("best_oa_location") or {}
-    landing = safe_link(best.get("url_for_landing_page")) or link_doi(d)
-    return [card(d, r["title"], landing, doi=d, year=year(r.get("published_date")),
-                 locator="oa_status=" + str(r.get("oa_status") or "unknown"), attribution="Unpaywall")]
+    landing = safe_link(best.get("url_for_landing_page"))
+    return [card(d, r["title"], landing or link_doi(d), doi=d, year=year(r.get("published_date")),
+                 locator="oa_status=" + str(r.get("oa_status") or "unknown"),
+                 version=best.get("version") if landing else None,
+                 oa_location=dict(url=landing, version=best.get("version"), host_type=best.get("host_type"),
+                                  reported_license=best.get("license")) if landing and r.get("is_oa") is not False else None,
+                 attribution="Unpaywall")]

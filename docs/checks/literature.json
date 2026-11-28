@@ -5,18 +5,18 @@
   "scope": "Local CLI through the read-only catalog transport. No credentials supplied. Records below contain public identifiers, primary record URLs and returned field names. Article text and raw provider payloads are omitted.",
   "observed_retries": {
     "pubmed.search": "A first concurrent NCBI batch returned rate_limited. A paced standalone repeat returned the cited record. PubMed and PMC share one per-process limiter.",
-    "openalex.search": "The first anonymous request returned rate_limited. A later anonymous request returned the cited work. The budget can be exhausted.",
+    "openalex.search": "During the initial anonymous CLI checks an HTTP 429 preceded a positive search. Additional anonymous checks later on the same date returned 429. The positive record and latest repeat are retained. No automatic key fallback.",
     "pmc.passage": "Corrected the explicit XML Accept header, then fetched the exact OAI-PMH record independently of Europe PMC and verified the JATS license and locator."
   },
   "operations": {
     "arxiv.search": {
       "operation": "arxiv.search",
       "example": "solar cells",
-      "checked_at": "2026-11-28T12:16:57+00:00",
+      "checked_at": "2026-11-28T12:29:10+00:00",
       "docs_url": "https://info.arxiv.org/help/api/user-manual.html",
       "terms_url": "https://info.arxiv.org/help/api/tou.html",
       "status": "ok",
-      "elapsed_s": 3.59,
+      "elapsed_s": 3.39,
       "http_requests": 1,
       "called": true,
       "hosts": [
@@ -31,7 +31,55 @@
           "kind": "preprint",
           "fields": [
             "attribution",
-            "doi",
+            "id",
+            "kind",
+            "origins",
+            "provider",
+            "read_scope",
+            "record_id",
+            "relations",
+            "title",
+            "url",
+            "version",
+            "year"
+          ],
+          "locator": null,
+          "license_url": null,
+          "identity_and_access": {
+            "version": "v2",
+            "relations_sample": [
+              {
+                "type": "journal_version_doi",
+                "id": "10.1016/j.solmat.2020.110551"
+              }
+            ]
+          }
+        }
+      ],
+      "catalog_status": "verified_default"
+    },
+    "arxiv.resolve": {
+      "operation": "arxiv.resolve",
+      "example": "1706.03762",
+      "checked_at": "2026-11-28T12:26:13+00:00",
+      "docs_url": "https://info.arxiv.org/help/api/user-manual.html",
+      "terms_url": "https://info.arxiv.org/help/api/tou.html",
+      "status": "ok",
+      "elapsed_s": 3.38,
+      "http_requests": 1,
+      "called": true,
+      "hosts": [
+        "export.arxiv.org"
+      ],
+      "reason": null,
+      "returned": 1,
+      "observed": [
+        {
+          "id": "1706.03762v7",
+          "url": "https://arxiv.org/abs/1706.03762v7",
+          "kind": "preprint",
+          "fields": [
+            "attribution",
             "id",
             "kind",
             "origins",
@@ -49,50 +97,15 @@
       ],
       "catalog_status": "verified_default"
     },
-    "arxiv.resolve": {
-      "operation": "arxiv.resolve",
-      "example": "1706.03762",
-      "checked_at": "2026-11-28T12:07:26+00:00",
-      "docs_url": "https://info.arxiv.org/help/api/user-manual.html",
-      "terms_url": "https://info.arxiv.org/help/api/tou.html",
-      "status": "ok",
-      "elapsed_s": 0.28,
-      "called": true,
-      "hosts": [
-        "export.arxiv.org"
-      ],
-      "reason": null,
-      "returned": 1,
-      "observed": [
-        {
-          "id": "1706.03762v7",
-          "url": "https://arxiv.org/abs/1706.03762v7",
-          "kind": "preprint",
-          "fields": [
-            "attribution",
-            "id",
-            "kind",
-            "provider",
-            "read_scope",
-            "title",
-            "url",
-            "version",
-            "year"
-          ],
-          "locator": null,
-          "license_url": null
-        }
-      ],
-      "catalog_status": "verified_default"
-    },
     "pubmed.search": {
       "operation": "pubmed.search",
       "example": "FAIR guiding principles",
-      "checked_at": "2026-11-28T12:10:54+00:00",
+      "checked_at": "2026-11-28T12:26:12+00:00",
       "docs_url": "https://www.ncbi.nlm.nih.gov/books/NBK25499/",
       "terms_url": "https://www.ncbi.nlm.nih.gov/home/about/policies/",
       "status": "ok",
-      "elapsed_s": 1.55,
+      "elapsed_s": 1.54,
+      "http_requests": 2,
       "called": true,
       "hosts": [
         "eutils.ncbi.nlm.nih.gov"
@@ -108,11 +121,14 @@
             "attribution",
             "doi",
             "id",
+            "integrity",
             "kind",
+            "origins",
             "pmcid",
             "pmid",
             "provider",
             "read_scope",
+            "record_id",
             "title",
             "url",
             "year"
@@ -126,11 +142,12 @@
     "pubmed.resolve": {
       "operation": "pubmed.resolve",
       "example": "26978244",
-      "checked_at": "2026-11-28T12:10:56+00:00",
+      "checked_at": "2026-11-28T12:29:10+00:00",
       "docs_url": "https://www.ncbi.nlm.nih.gov/books/NBK25499/",
       "terms_url": "https://www.ncbi.nlm.nih.gov/home/about/policies/",
       "status": "ok",
-      "elapsed_s": 0.82,
+      "elapsed_s": 0.8,
+      "http_requests": 1,
       "called": true,
       "hosts": [
         "eutils.ncbi.nlm.nih.gov"
@@ -146,17 +163,26 @@
             "attribution",
             "doi",
             "id",
+            "integrity",
             "kind",
+            "origins",
             "pmcid",
             "pmid",
             "provider",
             "read_scope",
+            "record_id",
             "title",
             "url",
             "year"
           ],
           "locator": null,
-          "license_url": null
+          "license_url": null,
+          "identity_and_access": {
+            "doi": "10.1038/sdata.2016.18",
+            "pmid": "26978244",
+            "pmcid": "PMC4792175",
+            "integrity": "unknown"
+          }
         }
       ],
       "catalog_status": "verified_default"
@@ -164,11 +190,12 @@
     "pmc.search": {
       "operation": "pmc.search",
       "example": "FAIR guiding principles",
-      "checked_at": "2026-11-28T12:12:14+00:00",
+      "checked_at": "2026-11-28T12:26:22+00:00",
       "docs_url": "https://www.ncbi.nlm.nih.gov/books/NBK25499/",
       "terms_url": "https://pmc.ncbi.nlm.nih.gov/about/copyright/",
       "status": "ok",
-      "elapsed_s": 1.86,
+      "elapsed_s": 1.91,
+      "http_requests": 2,
       "called": true,
       "hosts": [
         "eutils.ncbi.nlm.nih.gov"
@@ -184,6 +211,7 @@
             "attribution",
             "doi",
             "id",
+            "integrity",
             "kind",
             "origins",
             "pmcid",
@@ -203,11 +231,12 @@
     "pmc.resolve": {
       "operation": "pmc.resolve",
       "example": "PMC4792175",
-      "checked_at": "2026-11-28T12:12:16+00:00",
+      "checked_at": "2026-11-28T12:26:25+00:00",
       "docs_url": "https://www.ncbi.nlm.nih.gov/books/NBK25499/",
       "terms_url": "https://pmc.ncbi.nlm.nih.gov/about/copyright/",
       "status": "ok",
-      "elapsed_s": 1.0,
+      "elapsed_s": 0.82,
+      "http_requests": 1,
       "called": true,
       "hosts": [
         "eutils.ncbi.nlm.nih.gov"
@@ -223,6 +252,7 @@
             "attribution",
             "doi",
             "id",
+            "integrity",
             "kind",
             "origins",
             "pmcid",
@@ -242,11 +272,11 @@
     "pmc.passage": {
       "operation": "pmc.passage",
       "example": "PMC4792175#boxed-text#bx2/p[2]",
-      "checked_at": "2026-11-28T12:17:27+00:00",
+      "checked_at": "2026-11-28T12:29:52+00:00",
       "docs_url": "https://pmc.ncbi.nlm.nih.gov/tools/oai/",
       "terms_url": "https://pmc.ncbi.nlm.nih.gov/about/copyright/",
       "status": "ok",
-      "elapsed_s": 0.61,
+      "elapsed_s": 0.58,
       "http_requests": 1,
       "called": true,
       "hosts": [
@@ -271,10 +301,14 @@
             "record_id",
             "text",
             "title",
-            "url"
+            "url",
+            "version"
           ],
           "locator": "boxed-text#bx2/p[2]",
-          "license_url": "https://creativecommons.org/licenses/by/4.0/"
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "identity_and_access": {
+            "version": "PMC4792175.1"
+          }
         }
       ],
       "catalog_status": "verified_default"
@@ -282,11 +316,12 @@
     "biorxiv.resolve": {
       "operation": "biorxiv.resolve",
       "example": "10.1101/2021.01.21.427563",
-      "checked_at": "2026-11-28T12:07:25+00:00",
+      "checked_at": "2026-11-28T12:29:10+00:00",
       "docs_url": "https://api.biorxiv.org/",
       "terms_url": "https://www.biorxiv.org/about-biorxiv",
       "status": "ok",
-      "elapsed_s": 0.63,
+      "elapsed_s": 0.53,
+      "http_requests": 1,
       "called": true,
       "hosts": [
         "api.biorxiv.org"
@@ -303,15 +338,21 @@
             "doi",
             "id",
             "kind",
+            "origins",
             "provider",
             "read_scope",
+            "record_id",
             "title",
             "url",
             "version",
             "year"
           ],
           "locator": null,
-          "license_url": null
+          "license_url": null,
+          "identity_and_access": {
+            "doi": "10.1101/2021.01.21.427563",
+            "version": "1"
+          }
         }
       ],
       "catalog_status": "verified_default"
@@ -319,11 +360,12 @@
     "medrxiv.resolve": {
       "operation": "medrxiv.resolve",
       "example": "10.1101/2025.01.31.25321503",
-      "checked_at": "2026-11-28T12:07:26+00:00",
+      "checked_at": "2026-11-28T12:29:10+00:00",
       "docs_url": "https://api.biorxiv.org/",
       "terms_url": "https://www.medrxiv.org/content/about-medrxiv",
       "status": "ok",
-      "elapsed_s": 0.53,
+      "elapsed_s": 0.56,
+      "http_requests": 1,
       "called": true,
       "hosts": [
         "api.biorxiv.org"
@@ -340,15 +382,21 @@
             "doi",
             "id",
             "kind",
+            "origins",
             "provider",
             "read_scope",
+            "record_id",
             "title",
             "url",
             "version",
             "year"
           ],
           "locator": null,
-          "license_url": null
+          "license_url": null,
+          "identity_and_access": {
+            "doi": "10.1101/2025.01.31.25321503",
+            "version": "1"
+          }
         }
       ],
       "catalog_status": "verified_default"
@@ -356,11 +404,12 @@
     "openaire.search": {
       "operation": "openaire.search",
       "example": "astropy",
-      "checked_at": "2026-11-28T12:07:26+00:00",
+      "checked_at": "2026-11-28T12:29:11+00:00",
       "docs_url": "https://graph.openaire.eu/docs/apis/graph-api/filter-based-queries/research-products/",
       "terms_url": "https://graph.openaire.eu/docs/license/",
       "status": "ok",
-      "elapsed_s": 0.47,
+      "elapsed_s": 0.44,
+      "http_requests": 1,
       "called": true,
       "hosts": [
         "api.openaire.eu"
@@ -377,14 +426,35 @@
             "id",
             "kind",
             "license_url",
+            "member_doi_count",
+            "origins",
             "provider",
             "read_scope",
+            "record_id",
+            "relations",
             "title",
             "url",
             "year"
           ],
           "locator": null,
-          "license_url": "https://creativecommons.org/licenses/by/4.0/"
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "identity_and_access": {
+            "member_doi_count": 90,
+            "relations_sample": [
+              {
+                "type": "member_doi",
+                "id": "10.5281/zenodo.14791365"
+              },
+              {
+                "type": "member_doi",
+                "id": "10.5281/zenodo.14841815"
+              },
+              {
+                "type": "member_doi",
+                "id": "10.5281/zenodo.14880246"
+              }
+            ]
+          }
         }
       ],
       "catalog_status": "verified_default"
@@ -392,11 +462,12 @@
     "openaire.resolve": {
       "operation": "openaire.resolve",
       "example": "10.1038/sdata.2016.18",
-      "checked_at": "2026-11-28T12:07:27+00:00",
+      "checked_at": "2026-11-28T12:29:11+00:00",
       "docs_url": "https://graph.openaire.eu/docs/apis/graph-api/filter-based-queries/research-products/",
       "terms_url": "https://graph.openaire.eu/docs/license/",
       "status": "ok",
       "elapsed_s": 0.31,
+      "http_requests": 1,
       "called": true,
       "hosts": [
         "api.openaire.eu"
@@ -410,18 +481,40 @@
           "kind": "publication",
           "fields": [
             "attribution",
-            "doi",
             "id",
             "kind",
             "license_url",
+            "matched_doi",
+            "member_doi_count",
+            "origins",
             "provider",
             "read_scope",
+            "record_id",
+            "relations",
             "title",
             "url",
             "year"
           ],
           "locator": null,
-          "license_url": "https://creativecommons.org/licenses/by/4.0/"
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "identity_and_access": {
+            "member_doi_count": 6,
+            "matched_doi": "10.1038/sdata.2016.18",
+            "relations_sample": [
+              {
+                "type": "member_doi",
+                "id": "10.1038/sdata.2016.18"
+              },
+              {
+                "type": "member_doi",
+                "id": "10.5281/zenodo.18179115"
+              },
+              {
+                "type": "member_doi",
+                "id": "10.5281/zenodo.18179116"
+              }
+            ]
+          }
         }
       ],
       "catalog_status": "verified_default"
@@ -460,16 +553,44 @@
           "license_url": null
         }
       ],
-      "catalog_status": "verified_default"
+      "catalog_status": "verified_default",
+      "latest_repeat": {
+        "checked_at": "2026-11-28T12:29:52+00:00",
+        "status": "source_error",
+        "reason": "rate_limited",
+        "http_requests": 1,
+        "called": true,
+        "hosts": [
+          "api.openalex.org"
+        ],
+        "returned": 0
+      }
+    },
+    "openalex.search_free_key": {
+      "operation": "openalex.search_free_key",
+      "example": "solar cells",
+      "checked_at": "2026-11-28T12:26:07+00:00",
+      "docs_url": "https://help.openalex.org/api/authentication/",
+      "terms_url": "https://help.openalex.org/access/pricing/",
+      "status": "not_called",
+      "elapsed_s": 0.05,
+      "http_requests": 0,
+      "called": false,
+      "hosts": [],
+      "reason": "key_required",
+      "returned": 0,
+      "observed": [],
+      "catalog_status": "implemented_unverified"
     },
     "openalex.resolve": {
       "operation": "openalex.resolve",
       "example": "W2302501749",
-      "checked_at": "2026-11-28T12:07:27+00:00",
+      "checked_at": "2026-11-28T12:29:11+00:00",
       "docs_url": "https://help.openalex.org/data/works/",
       "terms_url": "https://help.openalex.org/access/pricing/",
       "status": "ok",
-      "elapsed_s": 0.43,
+      "elapsed_s": 0.48,
+      "http_requests": 1,
       "called": true,
       "hosts": [
         "api.openalex.org"
@@ -485,15 +606,43 @@
             "attribution",
             "doi",
             "id",
+            "indexed_reference_count",
             "kind",
+            "oa_location",
+            "origins",
             "provider",
             "read_scope",
+            "record_id",
+            "relations",
             "title",
             "url",
             "year"
           ],
           "locator": null,
-          "license_url": null
+          "license_url": null,
+          "identity_and_access": {
+            "doi": "10.1038/sdata.2016.18",
+            "indexed_reference_count": 32,
+            "oa_location": {
+              "url": "https://doi.org/10.1038/sdata.2016.18",
+              "version": "publishedVersion",
+              "reported_license": "cc-by"
+            },
+            "relations_sample": [
+              {
+                "type": "references",
+                "id": "W130614444"
+              },
+              {
+                "type": "references",
+                "id": "W1482374180"
+              },
+              {
+                "type": "references",
+                "id": "W1515149315"
+              }
+            ]
+          }
         }
       ],
       "catalog_status": "verified_default"
@@ -503,7 +652,7 @@
       "example": "astronomy",
       "checked_at": "2026-11-28T12:07:27+00:00",
       "docs_url": "https://doaj.org/api/v4/docs",
-      "terms_url": "https://doaj.org/terms/",
+      "terms_url": "https://doaj.org/docs/public-data/",
       "status": "ok",
       "elapsed_s": 0.35,
       "called": true,
@@ -539,7 +688,7 @@
       "example": "000127060bca4c0a875d4412b5657a04",
       "checked_at": "2026-11-28T12:07:27+00:00",
       "docs_url": "https://doaj.org/api/v4/docs",
-      "terms_url": "https://doaj.org/terms/",
+      "terms_url": "https://doaj.org/docs/public-data/",
       "status": "ok",
       "elapsed_s": 0.25,
       "called": true,
@@ -573,11 +722,12 @@
     "zenodo.search": {
       "operation": "zenodo.search",
       "example": "astropy",
-      "checked_at": "2026-11-28T12:10:54+00:00",
+      "checked_at": "2026-11-28T12:30:26+00:00",
       "docs_url": "https://developers.zenodo.org/",
       "terms_url": "https://about.zenodo.org/policies/",
       "status": "ok",
-      "elapsed_s": 0.42,
+      "elapsed_s": 1.53,
+      "http_requests": 1,
       "called": true,
       "hosts": [
         "zenodo.org"
@@ -595,15 +745,29 @@
             "doi",
             "id",
             "kind",
+            "origins",
             "provider",
             "read_scope",
+            "record_id",
+            "relations",
             "title",
             "url",
             "version_doi",
             "year"
           ],
           "locator": null,
-          "license_url": null
+          "license_url": null,
+          "identity_and_access": {
+            "doi": "10.5281/zenodo.7946984",
+            "concept_doi": "10.5281/zenodo.7946983",
+            "version_doi": "10.5281/zenodo.7946984",
+            "relations_sample": [
+              {
+                "type": "is_version_of",
+                "id": "10.5281/zenodo.7946983"
+              }
+            ]
+          }
         }
       ],
       "catalog_status": "verified_default"
@@ -611,11 +775,12 @@
     "zenodo.resolve": {
       "operation": "zenodo.resolve",
       "example": "7946984",
-      "checked_at": "2026-11-28T12:10:54+00:00",
+      "checked_at": "2026-11-28T12:30:27+00:00",
       "docs_url": "https://developers.zenodo.org/",
       "terms_url": "https://about.zenodo.org/policies/",
       "status": "ok",
-      "elapsed_s": 0.35,
+      "elapsed_s": 0.38,
+      "http_requests": 1,
       "called": true,
       "hosts": [
         "zenodo.org"
@@ -633,15 +798,80 @@
             "doi",
             "id",
             "kind",
+            "origins",
             "provider",
             "read_scope",
+            "record_id",
+            "relations",
             "title",
             "url",
             "version_doi",
             "year"
           ],
           "locator": null,
-          "license_url": null
+          "license_url": null,
+          "identity_and_access": {
+            "doi": "10.5281/zenodo.7946984",
+            "concept_doi": "10.5281/zenodo.7946983",
+            "version_doi": "10.5281/zenodo.7946984",
+            "relations_sample": [
+              {
+                "type": "is_version_of",
+                "id": "10.5281/zenodo.7946983"
+              }
+            ]
+          }
+        }
+      ],
+      "catalog_status": "verified_default"
+    },
+    "zenodo.file_manifest": {
+      "operation": "zenodo.file_manifest",
+      "example": "7946984",
+      "checked_at": "2026-11-28T12:29:12+00:00",
+      "docs_url": "https://developers.zenodo.org/",
+      "terms_url": "https://about.zenodo.org/policies/",
+      "status": "ok",
+      "elapsed_s": 0.37,
+      "http_requests": 1,
+      "called": true,
+      "hosts": [
+        "zenodo.org"
+      ],
+      "reason": null,
+      "returned": 1,
+      "observed": [
+        {
+          "id": "7946984#64fa32bb-ead6-4f58-9b4b-88d4bc8775b7",
+          "url": "https://zenodo.org/records/7946984",
+          "kind": "file_manifest_entry",
+          "fields": [
+            "attribution",
+            "checksum",
+            "concept_doi",
+            "file_access",
+            "id",
+            "kind",
+            "origins",
+            "provider",
+            "read_scope",
+            "record_id",
+            "record_license",
+            "size_bytes",
+            "title",
+            "url",
+            "version_doi"
+          ],
+          "locator": null,
+          "license_url": null,
+          "identity_and_access": {
+            "concept_doi": "10.5281/zenodo.7946983",
+            "version_doi": "10.5281/zenodo.7946984",
+            "size_bytes": 302183,
+            "checksum": "md5:dcf3bef15c685c1b5cea977a525222d3",
+            "record_license": "cc-by-4.0",
+            "file_access": "open"
+          }
         }
       ],
       "catalog_status": "verified_default"
@@ -649,11 +879,12 @@
     "hal.search": {
       "operation": "hal.search",
       "example": "astronomy",
-      "checked_at": "2026-11-28T12:07:28+00:00",
+      "checked_at": "2026-11-28T12:26:07+00:00",
       "docs_url": "https://api.archives-ouvertes.fr/docs/search/",
       "terms_url": "https://about.hal.science/en/principles/",
       "status": "ok",
-      "elapsed_s": 0.43,
+      "elapsed_s": 0.39,
+      "http_requests": 1,
       "called": true,
       "hosts": [
         "api.archives-ouvertes.fr"
@@ -662,16 +893,19 @@
       "returned": 1,
       "observed": [
         {
-          "id": "insu-01500368",
-          "url": "https://hal.science/insu-01500368",
-          "kind": "publication",
+          "id": "insu-01500368v1",
+          "url": "https://hal.science/insu-01500368v1",
+          "kind": "conference_paper",
           "fields": [
             "attribution",
-            "doi",
             "id",
             "kind",
+            "origins",
             "provider",
+            "provider_type",
             "read_scope",
+            "record_id",
+            "relations",
             "title",
             "url",
             "version",
@@ -685,12 +919,13 @@
     },
     "hal.resolve": {
       "operation": "hal.resolve",
-      "example": "insu-01500368",
-      "checked_at": "2026-11-28T12:07:28+00:00",
+      "example": "insu-01500368v1",
+      "checked_at": "2026-11-28T12:29:11+00:00",
       "docs_url": "https://api.archives-ouvertes.fr/docs/search/",
       "terms_url": "https://about.hal.science/en/principles/",
       "status": "ok",
-      "elapsed_s": 0.4,
+      "elapsed_s": 0.39,
+      "http_requests": 1,
       "called": true,
       "hosts": [
         "api.archives-ouvertes.fr"
@@ -699,23 +934,36 @@
       "returned": 1,
       "observed": [
         {
-          "id": "insu-01500368",
-          "url": "https://hal.science/insu-01500368",
-          "kind": "publication",
+          "id": "insu-01500368v1",
+          "url": "https://hal.science/insu-01500368v1",
+          "kind": "conference_paper",
           "fields": [
             "attribution",
-            "doi",
             "id",
             "kind",
+            "origins",
             "provider",
+            "provider_type",
             "read_scope",
+            "record_id",
+            "relations",
             "title",
             "url",
             "version",
             "year"
           ],
           "locator": null,
-          "license_url": null
+          "license_url": null,
+          "identity_and_access": {
+            "version": "1",
+            "provider_type": "COMM",
+            "relations_sample": [
+              {
+                "type": "associated_doi",
+                "id": "10.1088/1742-6596/716/1/012014"
+              }
+            ]
+          }
         }
       ],
       "catalog_status": "verified_default"
@@ -723,11 +971,12 @@
     "harvard_dataverse.search": {
       "operation": "harvard_dataverse.search",
       "example": "solar",
-      "checked_at": "2026-11-28T12:07:28+00:00",
+      "checked_at": "2026-11-28T12:26:08+00:00",
       "docs_url": "https://guides.dataverse.org/en/latest/api/search.html",
       "terms_url": "https://dataverse.harvard.edu/terms.html",
       "status": "ok",
-      "elapsed_s": 0.88,
+      "elapsed_s": 0.71,
+      "http_requests": 1,
       "called": true,
       "hosts": [
         "dataverse.harvard.edu"
@@ -744,8 +993,10 @@
             "doi",
             "id",
             "kind",
+            "origins",
             "provider",
             "read_scope",
+            "record_id",
             "title",
             "url",
             "version",
@@ -760,11 +1011,12 @@
     "harvard_dataverse.resolve": {
       "operation": "harvard_dataverse.resolve",
       "example": "10.7910/DVN/TXTQAL",
-      "checked_at": "2026-11-28T12:07:29+00:00",
+      "checked_at": "2026-11-28T12:26:09+00:00",
       "docs_url": "https://guides.dataverse.org/en/latest/api/native-api.html",
       "terms_url": "https://dataverse.harvard.edu/terms.html",
       "status": "ok",
       "elapsed_s": 0.63,
+      "http_requests": 1,
       "called": true,
       "hosts": [
         "dataverse.harvard.edu"
@@ -774,15 +1026,17 @@
       "observed": [
         {
           "id": "10.7910/dvn/txtqal",
-          "url": "https://doi.org/10.7910/dvn/txtqal",
+          "url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi%3A10.7910%2Fdvn%2Ftxtqal&version=1.0",
           "kind": "dataset",
           "fields": [
             "attribution",
             "doi",
             "id",
             "kind",
+            "origins",
             "provider",
             "read_scope",
+            "record_id",
             "title",
             "url",
             "version",
@@ -790,6 +1044,57 @@
           ],
           "locator": null,
           "license_url": null
+        }
+      ],
+      "catalog_status": "verified_default"
+    },
+    "harvard_dataverse.file_manifest": {
+      "operation": "harvard_dataverse.file_manifest",
+      "example": "10.7910/DVN/TXTQAL#1.0",
+      "checked_at": "2026-11-28T12:29:12+00:00",
+      "docs_url": "https://guides.dataverse.org/en/latest/api/native-api.html",
+      "terms_url": "https://dataverse.harvard.edu/terms.html",
+      "status": "ok",
+      "elapsed_s": 0.64,
+      "http_requests": 1,
+      "called": true,
+      "hosts": [
+        "dataverse.harvard.edu"
+      ],
+      "reason": null,
+      "returned": 1,
+      "observed": [
+        {
+          "id": "10.7910/dvn/txtqal#1.0/13376184",
+          "url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi%3A10.7910%2Fdvn%2Ftxtqal&version=1.0",
+          "kind": "file_manifest_entry",
+          "fields": [
+            "attribution",
+            "checksum",
+            "dataset_doi",
+            "id",
+            "kind",
+            "origins",
+            "provider",
+            "read_scope",
+            "record_id",
+            "record_license",
+            "restricted",
+            "size_bytes",
+            "title",
+            "url",
+            "version"
+          ],
+          "locator": null,
+          "license_url": null,
+          "identity_and_access": {
+            "version": "1.0",
+            "size_bytes": 16128,
+            "checksum": "md5:d692bff029923e833f900ebc59c4435a",
+            "record_license": "CC0-1.0",
+            "restricted": false,
+            "dataset_doi": "10.7910/dvn/txtqal"
+          }
         }
       ],
       "catalog_status": "verified_default"
@@ -975,11 +1280,12 @@
     "opencitations.references": {
       "operation": "opencitations.references",
       "example": "10.1038/sdata.2016.18",
-      "checked_at": "2026-11-28T12:07:29+00:00",
+      "checked_at": "2026-11-28T12:29:12+00:00",
       "docs_url": "https://api.opencitations.net/index/v2",
       "terms_url": "https://opencitations.net/",
       "status": "ok",
-      "elapsed_s": 0.32,
+      "elapsed_s": 0.33,
+      "http_requests": 1,
       "called": true,
       "hosts": [
         "api.opencitations.net"
@@ -993,15 +1299,23 @@
           "kind": "citation",
           "fields": [
             "attribution",
+            "cited",
+            "citing",
             "id",
             "kind",
+            "origins",
             "provider",
             "read_scope",
+            "record_id",
             "title",
             "url"
           ],
           "locator": null,
-          "license_url": null
+          "license_url": null,
+          "identity_and_access": {
+            "citing": "omid:br/0630685531 pmid:30890711 openalex:W2302501749 doi:10.1038/sdata.2016.18 pmid:26978244",
+            "cited": "omid:br/06101365054 openalex:W2130479394 pmid:10592235 doi:10.1093/nar/28.1.235"
+          }
         }
       ],
       "catalog_status": "verified_default"
@@ -1009,11 +1323,12 @@
     "opencitations.citations": {
       "operation": "opencitations.citations",
       "example": "10.1016/j.solener.2020.02.052",
-      "checked_at": "2026-11-28T12:07:30+00:00",
+      "checked_at": "2026-11-28T12:29:13+00:00",
       "docs_url": "https://api.opencitations.net/index/v2",
       "terms_url": "https://opencitations.net/",
       "status": "ok",
-      "elapsed_s": 0.99,
+      "elapsed_s": 0.4,
+      "http_requests": 1,
       "called": true,
       "hosts": [
         "api.opencitations.net"
@@ -1027,15 +1342,23 @@
           "kind": "citation",
           "fields": [
             "attribution",
+            "cited",
+            "citing",
             "id",
             "kind",
+            "origins",
             "provider",
             "read_scope",
+            "record_id",
             "title",
             "url"
           ],
           "locator": null,
-          "license_url": null
+          "license_url": null,
+          "identity_and_access": {
+            "citing": "omid:br/06010525688 doi:10.1021/acs.jpcc.5c05620 openalex:W4414119047",
+            "cited": "omid:br/062501267501 doi:10.1016/j.solener.2020.02.052 openalex:W3007966543"
+          }
         }
       ],
       "catalog_status": "verified_default"
@@ -1045,7 +1368,7 @@
       "example": "astropy",
       "checked_at": "2026-11-28T12:07:30+00:00",
       "docs_url": "https://archive.softwareheritage.org/api/1/",
-      "terms_url": "https://www.softwareheritage.org/legal/api-terms-of-use/",
+      "terms_url": "https://www.softwareheritage.org/legal/",
       "status": "ok",
       "elapsed_s": 6.32,
       "called": true,
@@ -1079,7 +1402,7 @@
       "example": "swh:1:dir:4b825dc642cb6eb9a060e54bf8d69288fbee4904",
       "checked_at": "2026-11-28T12:07:36+00:00",
       "docs_url": "https://archive.softwareheritage.org/api/1/",
-      "terms_url": "https://www.softwareheritage.org/legal/api-terms-of-use/",
+      "terms_url": "https://www.softwareheritage.org/legal/",
       "status": "ok",
       "elapsed_s": 0.35,
       "called": true,
@@ -1137,6 +1460,16 @@
       "returned": 0,
       "observed": [],
       "catalog_status": "blocked"
+    }
+  },
+  "account_limits": {
+    "openalex": {
+      "docs": "https://help.openalex.org/api/authentication/",
+      "pricing": "https://help.openalex.org/access/pricing/",
+      "checked_at": "2026-11-28",
+      "anonymous_daily_allowance_usd": 0.1,
+      "free_personal_daily_allowance_usd": 1,
+      "mode": "Anonymous search and lookup by default. Optional search_free_key requires a user-confirmed isolated free account with no payment, automatic top-up or concurrent funding. A free /rate-limit request checks the daily plan, remaining budget, search cost and zero prepaid balance before searching. Preflight is not atomic with changes to the account. No authenticated positive check without an owner-supplied key."
     }
   }
 }

@@ -72,6 +72,11 @@ def year(date):
     return _year(m[0]) if m else None
 
 
+def passage_in_scope(item):
+    return not (re.search(r"method|procedure|protocol|materials?|experimental setup", item.get("section") or "", re.I)
+                or re.search(r"\b[ACGTUNacgtun]{16,}\b", item["text"]))
+
+
 def located_passage(source, pmcid, locator, candidates, article_url):
     """Project one verified JATS passage, preserving its locator, attribution and license."""
     for item in candidates:
@@ -81,11 +86,10 @@ def located_passage(source, pmcid, locator, candidates, article_url):
         if (not re.fullmatch(r"https://creativecommons\.org/(?:licenses/by/(?:[1-4]\.0|2\.5)|publicdomain/zero/1\.0)/", grant)
                 or not item.get("attribution")):
             raise SourceError(source, "rights_unknown")
-        if (re.search(r"method|procedure|protocol|materials?|experimental setup", item.get("section") or "", re.I)
-                or re.search(r"\b[ACGTUNacgtun]{16,}\b", item["text"])):
+        if not passage_in_scope(item):
             raise SourceError(source, "passage_out_of_scope")
         anchor = urlsplit(item["url"]).fragment
         address = article_url + ("#" + anchor if anchor else "")
         return [card(pmcid, item.get("section") or pmcid, address, "passage", locator=locator,
-                     text=item["text"], attribution=item["attribution"], license_url=grant)]
+                     text=item["text"], attribution=item["attribution"], license_url=grant, version=item.get("version"))]
     return []
