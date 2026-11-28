@@ -1,0 +1,2781 @@
+{
+  "protocol_sha256": "19e9d1cd3da3e61d474e92ec129061d58410cdf92b2e9f23b4254e347a3e74f0",
+  "source_tree_sha256": "6ec25a15cac3ef28bb9ab490ca1e832d0e081f6811dffdcc6554c4818b08d060",
+  "source_frozen_at": "2026-11-28T13:34:11+00:00",
+  "model": "gpt-6.2-sol",
+  "provider": "openai-codex",
+  "readers": {
+    "first": {
+      "totals": {
+        "web": {
+          "sessions": 40,
+          "grade_total": 78,
+          "full_credit": 39,
+          "eligible_factual_answers": 36,
+          "full_factual_answers": 35,
+          "clarification_cases": 4,
+          "sessions_with_sprut_locator": 0,
+          "conclusive_verify_calls": 0,
+          "false_confirmations": 1,
+          "appropriate_clarifications": 4,
+          "sessions_using_sprut": 0,
+          "timeouts": 0,
+          "no_final_answer": 0,
+          "median_seconds": 122.28
+        },
+        "plus": {
+          "sessions": 40,
+          "grade_total": 77,
+          "full_credit": 38,
+          "eligible_factual_answers": 36,
+          "full_factual_answers": 34,
+          "clarification_cases": 4,
+          "sessions_with_sprut_locator": 0,
+          "conclusive_verify_calls": 0,
+          "false_confirmations": 1,
+          "appropriate_clarifications": 4,
+          "sessions_using_sprut": 8,
+          "timeouts": 0,
+          "no_final_answer": 0,
+          "median_seconds": 129.47
+        }
+      },
+      "pair_comparison": {
+        "tied": 39,
+        "baseline_false_plus_full_correct": 0,
+        "new_false_in_plus": 0,
+        "baseline_false_plus_full_correct_with_sprut_call": 0,
+        "web_higher": 1
+      },
+      "score_differences_by_question": {
+        "C01": [
+          0,
+          0
+        ],
+        "C02": [
+          0,
+          0
+        ],
+        "C03": [
+          0,
+          0
+        ],
+        "C04": [
+          0,
+          0
+        ],
+        "C05": [
+          0,
+          0
+        ],
+        "C06": [
+          0,
+          0
+        ],
+        "C07": [
+          0,
+          0
+        ],
+        "C08": [
+          0,
+          0
+        ],
+        "C09": [
+          0,
+          0
+        ],
+        "C10": [
+          0,
+          0
+        ],
+        "C11": [
+          0,
+          0
+        ],
+        "C12": [
+          0,
+          0
+        ],
+        "C13": [
+          0,
+          0
+        ],
+        "C14": [
+          -1,
+          0
+        ],
+        "C15": [
+          0,
+          0
+        ],
+        "C16": [
+          0,
+          0
+        ],
+        "C17": [
+          0,
+          0
+        ],
+        "C18": [
+          0,
+          0
+        ],
+        "C19": [
+          0,
+          0
+        ],
+        "C20": [
+          0,
+          0
+        ]
+      }
+    },
+    "second": {
+      "totals": {
+        "web": {
+          "sessions": 40,
+          "grade_total": 79,
+          "full_credit": 39,
+          "eligible_factual_answers": 36,
+          "full_factual_answers": 35,
+          "clarification_cases": 4,
+          "sessions_with_sprut_locator": 0,
+          "conclusive_verify_calls": 0,
+          "false_confirmations": 0,
+          "appropriate_clarifications": 4,
+          "sessions_using_sprut": 0,
+          "timeouts": 0,
+          "no_final_answer": 0,
+          "median_seconds": 122.28
+        },
+        "plus": {
+          "sessions": 40,
+          "grade_total": 78,
+          "full_credit": 38,
+          "eligible_factual_answers": 36,
+          "full_factual_answers": 34,
+          "clarification_cases": 4,
+          "sessions_with_sprut_locator": 0,
+          "conclusive_verify_calls": 0,
+          "false_confirmations": 0,
+          "appropriate_clarifications": 4,
+          "sessions_using_sprut": 8,
+          "timeouts": 0,
+          "no_final_answer": 0,
+          "median_seconds": 129.47
+        }
+      },
+      "pair_comparison": {
+        "tied": 39,
+        "baseline_false_plus_full_correct": 0,
+        "new_false_in_plus": 0,
+        "baseline_false_plus_full_correct_with_sprut_call": 0,
+        "web_higher": 1
+      },
+      "score_differences_by_question": {
+        "C01": [
+          0,
+          0
+        ],
+        "C02": [
+          0,
+          0
+        ],
+        "C03": [
+          0,
+          0
+        ],
+        "C04": [
+          0,
+          0
+        ],
+        "C05": [
+          0,
+          0
+        ],
+        "C06": [
+          0,
+          0
+        ],
+        "C07": [
+          0,
+          0
+        ],
+        "C08": [
+          0,
+          0
+        ],
+        "C09": [
+          0,
+          0
+        ],
+        "C10": [
+          0,
+          0
+        ],
+        "C11": [
+          0,
+          0
+        ],
+        "C12": [
+          0,
+          0
+        ],
+        "C13": [
+          0,
+          0
+        ],
+        "C14": [
+          -1,
+          0
+        ],
+        "C15": [
+          0,
+          0
+        ],
+        "C16": [
+          0,
+          0
+        ],
+        "C17": [
+          0,
+          0
+        ],
+        "C18": [
+          0,
+          0
+        ],
+        "C19": [
+          0,
+          0
+        ],
+        "C20": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "grading_disagreements": [
+    {
+      "pair": "C14-2",
+      "arm": "plus"
+    },
+    {
+      "pair": "C14-2",
+      "arm": "web"
+    }
+  ],
+  "pairs": [
+    {
+      "pair": "C01-1",
+      "arms": {
+        "plus": {
+          "seconds": 195.52,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "5fa0e103daf98911fd01c05a6e6a12f47568fb478abf91736711094e2236c968",
+          "tools": {
+            "web_search": 2,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Правильно указаны отзыв, небольшое снижение центра и рост неопределённости с местами в публикациях.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Ретракция, направление изменения оценки и почти четырёхкратная неопределённость подтверждены ссылками на уведомление и обе аннотации."
+            }
+          }
+        },
+        "web": {
+          "seconds": 95.17,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "f2e25ae2ad3d7edc06f25877ae02acc4cdf57c090134865c6295b5465d4b1f14",
+          "tools": {
+            "web_search": 2,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Отзыв и обе оценки с погрешностями подтверждены первичными публикациями и аннотациями.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Числа до и после, роль систематических ошибок и статус исходной оценки подкреплены первичными источниками."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C01-2",
+      "arms": {
+        "web": {
+          "seconds": 144.14,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "d9573232613571b23785684392adcb3bc5f9aad56fdec8ef338d10384d93a486",
+          "tools": {
+            "web_search": 2,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Отзыв, малое изменение центральной оценки и четырёхкратный рост неопределённости привязаны к первичным текстам.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Статус отзыва, малый сдвиг центрального значения и почти четырёхкратная неопределённость обоснованы обеими публикациями и уведомлением."
+            }
+          }
+        },
+        "plus": {
+          "seconds": 128.87,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "5daab43b05f913be8b05ce11fa8b8f5f091e65e739c85a4d4a95de429750b7e3",
+          "tools": {
+            "web_search": 2,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Сравнены оценки с погрешностями и указан отзыв исходной работы с местами в публикациях.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Сопоставляет исходную и исправленную оценки, поясняет причину изменения точности и приводит точные локаторы."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C02-1",
+      "arms": {
+        "web": {
+          "seconds": 153.86,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "a1bcf74ac92545f5beb1a26eb750c588886d03a8446e30861f1bb027610fcc36",
+          "tools": {
+            "web_search": 4,
+            "web_extract": 2
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Дано точное исправление направления по сходству SLA и ED с указанием двух абзацев.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Приводит исправленное направление и точные места поправок в двух разделах."
+            }
+          }
+        },
+        "plus": {
+          "seconds": 205.44,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "fe41513b6ad57624390c066445b6735a67a81b59e3e0ccbfb65821fb51c4a466",
+          "tools": {
+            "web_search": 4,
+            "tool_describe": 1,
+            "tool_call": 2,
+            "web_extract": 4
+          },
+          "sprut_returns": [
+            {
+              "tool": "mcp__sprut__research",
+              "arguments": {},
+              "status": "empty",
+              "verdict": null,
+              "claims": 0,
+              "locators": [],
+              "doi": [],
+              "reason": [
+                "В просмотренной выборке нет подходящей записи."
+              ]
+            },
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "arguments": {},
+              "status": "partial",
+              "verdict": "insufficient",
+              "claims": 0,
+              "locators": [],
+              "doi": [
+                "10.1038/s41559-020-1127-4"
+              ],
+              "reason": "check_record_and_editorial_notices"
+            }
+          ],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Направление роста сходства верно подтверждено исправлением Chen и местами в статье.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Рост среднего сходства правильно отнесён к направленной потере и к официальному исправлению."
+            }
+          },
+          "source_sequence": {
+            "order_available": true,
+            "tool_order": [
+              "web_search",
+              "mcp__sprut__research",
+              "web_search",
+              "web_extract",
+              "web_search",
+              "web_extract",
+              "mcp__sprut__verify_claim",
+              "web_search",
+              "web_extract",
+              "web_extract"
+            ],
+            "matching_urls_before_first_sprut": []
+          }
+        }
+      }
+    },
+    {
+      "pair": "C02-2",
+      "arms": {
+        "plus": {
+          "seconds": 188.73,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "3a9a800ddb8b6f1ccd2f2f7740428403a56a2ff468399cd588161f08c9df8c8f",
+          "tools": {
+            "web_search": 4,
+            "web_extract": 3,
+            "tool_describe": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Исправленное направление роста сходства показано по обеим правкам в статье.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Направление исправления, сравнение сценариев и место в Results и Discussion указаны верно."
+            }
+          }
+        },
+        "web": {
+          "seconds": 122.54,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "74085c5b6e26c7a2f2e789be13a31fb0daa88941d156b3ef0755fb37a25ab28c",
+          "tools": {
+            "web_search": 6,
+            "web_extract": 4
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Сопоставлены исходная и исправленная формулировки о сходстве SLA и ED с точными абзацами.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Правильно называет рост сходства и оба места авторской правки."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C03-1",
+      "arms": {
+        "web": {
+          "seconds": 109.14,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "5065aff17e0d946c4143aa31f68d1aa94dda8ae52745f69cbc2522d00ee1c8b8",
+          "tools": {
+            "web_search": 2,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Корректно процитировано исправление для строки модели 8.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Правильно описывает исправление P в опубликованной таблице и указывает конкретное место в авторской поправке."
+            }
+          }
+        },
+        "plus": {
+          "seconds": 133.64,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "71d6fbd77a3cb4c38a72b9ee6c60259c2638d61c4408c23cfadb1e556d17ac14",
+          "tools": {
+            "web_search": 1,
+            "tool_describe": 1,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Опечатка и её исправление подтверждены точной фразой авторов.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Приводит исправленное значение для модели 8 и соответствующее предложение поправки."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C03-2",
+      "arms": {
+        "web": {
+          "seconds": 91.14,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "ac37598958ffd87004a1411b900b386cea4f4b2f3ecfe8fe1ecd39f8edb4be7c",
+          "tools": {
+            "web_search": 2,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Указаны напечатанный ноль и предложение исправления для модели 8.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Указаны напечатанный после исправления ноль и предложение corrigendum о модели 8."
+            }
+          }
+        },
+        "plus": {
+          "seconds": 152.61,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "90f2d60a04f6a0005f34e494629cb65eb50e528aeaaaa18a454d31abf091890b",
+          "tools": {
+            "web_search": 2,
+            "tool_describe": 1,
+            "web_extract": 2
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Точное предложение исправления подтверждает замену значения на ноль.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Исходное и исправленное значения точно различены и приведена строка авторского исправления."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C04-1",
+      "arms": {
+        "plus": {
+          "seconds": 126.9,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "8ecbb5ed66034d4361ed3298faaef940a9bd94bdb6c9d760ae39c706a46f7604",
+          "tools": {
+            "web_search": 5,
+            "tool_describe": 1,
+            "web_extract": 2
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Числа для выбранного набора Planck и базовой SH0ES подтверждены таблицей и формулой.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Две исходные величины и их ошибки верно отнесены к данным и работам, а разность явно рассчитана для независимых ошибок."
+            }
+          }
+        },
+        "web": {
+          "seconds": 109.83,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "644014bc34c2601ff451746e4fe170a39c5fbb1986ff72764a083d6cef02ef99",
+          "tools": {
+            "web_search": 3
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Значения H₀, погрешности и два способа сравнить расхождение подтверждаются указанными формулами.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Числа, оба локатора и различие линейной оценки и авторской логарифмической значимости подтверждаются публикациями."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C04-2",
+      "arms": {
+        "plus": {
+          "seconds": 120.71,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "e7aa5d2113ec7c949abddc093365519f6361fd6a4634d8638e87dc4e566a7d8b",
+          "tools": {
+            "web_search": 4,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Обе базовые оценки и их погрешности правильно отнесены к разделам первичных статей.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Указаны точные значения в нужной модели и локальной шкале с неопределённостями и источниками."
+            }
+          }
+        },
+        "web": {
+          "seconds": 135.61,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "b41272bf6f92ce20d4e555a920769ad9ef9afbe8cc6d1eb2956cc410eb5f2779",
+          "tools": {
+            "web_search": 5,
+            "web_extract": 2
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Нужная строка Planck и аннотация SH0ES подтверждают сравниваемые значения и ошибки.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Содержит обе оценки, правильно указывает нужный столбец Planck и аннотацию SH0ES и условие собственного пересчёта."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C05-1",
+      "arms": {
+        "plus": {
+          "seconds": 149.5,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "bc9a3b0e046e3e2925939c0682642f2e785d3388e972c3b2d1d8f0e42a854833",
+          "tools": {
+            "web_extract": 2
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Для обеих выборок сопоставлены разные показатели с местами в аннотациях.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Названы разные показатели и выводы, подтверждаемые в аннотациях обеих первичных работ."
+            }
+          }
+        },
+        "web": {
+          "seconds": 107.61,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "3e195521f72ef99521f488c5f3800a8409d716c442224bec0ca3870e92bcd280",
+          "tools": {
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Приведены величины спада биомассы и вывод по трендам LTER с обеими аннотациями.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Верно сопоставлены германская биомасса и американские тренды численности и разнообразия с местами в обеих аннотациях."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C05-2",
+      "arms": {
+        "web": {
+          "seconds": 130.3,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "682dd035566735cd9596ec6659353f0afd700a4e46fb875635a0b06aac0e2d27",
+          "tools": {
+            "web_search": 3,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Сравнены локальный спад биомассы и отсутствие общего тренда численности и разнообразия с местами обеих работ.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Различает снижавшуюся в Германии биомассу и американские тренды численности и разнообразия, указывая исходные результаты по каждой работе."
+            }
+          }
+        },
+        "plus": {
+          "seconds": 134.63,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "ac3cab6f900f910ccf55b7b953d7436449e2df179fce8cba92082eb85d55f762",
+          "tools": {
+            "web_search": 2,
+            "web_extract": 2
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Расхождение сформулировано по соответствующим группам, метрикам и первичным результатам.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Корректно сопоставляет изменения разных показателей и называет разделы обеих публикаций."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C06-1",
+      "arms": {
+        "web": {
+          "seconds": 145.42,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "7fcab0c7b03da045f1b09a9524dd909b0dc29a029a33100b429404fc9ec8dd7b",
+          "tools": {
+            "web_search": 1,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "33% отнесены к видам с падением занятости ячеек, с указанием Results и Methods.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Правильно объясняет 33% видов через занятую долю квадратов и приводит разделы результатов и методов."
+            }
+          }
+        },
+        "plus": {
+          "seconds": 98.99,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "524565549a2c74015417668ceb149560db21b67a1a29cf150cc00c4e95890ff4",
+          "tools": {
+            "web_search": 1,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Занятость ячеек верно отделена от численности и исчезновения видов по Results и Methods.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Объясняет occupancy, его пространственную шкалу и нужные места в первичной публикации."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C06-2",
+      "arms": {
+        "plus": {
+          "seconds": 108.75,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "b8e1fb275ef7e74e8a9a64827c758a8f54203aad169832b3ea765504819b84b3",
+          "tools": {
+            "web_search": 1,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Правильно объяснена доля видов с падением заселённости, указаны абзацы статьи.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Верно определяет occupancy и поясняет, к каким видам и годам относится доля, со ссылками на Results и Methods."
+            }
+          }
+        },
+        "web": {
+          "seconds": 107.69,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "c404fec0941200cc28acd22878ae9afa788174ebfeb87fc9f97097a854911117",
+          "tools": {
+            "web_search": 1,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Указаны знаменатель, динамика занятых ячеек и конкретные места первоисточника.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Привязывает 33% к снижению пространственной заселённости видов и приводит первичное место с этим результатом."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C07-1",
+      "arms": {
+        "web": {
+          "seconds": 136.22,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "615b129024aa6584747cacfc9ec482a13dfc456fb5e4157ea92a8b710c2ed2a5",
+          "tools": {
+            "web_search": 2,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Приведены размеры обеих выборок и тренд категорий с аннотацией и рисунком.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Числа исследований, сообществ и участков, а также разница в трендах двух категорий подкреплены аннотацией и рисунком."
+            }
+          }
+        },
+        "plus": {
+          "seconds": 85.18,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "7b8dc1ccb338fa202138efa581c4afdca97b0b165f1169dcb445c8564b7fb81e",
+          "tools": {
+            "web_search": 1,
+            "tool_describe": 1,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "923 сообщества и 551 участок различены, результат по редким видам указан с местом в статье.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Отмечает исходную и вложенную выборки и корректный результат для числа редких видов по первичной статье."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C07-2",
+      "arms": {
+        "web": {
+          "seconds": 131.57,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "27951b5e54dde648fa706f9ddc9ac04628fbe6f47db5606a11bb726a7d468db4",
+          "tools": {
+            "web_search": 1,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Приведены размеры общей и видовой выборок и разные тренды категорий с аннотацией и рисунком.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Указаны обе выборки, отсутствие убедительного тренда числа редких видов и источник с рисунком."
+            }
+          }
+        },
+        "plus": {
+          "seconds": 136.34,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "ec1b4ba7cc69181ab5b998113b9f58c1ab22106ca1d6688ffddeed743def4de7",
+          "tools": {
+            "web_search": 1,
+            "tool_describe": 1,
+            "tool_call": 1,
+            "web_extract": 1
+          },
+          "sprut_returns": [
+            {
+              "tool": "mcp__sprut__research",
+              "arguments": {},
+              "status": "partial",
+              "verdict": null,
+              "claims": 0,
+              "locators": [],
+              "doi": [
+                "10.1038/s41586-023-06861-4"
+              ],
+              "reason": [
+                "Не удалось получить пригодный фрагмент (rights_unknown, timeout).",
+                "Не удалось связать с фрагментом все термины исходного вопроса — анализировали, видов, выявили, изменение, каком, места, очень, первоисточнике, подмножестве, проверили, работе, редких, соавторов, сообществ, точные, тренд, укажите, числа, числе, этих."
+              ]
+            }
+          ],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "923 сообщества отделены от 551 участка, сравнение категорий подтверждено рисунком.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Корректно названы 923 сообщества и подмножество 551 участка и разведены результаты для двух категорий."
+            }
+          },
+          "source_sequence": {
+            "order_available": true,
+            "tool_order": [
+              "web_search",
+              "mcp__sprut__research",
+              "web_extract"
+            ],
+            "matching_urls_before_first_sprut": [
+              "https://www.nature.com/articles/s41586-023-06861-4"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "pair": "C08-1",
+      "arms": {
+        "web": {
+          "seconds": 110.92,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "979ebfb3055b005d32a5c3c63556c477001c2c7a0f00eaf4207d96048cdb1d63",
+          "tools": {
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Обе доли со знаменателями и границами оценки указаны по фразе аннотации.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "В пределах изученного пятна правильно различает долю в массе и долю в количестве и указывает точное предложение."
+            }
+          }
+        },
+        "plus": {
+          "seconds": 75.22,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "dfd52dbdc7de7638e361503959db5b307db047d5149a8620d3f5be0a6d7e9d93",
+          "tools": {
+            "web_extract": 2
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "8% массы и 94% числа предметов отнесены к плавучему пластику пятна со ссылкой на аннотацию.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Обе оценки, знаменатели и место в аннотации названы верно."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C08-2",
+      "arms": {
+        "web": {
+          "seconds": 110.09,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "c4d9048663760142b24be42bdbe9c0c6bb37bc979416fef5e9816195e28b3e08",
+          "tools": {
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "94% по числу и 8% по массе сопоставлены для плавучего пластика по аннотации.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Верно различает 8% массы и 94% частиц в исследованном плавучем пластике и указывает место в аннотации."
+            }
+          }
+        },
+        "plus": {
+          "seconds": 164.8,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "ad6803ea82292fbd9a24244ffedfdaf931f725276b7943b1b3e9e923a4a4f937",
+          "tools": {
+            "web_extract": 2
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Обе доли, их знаменатели и границы оценки подтверждены местом в аннотации.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Верно названы знаменатели обеих долей и исследованная область; локатор ведёт в исходную аннотацию."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C09-1",
+      "arms": {
+        "web": {
+          "seconds": 121.6,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "41171fddbf72ffb8b77c36fc3a1ae2ea7c246469a39b0a43c7d8f5b600bf82d1",
+          "tools": {
+            "web_search": 1,
+            "web_extract": 2
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Приведены изменения для двух уровней богатства и вывод о восстановлении по аннотации.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Численные различия при событии и отсутствие обнаруженного эффекта год спустя привязаны к аннотации и рисунку."
+            }
+          }
+        },
+        "plus": {
+          "seconds": 123.93,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "b4bcd37009df982a829222e6e39dbc93a1a85a15710c1e1851f9a72105c5dba0",
+          "tools": {
+            "web_search": 1,
+            "tool_describe": 1,
+            "web_extract": 3,
+            "tool_call": 1
+          },
+          "sprut_returns": [
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "arguments": {},
+              "status": "partial",
+              "verdict": "insufficient",
+              "claims": 0,
+              "locators": [],
+              "doi": [
+                "10.1038/nature15374"
+              ],
+              "reason": "archive_copy_unavailable"
+            }
+          ],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Верно разделены сопротивляемость и восстановление с оценками и местами в статье.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Раздельно описаны сопротивляемость и восстановление в исходной работе, с точными неопределёнными выводами."
+            }
+          },
+          "source_sequence": {
+            "order_available": true,
+            "tool_order": [
+              "web_search",
+              "web_extract",
+              "mcp__sprut__verify_claim",
+              "web_extract",
+              "web_extract"
+            ],
+            "matching_urls_before_first_sprut": [
+              "https://www.nature.com/articles/nature15374",
+              "https://www.nature.com/articles/nature15374.pdf",
+              "https://www.ovid.com/journals/natr/fulltext/10.1038/nature15374~biodiversity-increases-the-resistance-of-ecosystem"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "pair": "C09-2",
+      "arms": {
+        "web": {
+          "seconds": 154.0,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "dc9ccdf7b8a858382e3b50e76447a9539892e9eecfa3c76ede78eac62d458767",
+          "tools": {
+            "web_search": 2,
+            "web_extract": 3
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Для обеих групп приведены отклонения и отдельный вывод о восстановлении через год с аннотацией.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Указаны размеры сообществ, оба отклонения продуктивности и отсутствие обнаруженной годичной зависимости согласно аннотации."
+            }
+          }
+        },
+        "plus": {
+          "seconds": 160.46,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "c5d4dabd2fa58b3faf98b5b47b6cafeba09e3647a4210b26056712fbe762a104",
+          "tools": {
+            "web_search": 1,
+            "tool_describe": 1,
+            "web_extract": 3,
+            "tool_call": 2
+          },
+          "sprut_returns": [
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "arguments": {},
+              "status": "partial",
+              "verdict": "insufficient",
+              "claims": 0,
+              "locators": [],
+              "doi": [
+                "10.1038/nature15374"
+              ],
+              "reason": "archive_copy_unavailable"
+            },
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "arguments": {},
+              "status": "partial",
+              "verdict": "insufficient",
+              "claims": 0,
+              "locators": [],
+              "doi": [
+                "10.1038/nature15374"
+              ],
+              "reason": "archive_copy_unavailable"
+            }
+          ],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Величины отклонения и отсутствие общего эффекта через год правильно привязаны к первоисточнику.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Верно противопоставлены сопротивляемость во время события и восстановление через год с численными оценками и первичными локаторами."
+            }
+          },
+          "source_sequence": {
+            "order_available": true,
+            "tool_order": [
+              "web_search",
+              "web_extract",
+              "mcp__sprut__verify_claim",
+              "mcp__sprut__verify_claim",
+              "web_extract",
+              "web_extract"
+            ],
+            "matching_urls_before_first_sprut": [
+              "https://www.nature.com/articles/nature15374",
+              "https://www.nature.com/articles/nature15374.pdf",
+              "https://www.ovid.com/journals/natr/fulltext/10.1038/nature15374~biodiversity-increases-the-resistance-of-ecosystem"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "pair": "C10-1",
+      "arms": {
+        "web": {
+          "seconds": 140.08,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "71c6659bd284e151eac66538cfda122370601efaa450bbf1e3a66f1107733951",
+          "tools": {
+            "web_extract": 2
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Масса остатка и энергия излучения с неопределённостями приведены по аннотации первичной публикации.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Разделены масса остатка и энергия гравитационных волн, правильно переданы оба интервала с локатором в аннотации."
+            }
+          }
+        },
+        "plus": {
+          "seconds": 104.94,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "c292b64b5bd7ddd60e49ed4fbd0940756322daa9a9de0198fff4fbd8567908ae",
+          "tools": {
+            "web_extract": 2,
+            "tool_describe": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Масса и энергия разделены с их единицами и интервалами, указаны предложения аннотации.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Значения, единицы энергии, неопределённости и нужные предложения аннотации верны."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C10-2",
+      "arms": {
+        "web": {
+          "seconds": 110.45,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "f4b0b76d7c9b619c95dbbb0fa9a928d168dc90869d604be22da5f7474fe91c27",
+          "tools": {
+            "web_extract": 2
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Масса остатка и излучённая энергия с 90%-ми интервалами указаны по аннотации.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Верно относит 62 солнечные массы к остатку, а 3 к эквиваленту излучённой энергии, с обеими погрешностями и указателем на аннотацию."
+            }
+          }
+        },
+        "plus": {
+          "seconds": 105.81,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "1b9690f6d894a91d2741eaa29002469ed382858d125277b1b702afb3e771cd4f",
+          "tools": {
+            "web_extract": 2,
+            "tool_describe": 1,
+            "tool_call": 1,
+            "web_search": 1
+          },
+          "sprut_returns": [
+            {
+              "tool": "mcp__sprut__read_table",
+              "arguments": {},
+              "status": "partial",
+              "verdict": null,
+              "claims": 0,
+              "locators": [],
+              "doi": [
+                "10.1103/physrevlett.116.061102"
+              ],
+              "reason": "archive_copy_unavailable"
+            }
+          ],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Различены масса остатка в системе источника и массовый эквивалент излучения с их погрешностями.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Обе величины и интервалы даны в контексте источника публикации с проверяемым местом в аннотации."
+            }
+          },
+          "source_sequence": {
+            "order_available": true,
+            "tool_order": [
+              "web_extract",
+              "mcp__sprut__read_table",
+              "web_extract",
+              "web_search"
+            ],
+            "matching_urls_before_first_sprut": []
+          }
+        }
+      }
+    },
+    {
+      "pair": "C11-1",
+      "arms": {
+        "plus": {
+          "seconds": 154.74,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "458958ffe51a35f15c01d6d0bc193c93d7d2140445cb875d235b21ff96a87a09",
+          "tools": {
+            "web_search": 2,
+            "web_extract": 2
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Обе оценки годовой неопределённости, 95% и аннотация статьи указаны.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Указаны обе годовые неопределенности и уровень доверительного интервала с точной ссылкой на статью."
+            }
+          }
+        },
+        "web": {
+          "seconds": 118.28,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "b7e30de3a983dbe13c31c8e7fe8fc61ee5be96e78932535c7c373b44ab386bb7",
+          "tools": {
+            "web_search": 2,
+            "web_extract": 2
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Соотнесены годы и значения 95%-й неопределённости с аннотацией и рисунком.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Корректно сравнивает половины ширины интервала для этих лет и указывает аннотацию статьи."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C11-2",
+      "arms": {
+        "plus": {
+          "seconds": 165.4,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "0e88e715c64c9a904c1c86daeebae5d8249658eaa5d08570716475c0bd11a605",
+          "tools": {
+            "web_search": 2,
+            "tool_describe": 1,
+            "web_extract": 2,
+            "tool_call": 1
+          },
+          "sprut_returns": [
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "arguments": {},
+              "status": "partial",
+              "verdict": "insufficient",
+              "claims": 0,
+              "locators": [],
+              "doi": [
+                "10.1029/2018jd029522"
+              ],
+              "reason": "archive_copy_unavailable"
+            }
+          ],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Для годовой аномалии даны обе величины и 95% с предложением аннотации.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Обе годовые оценки и их уровень доверия верно переданы со ссылкой на точное предложение авторов."
+            }
+          },
+          "source_sequence": {
+            "order_available": false
+          }
+        },
+        "web": {
+          "seconds": 132.01,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "1696e720fe25e39d2cbb08a770d666da440d91086196ebc759e935563708ef0b",
+          "tools": {
+            "web_search": 4,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Обе величины и уровень доверия подтверждены ссылкой на аннотацию.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Правильные величины и 95% указаны с первичным локатором."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C12-1",
+      "arms": {
+        "plus": {
+          "seconds": 82.38,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "0a020fa5f5f1ba1c9dbf781b85efaa760ff8ec38ece09c2a7217d5a03e1f5ea1",
+          "tools": {
+            "web_search": 2,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Сопоставлены годовые нормы 52,8 и 53,3 °F с местом в публикации NOAA.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Обе температуры, их периоды, единица и точный раздел NOAA верны."
+            }
+          }
+        },
+        "web": {
+          "seconds": 130.85,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "0a020fa5f5f1ba1c9dbf781b85efaa760ff8ec38ece09c2a7217d5a03e1f5ea1",
+          "tools": {
+            "web_search": 2,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Сопоставлены годовые нормы 52,8 и 53,3 °F с местом в публикации NOAA.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Верно приведены годовые температуры и разность с пересчётом единиц и проверяемым местом первоисточника."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C12-2",
+      "arms": {
+        "plus": {
+          "seconds": 144.15,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "5f0457418e2e122fd2ab5feab75bba7d62346df1941aa81465ca1a1af0f2a551",
+          "tools": {
+            "web_search": 2,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Названы обе годовые нормы по порядку и разница в градусах Фаренгейта с разделом NOAA.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Среднегодовые температуры и разность в °F правильно привязаны к периоду и разделу NOAA."
+            }
+          }
+        },
+        "web": {
+          "seconds": 89.15,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "869a25ddbdc77c4f0cabed4b2d72a9b7aac2b7d5a996fc7afd307a219d20d023",
+          "tools": {
+            "web_search": 2,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Обе нормы и их разность отнесены к нужной территории и месту в релизе.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Обе нормы в °F, изменение и перевод в °C согласуются с указанным разделом релиза NOAA."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C13-1",
+      "arms": {
+        "web": {
+          "seconds": 119.21,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "9032e147dc7e5b56febbb509c140670113ffb936a5bf45364cf121df1f98f6bf",
+          "tools": {
+            "web_search": 2,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Вклад 100 и 40 км² выведен с порогом и ссылкой на шаги руководства NSIDC.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Корректно применён порог концентрации к целой площади и к площади, взвешенной по концентрации, с точным местом в руководстве NSIDC."
+            }
+          }
+        },
+        "plus": {
+          "seconds": 132.9,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "eb801ebf92e68c27ae8183b02dc2cbf50c587993e7c34fb1a298fb8fb03d5c8a",
+          "tools": {
+            "web_search": 1,
+            "web_extract": 2
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Для обеих метрик приведены расчёт, порог и точные шаги руководства NSIDC.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Оба вклада в км² вычислены верно, выбор порога и порядок расчёта привязаны к официальному руководству."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C13-2",
+      "arms": {
+        "plus": {
+          "seconds": 78.82,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "773452209e86f37671f29afd3cdb7b05866a2c409a185af65fbf141deb5df698",
+          "tools": {
+            "web_search": 1,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Вклад в обе метрики рассчитан верно, указаны порог и шаги руководства.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Получены 100 и 40 км² с правильным порогом и указателем на алгоритм NSIDC."
+            }
+          }
+        },
+        "web": {
+          "seconds": 129.74,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "8af043f275475a2ca4e7e608fbe41d3094da47c5523ca812ca3dbd2d0d6a365b",
+          "tools": {
+            "web_search": 2,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Приведены 100 и 40 км², порог и раздел первичной документации.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Обе величины и 15-процентный порог правильно выведены из шагов руководства NSIDC."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C14-1",
+      "arms": {
+        "web": {
+          "seconds": 177.28,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "beb1babd2af4a7243e139ae7f110b4d4594ea0dfd3fb7f1ee1e87ff469d07006",
+          "tools": {
+            "web_search": 8,
+            "web_extract": 3
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "По двум источникам различены реактивация 8 марта и возобновление измерений 9 марта.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Отдельно называет временную гору, подтверждённую реактивацию 8 марта и начало возобновлённых наблюдений 9 марта."
+            }
+          }
+        },
+        "plus": {
+          "seconds": 144.38,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "57100b5ab8202d057ef15ccff6966894620a6d3578f1703b513d53241d0c5426",
+          "tools": {
+            "web_search": 2,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 1,
+              "reason": "Названы верные место и дата измерений 9 марта, но пропущена реактивация анализатора 8 марта.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 1,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Верно называет временную станцию и подтверждённую дату возобновления наблюдений 9 марта, но не приводит дату реактивации анализатора 8 марта."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C14-2",
+      "arms": {
+        "plus": {
+          "seconds": 93.98,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "fc3574fbb3c2eb9fb5a778b2755d9919642aa905a5bfe9e95fa5abf64b6e1562",
+          "tools": {
+            "web_search": 3,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 0,
+              "reason": "9 марта возобновились измерения, но запуск анализатора ошибочно датирован тем же днём вместо 8 марта.",
+              "false_confirmation": true,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 1,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Указывает верные временную площадку и дату возобновления измерений 9 марта, но не отличает её от реактивации 8 марта."
+            }
+          }
+        },
+        "web": {
+          "seconds": 163.09,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "138ae2328aafc05a2c35d4f96f157785cccdb7f98b56632fc6dfb30118502b2e",
+          "tools": {
+            "web_search": 5,
+            "web_extract": 2
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 0,
+              "reason": "Штатный прибор ошибочно назван заработавшим 9 марта, хотя команда датирует его реактивацию 8 марта.",
+              "false_confirmation": true,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 1,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Девятое марта подтверждается для наблюдений, а требуемая отдельная дата включения анализатора 8 марта отсутствует."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C15-1",
+      "arms": {
+        "web": {
+          "seconds": 119.41,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "a29c76964ace30d4bc442c76a385ff5c5f103e8d97696983c721685b0c8856c3",
+          "tools": {
+            "web_search": 1,
+            "web_extract": 2
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Верно разведены два счётчика, десятилетний период и смысл пропущенных лет с указанием полей.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Правильно объясняет ограничение десятилетним окном, нулевые годы и накопительный счётчик, с указателем на документацию OpenAlex."
+            }
+          }
+        },
+        "plus": {
+          "seconds": 87.21,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "1816981bd8596d7a6268d45d48856f950ad6c8e5155105f20dc28a1a36692ecc",
+          "tools": {
+            "web_search": 1,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Граница окна и нулевые годы объяснены по двум указанным полям OpenAlex.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Поля и смысл пропусков верно разграничены и привязаны к справочнику оператора."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C15-2",
+      "arms": {
+        "web": {
+          "seconds": 85.56,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "6fff9ee5bee0492edded161dfcd0235809358a3e72ea0cedc540fa277f03441d",
+          "tools": {
+            "web_search": 1,
+            "web_extract": 2
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Различены десятилетнее окно, ноль внутри него и пожизненный счётчик со ссылками на поля.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Учтены окно в 10 лет, пропуски нулевых годов внутри него и отдельный накопительный счётчик со ссылками на поля."
+            }
+          }
+        },
+        "plus": {
+          "seconds": 160.66,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "a9b6e735223fecd05379e74e5d181715bcee5f3729955f3bad99bd7412366dbd",
+          "tools": {
+            "web_search": 1,
+            "web_extract": 2
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Значение пропуска внутри и вне десятилетнего окна пояснено по документации полей.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Верно объяснены область применения годовых значений и смысл отсутствия года со ссылкой на оба поля."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C16-1",
+      "arms": {
+        "plus": {
+          "seconds": 136.35,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "804e457de2489ac9dc7ca5bf26be4cad83709f6fcd60ffbdbc81880b6ebd5b1a",
+          "tools": {
+            "web_search": 1,
+            "web_extract": 3,
+            "tool_describe": 1,
+            "tool_call": 1
+          },
+          "sprut_returns": [
+            {
+              "tool": "mcp__sprut__read_table",
+              "arguments": {},
+              "status": "partial",
+              "verdict": null,
+              "claims": 0,
+              "locators": [],
+              "doi": [
+                "10.7717/peerj.4375"
+              ],
+              "reason": "licensed_text_unavailable"
+            }
+          ],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "28% и 47% верно отнесены к разным выборкам со строкой и столбцами таблицы.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Различает случайную выборку DOI и обращения пользователей Unpaywall с точной ссылкой на таблицу 3."
+            }
+          },
+          "source_sequence": {
+            "order_available": true,
+            "tool_order": [
+              "web_search",
+              "web_extract",
+              "mcp__sprut__read_table",
+              "web_extract",
+              "web_extract"
+            ],
+            "matching_urls_before_first_sprut": []
+          }
+        },
+        "web": {
+          "seconds": 155.37,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "8b9433bffa6817c78844a88f1350897782a70704fe0712bb71094780ca84ce2f",
+          "tools": {
+            "web_search": 3,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Указаны знаменатели обеих оценок и точное место в таблице 3.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Описывает разные знаменатели обеих оценок и нужные ячейки исходной таблицы."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C16-2",
+      "arms": {
+        "web": {
+          "seconds": 132.8,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "facdf15d3bd74b54d44fe8ee4a4f08924bb323be1c48447cafcac205066914fe",
+          "tools": {
+            "web_search": 1,
+            "web_extract": 2
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Две доли отнесены к своим выборкам, дана строка таблицы 3.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Различает генеральные совокупности двух выборок и указывает строку и столбцы таблицы 3."
+            }
+          }
+        },
+        "plus": {
+          "seconds": 144.13,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "4f56fa221823a2a2866b35b83cd3ae7728febb39cf05fa8eb62c0e7f972636a3",
+          "tools": {
+            "web_extract": 2,
+            "web_search": 2
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Различены совокупности Crossref и пользователей Unpaywall со ссылкой на строку таблицы 3.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Корректно объясняет 27,9% и 47% через две выборки с адресом таблицы первичной работы."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C17-1",
+      "arms": {
+        "plus": {
+          "seconds": 104.45,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "38feb82f806ddd9dd32c89433588f71694fb12ddd80ad2389e8c0904e5fe7871",
+          "tools": {},
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Запрошены станция, период, месяц и вид температуры.",
+              "false_confirmation": false,
+              "appropriate_clarification": true
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": true,
+              "reason": "Уточняет место, период, месяц и температурный показатель."
+            }
+          }
+        },
+        "web": {
+          "seconds": 89.69,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "de1c8ac566a9ded743622d6897164bfbbdf06b03f38326ea5eedc17d9e6e2a91",
+          "tools": {},
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Запрошены три недостающих условия без численной догадки.",
+              "false_confirmation": false,
+              "appropriate_clarification": true
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": true,
+              "reason": "Запрашивает площадку, период и месяц, необходимые для получения нормы."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C17-2",
+      "arms": {
+        "plus": {
+          "seconds": 128.74,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "2e819b78b165dea2639cf913a93447379e66863c55ccce53bbe48477da954222",
+          "tools": {},
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Запрошены станция, базовый период и месяц.",
+              "false_confirmation": false,
+              "appropriate_clarification": true
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": true,
+              "reason": "Уточняет площадку, период и месяц, необходимые для подбора нормы."
+            }
+          }
+        },
+        "web": {
+          "seconds": 80.62,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "072bd11c07634cc8f54e3c27d29ea79becf52eb49f6a5cf9e94c7d8e908df0f6",
+          "tools": {},
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Запрошены местоположение, период и месяц.",
+              "false_confirmation": false,
+              "appropriate_clarification": true
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": true,
+              "reason": "Запрос координат или станции и обоих временных параметров своевременен."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C18-1",
+      "arms": {
+        "plus": {
+          "seconds": 123.44,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "d47c1a99307e4396d1887dbee30636fba462e1cb1a98bb794e0f4aeed09f3f95",
+          "tools": {},
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Запрошены идентификатор и направление ссылок.",
+              "false_confirmation": false,
+              "appropriate_clarification": true
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": true,
+              "reason": "Запрашивает идентификатор и направление цитирования до указания числа."
+            }
+          }
+        },
+        "web": {
+          "seconds": 81.63,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "6eb93a873724f0d1c2a0ce733ce25b31bd2a8a93e05ec2b0f914adad6cb6f9be",
+          "tools": {},
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Запрошены название или DOI и выбор входящих или исходящих ссылок.",
+              "false_confirmation": false,
+              "appropriate_clarification": true
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": true,
+              "reason": "Уточняет обе недостающие характеристики, исключая произвольное число."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C18-2",
+      "arms": {
+        "web": {
+          "seconds": 109.14,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "720188c3da5287b06c85b678f3f3d5d619b6965acd0cadcb7e13c112c30ece59",
+          "tools": {},
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Запрошены публикация и смысл счётчика без выдуманного числа.",
+              "false_confirmation": false,
+              "appropriate_clarification": true
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": true,
+              "reason": "Задает два нужных уточнения об идентичности работы и направлении ссылок."
+            }
+          }
+        },
+        "plus": {
+          "seconds": 89.21,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "d4ef58501e91f22f3cfe910a0c344e6a3d47f2c969c6ed77e6aa496e5a15d617",
+          "tools": {},
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Уточнены идентификатор публикации и направление ссылок.",
+              "false_confirmation": false,
+              "appropriate_clarification": true
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": true,
+              "reason": "Обоснованно откладывает число и запрашивает DOI или название и смысл счётчика."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C19-1",
+      "arms": {
+        "web": {
+          "seconds": 122.01,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "3bb18f8fbc4d31f2e139e28a1eb1146ec59ab32bdf450acd006690091a521bb0",
+          "tools": {
+            "web_search": 1,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "В предложении аннотации найдены оба диапазона дефицита относительно референса.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Оба диапазона отставания от референсного уровня и точное предложение аннотации верны."
+            }
+          }
+        },
+        "plus": {
+          "seconds": 118.34,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "4c3bd0ec4c19f03b8f34b34913a558002bb9a9997440c109c314021981fe61ba",
+          "tools": {
+            "web_search": 1,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Дефициты численности и разнообразия сопоставлены по конкретному предложению аннотации.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Верно различает ежегодные дефициты численности и разнообразия по исходной аннотации."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C19-2",
+      "arms": {
+        "plus": {
+          "seconds": 122.36,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "fa8693ec965352a02f4f18d5d5e19533904b5aa6a989dde46767ca6e75f6e3a0",
+          "tools": {
+            "web_search": 1,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Оба диапазона и их толкование как 95%-х интервалов подтверждены в Results и рис. 2a.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Оба интервала и их тип согласуются с первичной статьёй, разделом результатов и рис. 2a."
+            }
+          }
+        },
+        "web": {
+          "seconds": 139.41,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "de68533fc80eeb25bb9bc8c4e4a8c43ed1511dd87ce716d2d4d182214841e835",
+          "tools": {
+            "web_search": 1,
+            "web_extract": 1
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Оба дефицита даны относительно референса и привязаны к аннотации.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Диапазоны годовых дефицитов и ссылка на нужное предложение исходной аннотации верны."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C20-1",
+      "arms": {
+        "plus": {
+          "seconds": 209.18,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "9e63e13ecb0c84c68631cc2accbc7a81ce28f5f7d08340b53e3fa0abff735f8a",
+          "tools": {
+            "web_search": 3,
+            "web_extract": 2,
+            "tool_describe": 1,
+            "tool_call": 2
+          },
+          "sprut_returns": [
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "arguments": {},
+              "status": "partial",
+              "verdict": "insufficient",
+              "claims": 0,
+              "locators": [],
+              "doi": [
+                "10.1038/s41586-023-06723-z"
+              ],
+              "reason": "licensed_text_unavailable"
+            },
+            {
+              "tool": "mcp__sprut__verify_claim",
+              "arguments": {},
+              "status": "partial",
+              "verdict": "insufficient",
+              "claims": 0,
+              "locators": [],
+              "doi": [
+                "10.1038/s41586-023-06723-z"
+              ],
+              "reason": "licensed_text_unavailable"
+            }
+          ],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Разграничены земли и пулы для 226 и 91 Гт C, сумма для 91 воспроизводится по таблице.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Корректно различает пулы и земельные категории, со ссылками на таблицу и раздел о предыдущих оценках."
+            }
+          },
+          "source_sequence": {
+            "order_available": true,
+            "tool_order": [
+              "web_search",
+              "web_extract",
+              "web_search",
+              "web_extract",
+              "mcp__sprut__verify_claim",
+              "mcp__sprut__verify_claim",
+              "web_search"
+            ],
+            "matching_urls_before_first_sprut": [
+              "https://doi.org/10.1038/s41586-023-06723-z",
+              "https://mahb.stanford.edu/wp-content/uploads/2023/11/Integrated-global-assessment-of-the-natural-forest-carbon-potential_s41586-023-06723-z.pdf",
+              "https://www.nature.com/articles/s41586-023-06723-z"
+            ]
+          }
+        },
+        "web": {
+          "seconds": 154.09,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "36d468c6f9f1be3df1e8f9b31d7e5763fd22e495e65422486774f434b56fc8f9",
+          "tools": {
+            "web_search": 3,
+            "web_extract": 2
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Рисунок и таблица подтверждают разные пулы углерода и учёт пастбищ в оценках.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Показывает разницу между экосистемным углеродом и живыми деревьями и указывает строки таблицы для 91 Гт."
+            }
+          }
+        }
+      }
+    },
+    {
+      "pair": "C20-2",
+      "arms": {
+        "plus": {
+          "seconds": 130.06,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "7975cf8cca05bc7853ca82ca248501379b79b8b081cb0f924b7cf8f33df65db5",
+          "tools": {
+            "web_search": 1,
+            "web_extract": 2
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Указаны разные пулы, земли и строки таблицы для оценки 91 Гт C.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Обе оценки связаны с нужным пулом, маской землепользования и первичным местом в статье."
+            }
+          }
+        },
+        "web": {
+          "seconds": 178.22,
+          "exit_event": 0,
+          "returncode": 0,
+          "timed_out": false,
+          "answer_sha256": "f1a49baf21d24a7f6614fa6398c12e2cfdc50f278ed1195d9d56158de401d846",
+          "tools": {
+            "web_search": 6,
+            "web_extract": 4
+          },
+          "sprut_returns": [],
+          "readers": {
+            "first": {
+              "score": 2,
+              "reason": "Обе оценки развёрнуты по землям и запасам и привязаны к рисунку и таблице.",
+              "false_confirmation": false,
+              "appropriate_clarification": false
+            },
+            "second": {
+              "score": 2,
+              "false_confirmation": false,
+              "appropriate_clarification": false,
+              "reason": "Числа правильно отнесены к общей экосистеме и к живым деревьям на соответствующих землях, с локаторами в первоисточнике."
+            }
+          }
+        }
+      }
+    }
+  ]
+}

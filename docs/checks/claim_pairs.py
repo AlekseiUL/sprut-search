@@ -1,8 +1,9 @@
 """Run isolated Hermes chats or produce blinded inputs for an independent reader."""
 import argparse
 from collections import Counter
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from concurrent.futures import ThreadPoolExecutor
+import fcntl
 import hashlib
 from datetime import datetime, timezone
 import json
@@ -16,6 +17,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from urllib.parse import urlsplit, urlunsplit
 
 CASES = Path(__file__).with_name("claim-cases.json")
 ROOT = Path(__file__).resolve().parents[2]
@@ -73,12 +75,34 @@ def tool_result(text):
         return {}
 
 
+def primary_links(tool, data):
+    if tool == "web_search":
+        section = data.get("data")
+        items = section.get("web", []) if isinstance(section, dict) else []
+    elif tool == "web_extract":
+        items = data.get("results", [])
+    else:
+        return []
+    links = []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        try:
+            url = urlsplit(item.get("url") or "")
+            if url.scheme in ("https", "http") and url.hostname and "@" not in url.netloc:
+                links.append(urlunsplit((url.scheme, url.netloc, url.path, "", "")))
+        except (TypeError, ValueError):
+            continue
+    return links
+
+
 def tool_log(db):
     counts = Counter()
     results = []
+    source_order = []
     public_arguments = {}
     if not db.exists():
-        return counts, results
+        return counts, results, source_order
     with sqlite3.connect(db.as_uri() + "?mode=ro", uri=True) as conn:
         for role, calls, name, content, tool_id in conn.execute(
                 "select role,tool_calls,tool_name,content,tool_call_id from messages order by id"):
@@ -89,21 +113,32 @@ def tool_log(db):
                     if function["name"].startswith("mcp__sprut__"):
                         args = function.get("arguments") or {}
                         if isinstance(args, str):
-                            args = json.loads(args)
+                            try:
+                                args = json.loads(args)
+                            except ValueError:
+                                continue
+                        if not isinstance(args, dict):
+                            continue
                         public_arguments[call.get("id")] = {
                             k: v for k, v in args.items() if k in {
                                 "claim", "doi", "locator", "identifier", "question", "query_en",
                                 "row", "column", "table", "source", "method", "value", "intent",
                             }
                         }
-            if role != "tool" or not name or not name.startswith("mcp__sprut__"):
+            if role != "tool" or not name:
                 continue
+            if name in ("web_search", "web_extract"):
+                source_order.append({"tool": name, "urls": primary_links(name, tool_result(content or ""))})
+            if not name.startswith("mcp__sprut__"):
+                continue
+            source_order.append({"tool": name, "result_index": len(results)})
             data = tool_result(content or "")
             evidence = data.get("evidence", [])
             if isinstance(evidence, dict):
                 evidence = [evidence]
             results.append({
                 "tool": name, "arguments": public_arguments.get(tool_id, {}),
+                "checked_question": data.get("question"), "checked_doi": data.get("doi"),
                 "status": data.get("status"),
                 "verdict": data.get("verdict"),
                 "claims": len(data.get("claims") or []),
@@ -111,7 +146,7 @@ def tool_log(db):
                 "doi": [item.get("doi") or item.get("id") for item in data.get("records", [])],
                 "reason": data.get("reason") or data.get("gaps") or [],
             })
-    return dict(counts), results
+    return dict(counts), results, source_order
 
 
 def close_test_gateway(home):
@@ -218,11 +253,12 @@ def attempt(options, spec, job):
             if "exit_code" in event:
                 exit_event = event["exit_code"]
                 answer = event.get("text") or ""
-        tools, sources = tool_log(home / "state.db")
+        tools, sources, order = tool_log(home / "state.db")
         write_json(output, {"case": case["id"], "arm": arm, "repetition": repetition,
                             "case_sha256": CASE_HASH, "model": options.model, "provider": options.provider,
                             "seconds": duration, "returncode": process.returncode, "exit_event": exit_event,
-                            "timed_out": timeout, "tools": tools, "sprut_returns": sources, "answer": answer})
+                            "timed_out": timeout, "tools": tools, "sprut_returns": sources,
+                            "source_order": order if sources else [], "answer": answer})
     print("Finished", key, process.returncode, duration, len(answer), flush=True)
 
 
@@ -281,13 +317,20 @@ def main():
     if not options.auth or not options.auth.is_file():
         parser.error("A local Hermes auth file is required")
     arms = ["web", "plus"] if options.action == "both" else [options.action]
-    if "plus" in arms:
-        options.snapshot = freeze_source(options.output)
-    jobs = [(case, arm, rep) for rep in range(1, options.repetitions + 1)
-            for case in spec["cases"] for arm in arms]
-    random.Random(20261128).shuffle(jobs)
-    with ThreadPoolExecutor(max_workers=options.workers) as pool:
-        list(pool.map(lambda job: attempt(options, spec, job), jobs))
+    with ExitStack() as locks:
+        for arm in sorted(arms):
+            handle = locks.enter_context((options.output / f".{arm}.lock").open("a"))
+            try:
+                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                parser.error(f"Another {arm} runner is using this output directory")
+        if "plus" in arms:
+            options.snapshot = freeze_source(options.output)
+        jobs = [(case, arm, rep) for rep in range(1, options.repetitions + 1)
+                for case in spec["cases"] for arm in arms]
+        random.Random(20261128).shuffle(jobs)
+        with ThreadPoolExecutor(max_workers=options.workers) as pool:
+            list(pool.map(lambda job: attempt(options, spec, job), jobs))
 
 
 if __name__ == "__main__":

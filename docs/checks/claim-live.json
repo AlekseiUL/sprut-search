@@ -1,0 +1,455 @@
+{
+  "version": "0.2.0.dev2",
+  "transport": "Installed wheel, real MCP stdio",
+  "cases": {
+    "usgs": {
+      "status": "ok",
+      "http_requests": 1,
+      "tool": "research",
+      "arguments": {
+        "question": "Во сколько UTC и с какой магнитудой произошло землетрясение Мауле в Чили 27 февраля 2010 года? Нужна запись USGS."
+      },
+      "checked_at": "2026-11-28T13:45:27+00:00",
+      "gaps": [],
+      "records": [
+        {
+          "id": "official20100227063411530_30",
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/official20100227063411530_30",
+          "period": "2010-02-27T06:34:11.530000+00:00",
+          "unit": "mww",
+          "value": 8.8
+        }
+      ],
+      "evidence": [],
+      "coverage": [
+        {
+          "provider": "usgs",
+          "operation": "search",
+          "status": "ok"
+        }
+      ]
+    },
+    "original_and_replication": {
+      "status": "partial",
+      "http_requests": 2,
+      "study_pair": {
+        "relationship": "replication_title_and_cited_doi",
+        "original": "doi:10.1177/0956797614524581",
+        "replication": "doi:10.1177/0956797620965541"
+      },
+      "tool": "research",
+      "arguments": {
+        "question": "В первой работе Мюллера и Оппенгеймер о конспектах от руки и на ноутбуке отличались ли результаты по фактическим и концептуальным вопросам? Подтвердила ли этот вывод прямая репликация Urry и соавторов?"
+      },
+      "checked_at": "2026-11-28T13:45:28+00:00",
+      "gaps": [
+        "Для сравнения результатов нужны подтверждающие фрагменты из каждой работы."
+      ],
+      "records": [
+        {
+          "doi": "10.1177/0956797614524581",
+          "url": "https://doi.org/10.1177/0956797614524581",
+          "integrity": "corrected"
+        },
+        {
+          "doi": "10.1177/0956797620965541",
+          "url": "https://doi.org/10.1177/0956797620965541",
+          "integrity": "unknown"
+        }
+      ],
+      "evidence": [],
+      "coverage": [
+        {
+          "provider": "crossref",
+          "operation": "replication",
+          "status": "ok"
+        },
+        {
+          "provider": "crossref",
+          "operation": "original",
+          "status": "ok"
+        }
+      ]
+    },
+    "replication_given_original": {
+      "status": "needs_clarification",
+      "http_requests": 2,
+      "study_pair": {
+        "original": "doi:10.1177/0956797614524581"
+      },
+      "clarification": "Оригинал найден. Укажите автора, название или DOI репликации, чтобы проверить именно эту пару.",
+      "tool": "search",
+      "arguments": {
+        "question": "Найди прямую репликацию работы DOI:10.1177/0956797614524581"
+      },
+      "checked_at": "2026-11-28T13:45:30+00:00",
+      "gaps": [
+        "Связь оригинала и репликации по просмотренным данным не подтверждена."
+      ],
+      "records": [
+        {
+          "doi": "10.1177/0956797614524581",
+          "url": "https://doi.org/10.1177/0956797614524581",
+          "integrity": "corrected"
+        }
+      ],
+      "evidence": [],
+      "coverage": [
+        {
+          "provider": "crossref",
+          "operation": "original",
+          "status": "ok"
+        },
+        {
+          "provider": "crossref",
+          "operation": "replication",
+          "status": "ok"
+        }
+      ]
+    },
+    "source_table": {
+      "status": "ok",
+      "http_requests": 4,
+      "tool": "read_table",
+      "arguments": {
+        "doi": "10.1371/journal.pone.0176313",
+        "table": "Table 4",
+        "row": "Summer / 25.59",
+        "column": "Maximum / Δ°C (95% CI)"
+      },
+      "checked_at": "2026-11-28T13:45:32+00:00",
+      "gaps": [],
+      "records": [
+        {
+          "doi": "10.1371/journal.pone.0176313",
+          "url": "https://doi.org/10.1371/journal.pone.0176313",
+          "integrity": "unknown"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://europepmc.org/articles/PMC5435143#pone.0176313.t004",
+          "locator": "table-wrap#pone.0176313.t004/tbody/tr[8]/cell[3]",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "Nicholas Weber, Nicolaas Bouwes, Michael M. Pollock et al. · Alteration of stream temperature by natural and artificial beaver dams",
+          "table": {
+            "label": "Table 4",
+            "caption": "BACI analysis of reach scale stream temperature.",
+            "row": "Summer / 25.59",
+            "column": "Maximum / Δ°C (95% CI)",
+            "value": "-0.56 (0.15)",
+            "row_headers": [
+              "Season",
+              "Site (river km)"
+            ],
+            "note": "ANOVA results for BACI analysis of seasonal differences in daily stream temperatures (Δ°C, 95% CI) between the upstream control site with no beaver dams (Rkm 32.39), and sites where dam abundance increased dramatically during the study period (Rkm 6.16, 25.59, 28.45). Differences are expressed for each season for maximum, mean, and minimum daily temperatures. Seasonal stream temperatures were all warmer in the beaver impacted sites prior to dam development, thus positive differences in the mean relative difference indicate increased and negative differences indicate decreased temperatures."
+          }
+        }
+      ],
+      "coverage": [
+        {
+          "provider": "crossref",
+          "operation": "resolve",
+          "status": "ok"
+        },
+        {
+          "provider": "europe_pmc",
+          "operation": "resolve",
+          "status": "ok"
+        },
+        {
+          "provider": "datacite",
+          "operation": "resolve",
+          "status": "empty"
+        },
+        {
+          "provider": "europe_pmc",
+          "operation": "read_passages",
+          "status": "ok"
+        }
+      ]
+    },
+    "reported_value": {
+      "status": "ok",
+      "verdict": "supports",
+      "reason": "same_statement",
+      "explanation": "The cited location states the claim with its scope and qualifiers.",
+      "http_requests": 4,
+      "tool": "verify_claim",
+      "arguments": {
+        "doi": "10.1371/journal.pone.0176313",
+        "claim": "BACI analysis of reach scale stream temperature. | Summer / 25.59 | Maximum / Δ°C (95% CI) | -0.56 (0.15)"
+      },
+      "checked_at": "2026-11-28T13:45:51+00:00",
+      "gaps": [],
+      "records": [
+        {
+          "doi": "10.1371/journal.pone.0176313",
+          "url": "https://doi.org/10.1371/journal.pone.0176313",
+          "integrity": "unknown"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://europepmc.org/articles/PMC5435143#pone.0176313.t004",
+          "locator": "table-wrap#pone.0176313.t004/tbody/tr[8]/cell[3]",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "Nicholas Weber, Nicolaas Bouwes, Michael M. Pollock et al. · Alteration of stream temperature by natural and artificial beaver dams",
+          "table": {
+            "label": "Table 4",
+            "caption": "BACI analysis of reach scale stream temperature.",
+            "row": "Summer / 25.59",
+            "column": "Maximum / Δ°C (95% CI)",
+            "value": "-0.56 (0.15)",
+            "row_headers": [
+              "Season",
+              "Site (river km)"
+            ],
+            "note": "ANOVA results for BACI analysis of seasonal differences in daily stream temperatures (Δ°C, 95% CI) between the upstream control site with no beaver dams (Rkm 32.39), and sites where dam abundance increased dramatically during the study period (Rkm 6.16, 25.59, 28.45). Differences are expressed for each season for maximum, mean, and minimum daily temperatures. Seasonal stream temperatures were all warmer in the beaver impacted sites prior to dam development, thus positive differences in the mean relative difference indicate increased and negative differences indicate decreased temperatures."
+          }
+        }
+      ],
+      "coverage": [
+        {
+          "provider": "crossref",
+          "operation": "resolve",
+          "status": "ok"
+        },
+        {
+          "provider": "europe_pmc",
+          "operation": "resolve",
+          "status": "ok"
+        },
+        {
+          "provider": "datacite",
+          "operation": "resolve",
+          "status": "empty"
+        },
+        {
+          "provider": "europe_pmc",
+          "operation": "read_passages",
+          "status": "ok"
+        }
+      ]
+    },
+    "reversed_sign": {
+      "status": "ok",
+      "verdict": "contradicts",
+      "reason": "different_value",
+      "explanation": "The cited location reports a different value for the same stated quantity and conditions.",
+      "http_requests": 4,
+      "tool": "verify_claim",
+      "arguments": {
+        "doi": "10.1371/journal.pone.0176313",
+        "claim": "BACI analysis of reach scale stream temperature. | Summer / 25.59 | Maximum / Δ°C (95% CI) | +0.56 (0.15)"
+      },
+      "checked_at": "2026-11-28T13:46:04+00:00",
+      "gaps": [],
+      "records": [
+        {
+          "doi": "10.1371/journal.pone.0176313",
+          "url": "https://doi.org/10.1371/journal.pone.0176313",
+          "integrity": "unknown"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://europepmc.org/articles/PMC5435143#pone.0176313.t004",
+          "locator": "table-wrap#pone.0176313.t004/tbody/tr[8]/cell[3]",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "Nicholas Weber, Nicolaas Bouwes, Michael M. Pollock et al. · Alteration of stream temperature by natural and artificial beaver dams",
+          "table": {
+            "label": "Table 4",
+            "caption": "BACI analysis of reach scale stream temperature.",
+            "row": "Summer / 25.59",
+            "column": "Maximum / Δ°C (95% CI)",
+            "value": "-0.56 (0.15)",
+            "row_headers": [
+              "Season",
+              "Site (river km)"
+            ],
+            "note": "ANOVA results for BACI analysis of seasonal differences in daily stream temperatures (Δ°C, 95% CI) between the upstream control site with no beaver dams (Rkm 32.39), and sites where dam abundance increased dramatically during the study period (Rkm 6.16, 25.59, 28.45). Differences are expressed for each season for maximum, mean, and minimum daily temperatures. Seasonal stream temperatures were all warmer in the beaver impacted sites prior to dam development, thus positive differences in the mean relative difference indicate increased and negative differences indicate decreased temperatures."
+          }
+        }
+      ],
+      "coverage": [
+        {
+          "provider": "crossref",
+          "operation": "resolve",
+          "status": "ok"
+        },
+        {
+          "provider": "europe_pmc",
+          "operation": "resolve",
+          "status": "ok"
+        },
+        {
+          "provider": "datacite",
+          "operation": "resolve",
+          "status": "empty"
+        },
+        {
+          "provider": "europe_pmc",
+          "operation": "read_passages",
+          "status": "ok"
+        }
+      ]
+    },
+    "changed_population": {
+      "status": "partial",
+      "verdict": "insufficient",
+      "reason": "no_matching_statement",
+      "explanation": "The inspected text did not establish the full claim, including its scope, units, uncertainty and direction. A matching topic alone is insufficient.",
+      "http_requests": 4,
+      "tool": "verify_claim",
+      "arguments": {
+        "doi": "10.1371/journal.pone.0176313",
+        "claim": "In all rivers beaver dams increase summer temperatures by 5 °C."
+      },
+      "checked_at": "2026-11-28T13:46:22+00:00",
+      "gaps": [
+        "The inspected text did not establish the full claim, including its scope, units, uncertainty and direction. A matching topic alone is insufficient."
+      ],
+      "records": [
+        {
+          "doi": "10.1371/journal.pone.0176313",
+          "url": "https://doi.org/10.1371/journal.pone.0176313",
+          "integrity": "unknown"
+        }
+      ],
+      "evidence": [],
+      "coverage": [
+        {
+          "provider": "crossref",
+          "operation": "resolve",
+          "status": "ok"
+        },
+        {
+          "provider": "europe_pmc",
+          "operation": "resolve",
+          "status": "ok"
+        },
+        {
+          "provider": "datacite",
+          "operation": "resolve",
+          "status": "empty"
+        },
+        {
+          "provider": "europe_pmc",
+          "operation": "read_passages",
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  "revision": "ede23e6fa26c12054275cc96985f4a67cb56ebe8",
+  "wheel_sha256": "ea3f9076a42820133a07f1386f0fa1754f866750f0e36848f03dadbe24188817",
+  "offline_tests": {
+    "3.10": 190,
+    "3.13": 190
+  },
+  "earlier_live_runs": [
+    {
+      "candidate": "prior to one-sided clarification",
+      "cases": {
+        "usgs": {
+          "status": "ok",
+          "record_count": 1,
+          "verdict": null,
+          "network_gaps": []
+        },
+        "original_and_replication": {
+          "status": "partial",
+          "record_count": 2,
+          "verdict": null,
+          "network_gaps": []
+        },
+        "replication_given_original": {
+          "status": "partial",
+          "record_count": 1,
+          "verdict": null,
+          "network_gaps": []
+        },
+        "source_table": {
+          "status": "ok",
+          "record_count": 1,
+          "verdict": null,
+          "network_gaps": []
+        },
+        "reported_value": {
+          "status": "ok",
+          "record_count": 1,
+          "verdict": "supports",
+          "network_gaps": []
+        },
+        "reversed_sign": {
+          "status": "ok",
+          "record_count": 1,
+          "verdict": "contradicts",
+          "network_gaps": []
+        },
+        "changed_population": {
+          "status": "partial",
+          "record_count": 1,
+          "verdict": "insufficient",
+          "network_gaps": []
+        }
+      }
+    },
+    {
+      "candidate": "prior to explicit editorial-coverage warning",
+      "cases": {
+        "usgs": {
+          "status": "ok",
+          "record_count": 1,
+          "verdict": null,
+          "network_gaps": []
+        },
+        "original_and_replication": {
+          "status": "partial",
+          "record_count": 1,
+          "verdict": null,
+          "network_gaps": [
+            "rate_limited"
+          ]
+        },
+        "replication_given_original": {
+          "status": "not_called",
+          "record_count": 0,
+          "verdict": null,
+          "network_gaps": [
+            "cooldown"
+          ]
+        },
+        "source_table": {
+          "status": "ok",
+          "record_count": 1,
+          "verdict": null,
+          "network_gaps": [
+            "cooldown"
+          ]
+        },
+        "reported_value": {
+          "status": "ok",
+          "record_count": 1,
+          "verdict": "supports",
+          "network_gaps": [
+            "cooldown"
+          ]
+        },
+        "reversed_sign": {
+          "status": "ok",
+          "record_count": 1,
+          "verdict": "contradicts",
+          "network_gaps": []
+        },
+        "changed_population": {
+          "status": "partial",
+          "record_count": 1,
+          "verdict": "insufficient",
+          "network_gaps": []
+        }
+      }
+    }
+  ]
+}
