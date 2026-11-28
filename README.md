@@ -2,204 +2,136 @@
 
 [English](#english) · [Русский](#русский)
 
-![An octopus connects Crossref, DataCite, Europe PMC and ERIC to one research report with citations.](docs/assets/sprut-search.webp)
+![A silver octopus at the center of a branching network labeled Crossref, PubMed, Zenodo, World Bank, USGS and Software Heritage.](docs/assets/sprut-search.webp)
 
 ## English
 
-SPRUT Search is a local research tool for people and AI agents. Ask a question in English or Russian. It searches public scientific indexes for papers, datasets and software. When it can match the question to a reusable passage, the report includes the article, the passage locator, a source link and the license. When only bibliographic records are available, you still get a reading list and a description of the gaps.
+**SPRUT Search helps you trace a scientific answer back to its source.** Ask a question in English or Russian from the command line or through an AI agent. Find papers and datasets, check a software release, or look up a statistic for a particular place and year. When SPRUT finds a relevant passage it can share, you get the authors, a link, the location in the paper and the license. If it finds only a citation, the report tells you what still needs checking.
 
-> What does F1 mean in the FAIR principles? Explain it in one sentence and show me where the authors say it.
+> **What does F1 mean in the FAIR principles?** Wilkinson and colleagues say that data and metadata receive a globally unique, persistent identifier. SPRUT located the statement in **Box 2, item F1**. [Read Box 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC4792175/#bx2) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-For this question SPRUT found Wilkinson et al., Box 2, item F1. The principle calls for a globally unique and persistent identifier for data and metadata. You can follow the link and check the wording yourself. [Primary source](https://europepmc.org/articles/PMC4792175#bx2)
+### What you can look up
 
-A field study of reflective pavements shows how to get from an open question to a checkable answer. The walkthrough follows the source from discovery to a specific sentence, then tests what happens when the proposed effect is reversed. [Worked research answer and reproducible calls](docs/answer-workflow.md)
+| Your question | Where SPRUT looks | What you can check |
+|---|---|---|
+| What did a study find? | Crossref, Europe PMC, PubMed Central | A passage in the paper or in a licensed abstract, with its location. For an eligible text table, you can request a specific row and column. |
+| Which papers studied peer tutoring? | ERIC and publication indexes | Titles, authors, identifiers and links to the original works. |
+| Which files belong to this dataset? Which software version was released? | Zenodo, DataCite, GitHub | The file manifest for a deposit, the version recorded for a dataset, or a software release tag, depending on the source. |
+| How many people lived in Armenia in 2021? | World Bank | The observation for the country, indicator and year, with units and a source link. |
+| Were results posted for trial NCT01206062? | ClinicalTrials.gov | The posting status and count of listed outcome measures. To assess a treatment effect, follow up in the primary study. |
 
-In a blinded test on six studies, the web reviewer corrected all six deliberately altered drafts and kept all six accurate ones. The reviewer with optional SPRUT reached the same results using the web alone. Direct SPRUT checks left all twelve source-language claims unresolved. An earlier pilot with mandatory SPRUT had two timeouts in four reviews. [Controlled sign, unit and group changes](docs/controlled-claims.md) · [Earlier pilot](docs/answer-pilot.md)
+The catalog lists **97 sources and 133 operations**. In live checks recorded on 28 November 2026, **110 operations across 76 sources** returned a record with default access. Of the remaining operations, 13 have an adapter awaiting a successful live check, 8 require a manual visit and 2 are blocked. A question uses selected sources. For some specialist databases the available lookup is a release label or an index update date. [Full catalog with examples and check results](docs/coverage.md) · [Query guide](docs/query-guide.md#english)
 
 ### Install and try it
 
-You need Python 3.10+ and, for live searches, internet access. Start in a local copy of this repository. These macOS/Linux commands install the CLI and its optional agent interface (MCP) in one environment.
+You need Git and Python 3.10 or later for the commands below. Default online searches work without an account or API key. Run these commands on macOS or Linux.
 
 ```sh
+git clone https://github.com/AlekseiUL/sprut-search.git
+cd sprut-search
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install '.[mcp]'
 sprut-search research 'What does F1 mean in the FAIR principles?'
 ```
 
-On Windows PowerShell, create the environment with `py -3 -m venv .venv`. Use `.\.venv\Scripts\python.exe -m pip install ".[mcp]"` and `.\.venv\Scripts\sprut-search.exe`. For CLI-only use, install with `python -m pip install .` inside the environment. The core uses the Python standard library. Default searches require no account, API key or payment. Some optional operations require the owner’s free credentials. Your agent host may have its own costs.
+On Windows, clone the repository and open PowerShell in its directory. Run `py -3 -m venv .venv`, then `.\.venv\Scripts\python.exe -m pip install ".[mcp]"`. Use `.\.venv\Scripts\sprut-search.exe` to run the examples. For the CLI alone, install `.` in place of `.[mcp]`. The CLI uses the Python standard library.
 
-### Connect an agent
+```sh
+sprut-search search 'Find studies about peer tutoring'
+sprut-search resolve 10.1038/sdata.2016.18
+sprut-search sources --intent statistics
+sprut-search catalog world_bank observation ARM/SP.POP.TOTL/2021
+```
 
-In an installed checkout, Codex or Claude Code can follow the project instructions and call the CLI. For MCP, register the local server on the computer **where the agent runs**. On macOS/Linux, run the matching command from the repository root.
+### Use it with an agent
 
-| Client | Setup |
+SPRUT runs as a local Model Context Protocol (MCP) server. On the computer where the agent runs, use the matching command from the repository root (macOS/Linux).
+
+| Agent | Setup |
 |---|---|
 | Codex | `codex mcp add sprut-search -- "$PWD/.venv/bin/sprut-search" mcp --stdio` |
 | Claude Code | `claude mcp add --scope local --transport stdio sprut-search -- "$PWD/.venv/bin/sprut-search" mcp --stdio` |
 | Hermes Agent | `hermes -p PROFILE mcp add sprut_search --command "$PWD/.venv/bin/sprut-search" --args mcp --stdio` |
 
-For Hermes, replace `PROFILE` with your research profile, select the tools and run `hermes -p PROFILE mcp test sprut_search`. Start a new chat. Ask the FAIR question above, or ask for a specific public registry record. In three unprompted chats our Hermes research agent chose SPRUT once. A temporary profile preference made it choose SPRUT on a repeated FAIR question. Its article quotation came from a separate web lookup after a full-text timeout. [Client setup and pilot](docs/agents.md)
+In Hermes, replace `PROFILE` with the profile name, select the tools and run `hermes -p PROFILE mcp test sprut_search`. Start a new chat and try the FAIR question above. Agents can use `sources_status` to see which source fits a question and `catalog` to request its record. [Client setup and tested workflows](docs/agents.md)
 
-### What you can ask
+### How to read a result
 
-| Task | Example | What you get |
-|---|---|---|
-| Look up a finding | “How do beaver dams affect stream temperature?” | A relevant passage and its location, when available |
-| Find papers | “Find studies about peer tutoring in schools” | Titles, years, identifiers, source links and indexes searched |
-| Find data or software | “Find datasets about solar energy” | Registry records, object type, DOI and version if supplied |
-| Check a reference | `sprut-search resolve ED288854` | An exact match for an ERIC ID, DOI, PMID or PMCID |
-| Check a claim from one study | Give the agent one claim and its DOI | `verify_claim` returns a verdict, an explanation and the licensed passage when available |
-| Read the number printed in a table | Give the agent the DOI and ask for the summer maximum at a particular site | `read_table` lists labels, then returns a cell with its row, column, units as printed and any table-wide note |
-| Clarify a question | “Is this technology better?” | A request to specify the subject before searching |
-
-### Search, evidence and privacy
-
-A checked answer can be precise about what changed. In Weber and colleagues’ study, the difference in summer daily maximum water temperature between the site at river km 25.59 and the upstream control decreased by 0.56 °C after dam numbers increased. Table 4 reports `-0.56 (0.15)` in the column `Maximum / Δ°C (95% CI)`. This result applies to that site, season and comparison. [Weber et al., Table 4, Summer / 25.59](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0176313#pone.0176313.t004) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-
-General article searches use Crossref and Europe PMC. Education can add ERIC, astronomy or preprints can add arXiv, and clinical literature can add PubMed. Dataset searches use DataCite and Zenodo. Software searches use DataCite and GitHub. Records from multiple indexes can describe the same work.
-
-Ask your agent naturally, for example “How many people lived in Armenia in 2021?” or “Was a result posted for trial NCT01206062?” The agent can call `sources_status(intent="statistics")` or `sources_status(intent="trials")` to choose a source and see how to phrase the lookup. For a known source, it can inspect `sources_status(source="world_bank")` directly. [Query guide](docs/query-guide.md#english) · [Source and operation coverage](docs/coverage.md)
-
-`search` returns bibliographic records. `research` can inspect up to three works. The four original indexes receive requests for 12–20 candidates. Specialist catalog calls return up to ten. SPRUT ranks titles using the question and the original index positions. For questions about reflective pavements and pedestrian heat, an empty selection can trigger one additional Crossref query using broader terms. The passage still has to support the requested outcome and conditions. Publication-year filters apply to this sample. For specialized Russian questions, agents can supply English terms via `query_en`. Keep the population, outcome, comparison and other constraints when translating a query.
-
-```sh
-sprut-search sources --source world_bank
-sprut-search catalog world_bank observation GEO/SP.POP.TOTL/2020
-sprut-search catalog usgs search 2011-03-11/8 --limit 1
-sprut-search read-table 10.1371/journal.pone.0176313 --table 'Table 4' --row 'Summer / 25.59' --column 'Maximum / Δ°C (95% CI)'
-sprut-search verify-claim 10.1038/sdata.2016.18 'F1. (meta)data are assigned a globally unique and persistent identifier'
-sprut-search search 'Find studies about peer tutoring' --dry-run
-sprut-search research 'What does F1 mean in FAIR?' --id PMC4792175 --format json
-sprut-search research 'What does F1 mean in FAIR?' --limit 1 --out fair-run
-sprut-search resolve 10.7910/DVN/A9LPY7 --library bibliography.sqlite
-sprut-search resolve 10.7910/DVN/A9LPY7 --library bibliography.sqlite --profile offline
-```
-
-Use `verify_claim` when the reader asks for verification or a disputed number, direction or quotation could change the answer. Pass one claim in the source language and the paper’s DOI. Keep the population, comparison, units and uncertainty. For `supports` or `contradicts`, cite the passage. After the first `insufficient`, finish from the best primary evidence available and say what remains open. Check again only if you already have a more precise SPRUT locator for this paper or a new primary study with its own DOI. [How agents check findings](docs/agents.md#checking-a-claim)
-
-For numerical tables, start with `read_table(doi)` to discover labels. Table extraction supports JATS text tables with clear headers and unambiguous row labels. Image-only tables, separately credited material and ambiguous footnotes can remain unavailable.
-
-**Private questions.** Before calling SPRUT, turn a question containing names, unpublished measurements or internal IDs into a public scientific question. Pass only that version in every argument. SPRUT pauses on explicit confidentiality markers and email addresses. Other identifying text can pass through. A DOI in a public question can trigger an exact lookup even when `query_en` is set. If external search is forbidden, use `--profile offline` with a saved CLI library and skip web search. If removing private details would change the question, ask which terms may be shared.
-
-SPRUT keeps queries and results in memory by default. Live providers receive the search terms or identifier. Your chat host has its own retention policy. With `--library`, SPRUT saves bibliographic metadata to SQLite. Offline topic search covers the 2,000 most recent records, and exact lookups cover the full library. With `--out`, a new directory contains `report.md`, `run.json` (including the question), `sources.csv`, `coverage.json` and `evidence.jsonl`.
-
-| Status | How to use it |
-|---|---|
-| `ok` | The operation succeeded. For findings, read the cited passage in context and check that it answers the question. |
-| `partial` | Use the available records or evidence and report the gap. |
-| `empty` | No match was found in the retrieved sample. |
-| `needs_clarification` | Ask the user the returned question. |
-| `source_error` / `not_called` | All attempted sources failed, or the operation was skipped. Check coverage for the reason. |
-
-SPRUT is most useful for tracing a citation, resolving an identifier, or handing an agent a record of which indexes it searched and which passages it read. SPRUT reads eligible JATS passages from Europe PMC and PubMed Central. If the article text is unavailable, it can check an author abstract deposited in Crossref when the publisher’s license for the version of record allows reuse. The answer identifies that evidence as an abstract. Passage matching is heuristic. Check hypotheses against observed results and verify numerical notation in the original article. A dataset DOI alone does not establish file access. `integrity=unknown` means the index supplied no recognized status signal. Systematic reviews and quantitative synthesis need a broader search and expert assessment. [Verification and limitations](docs/verification.md) · [Source policies](docs/sources.md) (both in Russian)
+- **Research findings.** `research` can examine up to three works from a ranked sample. Inspect the cited passage for the group, comparison and outcome. `partial` identifies missing evidence or a source failure. `empty` refers to the retrieved sample. The report distinguishes article text from a publisher-deposited abstract. A systematic review needs a broader search and an assessment of study quality. [Worked example on reflective pavements](docs/answer-workflow.md) · [Search and verification limits](docs/verification.md)
+- **Claim and table checks.** Give `verify_claim` one claim in the paper’s language and its DOI. Read the cited passage for `supports` or `contradicts`. With `insufficient`, the claim remains open. Use `read_table` to list table labels and then request a cell with its row, column and notes. In a blinded test on six studies, the automatic verifier returned `insufficient` for all six accurate and all six deliberately altered drafts. Agents given optional SPRUT access corrected all six altered drafts and kept all six accurate ones using the web alone. [Blinded comparison](docs/controlled-claims.md) · [Natural-draft pilot](docs/answer-pilot.md) · [Claim-check benchmark](docs/claim-benchmark.md)
+- **Privacy and offline use.** Online sources receive the search terms or identifier. Use public wording in every argument and keep personal details, unpublished data and credentials out of queries. Save bibliographic metadata with `--library bibliography.sqlite`, then use the same library with `--profile offline` for local lookups. With `--out NEW_DIRECTORY`, the exported report includes your question. Your agent host may also keep chat history. [Source policies](docs/sources.md) · [Optional access settings](docs/access.md)
 
 ### Author and community
 
-Aleksei Ulianov shares work on personal AI agents through these channels. **AI Операционка** is a separate paid subscription for agent materials.
+Aleksei Ulianov shares his work on personal AI agents on YouTube and Telegram. **AI Операционка** is a separate paid subscription. [YouTube](https://www.youtube.com/@alekseiulianov) · [Sprut AI on Telegram](https://t.me/Sprut_AI) · [Community chat](https://t.me/+eH-qNIDmud8zNDZi) · [AI Операционка](https://t.me/tribute/app?startapp=sJyg) · [ORCID](https://orcid.org/0009-0001-5142-2524)
 
-[YouTube](https://www.youtube.com/@alekseiulianov) · [Sprut AI on Telegram](https://t.me/Sprut_AI) · [Community chat](https://t.me/+eH-qNIDmud8zNDZi) · [AI Операционка](https://t.me/tribute/app?startapp=sJyg) · [ORCID](https://orcid.org/0009-0001-5142-2524)
-
-[Contributing](CONTRIBUTING.md) · [Acknowledgments](ACKNOWLEDGMENTS.md) · [MIT license](LICENSE)
+[Contributing](CONTRIBUTING.md) · [Acknowledgments](ACKNOWLEDGMENTS.md) · [Code license (MIT)](LICENSE) · [Country-name data license](src/sprut_search/data/LICENSE-UNICODE.txt)
 
 ---
 
 ## Русский
 
-SPRUT Search — локальный инструмент научного поиска для человека и ИИ-агента. Задайте вопрос на русском или английском. Программа ищет статьи, данные и научное ПО в открытых индексах. Если удалось подобрать разрешённый к использованию фрагмент, отчёт содержит статью, место в тексте, ссылку и лицензию. Если доступны только библиографические записи, вы получите список для чтения и пояснение, чего не хватило для ответа.
+**SPRUT Search помогает найти научный ответ и проверить его по первоисточнику.** Задайте вопрос на русском или английском в командной строке или в чате с ИИ-агентом. Можно найти статьи и наборы данных, уточнить версию программы или узнать статистику для конкретной страны и года. Если SPRUT находит подходящий фрагмент с разрешением на использование, в отчёте будут авторы, ссылка, место в статье и лицензия. Если нашлась только карточка работы, отчёт покажет, что ещё предстоит проверить.
 
-> Что означает F1 в принципах FAIR? Объясни в одном предложении и покажи, где это написано.
+> **Что означает F1 в принципах FAIR?** Уилкинсон и соавторы пишут, что данным и метаданным присваивают глобально уникальный и постоянный идентификатор. SPRUT нашёл это требование во **вставке 2, пункте F1**. [Открыть вставку в статье](https://pmc.ncbi.nlm.nih.gov/articles/PMC4792175/#bx2) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-На этом вопросе SPRUT нашёл статью Wilkinson и соавторов, блок 2, пункт F1. Согласно этому пункту, данным и метаданным присваивают глобально уникальный и постоянный идентификатор. По ссылке можно сверить формулировку. [Первоисточник](https://europepmc.org/articles/PMC4792175#bx2)
+### Что можно спросить
 
-На примере отражающих покрытий можно проследить весь путь от открытого вопроса до конкретного предложения в научной работе и увидеть, как меняется вердикт при подмене направления эффекта. [Пример ответа и воспроизводимые вызовы](docs/answer-workflow.md#от-открытого-вопроса-до-проверяемого-ответа)
+| Вопрос | Где искать | Что можно проверить |
+|---|---|---|
+| Что показало исследование? | Crossref, Europe PMC, PubMed Central | Фрагмент статьи или аннотации с указанием места и лицензии. В доступной текстовой таблице можно запросить конкретную строку и столбец. |
+| Какие работы посвящены взаимному обучению школьников? | ERIC и библиографические индексы | Названия, авторов, идентификаторы и ссылки на работы. |
+| Какие файлы вошли в набор данных? Какая версия программы вышла? | Zenodo, DataCite, GitHub | Список файлов публикации, указанную версию набора или тег релиза программы — в зависимости от источника. |
+| Сколько человек жило в Армении в 2021 году? | Всемирный банк | Значение показателя для страны и года, единицы и ссылку на запись. |
+| Опубликованы ли результаты испытания NCT01206062? | ClinicalTrials.gov | Статус публикации результатов и число перечисленных показателей. Для вывода об эффекте лечения нужна первичная работа. |
 
-В слепом тесте по шести исследованиям веб-агент исправил все шесть намеренных подмен и сохранил все шесть верных утверждений. Агент с доступным SPRUT получил тот же результат, обратившись только к вебу. При прямой проверке SPRUT оставил все двенадцать тезисов открытыми. В раннем пилоте с обязательным вызовом SPRUT две из четырёх проверок завершились по тайм-ауту. [Проверка подмен знака, единицы и группы](docs/controlled-claims.md) · [Предыдущий пилот](docs/answer-pilot.md)
+В каталоге **97 источников и 133 операции**. При проверках 28 ноября 2026 года **110 операций в 76 источниках** вернули реальную запись со стандартным доступом. Ещё 13 операций реализованы и ожидают успешной проверки, для 8 нужен ручной поиск, 2 заблокированы. Для каждого вопроса SPRUT выбирает подходящие источники. У некоторых профильных баз можно запросить только сведения о выпуске или дате обновления индекса. [Полный каталог с примерами и результатами проверок](docs/coverage.md) · [Как задать запрос](docs/query-guide.md#русский)
 
 ### Установка и первый вопрос
 
-Нужен Python 3.10 или новее. Для живого поиска нужен интернет. Начните в локальной копии репозитория. Эти команды для macOS/Linux устанавливают CLI и дополнение для подключения агента (MCP) в одну среду.
+Для команд ниже нужны Git и Python 3.10 или новее. Обычный онлайн-поиск работает без аккаунта и API-ключа. В macOS и Linux выполните команды ниже.
 
 ```sh
+git clone https://github.com/AlekseiUL/sprut-search.git
+cd sprut-search
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install '.[mcp]'
 sprut-search research 'Что означает F1 в принципах FAIR?'
 ```
 
-В Windows PowerShell создайте среду командой `py -3 -m venv .venv`. Используйте `.\.venv\Scripts\python.exe -m pip install ".[mcp]"` и `.\.venv\Scripts\sprut-search.exe`. Если нужен только CLI, в активной среде достаточно `python -m pip install .`. Ядро работает на стандартной библиотеке Python. Поиск по умолчанию доступен без аккаунта, ключа и оплаты. Для отдельных дополнительных операций нужно бесплатное личное подключение. У самого агента может быть свой тариф.
+В Windows склонируйте репозиторий и откройте PowerShell в его папке. Выполните `py -3 -m venv .venv`, затем `.\.venv\Scripts\python.exe -m pip install ".[mcp]"`. Для запуска примеров используйте `.\.venv\Scripts\sprut-search.exe`. Если нужна только командная строка, при установке укажите `.` вместо `.[mcp]`. Для неё достаточно стандартной библиотеки Python.
 
-### Подключение агента
+```sh
+sprut-search search 'Найди исследования о взаимном обучении школьников' --query-en 'peer tutoring in schools'
+sprut-search resolve 10.1038/sdata.2016.18
+sprut-search sources --intent statistics
+sprut-search catalog world_bank observation ARM/SP.POP.TOTL/2021
+```
 
-В установленной рабочей копии Codex или Claude Code может воспользоваться CLI по инструкциям проекта. Для подключения SPRUT к клиенту агента зарегистрируйте локальный сервер MCP на компьютере, **где работает агент**. В macOS/Linux запустите подходящую команду из корня репозитория.
+### Как подключить агента
 
-| Клиент | Подключение |
+SPRUT работает как локальный сервер MCP. На компьютере, где запущен агент, откройте папку репозитория и выполните команду для своего клиента (macOS/Linux).
+
+| Агент | Команда |
 |---|---|
 | Codex | `codex mcp add sprut-search -- "$PWD/.venv/bin/sprut-search" mcp --stdio` |
 | Claude Code | `claude mcp add --scope local --transport stdio sprut-search -- "$PWD/.venv/bin/sprut-search" mcp --stdio` |
 | Hermes Agent | `hermes -p PROFILE mcp add sprut_search --command "$PWD/.venv/bin/sprut-search" --args mcp --stdio` |
 
-В Hermes замените `PROFILE` именем исследовательского профиля, выберите инструменты и выполните `hermes -p PROFILE mcp test sprut_search`. Откройте новый чат. Задайте вопрос про FAIR или попросите проверить запись реестра. В трёх свободных чатах Туко один раз сам выбрал SPRUT. С одной строкой предпочтения в копии профиля он выбрал его и на повторном вопросе о FAIR. После тайм-аута чтения цитату агент проверил отдельно через веб. [Подключение и протокол пилота](docs/agents.md)
+В Hermes подставьте имя профиля вместо `PROFILE`, выберите инструменты и выполните `hermes -p PROFILE mcp test sprut_search`. В новом чате задайте вопрос про FAIR из примера выше. Через `sources_status` агент может узнать, какая база подходит для запроса, а через `catalog` — получить запись из этой базы. [Подключение и проверка клиентов](docs/agents.md)
 
-### Что можно спросить
+### Как читать результат
 
-| Задача | Пример | Что вернётся |
-|---|---|---|
-| Найти результат исследования | «Как бобровые плотины влияют на температуру ручья?» | Подходящий фрагмент и место в статье, если они доступны |
-| Найти публикации | «Найди исследования о взаимном обучении школьников» | Названия, годы, идентификаторы, ссылки и список опрошенных баз |
-| Найти данные или ПО | «Найди наборы данных о солнечной энергии» | Карточки, тип объекта, DOI и версия, если она указана |
-| Сверить ссылку | `sprut-search resolve ED288854` | Точное совпадение по ERIC ID, DOI, PMID или PMCID |
-| Проверить тезис одной работы | Передайте агенту одно утверждение и DOI | `verify_claim` вернёт вывод, объяснение и доступный подтверждающий или противоречащий фрагмент |
-| Прочитать число в таблице | Дайте DOI и попросите найти летний максимум на нужном участке | `read_table` покажет подписи, затем вернёт значение с заголовками, единицами из статьи и общим примечанием |
-| Уточнить постановку | «Эта технология лучше?» | Вопрос о предмете исследования перед поиском |
-
-### Поиск, доказательства и приватность
-
-Вот как выглядит ответ, который можно перепроверить. В исследовании Вебера и соавторов после увеличения числа плотин разница между летними суточными максимумами температуры воды на отметке 25,59 км и на контрольном участке выше по течению уменьшилась на 0,56 °C. В таблице 4 этому соответствует ячейка `-0.56 (0.15)` в столбце `Maximum / Δ°C (95% CI)`. Этот результат относится к указанным участкам, сезону и сравнению. [Вебер и соавт., таблица 4, строка Summer / 25.59](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0176313#pone.0176313.t004) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-
-Обычный поиск статей использует Crossref и Europe PMC. Для образования добавляется ERIC, для астрономии и препринтов — arXiv, для клинической литературы — PubMed. Наборы данных ищутся в DataCite и Zenodo, научное ПО — в DataCite и GitHub. Карточки разных индексов могут описывать одну работу.
-
-Спросите агента своими словами, например «Сколько человек жило в Армении в 2021 году?» или «Опубликовали ли результаты испытания NCT01206062?». Агент может вызвать `sources_status(intent="statistics")` или `sources_status(intent="trials")`, чтобы выбрать источник и увидеть правила запроса. Для известной базы сразу подойдёт `sources_status(source="world_bank")`. [Как задавать запросы](docs/query-guide.md#русский) · [Источники и методы](docs/coverage.md)
-
-`search` подбирает карточки. `research` может прочитать фрагменты до трёх работ. Для четырёх исходных индексов размер запрашиваемой выборки составляет 12–20 карточек, для профильных каталогов — до десяти. SPRUT оценивает заголовки с учётом вопроса и позиции работы в выдаче базы. Если отбор пуст, для вопросов о дорожном покрытии и тепловой нагрузке пешехода возможен ещё один запрос в Crossref с более широкими терминами. Для вывода по-прежнему нужен фрагмент с нужным показателем и условиями. Фильтры года публикации применяются к этой выборке. Для узкой русскоязычной темы агент может передать английские термины через `query_en`. При переводе важно сохранить условия вопроса, в том числе выборку, сравнение и измеряемый результат.
-
-```sh
-sprut-search sources --source world_bank
-sprut-search catalog world_bank observation GEO/SP.POP.TOTL/2020
-sprut-search catalog usgs search 2011-03-11/8 --limit 1
-sprut-search read-table 10.1371/journal.pone.0176313 --table 'Table 4' --row 'Summer / 25.59' --column 'Maximum / Δ°C (95% CI)'
-sprut-search verify-claim 10.1038/sdata.2016.18 'F1. (meta)data are assigned a globally unique and persistent identifier'
-sprut-search search 'Найди исследования о взаимном обучении школьников' --query-en 'peer tutoring in schools' --dry-run
-sprut-search research 'Что означает F1 в принципах FAIR?' --id PMC4792175 --format json
-sprut-search research 'Что означает F1 в принципах FAIR?' --limit 1 --out fair-run
-sprut-search resolve 10.7910/DVN/A9LPY7 --library bibliography.sqlite
-sprut-search resolve 10.7910/DVN/A9LPY7 --library bibliography.sqlite --profile offline
-```
-
-Используйте `verify_claim`, когда читатель просит проверить тезис или ответ зависит от спорного числа, направления эффекта или цитаты. Передайте один тезис на языке статьи и её DOI. Сохраните группу, сравнение, единицы и погрешность. При `supports` и `contradicts` укажите фрагмент статьи. После первого `insufficient` завершите ответ по лучшим доступным первичным данным и поясните, что осталось неясным. Ещё одна проверка оправдана, если уже найден более точный локатор SPRUT для этой статьи или новая первичная работа со своим DOI. [Как агенту проверять выводы](docs/agents.md#проверка-тезиса)
-
-Чтобы узнать подписи таблиц, начните с `read_table(doi)`. SPRUT читает размеченные текстовые таблицы JATS с однозначными заголовками и строками. Таблицы в виде картинок, заимствованные материалы и неоднозначные сноски могут остаться недоступными.
-
-**Частные вопросы.** До вызова SPRUT переформулируйте вопрос с именами, неопубликованными измерениями или внутренними ID в общедоступных научных терминах. Во всех аргументах передавайте только эту формулировку. SPRUT останавливает сетевой поиск при явной пометке конфиденциальности или адресе электронной почты. Остальные идентифицирующие детали может распознать только человек или агент. DOI в публичном вопросе может уйти в индекс даже при заполненном `query_en`. При запрете внешнего поиска используйте `--profile offline` с сохранённой библиотекой CLI и пропустите веб-поиск. Если удаление деталей меняет смысл, уточните у человека допустимые термины.
-
-По умолчанию SPRUT хранит вопросы и результаты в памяти. При живом поиске базы получают поисковые слова или идентификатор. У хоста чата свои правила хранения. Через `--library` можно сохранить библиографические сведения в SQLite. Офлайн-поиск по теме просматривает 2000 последних записей, точное разрешение ищет ID по всей библиотеке. Выгрузка `--out` создаёт новую папку с `report.md`, `run.json` (в том числе вопросом), `sources.csv`, `coverage.json` и `evidence.jsonl`.
-
-| Статус | Как читать |
-|---|---|
-| `ok` | Операция выполнена. Для содержательного вывода откройте указанный фрагмент и проверьте, что он отвечает на вопрос. |
-| `partial` | Используйте доступные карточки или доказательства и укажите, что проверить не удалось. |
-| `empty` | В просмотренной выборке совпадений нет. |
-| `needs_clarification` | Задайте человеку возвращённый вопрос. |
-| `source_error` / `not_called` | Все вызванные источники завершились ошибкой или операция пропущена. Причина указана в отчёте о покрытии. |
-
-SPRUT особенно полезен, когда нужно проверить цитату, найти работу по идентификатору или передать агенту отчёт о том, где прошёл поиск и что удалось прочитать. SPRUT читает разрешённые фрагменты JATS в Europe PMC и PubMed Central. Если текст статьи недоступен, инструмент может проверить авторскую аннотацию в Crossref при подходящей лицензии издателя на опубликованную версию. В ответе такие данные отмечены как сведения из аннотации. Фрагменты подбираются по эвристическим правилам. Сверяйте гипотезы с наблюдаемыми результатами, а запись чисел — с оригиналом. DOI датасета сам по себе не подтверждает доступ к файлам. Флаг `integrity=unknown` означает, что индекс не дал распознанного сигнала о статусе работы. Для систематического обзора и количественных выводов нужны более широкий поиск и экспертная оценка. [Проверки и ограничения](docs/verification.md) · [Условия источников](docs/sources.md)
+- **Вывод исследования.** Команда `research` может проверить до трёх работ из поисковой выдачи. Откройте указанный фрагмент и сверьте группу, сравнение и показатель. При статусе `partial` в отчёте видно, каких данных не хватило или какой источник не ответил. Статус `empty` относится к просмотренной выборке. У фрагмента указано, взят ли он из текста статьи или из аннотации издателя. Для систематического обзора нужны более широкий поиск и оценка качества исследований. [Пример с отражающим дорожным покрытием](docs/answer-workflow.md#от-открытого-вопроса-до-проверяемого-ответа) · [Проверки и ограничения](docs/verification.md)
+- **Проверка тезиса или числа.** Передайте в `verify_claim` один тезис на языке работы и её DOI. При `supports` и `contradicts` можно прочитать фрагмент с обоснованием, при `insufficient` вопрос остаётся открытым. Через `read_table` можно получить подписи таблицы, затем запросить ячейку со строкой, столбцом и примечаниями. В слепой проверке по шести исследованиям инструмент вернул `insufficient` для всех шести верных и всех шести намеренно искажённых тезисов. Агенты с доступом к SPRUT исправили все шесть подмен и сохранили все шесть верных тезисов с помощью одного лишь веб-поиска. [Слепая проверка](docs/controlled-claims.md) · [Проверка черновиков агента](docs/answer-pilot.md) · [Сравнение способов проверки тезисов](docs/claim-benchmark.md)
+- **Приватность и офлайн-поиск.** При сетевом поиске базы получают поисковые слова или идентификатор. Во всех аргументах используйте общедоступную формулировку без персональных данных, неопубликованных измерений и учётных данных. Чтобы искать офлайн, сохраните библиографические записи через `--library bibliography.sqlite`, затем укажите ту же библиотеку и `--profile offline`. При экспорте через `--out НОВАЯ_ПАПКА` в отчёт попадает и ваш вопрос. Клиент агента может отдельно хранить историю чата. [Условия источников](docs/sources.md) · [Настройки дополнительного доступа](docs/access.md)
 
 ### Автор и сообщество
 
-Алексей Ульянов рассказывает о персональных ИИ-агентах на своих площадках. **AI Операционка** — отдельная платная подписка с материалами для работы с агентами.
+Алексей Ульянов рассказывает о персональных ИИ-агентах на YouTube и в Telegram. **AI Операционка** — отдельная платная подписка. [YouTube](https://www.youtube.com/@alekseiulianov) · [Telegram-канал Sprut AI](https://t.me/Sprut_AI) · [Чат сообщества](https://t.me/+eH-qNIDmud8zNDZi) · [AI Операционка](https://t.me/tribute/app?startapp=sJyg) · [ORCID](https://orcid.org/0009-0001-5142-2524)
 
-[YouTube](https://www.youtube.com/@alekseiulianov) · [Telegram-канал Sprut AI](https://t.me/Sprut_AI) · [Чат сообщества](https://t.me/+eH-qNIDmud8zNDZi) · [AI Операционка](https://t.me/tribute/app?startapp=sJyg) · [ORCID](https://orcid.org/0009-0001-5142-2524)
+[Вклад в проект](CONTRIBUTING.md) · [Благодарности](ACKNOWLEDGMENTS.md) · [Лицензия кода (MIT)](LICENSE) · [Лицензия данных о названиях стран](src/sprut_search/data/LICENSE-UNICODE.txt)
 
-[Вклад в проект](CONTRIBUTING.md) · [Происхождение](ACKNOWLEDGMENTS.md) · [Лицензия MIT](LICENSE)
-
-FRED integration notice: This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.
+This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.

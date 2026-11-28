@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "sprut-search"
 version = "0.2.0.dev4"
 authors = [{name = "AlekseiUL"}]
-description = "Local, evidence-linked search across public scientific indexes"
+description = "Local CLI and MCP server for scientific literature, research data, public statistics and citable evidence"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT AND Unicode-3.0"
