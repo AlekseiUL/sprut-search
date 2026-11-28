@@ -1,6 +1,11 @@
 """Read unambiguous cells of author-provided JATS tables with their original labels."""
 
+from collections import Counter
 import re
+
+
+def _label_key(value):
+    return " ".join(value.casefold().split()).rstrip(".")
 
 
 def _grid(rows, render):
@@ -79,9 +84,11 @@ def cells(wrap, render):
                 previous = (r, c)
         titles.append(" / ".join(filter(None, fields)))
     axes = 1
-    if len({row[0][0].casefold() for row in body}) < len(body):
+    first_labels = Counter(_label_key(row[0][0]) for row in body)
+    if len(first_labels) < len(body):
         if (len(titles) < 3 or not re.search(r"\b(?:site|group|measure|species|location|treatment|station|"
-                                            r"category|variable|time|season)\b", titles[1], re.I)):
+                                            r"category|variable|time|season)\b|^(?:city|cities|city\(ies\))$",
+                                            titles[1], re.I)):
             return
         axes = 2
     if not all(titles[axes:]) or len({t.casefold() for t in titles[axes:]}) != len(titles) - axes:
@@ -98,6 +105,9 @@ def cells(wrap, render):
             context = dict(label=label, caption=caption_text, row=name, column=title, value=value)
             text = " | ".join(context.values())
             context["row_headers"] = titles[:axes]
+            # Evaluate uniqueness in the complete grid, including cells later withheld or truncated.
+            if axes == 2 and first_labels[_label_key(row[0][0])] == 1:
+                context["unique_first_label"] = row[0][0]
             if note:
                 context["note"] = note
             if len(text) <= 650:
@@ -105,11 +115,13 @@ def cells(wrap, render):
 
 
 def select_cell(passages, row, column, label=None):
-    def norm(s):
-        return " ".join(s.casefold().split()).rstrip(".")
+    wanted_row = _label_key(row)
+    wanted_column = _label_key(column)
     return [p for p in passages if p.get("kind") == "table_cell"
-            and norm(p["table"]["row"]) == norm(row) and norm(p["table"]["column"]) == norm(column)
-            and (not label or norm(p["table"]["label"]) == norm(label))]
+            and wanted_row and wanted_row in (_label_key(p["table"]["row"]),
+                                               _label_key(p["table"].get("unique_first_label", "")))
+            and _label_key(p["table"]["column"]) == wanted_column
+            and (not label or _label_key(p["table"]["label"]) == _label_key(label))]
 
 
 def headings(passages):

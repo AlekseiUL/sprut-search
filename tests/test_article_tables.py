@@ -33,6 +33,25 @@ def resolve_doi(provider, identifier):
 
 
 class TableTests(TestCase):
+    def test_unique_country_in_a_table_with_repeated_countries_and_city_labels(self):
+        grid = """<table-wrap id="t1"><label>Table 1</label><caption><title>Site samples.</title></caption>
+        <table><thead><tr><th>Country</th><th>City(ies)</th><th>No. Samples</th></tr></thead><tbody>
+        <tr><td>Coast</td><td>East</td><td>7</td></tr><tr><td>Coast</td><td>West</td><td>–</td></tr>
+        <tr><td>Highland</td><td>Hilltown</td><td>21</td></tr></tbody></table></table-wrap>"""
+        rows = passages(grid)
+        with patch.object(sources, "resolve", side_effect=resolve_doi), \
+                patch.object(sources, "read_passages", return_value=rows):
+            result = Engine().read_table(DOI, table="Table 1", row="highland", column="No. Samples")
+        self.assertEqual(result["status"], "ok")
+        cell = result["cell"]
+        self.assertEqual((cell["row"], cell["column"], cell["value"]), ("Highland / Hilltown", "No. Samples", "21"))
+        self.assertEqual(cell["row_headers"], ["Country", "City(ies)"])
+        self.assertEqual(result["evidence"][0]["locator"], "table-wrap#t1/tbody/tr[3]/cell[3]")
+        self.assertEqual(select_cell(rows, "Coast", "No. Samples"), [])
+        self.assertEqual(select_cell(rows, "Coast / East", "No. Samples")[0]["table"]["value"], "7")
+        self.assertFalse(headings(passages(grid.replace("City(ies)", "City population"))))
+        self.assertFalse(headings(passages(grid.replace("<caption>", "<attrib>External work</attrib><caption>"))))
+
     def test_row_column_hierarchy_units_and_context(self):
         result = passages()
         table, = headings(result)
