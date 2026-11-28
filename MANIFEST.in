@@ -1,6 +1,7 @@
 include uv.lock AGENTS.md CLAUDE.md
 include LICENSE README.md CONTRIBUTING.md ACKNOWLEDGMENTS.md
 recursive-include docs *.md
+include docs/assets/sprut-search.webp
 recursive-include tests *.py
 prune runs
 prune dist
