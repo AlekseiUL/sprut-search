@@ -1,0 +1,140 @@
+{
+  "tested_at": "2026-11-28T12:20:47+00:00",
+  "python": "3.13.12",
+  "mcp_sdk": "1.30.0",
+  "package_version": "0.1.0",
+  "wheel_sha256": "b4e665f9d814ac6b77df4a479813a8a4ecf477de6b76ee363dd3a03360f0ddd7",
+  "scope": "Preintegration snapshot of the working source, built alone in a temporary directory and installed offline into a new Python environment. Client, server and CLI ran outside the source tree. Snapshot inventory counts can differ from later builds.",
+  "operations": {
+    "world_bank.observation": {
+      "status": "ok",
+      "elapsed_s": 0.27,
+      "http_requests": 1,
+      "gaps": [],
+      "coverage": [
+        {
+          "provider": "world_bank",
+          "operation": "observation",
+          "status": "ok",
+          "called": true,
+          "n_received": 1,
+          "reason": null,
+          "checked_at": "2026-11-28T12:20:47+00:00",
+          "hosts": [
+            "api.worldbank.org"
+          ]
+        }
+      ],
+      "records": [
+        {
+          "id": "GEO/SP.POP.TOTL/2020",
+          "url": "https://api.worldbank.org/v2/country/GEO/indicator/SP.POP.TOTL?format=json&date=2020",
+          "kind": "observation",
+          "value": 3722716,
+          "unit": "people",
+          "period": "2020",
+          "read_scope": "structured_observation"
+        }
+      ]
+    },
+    "pmc.passage": {
+      "status": "ok",
+      "elapsed_s": 0.54,
+      "http_requests": 1,
+      "gaps": [],
+      "coverage": [
+        {
+          "provider": "pmc",
+          "operation": "passage",
+          "status": "ok",
+          "called": true,
+          "n_received": 1,
+          "reason": null,
+          "checked_at": "2026-11-28T12:20:48+00:00",
+          "hosts": [
+            "pmc.ncbi.nlm.nih.gov"
+          ]
+        }
+      ],
+      "records": [
+        {
+          "id": "PMC4792175",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4792175/#bx2",
+          "kind": "passage",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "locator": "boxed-text#bx2/p[2]",
+          "read_scope": "licensed_passage",
+          "f1_text_confirmed": true
+        }
+      ]
+    },
+    "clinicaltrials.results_status": {
+      "status": "ok",
+      "elapsed_s": 0.34,
+      "http_requests": 1,
+      "gaps": [],
+      "coverage": [
+        {
+          "provider": "clinicaltrials",
+          "operation": "results_status",
+          "status": "ok",
+          "called": true,
+          "n_received": 1,
+          "reason": null,
+          "checked_at": "2026-11-28T12:20:48+00:00",
+          "hosts": [
+            "clinicaltrials.gov"
+          ]
+        }
+      ],
+      "records": [
+        {
+          "id": "NCT01206062",
+          "url": "https://clinicaltrials.gov/study/NCT01206062?tab=results",
+          "kind": "study_results_summary",
+          "locator": "hasResults; resultsSection.outcomeMeasuresModule.outcomeMeasures; protocolSection.statusModule",
+          "value": 6,
+          "unit": "posted outcome measures",
+          "read_scope": "metadata",
+          "results_first_posted": "2017-12-04",
+          "has_results": true
+        }
+      ]
+    }
+  },
+  "protocol": "2025-11-25",
+  "tools": [
+    "catalog",
+    "read_evidence",
+    "research",
+    "resolve",
+    "search",
+    "sources_status"
+  ],
+  "sources_equal": true,
+  "full_directory_equal": true,
+  "source_count": 97,
+  "operation_count": 130,
+  "directory_sha256": "7eb9d3cace434644646945d4284f1d0f3e1cebb2228f8558802ee0e0ce1b8c17",
+  "offline_server_online_request": {
+    "status": "not_called",
+    "elapsed_s": 0.01,
+    "http_requests": 0,
+    "gaps": [
+      "offline"
+    ],
+    "coverage": [
+      {
+        "provider": "world_bank",
+        "operation": "observation",
+        "status": "not_called",
+        "called": false,
+        "n_received": 0,
+        "reason": "offline",
+        "checked_at": "2026-11-28T12:20:49+00:00",
+        "hosts": []
+      }
+    ],
+    "records": []
+  }
+}

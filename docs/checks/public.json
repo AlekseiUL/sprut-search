@@ -1,0 +1,722 @@
+{
+  "schema_version": 1,
+  "tested_utc": "2026-11-28",
+  "entrypoint": "PYTHONPATH=src .venv/bin/python -m sprut_search catalog SOURCE OPERATION EXAMPLE --limit 1 --format json",
+  "scope": "Real CLI with credentials removed. Only public identifiers, record locations and field names were retained. Each operation was invoked separately.",
+  "observed_retries": {
+    "dblp.search/resolve": "The host returned HTTP 202 carrying an automated-access HTML challenge to the anonymous requests. No challenge was solved.",
+    "common_crawl.capture": "The initial unfiltered request for https://example.org/ returned an HTTP-scheme capture. The shipped adapter also filters the exact stored URL at the index. The primary fixture is the historical https://www.nasa.gov/ URL.",
+    "zenodo.oai_record": "The OAI-PMH adapter resolves a Zenodo record. It is counted as an operation of Zenodo."
+  },
+  "operations": {
+    "clinicaltrials.search": {
+      "operation": "clinicaltrials.search",
+      "example": "sleep",
+      "checked_at": "2026-11-28T12:15:34+00:00",
+      "docs_url": "https://clinicaltrials.gov/data-api/api",
+      "terms_url": "https://clinicaltrials.gov/about-site/terms-conditions",
+      "status": "ok",
+      "elapsed_s": 0.4,
+      "called": true,
+      "hosts": [
+        "clinicaltrials.gov"
+      ],
+      "http_requests": 1,
+      "reason": null,
+      "returned": 1,
+      "observed": [
+        {
+          "id": "NCT02894502",
+          "url": "https://clinicaltrials.gov/study/NCT02894502",
+          "kind": "study_registration",
+          "version": "2021-03-17",
+          "locator": "protocolSection.identificationModule",
+          "fields": [
+            "attribution",
+            "id",
+            "kind",
+            "locator",
+            "origins",
+            "provenance",
+            "provider",
+            "read_scope",
+            "record_id",
+            "title",
+            "url",
+            "version"
+          ]
+        }
+      ]
+    },
+    "clinicaltrials.resolve": {
+      "operation": "clinicaltrials.resolve",
+      "example": "NCT00000102",
+      "checked_at": "2026-11-28T12:15:36+00:00",
+      "docs_url": "https://clinicaltrials.gov/data-api/api",
+      "terms_url": "https://clinicaltrials.gov/about-site/terms-conditions",
+      "status": "ok",
+      "elapsed_s": 0.4,
+      "called": true,
+      "hosts": [
+        "clinicaltrials.gov"
+      ],
+      "http_requests": 1,
+      "reason": null,
+      "returned": 1,
+      "observed": [
+        {
+          "id": "NCT00000102",
+          "url": "https://clinicaltrials.gov/study/NCT00000102",
+          "kind": "study_registration",
+          "version": "2005-06-24",
+          "locator": "protocolSection.identificationModule",
+          "fields": [
+            "attribution",
+            "id",
+            "kind",
+            "locator",
+            "origins",
+            "provenance",
+            "provider",
+            "read_scope",
+            "record_id",
+            "title",
+            "url",
+            "version"
+          ]
+        }
+      ]
+    },
+    "nasa_ntrs.search": {
+      "operation": "nasa_ntrs.search",
+      "example": "lunar",
+      "checked_at": "2026-11-28T12:15:34+00:00",
+      "docs_url": "https://sti.nasa.gov/harvesting-data-from-ntrs/",
+      "terms_url": "https://sti.nasa.gov/disclaimers/",
+      "status": "ok",
+      "elapsed_s": 1.6,
+      "called": true,
+      "hosts": [
+        "ntrs.nasa.gov"
+      ],
+      "http_requests": 1,
+      "reason": null,
+      "returned": 1,
+      "observed": [
+        {
+          "id": "20050170551",
+          "url": "https://ntrs.nasa.gov/citations/20050170551",
+          "kind": "technical_report_record",
+          "year": 2005,
+          "fields": [
+            "attribution",
+            "id",
+            "kind",
+            "origins",
+            "provenance",
+            "provider",
+            "read_scope",
+            "record_id",
+            "title",
+            "url",
+            "year"
+          ]
+        }
+      ]
+    },
+    "nasa_ntrs.resolve": {
+      "operation": "nasa_ntrs.resolve",
+      "example": "20050170551",
+      "checked_at": "2026-11-28T12:15:37+00:00",
+      "docs_url": "https://sti.nasa.gov/harvesting-data-from-ntrs/",
+      "terms_url": "https://sti.nasa.gov/disclaimers/",
+      "status": "ok",
+      "elapsed_s": 1.0,
+      "called": true,
+      "hosts": [
+        "ntrs.nasa.gov"
+      ],
+      "http_requests": 1,
+      "reason": null,
+      "returned": 1,
+      "observed": [
+        {
+          "id": "20050170551",
+          "url": "https://ntrs.nasa.gov/citations/20050170551",
+          "kind": "technical_report_record",
+          "year": 2005,
+          "fields": [
+            "attribution",
+            "id",
+            "kind",
+            "origins",
+            "provenance",
+            "provider",
+            "read_scope",
+            "record_id",
+            "title",
+            "url",
+            "year"
+          ]
+        }
+      ]
+    },
+    "inspire_hep.search": {
+      "operation": "inspire_hep.search",
+      "example": "Higgs",
+      "checked_at": "2026-11-28T12:15:34+00:00",
+      "docs_url": "https://github.com/inspirehep/rest-api-doc",
+      "terms_url": "https://help.inspirehep.net/knowledge-base/terms-of-use/",
+      "status": "ok",
+      "elapsed_s": 0.4,
+      "called": true,
+      "hosts": [
+        "inspirehep.net"
+      ],
+      "http_requests": 1,
+      "reason": null,
+      "returned": 1,
+      "observed": [
+        {
+          "id": "2181837",
+          "url": "https://inspirehep.net/literature/2181837",
+          "kind": "publication",
+          "fields": [
+            "attribution",
+            "id",
+            "kind",
+            "origins",
+            "provenance",
+            "provider",
+            "read_scope",
+            "record_id",
+            "title",
+            "url"
+          ]
+        }
+      ]
+    },
+    "inspire_hep.resolve": {
+      "operation": "inspire_hep.resolve",
+      "example": "1124337",
+      "checked_at": "2026-11-28T12:15:36+00:00",
+      "docs_url": "https://github.com/inspirehep/rest-api-doc",
+      "terms_url": "https://help.inspirehep.net/knowledge-base/terms-of-use/",
+      "status": "ok",
+      "elapsed_s": 0.4,
+      "called": true,
+      "hosts": [
+        "inspirehep.net"
+      ],
+      "http_requests": 1,
+      "reason": null,
+      "returned": 1,
+      "observed": [
+        {
+          "id": "1124337",
+          "url": "https://inspirehep.net/literature/1124337",
+          "kind": "publication",
+          "doi": "10.1016/j.physletb.2012.08.020",
+          "year": 2012,
+          "fields": [
+            "attribution",
+            "doi",
+            "id",
+            "kind",
+            "origins",
+            "provenance",
+            "provider",
+            "read_scope",
+            "record_id",
+            "title",
+            "url",
+            "year"
+          ]
+        }
+      ]
+    },
+    "wikidata.search": {
+      "operation": "wikidata.search",
+      "example": "Higgs",
+      "checked_at": "2026-11-28T12:15:34+00:00",
+      "docs_url": "https://www.wikidata.org/wiki/Wikidata:Data_access",
+      "terms_url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "status": "ok",
+      "elapsed_s": 0.4,
+      "called": true,
+      "hosts": [
+        "www.wikidata.org"
+      ],
+      "http_requests": 1,
+      "reason": null,
+      "returned": 1,
+      "observed": [
+        {
+          "id": "Q37464129",
+          "url": "https://www.wikidata.org/wiki/Q37464129",
+          "kind": "knowledge_graph_item",
+          "fields": [
+            "attribution",
+            "id",
+            "kind",
+            "license_url",
+            "origins",
+            "provenance",
+            "provider",
+            "read_scope",
+            "record_id",
+            "title",
+            "url"
+          ]
+        }
+      ]
+    },
+    "wikidata.resolve": {
+      "operation": "wikidata.resolve",
+      "example": "Q7186",
+      "checked_at": "2026-11-28T12:15:36+00:00",
+      "docs_url": "https://www.wikidata.org/wiki/Wikidata:Data_access",
+      "terms_url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "status": "ok",
+      "elapsed_s": 0.4,
+      "called": true,
+      "hosts": [
+        "www.wikidata.org"
+      ],
+      "http_requests": 1,
+      "reason": null,
+      "returned": 1,
+      "observed": [
+        {
+          "id": "Q7186",
+          "url": "https://www.wikidata.org/wiki/Q7186",
+          "kind": "knowledge_graph_item",
+          "fields": [
+            "attribution",
+            "id",
+            "kind",
+            "license_url",
+            "origins",
+            "provenance",
+            "provider",
+            "read_scope",
+            "record_id",
+            "title",
+            "url"
+          ]
+        }
+      ]
+    },
+    "open_library.search": {
+      "operation": "open_library.search",
+      "example": "astronomy",
+      "checked_at": "2026-11-28T12:15:34+00:00",
+      "docs_url": "https://openlibrary.org/developers/api",
+      "terms_url": "https://openlibrary.org/help/faq/using",
+      "status": "ok",
+      "elapsed_s": 1.8,
+      "called": true,
+      "hosts": [
+        "openlibrary.org"
+      ],
+      "http_requests": 1,
+      "reason": null,
+      "returned": 1,
+      "observed": [
+        {
+          "id": "OL21725900W",
+          "url": "https://openlibrary.org/works/OL21725900W",
+          "kind": "book_work",
+          "year": 2002,
+          "fields": [
+            "attribution",
+            "id",
+            "kind",
+            "origins",
+            "provenance",
+            "provider",
+            "read_scope",
+            "record_id",
+            "title",
+            "url",
+            "year"
+          ]
+        }
+      ]
+    },
+    "open_library.resolve": {
+      "operation": "open_library.resolve",
+      "example": "OL45804W",
+      "checked_at": "2026-11-28T12:15:38+00:00",
+      "docs_url": "https://openlibrary.org/developers/api",
+      "terms_url": "https://openlibrary.org/help/faq/using",
+      "status": "ok",
+      "elapsed_s": 0.8,
+      "called": true,
+      "hosts": [
+        "openlibrary.org"
+      ],
+      "http_requests": 1,
+      "reason": null,
+      "returned": 1,
+      "observed": [
+        {
+          "id": "OL45804W",
+          "url": "https://openlibrary.org/works/OL45804W",
+          "kind": "book_work",
+          "fields": [
+            "attribution",
+            "id",
+            "kind",
+            "origins",
+            "provenance",
+            "provider",
+            "read_scope",
+            "record_id",
+            "title",
+            "url"
+          ]
+        }
+      ]
+    },
+    "dblp.search": {
+      "operation": "dblp.search",
+      "example": "relational model",
+      "checked_at": "2026-11-28T12:15:38+00:00",
+      "docs_url": "https://dblp.org/faq/How+to+use+the+dblp+search+API.html",
+      "terms_url": "https://dblp.org/db/about/copyright.html",
+      "status": "source_error",
+      "elapsed_s": 0.7,
+      "called": true,
+      "hosts": [
+        "dblp.org"
+      ],
+      "http_requests": 1,
+      "reason": "html_instead_of_metadata",
+      "returned": 0,
+      "observed": []
+    },
+    "dblp.resolve": {
+      "operation": "dblp.resolve",
+      "example": "journals/cacm/Codd70",
+      "checked_at": "2026-11-28T12:15:40+00:00",
+      "docs_url": "https://dblp.org/faq/How+to+use+the+dblp+search+API.html",
+      "terms_url": "https://dblp.org/db/about/copyright.html",
+      "status": "source_error",
+      "elapsed_s": 0.7,
+      "called": true,
+      "hosts": [
+        "dblp.org"
+      ],
+      "http_requests": 1,
+      "reason": "html_instead_of_metadata",
+      "returned": 0,
+      "observed": []
+    },
+    "common_crawl.capture": {
+      "operation": "common_crawl.capture",
+      "example": "https://www.nasa.gov/",
+      "checked_at": "2026-11-28T12:15:38+00:00",
+      "docs_url": "https://index.commoncrawl.org/",
+      "terms_url": "https://commoncrawl.org/terms-of-use",
+      "status": "ok",
+      "elapsed_s": 5.5,
+      "called": true,
+      "hosts": [
+        "index.commoncrawl.org"
+      ],
+      "http_requests": 1,
+      "reason": null,
+      "returned": 1,
+      "observed": [
+        {
+          "id": "20240221193026:https://www.nasa.gov/",
+          "url": "https://index.commoncrawl.org/CC-MAIN-2024-10-index?url=https%3A%2F%2Fwww.nasa.gov%2F&matchType=exact&output=json&filter=%3Durl%3Ahttps%3A%2F%2Fwww.nasa.gov%2F&fl=timestamp%2Curl%2Cstatus&limit=1",
+          "kind": "web_capture_index",
+          "year": 2024,
+          "locator": "CC-MAIN-2024-10 / 20240221193026 UTC / HTTP 200",
+          "fields": [
+            "attribution",
+            "id",
+            "kind",
+            "locator",
+            "origins",
+            "provenance",
+            "provider",
+            "read_scope",
+            "record_id",
+            "title",
+            "url",
+            "year"
+          ]
+        }
+      ]
+    },
+    "zenodo.oai_record": {
+      "operation": "zenodo.oai_record",
+      "example": "oai:zenodo.org:7946984",
+      "checked_at": "2026-11-28T12:15:38+00:00",
+      "docs_url": "https://developers.zenodo.org/#oai-pmh",
+      "terms_url": "https://about.zenodo.org/policies/",
+      "status": "ok",
+      "elapsed_s": 0.6,
+      "called": true,
+      "hosts": [
+        "zenodo.org"
+      ],
+      "http_requests": 1,
+      "reason": null,
+      "returned": 1,
+      "observed": [
+        {
+          "id": "oai:zenodo.org:7946984",
+          "url": "https://zenodo.org/records/7946984",
+          "kind": "repository_record",
+          "doi": "10.5281/zenodo.7946984",
+          "year": 2023,
+          "locator": "GetRecord / metadata / oai_dc",
+          "fields": [
+            "attribution",
+            "doi",
+            "id",
+            "kind",
+            "license_url",
+            "locator",
+            "origins",
+            "provenance",
+            "provider",
+            "read_scope",
+            "record_id",
+            "title",
+            "url",
+            "year"
+          ]
+        }
+      ]
+    },
+    "openfda.release": {
+      "operation": "openfda.release",
+      "example": "drug/label",
+      "checked_at": "2026-11-28T12:15:40+00:00",
+      "docs_url": "https://open.fda.gov/apis/downloads/",
+      "terms_url": "https://open.fda.gov/terms/",
+      "status": "ok",
+      "elapsed_s": 2.3,
+      "called": true,
+      "hosts": [
+        "api.fda.gov"
+      ],
+      "http_requests": 1,
+      "reason": null,
+      "returned": 1,
+      "observed": [
+        {
+          "id": "drug/label",
+          "url": "https://api.fda.gov/download.json",
+          "kind": "dataset_release",
+          "version": "2026-11-27",
+          "locator": "/results/drug/label",
+          "value": 265130,
+          "unit": "records",
+          "period": "2026-11-27",
+          "fields": [
+            "attribution",
+            "id",
+            "kind",
+            "locator",
+            "origins",
+            "period",
+            "provenance",
+            "provider",
+            "read_scope",
+            "record_id",
+            "title",
+            "unit",
+            "url",
+            "value",
+            "version"
+          ]
+        }
+      ]
+    },
+    "epo_ops.resolve": {
+      "operation": "epo_ops.resolve",
+      "example": "EP1000000.A1",
+      "checked_at": "2026-11-28T12:15:40+00:00",
+      "docs_url": "https://www.epo.org/en/searching-for-patents/data/web-services/ops",
+      "terms_url": "https://www.epo.org/en/service-support/ordering/fair-use",
+      "status": "not_called",
+      "elapsed_s": 0.1,
+      "called": false,
+      "hosts": [],
+      "http_requests": 0,
+      "reason": "credential_required",
+      "returned": 0,
+      "observed": []
+    },
+    "uspto.resolve": {
+      "operation": "uspto.resolve",
+      "example": "16123456",
+      "checked_at": "2026-11-28T12:15:40+00:00",
+      "docs_url": "https://data.uspto.gov/apis/getting-started",
+      "terms_url": "https://www.uspto.gov/terms-use-uspto-websites",
+      "status": "not_called",
+      "elapsed_s": 0.1,
+      "called": false,
+      "hosts": [],
+      "http_requests": 0,
+      "reason": "credential_required",
+      "returned": 0,
+      "observed": []
+    },
+    "rsl.search": {
+      "operation": "rsl.search",
+      "example": "Лобачевский",
+      "checked_at": "2026-11-28T12:15:41+00:00",
+      "docs_url": "https://www.rsl.ru/electronic-resources/electronic-catalogue/",
+      "terms_url": "https://www.rsl.ru/elektronnye-resursy/elektronnyy-katalog/kak-polzovatsya-elektronnyim-katalogom-rgb/",
+      "status": "not_called",
+      "elapsed_s": 0.1,
+      "called": false,
+      "hosts": [],
+      "http_requests": 0,
+      "reason": "manual_only",
+      "returned": 0,
+      "observed": []
+    },
+    "cyberleninka.search": {
+      "operation": "cyberleninka.search",
+      "example": "астрономия",
+      "checked_at": "2026-11-28T12:15:41+00:00",
+      "docs_url": "https://cyberleninka.ru/",
+      "terms_url": "https://cyberleninka.ru/terms.html",
+      "status": "not_called",
+      "elapsed_s": 0.1,
+      "called": false,
+      "hosts": [],
+      "http_requests": 0,
+      "reason": "manual_only",
+      "returned": 0,
+      "observed": []
+    },
+    "espacenet.search": {
+      "operation": "espacenet.search",
+      "example": "EP1000000",
+      "checked_at": "2026-11-28T12:15:42+00:00",
+      "docs_url": "https://www.epo.org/en/searching-for-patents/technical/espacenet",
+      "terms_url": "https://www.epo.org/en/service-support/ordering/fair-use",
+      "status": "not_called",
+      "elapsed_s": 0.1,
+      "called": false,
+      "hosts": [],
+      "http_requests": 0,
+      "reason": "manual_only",
+      "returned": 0,
+      "observed": []
+    },
+    "wipo_patentscope.search": {
+      "operation": "wipo_patentscope.search",
+      "example": "solar cell",
+      "checked_at": "2026-11-28T12:15:42+00:00",
+      "docs_url": "https://patentscope.wipo.int/",
+      "terms_url": "https://www.wipo.int/en/web/patentscope/data/terms_patentscope",
+      "status": "not_called",
+      "elapsed_s": 0.0,
+      "called": false,
+      "hosts": [],
+      "http_requests": 0,
+      "reason": "manual_only",
+      "returned": 0,
+      "observed": []
+    },
+    "google_patents.search": {
+      "operation": "google_patents.search",
+      "example": "solar cell",
+      "checked_at": "2026-11-28T12:15:43+00:00",
+      "docs_url": "https://patents.google.com/",
+      "terms_url": "https://policies.google.com/terms",
+      "status": "not_called",
+      "elapsed_s": 0.0,
+      "called": false,
+      "hosts": [],
+      "http_requests": 0,
+      "reason": "manual_only",
+      "returned": 0,
+      "observed": []
+    },
+    "google_scholar.search": {
+      "operation": "google_scholar.search",
+      "example": "scientific data stewardship",
+      "checked_at": "2026-11-28T12:15:43+00:00",
+      "docs_url": "https://scholar.google.com/intl/en-US/scholar/help.html",
+      "terms_url": "https://policies.google.com/terms",
+      "status": "not_called",
+      "elapsed_s": 0.0,
+      "called": false,
+      "hosts": [],
+      "http_requests": 0,
+      "reason": "manual_only",
+      "returned": 0,
+      "observed": []
+    },
+    "clinicaltrials.results_status": {
+      "docs_url": "https://clinicaltrials.gov/data-api/api",
+      "terms_url": "https://clinicaltrials.gov/about-site/terms-conditions",
+      "operation": "clinicaltrials.results_status",
+      "example": "NCT01206062",
+      "checked_at": "2026-11-28T12:19:02+00:00",
+      "status": "ok",
+      "called": true,
+      "hosts": [
+        "clinicaltrials.gov"
+      ],
+      "http_requests": 1,
+      "reason": null,
+      "returned": 1,
+      "observed": [
+        {
+          "id": "NCT01206062",
+          "url": "https://clinicaltrials.gov/study/NCT01206062?tab=results",
+          "kind": "study_results_summary",
+          "value": 6,
+          "unit": "posted outcome measures",
+          "has_results": true,
+          "results_first_submitted": "2017-07-13",
+          "results_first_posted": "2017-12-04",
+          "locator": "hasResults; resultsSection.outcomeMeasuresModule.outcomeMeasures; protocolSection.statusModule",
+          "fields": [
+            "attribution",
+            "has_results",
+            "id",
+            "kind",
+            "locator",
+            "origins",
+            "provenance",
+            "provider",
+            "read_scope",
+            "record_id",
+            "results_first_posted",
+            "results_first_submitted",
+            "title",
+            "unit",
+            "url",
+            "value"
+          ]
+        }
+      ]
+    }
+  },
+  "additional_controls": {
+    "clinicaltrials.results_status.no_posted_results": {
+      "example": "NCT00000102",
+      "url": "https://clinicaltrials.gov/study/NCT00000102?tab=results",
+      "status": "ok",
+      "checked_at": "2026-11-28T12:21:28+00:00",
+      "called": true,
+      "http_requests": 1,
+      "has_results": false,
+      "value": 0,
+      "unit": "posted outcome measures"
+    }
+  }
+}
