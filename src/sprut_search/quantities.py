@@ -35,6 +35,14 @@ for spelling, unit in _RU_UNITS.items():
 for prefix in _PREFIX:
     _SYMBOLS[prefix + "l"] = _SYMBOLS[prefix + "L"]
 
+# Keep angular measure separate from elapsed time. A bare "as" can mean attoseconds.
+for shift, spellings in (
+        (0, ("arcsec", "arcsecond", "arcseconds")),
+        (-3, ("mas", "marcsec", "milliarcsecond", "milliarcseconds")),
+        (-6, ("μas", "µas", "uas", "μarcsec", "µarcsec", "uarcsec", "microarcsecond", "microarcseconds"))):
+    for spelling in spellings:
+        _SYMBOLS[spelling] = ((("arcsec", 1),), shift)
+
 _NUMBER = re.compile(r"(?P<value>[+−-]?(?:[0-9]+(?:[.,][0-9]+)?|[.][0-9]+)(?:[eE][+−-]?[0-9]{1,3})?)"
                      r"\s*(?P<unit>[^\d\s].*)")
 _POWER = r"(?:\^\(([23])\)|\^([23])|([23])|([²³]))?"
@@ -42,18 +50,23 @@ _TOKEN = re.compile(r"([a-zA-ZА-Яа-яЁёμµ]+)" + _POWER)
 _INVERSE_AREA = re.compile(r"([a-zA-ZА-Яа-яЁёμµ]+)\s+(m|м)(?:⁻²|\^\(-2\)|\^-2|-2)")
 _CANDELA_WORDS = re.compile(r"(микро|милли)?кандел(?:а|ы|у|е|ой)? на квадратный метр")
 _EN_CANDELA = re.compile(r"(micro|milli)?candelas? per square met(?:er|re)")
+_DEGREE_SCALES = {"°C": "°C", "°С": "°C", "°F": "°F"}
+_TEMPERATURE_SCALES = {"°C", "°F", "K"}
 _EXPLANATIONS = {
     "equivalent": "Both supplied quantities have the same dimension and exact value after unit conversion.",
     "different_value": "The units are compatible but the signed values differ after unit conversion.",
     "different_dimension": "The two supplied units have different physical dimensions.",
     "unrecognized": "Supply one unambiguous signed decimal number and a supported unit on each side, "
-                    "without a range, uncertainty, inequality or prose. Use ungrouped digits and a decimal point.",
+                    "without a range, uncertainty, inequality or prose. Check the estimate and its uncertainty "
+                    "separately, preserving the original uncertainty label. Use ungrouped digits and a decimal point.",
 }
 
 
 def _unit_parts(unit: str):
     literal = unicodedata.normalize("NFC", unit).replace("−", "-")
     literal = " ".join(literal.split())
+    if literal in _DEGREE_SCALES:
+        return _DEGREE_SCALES[literal], 0
     words = _CANDELA_WORDS.fullmatch(literal) or _EN_CANDELA.fullmatch(literal)
     if words:
         prefix = {"микро": "µ", "micro": "µ", "милли": "m", "milli": "m", None: ""}[words[1]]
@@ -104,14 +117,21 @@ def _quantity(expression):
 def check_quantity(reported, draft) -> dict:
     """Compare the units and values only. The caller supplies the original literal and the draft."""
     source, candidate = _quantity(reported), _quantity(draft)
+    explanation = None
     if source is None or candidate is None:
         comparison = "unrecognized"
     elif source["base_unit"] != candidate["base_unit"]:
-        comparison = "different_dimension"
+        if {source["base_unit"], candidate["base_unit"]} <= _TEMPERATURE_SCALES:
+            # An absolute temperature and a temperature change use different conversions.
+            comparison = "unrecognized"
+            explanation = ("Use the same temperature scale on both sides. A cross-scale comparison "
+                           "requires knowing whether both values are temperatures or changes.")
+        else:
+            comparison = "different_dimension"
     elif Decimal(source["base_value"]) != Decimal(candidate["base_value"]):
         comparison = "different_value"
     else:
         comparison = "equivalent"
     return {"status": "invalid_input" if comparison == "unrecognized" else "ok", "comparison": comparison,
             "scope": "quantity_only", "reported": source, "draft": candidate, "http_requests": 0,
-            "explanation": _EXPLANATIONS[comparison]}
+            "explanation": explanation or _EXPLANATIONS[comparison]}

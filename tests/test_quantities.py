@@ -31,6 +31,26 @@ class Quantities(unittest.TestCase):
         self.assertEqual(check_quantity("1 mW", "1 MW")["comparison"], "different_value")
         self.assertEqual(check_quantity("1 µg/mL", "1 mg/L")["comparison"], "equivalent")
 
+    def test_temperature_scales_require_explicit_comparable_units(self):
+        equivalent = check_quantity("-0.56 °C", "−0,56 °С")
+        self.assertEqual(equivalent["comparison"], "equivalent")
+        self.assertEqual(equivalent["draft"]["unit"], "°С")
+        self.assertEqual(check_quantity("-0.56 °C", "+0.56 °С")["comparison"], "different_value")
+        self.assertEqual(check_quantity("32 °F", "32 °F")["comparison"], "equivalent")
+        for source, draft in (("0 °C", "273.15 K"), ("1 K", "1 °С"), ("0 °С", "32 °F"),
+                              ("32 °F", "273.15 K"), ("-0.56 (0.15)", "−0,56 °С")):
+            with self.subTest(source=source, draft=draft):
+                self.assertEqual(check_quantity(source, draft)["comparison"], "unrecognized")
+
+    def test_angular_diameter_is_distinct_from_elapsed_time(self):
+        for source, draft in (("42 μas", "0.042 mas"), ("51.8 µas", "0.0000518 arcsec"),
+                              ("2.3 microarcseconds", "2.3 μarcsec")):
+            with self.subTest(source=source, draft=draft):
+                self.assertEqual(check_quantity(source, draft)["comparison"], "equivalent")
+        self.assertEqual(check_quantity("51.8 µas", "51.8 mas")["comparison"], "different_value")
+        self.assertEqual(check_quantity("1 arcsec", "1 s")["comparison"], "different_dimension")
+        self.assertEqual(check_quantity("1 as", "1 arcsec")["comparison"], "unrecognized")
+
     def test_scaling_retains_decimal_digits_and_sign(self):
         raw = "12345678901234567890123456789012"
         self.assertEqual(check_quantity(raw + " mg", raw + "000 µg")["comparison"], "equivalent")
