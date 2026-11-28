@@ -7,6 +7,8 @@ import shlex
 import shutil
 import sys
 
+from .brief import OPERATIONS, brief_report
+
 
 def example_commands(program, tool):
     example = tool.inputSchema["examples"][0]
@@ -34,6 +36,12 @@ def validation_message(tool, payload):
 
 async def dispatch(session, instructions, argv, program):
     tools = {tool.name: tool for tool in (await session.list_tools()).tools}
+    brief = argv[:1] == ["--brief"]
+    if brief:
+        argv = argv[1:]
+        if not argv or argv[0] not in OPERATIONS:
+            return 1, {"status": "invalid_input", "error": "Choose an operation for --brief.",
+                       "available_operations": list(OPERATIONS)}
     help_request = argv[:1] in (["help"], ["describe"], ["--help"], ["-h"])
     if not argv or (help_request and len(argv) == 1):
         # Include the argument names in the first response: an agent need not guess how to get help.
@@ -44,6 +52,7 @@ async def dispatch(session, instructions, argv, program):
             signatures[name] = {"required": required, "optional": [k for k in schema["properties"] if k not in required]}
         return 0, {"instructions": instructions, "tools": signatures,
                    "usage": "Pass the operation and a single JSON object as two arguments.",
+                   "brief": "Use --brief before research, verify_claim or read_table for cited findings and gaps.",
                    "help": shlex.join([program, "help", "catalog"]),
                    **example_commands(program, tools["catalog"])}
 
@@ -69,6 +78,8 @@ async def dispatch(session, instructions, argv, program):
     if reply.isError:
         return 1, {"status": "tool_error", "error": validation_message(tool, payload), **hint}
     result = reply.structuredContent
+    if brief and not isinstance(result, dict):
+        return 1, {"status": "tool_error", "error": "The MCP server did not return a structured report.", **hint}
     if result is None:
         result = [block.model_dump(mode="json") for block in reply.content]
     if isinstance(result, dict) and result.get("status") == "invalid_input":
@@ -80,6 +91,10 @@ async def dispatch(session, instructions, argv, program):
             arguments = {"source": source} if source in entries() else {}
             result["source_help_argv"] = [program, "sources_status", json.dumps(arguments)]
             result["source_help"] = shlex.join(result["source_help_argv"])
+    elif brief:
+        if result.get("operation") != name or not result.get("status"):
+            return 1, {"status": "tool_error", "error": "The MCP report does not identify this operation.", **hint}
+        result = brief_report(result)
     return 0, result
 
 

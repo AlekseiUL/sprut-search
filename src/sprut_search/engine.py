@@ -10,7 +10,7 @@ from threading import Lock
 
 from .world_bank import Clarification
 from . import __version__, catalog, catalog_routing, interpret, library as shelf, privacy, sources
-from .source_http import bounded_run
+from .source_http import MAX_RUN_SECONDS, attempts, bounded_run, deadline_reason, run_deadline, valid_budget
 from .source_open_article import run_deposit, use_run_deposits
 from .cancel import checkpoint
 from .discovery import EDUCATION, suggestions
@@ -72,13 +72,15 @@ def coverage(report, provider, operation, status, *, count=0, reason=None, recor
 def invoke(report, provider, operation, request, deadline, record_id=None):
     checkpoint()
     if time.monotonic() >= deadline:
-        coverage(report, provider, operation, "not_called", reason="budget_exhausted",
+        coverage(report, provider, operation, "not_called", reason=deadline_reason(deadline),
                  record_id=record_id)
         return []
+    before = attempts()
     try:
         results = request()
     except sources.SourceError as exc:
-        state = "not_called" if exc.code == "cooldown" else "source_error"
+        skipped = exc.code == "cooldown" or (exc.code == "time_budget_exhausted" and attempts() == before)
+        state = "not_called" if skipped else "source_error"
         coverage(report, provider, operation, state, reason=exc.code, record_id=record_id)
         return []
     coverage(report, provider, operation, "ok" if results else "empty",
@@ -200,8 +202,24 @@ class Engine:
                     run_id=run_id, evidence=evidence)
 
     @use_run_deposits()
-    def research(self, question, *, query_en=None, limit=5, profile=None, identifier=None, dry_run=False):
-        return _with_answer_context(self._run("research", question, query_en, limit, profile, identifier, dry_run))
+    def research(self, question, *, query_en=None, limit=5, profile=None, identifier=None,
+                 dry_run=False, budget_seconds=None):
+        report = self._run("research", question, query_en, limit, profile, identifier, dry_run,
+                           budget_seconds=budget_seconds)
+        if budget_seconds is not None:
+            stopped = [row for row in report["coverage"] if row["reason"] == "time_budget_exhausted"]
+            if stopped:
+                operations = ", ".join(dict.fromkeys(
+                    f"{row['provider']}.{row['operation']}" + (f" ({row['record_id']})" if row.get("record_id") else "")
+                    for row in stopped))
+                if report["plan"].get("language") == "ru":
+                    gap = f"Лимит поиска {budget_seconds} с. Не завершены проверки: {operations}."
+                else:
+                    gap = f"Search budget of {budget_seconds} s. Checks left unfinished: {operations}."
+                report["gaps"].append(gap)
+                if report["status"] != "needs_clarification":
+                    report["status"] = "partial"
+        return _with_answer_context(report)
 
     def search(self, question, *, query_en=None, limit=5, profile=None, identifier=None, dry_run=False):
         return self._run("search", question, query_en, limit, profile, identifier, dry_run)
@@ -251,7 +269,7 @@ class Engine:
 
     @bounded_run
     def _check_article_source(self, operation, question, doi, effective, *, locator, row, column, table):
-        deadline = time.monotonic() + 65
+        deadline = run_deadline()
         report = self.resolve(doi, profile=effective)
         report.update(operation=operation, question=question.strip(), doi=doi)
         report["plan"]["language"] = "ru" if re.search("[а-яё]", question, re.I) else "en"
@@ -316,11 +334,14 @@ class Engine:
         return report
 
     @bounded_run
-    def _run(self, operation, question, query_en, limit, profile, identifier, dry_run, *, deadline=None):
+    def _run(self, operation, question, query_en, limit, profile, identifier, dry_run, *, budget_seconds=None):
         effective = self.profile if profile is None else profile
         report = dict(schema_version="1", version=__version__, run_id=uuid.uuid4().hex, operation=operation,
                       checked_at=now(), profile=effective, status="invalid_input", question=None, plan={},
                       clarification=None, records=[], claims=[], evidence=[], coverage=[], gaps=[])
+        if budget_seconds is not None and not valid_budget(budget_seconds):
+            report["gaps"].append(f"budget_seconds must be a whole number from 1 to {MAX_RUN_SECONDS}.")
+            return report
         if not isinstance(question, str) or not 1 <= len(question.strip()) <= 1500:
             report["gaps"].append("Укажите вопрос длиной от 1 до 1500 символов.")
             return report
@@ -429,8 +450,7 @@ class Engine:
                 coverage(report, p, method, "not_called", reason="dry_run")
             return report
 
-        if deadline is None:
-            deadline = time.monotonic() + 65
+        deadline = run_deadline()
         rows = []
         if effective == "offline":
             for p in providers:
@@ -578,14 +598,14 @@ class Engine:
 
     def _compare_dois(self, report, dois, topic, query_en, limit, dry_run):
         """Resolve both named works before spending the remaining reading budget."""
-        deadline = time.monotonic() + 65
+        deadline = run_deadline()
         plan = interpret.plan(topic, query_en)
         plan.update(comparison_dois=dois, identifier=None, providers=routes("publication", ("doi", dois[0]), topic),
                     limit=limit, dry_run=dry_run, clarification=None)
         report.update(plan=plan, answer_scope="individual_studies")
         received = 0
         for doi in dois:
-            result = self._run("resolve", doi, None, 1, report["profile"], doi, dry_run, deadline=deadline)
+            result = self._run("resolve", doi, None, 1, report["profile"], doi, dry_run)
             report["coverage"].extend(dict(row, record_id="doi:" + doi) for row in result["coverage"])
             report["records"].extend(result["records"])
             received += result.get("counts", {}).get("received", 0)

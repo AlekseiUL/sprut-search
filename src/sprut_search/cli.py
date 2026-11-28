@@ -67,6 +67,9 @@ def argument_parser():
             command.add_argument("--id", dest="identifier", help="Ограничить поиск точным идентификатором")
             command.add_argument("--limit", type=int, default=5, help="Число результатов от 1 до 10")
             command.add_argument("--dry-run", action="store_true", help="Показать план до поиска")
+        if name == "research":
+            command.add_argument("--budget-seconds", type=int,
+                                 help="Время для запросов ко всем источникам, включая повторы (1–65 секунд)")
         if name in ("verify-claim", "read-table"):
             command.add_argument("doi", help="DOI публикации")
         if name == "verify-claim":
@@ -84,8 +87,9 @@ def argument_parser():
 def run_command(engine, options):
     if options.command in ("research", "search"):
         method = engine.research if options.command == "research" else engine.search
+        research_options = {"budget_seconds": options.budget_seconds} if options.command == "research" else {}
         return method(options.question, query_en=options.query_en, identifier=options.identifier,
-                      limit=options.limit, dry_run=options.dry_run)
+                      limit=options.limit, dry_run=options.dry_run, **research_options)
     elif options.command == "verify-claim":
         return engine.verify_claim(options.claim, options.doi, locator=options.locator)
     elif options.command == "read-table":

@@ -6,6 +6,7 @@ import re
 import ssl
 import threading
 import time
+from contextlib import contextmanager
 from contextvars import ContextVar
 from functools import wraps
 from email.utils import parsedate_to_datetime
@@ -24,6 +25,7 @@ BASE = {
 }
 METADATA_TIMEOUT = 18
 FULL_TEXT_TIMEOUT = 25
+MAX_RUN_SECONDS = 65
 _MAX_JSON = 3_000_000
 _MAX_XML = 5_000_000
 _cooldowns = {}
@@ -46,13 +48,47 @@ def requested_hosts():
     return window["hosts"] if window else []
 
 
+def valid_budget(seconds):
+    return type(seconds) is int and 1 <= seconds <= MAX_RUN_SECONDS
+
+
+def run_deadline():
+    """Absolute end of the current bounded run, including its nested operations."""
+    return _window.get()["deadline"]
+
+
+@contextmanager
+def reserve_pacing_interval(interval):
+    """Set aside a required provider wait in the existing opt-in budget."""
+    window = _window.get()
+    if not window or not window["custom_budget"]:
+        yield None
+        return
+    original = window["deadline"]
+    window["deadline"] -= interval
+    try:
+        yield window["deadline"]
+    finally:
+        window["deadline"] = original
+
+
+def deadline_reason(deadline):
+    window = _window.get()
+    if window and deadline == window["deadline"]:
+        return "time_budget_exhausted" if window["custom_budget"] else "budget_exhausted"
+    return "timeout"
+
+
 def bounded_run(method):
     """Share one deadline and HTTP-attempt limit across providers, retries and nested calls."""
     @wraps(method)
     def wrapper(*args, **kwargs):
         if _window.get() is not None:
             return method(*args, **kwargs)
-        window = {"deadline": time.monotonic() + 65, "attempts": 0, "hosts": []}
+        seconds = kwargs.get("budget_seconds")
+        custom = valid_budget(seconds)
+        window = {"deadline": time.monotonic() + (seconds if custom else MAX_RUN_SECONDS),
+                  "custom_budget": custom, "attempts": 0, "hosts": []}
         token = _window.set(window)
         try:
             report = method(*args, **kwargs)
@@ -93,8 +129,14 @@ def _read_limited(response, provider, size, deadline):
     data = bytearray()
     while len(data) <= size:
         checkpoint()
-        if time.monotonic() >= deadline:
-            raise SourceError(provider, "timeout")
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise SourceError(provider, deadline_reason(deadline))
+        # urllib's body-read timeout is otherwise the timeout from the initial connection.
+        if isinstance(response, http.client.HTTPResponse) and response.fp is not None:
+            sock = getattr(getattr(response.fp, "raw", None), "_sock", None)
+            if sock is not None:
+                sock.settimeout(min(sock.gettimeout() or remaining, remaining))
         part = response.read1(min(65536, size + 1 - len(data)))
         if not part:
             # HTTPResponse.read1() can return EOF before the advertised Content-Length.
@@ -140,13 +182,13 @@ def fetch(provider, url, *, xml=False, prefixes=None, headers=None):
             with _lock:
                 start = max(time.monotonic(), _next_request.get(dest.hostname, 0))
                 if start >= deadline:
-                    raise SourceError(provider, "budget_exhausted")
+                    raise SourceError(provider, deadline_reason(deadline))
                 _next_request[dest.hostname] = start + _intervals[dest.hostname]
             time.sleep(max(0, start - time.monotonic()))
             checkpoint()
         remaining = deadline - time.monotonic()
         if remaining <= 0:
-            raise SourceError(provider, "budget_exhausted" if window and deadline == window["deadline"] else "timeout")
+            raise SourceError(provider, deadline_reason(deadline))
         if window:
             if window["attempts"] >= 12:
                 raise SourceError(provider, "budget_exhausted")
@@ -154,6 +196,9 @@ def fetch(provider, url, *, xml=False, prefixes=None, headers=None):
             quota.reserve(dest.hostname)
         except quota.LimitReached as exc:
             raise SourceError(provider, str(exc)) from None
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise SourceError(provider, deadline_reason(deadline))
         if window:
             window["attempts"] += 1
             window["hosts"].append(dest.hostname)
@@ -179,12 +224,17 @@ def fetch(provider, url, *, xml=False, prefixes=None, headers=None):
         except (TimeoutError, URLError, OSError, http.client.HTTPException) as error:
             if isinstance(getattr(error, "reason", error), (TimeoutError, ssl.SSLError)):
                 code = "timeout" if isinstance(getattr(error, "reason", error), TimeoutError) else "tls_error"
+                if code == "timeout" and time.monotonic() >= deadline:
+                    code = deadline_reason(deadline)
                 raise SourceError(provider, code) from None
             if attempt:
                 raise SourceError(provider, "unavailable") from None
             delay = None
         checkpoint()
-        time.sleep(max(0.3, delay or 0))
+        pause = max(0.3, delay or 0)
+        if time.monotonic() + pause >= deadline:
+            raise SourceError(provider, deadline_reason(deadline))
+        time.sleep(pause)
     raise SourceError(provider, "unavailable")
 
 

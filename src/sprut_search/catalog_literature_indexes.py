@@ -8,7 +8,7 @@ from urllib.parse import quote, urlsplit
 from xml.etree import ElementTree as ET
 
 from .catalog_literature_common import card, data, doi, located_passage, optional_doi, passage_in_scope, require, safe_link, url, xml, year
-from .source_http import SourceError
+from .source_http import SourceError, reserve_pacing_interval
 from .source_fields import _types
 from .source_jats import parse_passages
 
@@ -27,12 +27,18 @@ _NCBI_LOCK = threading.Lock()
 
 def _paced(get, lock, interval):
     def request(endpoint, **kwargs):
-        with lock:
+        with reserve_pacing_interval(interval) as deadline:
+            wait = -1 if deadline is None else max(0, deadline - time.monotonic())
+            if wait == 0 or not lock.acquire(timeout=wait):
+                raise SourceError(urlsplit(endpoint).hostname, "time_budget_exhausted")
             try:
-                return get(endpoint, **kwargs)
+                try:
+                    return get(endpoint, **kwargs)
+                finally:
+                    # Also space successive standalone CLI invocations on this host.
+                    time.sleep(interval)
             finally:
-                # Also space successive standalone CLI invocations on this host.
-                time.sleep(interval)
+                lock.release()
     return request
 
 

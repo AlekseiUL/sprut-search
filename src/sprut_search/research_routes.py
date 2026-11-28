@@ -1,13 +1,13 @@
 """Bounded lookup of an explicitly requested original paper and its replication."""
 import re
 import sqlite3
-import time
 from urllib.parse import quote, urlencode
 
 from . import library as shelf, sources
 from .question import references_in
 from .records import parse_id, reconcile
 from .research_terms import romanized
+from .source_http import run_deadline
 
 _REPLICATION = re.compile(r"\b(?:репликаци\w*|replications?)\b", re.I)
 _ORIGINAL = re.compile(r"\b(?:оригинал\w*|исходн\w*\s+(?:стать\w*|работ\w*|исследован\w*)|"
@@ -272,7 +272,7 @@ def paired_report(report, pair, *, limit, dry_run, library, invoke, coverage):
         if truncated:
             report["gaps"].append(tr("Поиск ограничен последними записями библиотеки.",
                                      "The search covered the most recent library records."))
-    deadline = time.monotonic() + 65
+    deadline = run_deadline()
     matches = {}
     for role in roles:
         spec = dict(pair[role])
@@ -366,7 +366,9 @@ def paired_report(report, pair, *, limit, dry_run, library, invoke, coverage):
     else:
         linked_pair = bool(report["study_pair"].get("relationship"))
         report["status"] = "ok" if report["operation"] == "search" and linked_pair else "partial"
-        if not linked_pair and pair.get("original_first") and report["study_pair"].get("original"):
+        replication_timed_out = any(row["operation"] == "replication" and row["reason"] == "time_budget_exhausted"
+                                    for row in report["coverage"])
+        if not linked_pair and pair.get("original_first") and report["study_pair"].get("original") and not replication_timed_out:
             report["status"] = "needs_clarification"
             report["clarification"] = tr(
                 "Оригинал найден. Укажите автора, название или DOI репликации, чтобы проверить именно эту пару.",

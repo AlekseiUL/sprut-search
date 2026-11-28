@@ -11,6 +11,7 @@ from mcp.server.stdio import stdio_server
 from . import __version__
 from .catalog import local_display
 from .search_tasks import TASKS
+from .source_http import MAX_RUN_SECONDS
 from .cancel import checkpoint, current_cancel_event
 
 
@@ -33,7 +34,11 @@ def tool_list():
         ("research", "Answer a scientific question by checking primary sources for supporting passages. "
          "Use answer_context to find the passages behind each finding. Preserve the study conditions and cite "
          "each primary link and locator. A bibliography_only result leaves the scientific question open. "
-         "If needs_clarification, ask the user the returned question.", search_fields, ["question"]),
+         "If needs_clarification, ask the user the returned question.",
+         {**search_fields, "budget_seconds": {
+             "type": "integer", "minimum": 1, "maximum": MAX_RUN_SECONDS,
+             "description": "Time available for source requests across this call, including retries. "
+                            "Choose a shorter budget to leave time to write the answer."}}, ["question"]),
         ("search", "Find relevant papers, datasets or software with source links. "
          "Return bibliographic records.", search_fields, ["question"]),
         ("verify_claim", "Use for an explicit verification request or a disputed number, direction, quotation or other "
