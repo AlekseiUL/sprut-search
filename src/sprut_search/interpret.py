@@ -27,6 +27,7 @@ references overview sources links examine investigate whether provide summarize
 сможешь хотелось нужны объясни подобрать привести сделай подготовь приведи сравни между ли
 над под при среди когда показали показывают показало выяснили установили изучали именно
 идёт речь меняют меняется изменяют меняет действительно непосредственно
+который которую которая которые которых испытывает испытывают испытываемую
 """.split())
 
 # These small retrieval glosses are deliberately not a general translation service.
@@ -305,7 +306,7 @@ def ranked(query_plan: dict, records: Iterable[dict]) -> list[dict]:
     if not terms or query_plan["clarification"]:
         return []
     scope = set(query_plan.get("evidence_terms", terms))
-    scoped_mrt = {"pavement", "mrt"} <= scope
+    scoped_pavement = research_terms.pavement_outcome(scope)
     subject = set(query_plan.get("subject_terms", ()))
     required = set(query_plan.get("required_terms", ()))
     scored = []
@@ -327,13 +328,13 @@ def ranked(query_plan: dict, records: Iterable[dict]) -> list[dict]:
         if {"outdoor", "indoor"} & scope and "outdoor" in scope and "indoor" not in scope:
             if "indoor" in title and "outdoor" not in title:
                 continue
-        if not scoped_mrt and len(subject & title) < min(2, len(subject)):
+        if not scoped_pavement and len(subject & title) < min(2, len(subject)):
             continue
-        if not scoped_mrt and not required <= title:
+        if not scoped_pavement and not required <= title:
             continue
         if query_plan.get("fair_item") and not {"fair", "principle"} <= title:
             continue
-        if not scoped_mrt and (overlap < min(2, len(terms)) or overlap * 2 < len(terms)):
+        if not scoped_pavement and (overlap < min(2, len(terms)) or overlap * 2 < len(terms)):
             continue
         # For the wording of a named principle, prioritize a primary publication
         # from the separate foundational search before aggregating general lists.
@@ -342,7 +343,7 @@ def ranked(query_plan: dict, records: Iterable[dict]) -> list[dict]:
                           record.get("integrity", "unknown") != "unknown"))
         original_rank = ((record.get("source_ranks") or {}).get("europe_pmc", 1000)
                          if query_plan.get("foundational_query") else 0)
-        scoped_metric = int(scoped_mrt and "mrt" in title)
+        scoped_metric = int(scoped_pavement and bool(title & scope & {"mrt", "heatexposure", "thermalcomfort"}))
         scored.append((secondary, original_rank, -scoped_metric, -overlap, -_rrf(record),
                        str(record.get("record_id") or record.get("id") or ""), record))
     return [entry[-1] for entry in sorted(scored, key=lambda entry: entry[:-1])]
@@ -461,7 +462,11 @@ def select_evidence(query_plan: dict, record: dict, passages: Iterable[dict]) ->
     results = []
     for passage in passages:
         text = _clean_text(passage)
-        if not text or not passage.get("locator") or text.endswith(("…", "...")):
+        section = str(passage.get("section") or "").casefold()
+        if (not text or not passage.get("locator") or text.endswith(("…", "...")) or
+                passage.get("requires_context_review") or
+                re.search(r"\b(?:background|introduction|limitations|previous studies|references|"
+                          r"objectives?|hypotheses|aims?)\b", section)):
             continue
         if item:
             # References to an item are not its defining statement.
@@ -479,7 +484,6 @@ def select_evidence(query_plan: dict, record: dict, passages: Iterable[dict]) ->
             continue
         if causal and not _observed_relationship(text, terms, set(query_plan.get("subject_terms", ()))):
             continue
-        section = str(passage.get("section") or "").casefold()
         if causal and re.search(r"\b(?:methods?|protocol|background|introduction|eligibility|aims?)\b",
                                 section):
             continue

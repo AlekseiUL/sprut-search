@@ -182,6 +182,26 @@ def _attribution(meta):
     return " · ".join(filter(None, (authors, title, notice)))
 
 
+_REVIEW_CONTEXT = re.compile(
+    r"\b(?:preliminary (?:result|estimate|finding)|(?:previous|prior|earlier) "
+    r"(?:stud(?:y|ies)|work|reports?|research|surveys?|estimate)|contrary to|did not hold|"
+    r"(?:was|were) (?:false|incorrect|misleading)|not (?:supported|confirmed|replicated|reproduced)|"
+    r"our (?:results|findings) were inconclusive|after (?:correction|adjustment)|"
+    r"предыдущ\w* исследован\w*|не подтвердил\w*)\b", re.I)
+_QUALIFYING_NEXT = re.compile(r"^(?:however|but|except|only|nevertheless|однако|но|только)\b", re.I)
+
+
+def needs_context_review(paragraph, text):
+    """Skip automatic inference when the paragraph attributes or qualifies an observation."""
+    if _REVIEW_CONTEXT.search(paragraph):
+        return True
+    if paragraph != text:
+        # A repeated sentence may have different qualifiers at each occurrence.
+        following = paragraph.split(text)[1:]
+        return any(_QUALIFYING_NEXT.match(tail.lstrip()) for tail in following)
+    return False
+
+
 def _segments(text):
     """Emit a complete sentence or a complete short paragraph. Omit oversized sentences."""
     if len(text) <= 650:
@@ -230,11 +250,14 @@ def _collect(root, pmcid):
             text = _inline_text(node)
             if text is None:
                 return
-            for text, suffix in _segments(_clean(text)):
+            paragraph = _clean(text)
+            for text, suffix in _segments(paragraph):
                 results.append({
                     "text": text, "locator": path + suffix, "section": section,
                     "url": url + ("#" + anchor if anchor else ""),
                 })
+                if needs_context_review(paragraph, text):
+                    results[-1]["requires_context_review"] = True
                 if len(results) >= 800:
                     break
             return

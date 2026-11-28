@@ -96,7 +96,7 @@ def exclude_alternatives(text):
 
 def pavement_candidate(scope, title_terms, title):
     """Check for the intervention and an outcome that could contain MRT observations."""
-    if not {"pavement", "mrt"} <= scope:
+    if not pavement_outcome(scope):
         return True
     if "pavement" not in title_terms:
         # Authors also describe reflective road materials as urban ground surfaces.
@@ -108,7 +108,28 @@ def pavement_candidate(scope, title_terms, title):
     if {"reflective", "cool", "albedo"} & scope:
         if not {"reflective", "cool", "albedo", "reflectance", "reflectivity"} & title_terms:
             return False
-    return bool({"mrt", "thermalcomfort", "heatexposure"} & title_terms)
+    return bool({"mrt", "thermalcomfort", "heatexposure"} & title_terms or
+                re.search(r"\b(?:heat mitigation|mitigat\w* (?:urban )?heat)\b", title, re.I))
+
+
+def pavement_outcome(scope):
+    return ("pavement" in scope and ("mrt" in scope or
+            ("pedestrian" in scope and bool({"heatexposure", "thermalcomfort"} & scope))))
+
+
+def related_measurements(scope):
+    if pavement_outcome(set(scope)):
+        return {"cool": {"reflective", "albedo"}, "heatexposure": {"mrt"}}
+    return {}
+
+
+def pavement_titles(public_scope):
+    # Reflective pavements are one intervention in this family. Candidate discovery
+    # can include them even though a finding must still identify the actual material.
+    if ("pavement" in public_scope and "pedestrian" in public_scope and
+            {"mrt", "heatexposure", "thermalcomfort"} & public_scope and
+            {"reflective", "cool", "albedo"} & public_scope):
+        return "reflective pavements heat mitigation"
 
 
 def pavement_fallback(public_scope):

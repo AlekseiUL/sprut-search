@@ -54,6 +54,136 @@ def _link(label, url):
     return "[" + _inline(label) + "](" + quote(url, safe=":/%#?&=+@,;~-._") + ")"
 
 
+def _passage_scope(passage):
+    if passage.get("kind") == "table_cell":
+        return "table_cell"
+    return passage.get("read_scope", "fulltext_passage")
+
+
+def _next_check(run, result, en):
+    """Give a next step that is possible under this run's access and evidence limits."""
+    def tr(ru, eng):
+        return eng if en else ru
+
+    if result == "needs_clarification":
+        return run.get("clarification")
+    if result in {"invalid_input", "search_plan", "bibliography_requested", "catalog_record"}:
+        return None
+    if run.get("profile") == "offline":
+        return tr("Сверьте вопрос с разрешённой локальной копией статьи.",
+                  "Check the question against an accessible local copy of the paper.")
+    if run.get("review_passages") or run.get("nearby_locations"):
+        return tr("Сверьте формулировку с указанным местом вручную. Проверьте группу, сравнение, показатель и единицы.",
+                  "Compare the wording with the indicated location. Check the group, comparison, outcome and units.")
+    reason = run.get("reason")
+    if reason in {"check_record_and_editorial_notices", "editorial_status"} or (
+            run.get("verdict") in {"supports", "contradicts"} and run["status"] == "partial"
+            and any(c["provider"] == "crossref" and c["status"] in {"not_called", "source_error"}
+                    for c in run.get("coverage", []))):
+        return tr("Откройте страницу издателя и сверьте фрагмент с последними исправлениями этой работы.",
+                  "Check the cited version against the publisher’s corrections and editorial notices.")
+    if result in {"table_index", "unresolved"} and run.get("available_tables"):
+        return tr("Выберите таблицу и передайте в read_table её название, точные подписи строки и столбца.",
+                  "Call read_table with the table label and the exact row and column labels shown.")
+    if result in {"unresolved", "bibliography_only"}:
+        if run.get("study_pair"):
+            return tr("Найдите раздел результатов обеих работ и сравните исходы для одинаковых групп и показателей.",
+                      "Locate the results of both studies and compare the same groups and outcomes.")
+        if run["status"] == "source_error":
+            return tr("Повторите поиск, когда источник снова станет доступен.",
+                      "Repeat the search when the source is available again.")
+        if not run.get("records"):
+            return tr("Уточните DOI, название работы или поисковые термины для объекта и показателя.",
+                      "Supply a DOI or title, or refine the search terms for the population and outcome.")
+        if run["operation"] == "verify_claim":
+            return tr("Откройте результаты статьи по DOI и найдите полную фразу или ячейку с теми же условиями. "
+                      "Повторите проверку с её точным местом.",
+                      "Open the results for this DOI and find the complete statement or cell under the same "
+                      "conditions. Repeat the check with its exact location.")
+        return tr("Откройте доступную версию указанной работы и найдите в результатах абзац или строку таблицы "
+                  "с показателем и условиями из вопроса.",
+                  "Open an accessible version of a listed paper. Find a results paragraph or table row that "
+                  "reports the requested outcome under the conditions in the question.")
+    return None
+
+
+def answer_context(run):
+    """Index admissible evidence for an answer. Keep passages and table values in the original ledger."""
+    evidence = {e["evidence_id"]: e for e in run.get("evidence", [])}
+    findings = []
+    operation = run["operation"]
+    for claim in run.get("claims", []):
+        ids = [key for key in claim["evidence_ids"] if key in evidence and
+               evidence[key]["record_id"] == claim["record_id"]]
+        if ids:
+            findings.append(dict(claim_id=claim["claim_id"], record_id=claim["record_id"], evidence_ids=ids))
+    if operation in {"verify_claim", "read_table"} and (
+            run.get("verdict") in {"supports", "contradicts"} or run.get("cell")):
+        findings.extend(dict(record_id=e["record_id"], evidence_ids=[key]) for key, e in evidence.items())
+    if run["status"] in {"needs_clarification", "invalid_input"}:
+        result = run["status"]
+    elif run.get("plan", {}).get("dry_run"):
+        result = "search_plan"
+    elif run.get("answer_scope") in {"catalog_record", "bibliography_requested"}:
+        result = run["answer_scope"]
+    elif findings:
+        result = run.get("verdict") or ("reported_cell" if operation == "read_table" else "cited_findings")
+    elif operation == "read_table" and run.get("available_tables") and not run.get("reason"):
+        result = "table_index"
+    elif operation == "research" and run.get("review_passages"):
+        result = "passages_for_review"
+    elif operation == "research" and run.get("records"):
+        result = "bibliography_only"
+    else:
+        result = "unresolved"
+    scopes = {key: _passage_scope(evidence[key]) for finding in findings for key in finding["evidence_ids"]}
+    context = dict(result=result, findings=findings, evidence_scopes=scopes)
+    next_check = _next_check(run, result, run.get("plan", {}).get("language") == "en")
+    if next_check:
+        context["next_check"] = next_check
+    return context
+
+
+def _citation(passage):
+    label = " · ".join(filter(None, [passage.get("section"), passage["locator"]]))
+    doi = parse_id(passage.get("doi") or passage.get("record_id"))
+    doi_url = "https://doi.org/" + doi[1] if doi and doi[0] == "doi" else None
+    if doi_url and parse_id(passage["url"]) == doi:
+        label += " · DOI " + doi[1]
+    parts = [_link(label, passage["url"])]
+    if doi_url and parse_id(passage["url"]) != doi:
+        parts.append(_link("DOI " + doi[1], doi_url))
+    return " · ".join([*parts, _inline(passage["attribution"]), _link(passage["license"], passage["license_url"])])
+
+
+def _source_lines(passage, tr, shown_context, *, show_text=True):
+    cell = passage.get("table")
+    if cell:
+        row = cell["row"]
+        if cell.get("row_headers"):
+            row = " / ".join(cell["row_headers"]) + " — " + row
+        lines = [f"**{_inline(cell['value'])}** · {_inline(cell['column'])}",
+                 _inline(row) + " · " + _inline(cell["label"]) + " · " + _inline(cell["caption"])]
+        if cell.get("note"):
+            lines.append(tr("Примечание авторов", "Authors’ note") + " — " + _inline(cell["note"]))
+    else:
+        lines = ["> " + _inline(passage["text"])] if show_text else []
+        if _passage_scope(passage) == "abstract_passage":
+            lines.insert(0, tr("Из аннотации авторов", "From the authors’ abstract"))
+    lines.append(_citation(passage))
+    context = []
+    for item in passage.get("context", []):
+        key = (passage["url"], item["locator"], item["text"])
+        if key in shown_context or item["text"] == passage["text"]:
+            continue
+        shown_context.add(key)
+        context.append("> " + _inline(item["text"]) + "\n\n" + _link(item["locator"], passage["url"]))
+    if context:
+        summary = tr("Прочитать в контексте", "Read in context")
+        lines.extend([f"<details><summary>{summary}</summary>", *context, "</details>"])
+    return [line for item in lines for line in (item, "")]
+
+
 def markdown(run):
     if run["operation"] == "catalog" or run.get("answer_scope") == "catalog_record":
         lines = [f"# {_inline(run['source'])} · {_inline(run['method'])}", ""]
@@ -104,18 +234,56 @@ def markdown(run):
         if plan.get("identifier"):
             lines.append("ID — " + _inline(plan["identifier"]))
         lines.append(tr("Источники", "Sources") + " — " + ", ".join(plan.get("providers", [])))
+    scientific = run["operation"] in {"research", "verify_claim", "read_table"}
+    context = answer_context(run) if scientific else {}
+    result = context.get("result")
+    shown_context = set()
+    if result == "bibliography_only":
+        lines += [tr("Найдены работы по теме. Проверить ответ на вопрос по фрагменту первоисточника пока не удалось.",
+                     "The search found related papers. A primary-source passage establishing the answer is still missing."), ""]
+    if result == "passages_for_review":
+        lines += [tr("Найдены фрагменты первоисточников для проверки. По ним пока не удалось подтвердить вывод "
+                     "со всеми условиями вопроса.",
+                     "Relevant primary-source passages are available for review. The complete answer under the "
+                     "requested conditions remains unresolved."), ""]
     if run.get("verdict"):
         names = {"supports": "подтверждает", "contradicts": "противоречит", "insufficient": "недостаточно сведений"}
         lines += [tr("Проверка тезиса", "Claim check") + " — " + tr(names[run["verdict"]], run["verdict"]), ""]
         if run.get("explanation"):
             lines.extend([_inline(run["explanation"]), ""])
+    if context.get("findings") and run["operation"] == "research":
+        evidence = {e["evidence_id"]: e for e in run["evidence"]}
+        claims = {c["claim_id"]: c for c in run["claims"]}
+        for finding in context["findings"]:
+            claim = claims[finding["claim_id"]]
+            if claim["kind"] != "table_cell":
+                lines.extend([_inline(claim["text"]), ""])
+            for eid in finding["evidence_ids"]:
+                ev = evidence[eid]
+                lines.extend(_source_lines(ev, tr, shown_context, show_text=ev["text"] != claim["text"]))
     if run["operation"] in ("verify_claim", "read_table"):
+        if run.get("evidence") and run.get("verdict") == "insufficient":
+            lines += [tr("Фрагменты для сопоставления", "Passages to compare"), ""]
         for ev in run.get("evidence", []):
-            lines.extend([_inline(ev["text"]), _link(ev["locator"], ev["url"]) + " · " +
-                          _inline(ev["attribution"]) + " · " + _link(ev["license"], ev["license_url"]), ""])
-            if ev.get("table", {}).get("note"):
-                lines.extend([_inline(ev["table"]["note"]), ""])
-    if run.get("available_tables"):
+            lines.extend(_source_lines(ev, tr, shown_context))
+    foreground_gap = None
+    if result in {"bibliography_only", "unresolved", "passages_for_review"} and not run.get("explanation"):
+        if run.get("gaps"):
+            foreground_gap = run.get("passage_gap") or run["gaps"][-1]
+            lines.extend([_inline(foreground_gap), ""])
+        elif run.get("reason"):
+            reason = run["reason"]
+            lines.extend([tr("Причина", "Reason") + " — " + _inline(REASONS_RU.get(reason, reason) if not en else reason), ""])
+    if context.get("next_check") and result != "needs_clarification":
+        lines.extend([tr("Следующий шаг", "Next check") + " — " + _inline(context["next_check"]), ""])
+    if run.get("review_passages"):
+        lines += ["## " + tr("Для самостоятельной проверки", "For manual comparison"), ""]
+        for passage in run["review_passages"]:
+            lines.extend(_source_lines(passage, tr, shown_context))
+    elif run.get("nearby_locations"):
+        for place in run["nearby_locations"]:
+            lines.extend([_link(place["locator"], place["url"]), ""])
+    if run.get("available_tables") and not run.get("cell"):
         lines += ["## " + tr("Таблицы", "Tables"), ""]
         for table in run["available_tables"]:
             lines.extend([_link(table["label"], table["url"]) + " — " + _inline(table["caption"]),
@@ -136,15 +304,6 @@ def markdown(run):
                            "original authors and year in the replication title and original DOI in its references"))
             lines.append(tr("Основание", "Basis") + " — " + relation + ".")
         lines.append("")
-    if run.get("claims"):
-        lines += ["## " + tr("Что известно", "Findings"), ""]
-        evidence = {e["evidence_id"]: e for e in run["evidence"]}
-        for claim in run["claims"]:
-            ev = evidence[claim["evidence_ids"][0]]
-            label = tr("Фрагмент", "Excerpt") if claim["kind"] == "excerpt" else tr("По тексту статьи", "From the article")
-            lines += [f"- **{label}.** {_inline(claim['text'])} "
-                      f"{_link(ev['locator'], ev['url'])} · {_inline(ev['attribution'])} · "
-                      f"{_link(ev['license'], ev['license_url'])}", ""]
     if run.get("answer_scope") == "bibliography_requested" and run.get("records"):
         count = len(run["records"])
         if run.get("unverified_file_access"):
@@ -159,8 +318,9 @@ def markdown(run):
             origins = ", ".join(PROVIDERS.get(o["provider"], o["provider"]) for o in rec["origins"])
             kind = rec["kind"] if en else TYPES_RU.get(rec["kind"], rec["kind"])
             meta = [str(s) for s in (rec.get("year"), kind, origins) if s]
-            scope = (tr("проверен фрагмент", "passage verified") if rec["read_scope"] == "fulltext_passage"
-                     else tr("библиографическая запись", "bibliographic record"))
+            scope = {"fulltext_passage": tr("прочитан фрагмент статьи", "article passage read"),
+                     "abstract_passage": tr("прочитана аннотация", "abstract read")}.get(
+                         rec["read_scope"], tr("библиографическая запись", "bibliographic record"))
             if rec.get("version"):
                 meta.append("v" + _inline(rec["version"]))
             meta.extend([_inline(rec["record_id"]), scope])
@@ -175,10 +335,11 @@ def markdown(run):
                     lines.append("  - " + tr("Сообщение издателя", "Publisher notice") + " — " +
                                  _link(doi[1], "https://doi.org/" + doi[1]) + ".")
         lines.append("")
-    if run.get("coverage") or run.get("gaps"):
+    remaining_gaps = [gap for gap in run.get("gaps", []) if gap not in (foreground_gap, run.get("explanation"))]
+    if run.get("coverage") or remaining_gaps:
         lines += ["## " + tr("Границы поиска", "Search coverage"), ""]
         lines.extend(_coverage_line(row, en) for row in run["coverage"])
-        lines += ["- " + _inline(gap) for gap in run["gaps"]]
+        lines += ["- " + _inline(gap) for gap in remaining_gaps]
         if run.get("snapshot_at"):
             lines.append("- " + tr("Последнее сохранение", "Most recent library update") + " — " + run["snapshot_at"])
     for extra in run.get("additional_sources", []):

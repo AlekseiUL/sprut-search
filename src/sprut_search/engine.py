@@ -18,7 +18,26 @@ from .registry import REGISTRY
 from .search_tasks import TASKS
 from .query_guidance import for_operation
 from .question import references_in
-from . import article_tables, research_routes
+from . import article_tables, claim_check, research_routes, research_terms
+
+
+def _with_answer_context(report):
+    from .report import answer_context
+    records = {r.get("record_id"): r for r in report.get("records", [])}
+    for passage in report.get("review_passages", []):
+        record = records.get(passage.get("record_id"))
+        if record is not None and record.get("read_scope") == "metadata":
+            _mark_read(record, passage)
+    report["answer_context"] = answer_context(report)
+    return report
+
+
+def _mark_read(record, passage):
+    scope = passage.get("read_scope", "fulltext_passage")
+    record.update(read_scope=scope, reuse="licensed_passage", license_url=passage["license_url"],
+                  attribution=passage["attribution"])
+    if scope == "fulltext_passage":
+        record["access"] = "open"
 
 
 def now():
@@ -164,7 +183,7 @@ class Engine:
                     run_id=run_id, evidence=evidence)
 
     def research(self, question, *, query_en=None, limit=5, profile=None, identifier=None, dry_run=False):
-        return self._run("research", question, query_en, limit, profile, identifier, dry_run)
+        return _with_answer_context(self._run("research", question, query_en, limit, profile, identifier, dry_run))
 
     def search(self, question, *, query_en=None, limit=5, profile=None, identifier=None, dry_run=False):
         return self._run("search", question, query_en, limit, profile, identifier, dry_run)
@@ -174,17 +193,16 @@ class Engine:
 
     def verify_claim(self, claim, doi, *, locator=None, profile=None):
         """Compare one public statement with the licensed text of one exact DOI."""
-        return self._article_check("verify_claim", claim, doi, profile, locator=locator)
+        return _with_answer_context(self._article_check("verify_claim", claim, doi, profile, locator=locator))
 
     def read_table(self, doi, *, row=None, column=None, table=None, profile=None):
         """List labelled tables or return a single cell with its original axes."""
-        return self._article_check("read_table", "Table lookup", doi, profile,
-                                   row=row, column=column, table=table)
+        return _with_answer_context(self._article_check("read_table", "Table lookup", doi, profile,
+                                                        row=row, column=column, table=table))
 
     @bounded_run
     def _article_check(self, operation, question, doi, profile, *, locator=None, row=None,
                        column=None, table=None):
-        from . import claim_check
         effective = self.profile if profile is None else profile
         target = parse_id(doi)
         empty = dict(schema_version="1", operation=operation, status="invalid_input", question=None,
@@ -223,11 +241,15 @@ class Engine:
             ids = invoke(report, "pmc", "resolve_doi", lambda: sources.pmc_id(target[1]), deadline, record["record_id"])
             if len(ids) == 1:
                 record["pmcid"] = ids[0]
-        if not record.get("pmcid"):
+        if not record.get("pmcid") and not (operation == "verify_claim" and record.get("licensed_abstract_available")):
             return dict(report, status="partial", reason="archive_copy_unavailable",
                         gaps=[*report["gaps"], "No matching archived article could be identified."])
-        passages = self._passages(report, record, deadline)
+        passages = self._passages(report, record, deadline, allow_abstract=operation == "verify_claim")
         if not passages:
+            stopped = report["coverage"][-1].get("reason")
+            if stopped in {"editorial_notice", "identity_mismatch"}:
+                return dict(report, status="partial", reason=stopped, gaps=[*report["gaps"],
+                            "The reader found an editorial notice or an identity conflict. Check the original version."])
             return dict(report, status="partial", reason="licensed_text_unavailable",
                         gaps=[*report["gaps"], "No eligible article text was available. See coverage for the source response."])
         incomplete_editorial_check = any(c["provider"] == "crossref" and
@@ -398,12 +420,17 @@ class Engine:
                 rows.extend((record, rank) for rank, record in enumerate(page, 1))
         merged, candidates = select_candidates(plan, rows, target)
         alternate = plan.get("fallback_query")
-        if (alternate and not candidates and effective != "offline" and not target
-                and any(c["provider"] == "crossref" and c["status"] in ("ok", "empty")
-                        for c in report["coverage"])):
-            page = invoke(report, "crossref", "search_alternate",
-                          lambda: sources.search("crossref", alternate, plan["candidates_per_provider"], plan["kind"]),
-                          deadline)
+        titles = research_terms.pavement_titles(set(plan.get("query_terms", ()))) if operation == "research" else None
+        title_search = titles and not any(r.get("licensed_abstract_available") for r in candidates[:3])
+        if ((title_search or (alternate and not candidates)) and effective != "offline" and not target and
+                any(c["provider"] == "crossref" and c["status"] in ("ok", "empty") for c in report["coverage"])):
+            if title_search:
+                page = invoke(report, "crossref", "search_journal_titles",
+                              lambda: sources.search_journal_titles(titles, plan["candidates_per_provider"]), deadline)
+            else:
+                page = invoke(report, "crossref", "search_alternate",
+                              lambda: sources.search("crossref", alternate, plan["candidates_per_provider"], plan["kind"]),
+                              deadline)
             rows.extend((record, rank) for rank, record in enumerate(page, 1))
             merged, candidates = select_candidates(plan, rows, target)
 
@@ -421,10 +448,21 @@ class Engine:
             report["answer_scope"] = "bibliography_requested"
         if operation == "research" and effective != "offline" and not report.get("answer_scope"):
             # Inspect a few alternatives when the top card lacks a usable passage.
-            report["records"] = candidates[:max(limit, 3)]
+            record_limit = max(limit, 3)
+            report["records"] = candidates[:record_limit]
+            if title_search and len(candidates) > record_limit and not any(
+                    r.get("licensed_abstract_available") for r in report["records"]):
+                readable = next((r for r in candidates[record_limit:] if r.get("licensed_abstract_available")), None)
+                if readable:
+                    report["records"][-1] = readable
             self._read(report, deadline)
             supported = {e["record_id"] for e in report["evidence"]}
-            report["records"] = sorted(report["records"], key=lambda r: r["record_id"] not in supported)[:limit]
+            leads = {p["record_id"] for p in report.get("review_passages", [])}
+            report["records"] = sorted(report["records"], key=lambda r: (
+                r["record_id"] not in supported, r["record_id"] not in leads))[:limit]
+            if leads:
+                selected_ids = {r["record_id"] for r in report["records"]}
+                report["review_passages"] = [p for p in report["review_passages"] if p["record_id"] in selected_ids]
         if not report["records"]:
             if any(c["status"] in ("ok", "empty") for c in report["coverage"]):
                 report["gaps"].append(tr("В просмотренной выборке нет подходящей записи.",
@@ -442,8 +480,9 @@ class Engine:
                 reasons = ", ".join(sorted({c["reason"] or c["status"] for c in reads}))
                 gap = tr("Не удалось получить пригодный фрагмент", "No usable passage was retrieved") + f" ({reasons})."
             else:
-                gap = tr("Для проверенных карточек не удалось открыть подходящий первоисточник через Europe PMC.",
-                         "No eligible full text could be opened through Europe PMC for the records checked.")
+                gap = tr("Для проверенных карточек не найден источник с доступным для чтения фрагментом.",
+                         "No eligible passage source was identified for the records checked.")
+            report["passage_gap"] = gap
             report["gaps"].append(gap)
             if plan.get("untranslated_terms"):
                 report["gaps"].append(tr("Не удалось связать с фрагментом все термины исходного вопроса",
@@ -503,7 +542,7 @@ class Engine:
                     origin = {"provider": "europe_pmc", "url": match["source_url"]}
                     if origin not in record["origins"]:
                         record["origins"].append(origin)
-            if not record.get("pmcid") or record["integrity"] != "unknown":
+            if (not record.get("pmcid") and not record.get("licensed_abstract_available")) or record["integrity"] != "unknown":
                 continue
             opened += 1
             passages = self._passages(report, record, deadline, allow_mirror=not tried_pmc_copy)
@@ -515,19 +554,31 @@ class Engine:
             prose = (p for p in passages if p.get("kind") != "table_cell")
             best = interpret.select_evidence(plan, record, prose)
             if best is None:
+                terms = plan["evidence_terms"]
+                leads = claim_check.review_passages(terms, record, passages,
+                                                    related=research_terms.related_measurements(terms))
+                if leads:
+                    report.setdefault("review_passages", []).extend(leads)
                 continue
             represented_versions.update(versions)
             self._add_evidence(report, record, best)
         self._remember(report)
 
-    def _passages(self, report, record, deadline, allow_mirror=True):
-        passages = invoke(report, "europe_pmc", "read_passages",
-                          lambda: sources.read_passages(record["pmcid"], expected_doi=record.get("doi")),
-                          deadline, record["record_id"])
-        if (not passages and allow_mirror and report["coverage"][-1]["reason"] in
-                ("timeout", "unavailable", "fulltext_unavailable", "full_text_unavailable")):
-            passages = invoke(report, "pmc", "read_passages",
-                              lambda: sources.read_pmc_copy(record["pmcid"], expected_doi=record.get("doi")),
+    def _passages(self, report, record, deadline, allow_mirror=True, allow_abstract=True):
+        passages = []
+        if record.get("pmcid"):
+            passages = invoke(report, "europe_pmc", "read_passages",
+                              lambda: sources.read_passages(record["pmcid"], expected_doi=record.get("doi")),
+                              deadline, record["record_id"])
+            if (not passages and allow_mirror and report["coverage"][-1]["reason"] in
+                    ("timeout", "unavailable", "fulltext_unavailable", "full_text_unavailable")):
+                passages = invoke(report, "pmc", "read_passages",
+                                  lambda: sources.read_pmc_copy(record["pmcid"], expected_doi=record.get("doi")),
+                                  deadline, record["record_id"])
+            if report["coverage"][-1]["reason"] in {"editorial_notice", "identity_mismatch"}:
+                return []
+        if not passages and allow_abstract and record.get("licensed_abstract_available") and record.get("doi"):
+            passages = invoke(report, "crossref", "read_passages", lambda: sources.read_open_article(record["doi"]),
                               deadline, record["record_id"])
         return passages
 
@@ -536,10 +587,9 @@ class Engine:
         fingerprint = "\n".join([record["record_id"], locator, best["text"]])
         evid = hashlib.sha256(fingerprint.encode()).hexdigest()[:24]
         evidence = dict(best, evidence_id=evid, record_id=record["record_id"],
-                        read_scope="fulltext_passage", checked_at=now())
+                        read_scope=best.get("read_scope", "fulltext_passage"), checked_at=now())
         report["evidence"].append(evidence)
-        record.update(read_scope="fulltext_passage", access="open", reuse="licensed_passage",
-                      license_url=best["license_url"], attribution=best["attribution"])
+        _mark_read(record, evidence)
         if report["operation"] == "research":
             summary = interpret.summarize(report["plan"], best)
             kind = best.get("kind", "excerpt" if summary == best["text"] else "paraphrase")

@@ -51,6 +51,8 @@ For Hermes, replace `PROFILE` with your research profile, select the tools and r
 
 ### Search, evidence and privacy
 
+A checked answer can be precise about what changed. In Weber and colleagues’ study, the difference in summer daily maximum water temperature between the site at river km 25.59 and the upstream control decreased by 0.56 °C after dam numbers increased. Table 4 reports `-0.56 (0.15)` in the column `Maximum / Δ°C (95% CI)`. This result applies to that site, season and comparison. [Weber et al., Table 4, Summer / 25.59](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0176313#pone.0176313.t004) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+
 General article searches use Crossref and Europe PMC. Education can add ERIC, astronomy or preprints can add arXiv, and clinical literature can add PubMed. Dataset searches use DataCite and Zenodo. Software searches use DataCite and GitHub. Records from multiple indexes can describe the same work.
 
 Ask your agent naturally, for example “How many people lived in Armenia in 2021?” or “Was a result posted for trial NCT01206062?” The agent can call `sources_status(intent="statistics")` or `sources_status(intent="trials")` to choose a source and see how to phrase the lookup. For a known source, it can inspect `sources_status(source="world_bank")` directly. [Query guide](docs/query-guide.md#english) · [Source and operation coverage](docs/coverage.md)
@@ -84,7 +86,7 @@ SPRUT keeps queries and results in memory by default. Live providers receive the
 | `needs_clarification` | Ask the user the returned question. |
 | `source_error` / `not_called` | All attempted sources failed, or the operation was skipped. Check coverage for the reason. |
 
-SPRUT is most useful for tracing a citation, resolving an identifier, or handing an agent a record of which indexes it searched and which passages it read. SPRUT reads eligible JATS passages from Europe PMC and PubMed Central. Passage matching is heuristic. Check hypotheses against observed results and verify numerical notation in the original article. A dataset DOI alone does not establish file access. `integrity=unknown` means the index supplied no recognized status signal. Systematic reviews and quantitative synthesis need a broader search and expert assessment. [Verification and limitations](docs/verification.md) · [Source policies](docs/sources.md) (both in Russian)
+SPRUT is most useful for tracing a citation, resolving an identifier, or handing an agent a record of which indexes it searched and which passages it read. SPRUT reads eligible JATS passages from Europe PMC and PubMed Central. If the article text is unavailable, it can check an author abstract deposited in Crossref when the publisher’s license for the version of record allows reuse. The answer identifies that evidence as an abstract. Passage matching is heuristic. Check hypotheses against observed results and verify numerical notation in the original article. A dataset DOI alone does not establish file access. `integrity=unknown` means the index supplied no recognized status signal. Systematic reviews and quantitative synthesis need a broader search and expert assessment. [Verification and limitations](docs/verification.md) · [Source policies](docs/sources.md) (both in Russian)
 
 ### Author and community
 
@@ -143,6 +145,8 @@ sprut-search research 'Что означает F1 в принципах FAIR?'
 
 ### Поиск, доказательства и приватность
 
+Вот как выглядит ответ, который можно перепроверить. В исследовании Вебера и соавторов после увеличения числа плотин разница между летними суточными максимумами температуры воды на отметке 25,59 км и на контрольном участке выше по течению уменьшилась на 0,56 °C. В таблице 4 этому соответствует ячейка `-0.56 (0.15)` в столбце `Maximum / Δ°C (95% CI)`. Этот результат относится к указанным участкам, сезону и сравнению. [Вебер и соавт., таблица 4, строка Summer / 25.59](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0176313#pone.0176313.t004) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+
 Обычный поиск статей использует Crossref и Europe PMC. Для образования добавляется ERIC, для астрономии и препринтов — arXiv, для клинической литературы — PubMed. Наборы данных ищутся в DataCite и Zenodo, научное ПО — в DataCite и GitHub. Карточки разных индексов могут описывать одну работу.
 
 Спросите агента своими словами, например «Сколько человек жило в Армении в 2021 году?» или «Опубликовали ли результаты испытания NCT01206062?». Агент может вызвать `sources_status(intent="statistics")` или `sources_status(intent="trials")`, чтобы выбрать источник и увидеть правила запроса. Для известной базы сразу подойдёт `sources_status(source="world_bank")`. [Как задавать запросы](docs/query-guide.md#русский) · [Источники и методы](docs/coverage.md)
@@ -176,7 +180,7 @@ sprut-search resolve 10.7910/DVN/A9LPY7 --library bibliography.sqlite --profile 
 | `needs_clarification` | Задайте человеку возвращённый вопрос. |
 | `source_error` / `not_called` | Все вызванные источники завершились ошибкой или операция пропущена. Причина указана в отчёте о покрытии. |
 
-SPRUT особенно полезен, когда нужно проверить цитату, найти работу по идентификатору или передать агенту отчёт о том, где прошёл поиск и что удалось прочитать. SPRUT читает разрешённые фрагменты JATS в Europe PMC и PubMed Central. Фрагменты подбираются по эвристическим правилам. Сверяйте гипотезы с наблюдаемыми результатами, а запись чисел — с оригиналом. DOI датасета сам по себе не подтверждает доступ к файлам. Флаг `integrity=unknown` означает, что индекс не дал распознанного сигнала о статусе работы. Для систематического обзора и количественных выводов нужны более широкий поиск и экспертная оценка. [Проверки и ограничения](docs/verification.md) · [Условия источников](docs/sources.md)
+SPRUT особенно полезен, когда нужно проверить цитату, найти работу по идентификатору или передать агенту отчёт о том, где прошёл поиск и что удалось прочитать. SPRUT читает разрешённые фрагменты JATS в Europe PMC и PubMed Central. Если текст статьи недоступен, инструмент может проверить авторскую аннотацию в Crossref при подходящей лицензии издателя на опубликованную версию. В ответе такие данные отмечены как сведения из аннотации. Фрагменты подбираются по эвристическим правилам. Сверяйте гипотезы с наблюдаемыми результатами, а запись чисел — с оригиналом. DOI датасета сам по себе не подтверждает доступ к файлам. Флаг `integrity=unknown` означает, что индекс не дал распознанного сигнала о статусе работы. Для систематического обзора и количественных выводов нужны более широкий поиск и экспертная оценка. [Проверки и ограничения](docs/verification.md) · [Условия источников](docs/sources.md)
 
 ### Автор и сообщество
 

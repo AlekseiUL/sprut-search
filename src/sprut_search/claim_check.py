@@ -12,6 +12,7 @@ from collections.abc import Iterable
 from decimal import Decimal
 
 from .records import parse_id
+from .interpret import _terms
 from .source_http import SourceError
 from .source_jats import _grant
 
@@ -196,7 +197,8 @@ def _reason(claim: str, passage: dict) -> set[str]:
         match = _table_match(claim, passage)
         return {match} if match else set()
     text = passage["text"]
-    if _INELIGIBLE_SECTION.search(passage.get("section") or "") or not _statement_candidate(text):
+    if (passage.get("requires_context_review") or _INELIGIBLE_SECTION.search(passage.get("section") or "")
+            or not _statement_candidate(text)):
         return set()
     sentences = _SENTENCES.split(text)
     # Do not cut a qualifying/reversing follow-up out of the quoted paragraph.
@@ -271,6 +273,44 @@ def _result(reason: str, evidence: list[dict] | None = None) -> dict:
             "evidence": evidence or []}
 
 
+def review_passages(terms, record, passages, *, locator=None, nearby=(), related=None):
+    """Return attributable reading leads. A vocabulary match never warrants a verdict."""
+    generic = {"result", "mean", "value", "group", "report", "show", "chang", "higher",
+               "lower", "effect", "increase", "decrease", "found", "measur", "compar"}
+    query = {t for t in terms if len(t) > 2 and t not in generic and not t.isdigit()}
+    preferred = {item["locator"] for item in nearby}
+    choices = []
+    for p in passages:
+        if not _eligible(record, p) or (locator and locator != p["locator"]):
+            continue
+        explicit = p["locator"] == locator or p["locator"] in preferred
+        if not explicit and (_INELIGIBLE_SECTION.search(p.get("section") or "") or p.get("kind") == "table_cell"):
+            continue
+        words = _terms(p["text"])
+        overlap = query & words
+        # Broader research questions can have related measured quantities. They only
+        # rank places to inspect and are never used by the proposition verifier.
+        overlap.update(term for term, alternatives in (related or {}).items()
+                       if term in query and alternatives & words)
+        surrounding = " ".join(x["text"] for x in p.get("context", []) if isinstance(x, dict) and x.get("text"))
+        context_overlap = query & _terms(surrounding) if surrounding and len(overlap) >= 2 else set()
+        if not explicit and (len(overlap) < 2 or 2 * len(overlap | context_overlap) < len(query)):
+            continue
+        numeric_result = bool(re.search(r"\d", p["text"]) and
+                              re.search(r"\b(?:higher|lower|increased|decreased|reduced|greater|less|was|were)\b",
+                                        p["text"], re.I))
+        choices.append((not explicit, -len(overlap), not numeric_result, len(p["text"]), p["locator"], p))
+    selected = []
+    for *_, passage in sorted(choices, key=lambda entry: entry[:-1]):
+        if any(passage["text"] in item["text"] or item["text"] in passage["text"] for item in selected):
+            continue
+        selected.append(dict(passage, record_id=record.get("record_id"), doi=record.get("doi"),
+                             read_scope=passage.get("read_scope", "fulltext_passage")))
+        if len(selected) == 2:
+            break
+    return selected
+
+
 def assess(claim: str, record: dict, passages: Iterable[dict], *, locator: str | None = None) -> dict:
     """Compare the claim against this work only, using the source's language."""
     doi = parse_id(record.get("doi")) if record else None
@@ -309,5 +349,9 @@ def assess(claim: str, record: dict, passages: Iterable[dict], *, locator: str |
             if reason:
                 result = _result(reason)
                 result["nearby_locations"] = [{k: p[k] for k in ("locator", "url")}]
+                result["review_passages"] = review_passages(_terms(claim), record, eligible, locator=locator,
+                                                           nearby=result["nearby_locations"])
                 return result
-    return _result("no_matching_statement")
+    result = _result("no_matching_statement")
+    result["review_passages"] = review_passages(_terms(claim), record, eligible, locator=locator)
+    return result

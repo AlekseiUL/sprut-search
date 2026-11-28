@@ -9,6 +9,7 @@ from .source_fields import _base, _doi, _doi_url, _name, _text, _types, _year
 from .source_special import eric_rows
 from .source_http import BASE, SourceError, fetch, fetch_json
 from .source_jats import parse_passages
+from .source_open_article import abstract_eligible, abstract_passages
 
 PROVIDERS = tuple(BASE)
 
@@ -46,6 +47,8 @@ def _crossref(item):
             if linked := _text(link.get("id"), 400):
                 record["relations"].append({"type": _text(key, 80), "id": linked})
     _types(record, labels)
+    if abstract_eligible(item, record):
+        record["licensed_abstract_available"] = True
     return record
 
 
@@ -170,6 +173,11 @@ def search(provider, query, limit=5, kind=None, *, foundational=False):
     return _request_rows(provider, "/search" if provider == "europe_pmc" else "", params)[:limit]
 
 
+def search_journal_titles(query, limit):
+    """Return journal articles from Crossref's title field for a short discovery query."""
+    return _request_rows("crossref", "", {"query.title": query, "rows": limit, "filter": "type:journal-article"})[:limit]
+
+
 def resolve(provider, identifier):
     """Only return records whose primary identifier matches the requested value."""
     if provider not in BASE:
@@ -197,6 +205,35 @@ def resolve(provider, identifier):
     else:
         return []
     return [r for r in rows if r[field] == value]
+
+
+def open_article_provider(doi):
+    """Crossref can resolve exact DOIs to publisher-deposited abstracts."""
+    return "crossref" if _doi(doi) else None
+
+
+def read_open_article(doi):
+    """Read a licensed version-of-record abstract via an exact DOI lookup."""
+    doi = _doi(doi)
+    if not doi:
+        raise ValueError("expected DOI")
+    payload = fetch_json("crossref", BASE["crossref"] + "/" + quote(doi, safe="/"))
+    if payload is None:
+        return []
+    item = payload.get("message")
+    if not isinstance(item, dict):
+        raise SourceError("crossref", "invalid_response")
+    if _doi(item.get("DOI")) != doi:
+        raise SourceError("crossref", "identity_mismatch")
+    if not isinstance(item.get("title"), list) or not isinstance(item.get("author"), list):
+        raise SourceError("crossref", "attribution_unavailable")
+    try:
+        record = _crossref(item)
+    except (TypeError, AttributeError, KeyError, IndexError):
+        raise SourceError("crossref", "invalid_response") from None
+    if not record:
+        raise SourceError("crossref", "attribution_unavailable")
+    return abstract_passages(item, record)
 
 
 def read_pmc_copy(pmcid, *, expected_doi=None):

@@ -9,7 +9,7 @@ PMCID = re.compile(r"PMC[1-9]\d{0,12}", re.I)
 PMID = re.compile(r"[1-9]\d{0,11}")
 BIB_FIELDS = ("title", "kind", "doi", "pmid", "pmcid", "year", "authors",
               "url", "version", "integrity", "relations", "provider", "source_url",
-              "open_access", "eric", "native_id")
+              "open_access", "eric", "native_id", "licensed_abstract_available")
 
 
 def parse_id(raw):
