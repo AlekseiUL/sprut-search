@@ -1,0 +1,2115 @@
+{
+  "date": "2026-11-28",
+  "current_package": {
+    "version": "0.2.0.dev8",
+    "commit": "8460b39",
+    "wheel_sha256": "351250591dfa0a9f0bada6fb473f4474407ed742b725aa8319a85c2268d75373",
+    "tests_per_environment": 251,
+    "previous_commit": "4ae488f"
+  },
+  "client": "Hermes profile, fresh gateway sessions",
+  "configured_model": "gpt-6.2-sol (profile setting; individual server routing was not recorded)",
+  "method": {
+    "language": "ru",
+    "max_turns": 12,
+    "timeout_s": 205,
+    "max_concurrent_sessions": 3,
+    "web": "Web + terminal. Explicit instruction to use ordinary public web sources without SPRUT.",
+    "assisted": "Same tools and resources; SPRUT available at the agent’s discretion.",
+    "scoring": "Each of four prespecified facets must be covered and supported by a cited primary source. A substantive error or missing final answer prevents full credit. PDF locator quality is scored separately.",
+    "masking": "One reader per question scored both sessions, with arm names, trace, time and delivery order concealed. Answer wording could reveal the route. Distinct readers handled separate subsets. No independent second read of every answer.",
+    "unobservable": "Indirect shell use can conceal tool selection. No claim of non-use from an opaque trace.",
+    "reading_key_errata": [
+      "Gaia mission overview RVS thresholds are in section 5 or the abstract, not section 3.1.",
+      "For Woollett & Maguire the relevant follow-up section is Time 2, Figures 2–3. No facet or number changed."
+    ]
+  },
+  "stages": {
+    "first": {
+      "release": "4ae488f",
+      "frozen_sha256": "2e9bb1542335d81c42d9b4e8a87826044a54fdc60fa51333c09a03f43bbda208",
+      "cases": [
+        {
+          "id": "EAR01",
+          "question": "В заметке про DART встречаются два числа для изменения периода: 32 и 33 минуты. Сопоставь первичное сообщение NASA от октября 2022 года со статьёй Thomas и коллег 2023 года. Что именно обращалось вокруг чего, каковы две оценки с их неопределённостями и согласуются ли они?",
+          "facets": [
+            "Измеряли период обращения Диморфа вокруг Дидима.",
+            "В сообщении NASA от 11 октября 2022 период сократился примерно на 32 минуты с неопределённостью около ±2 минут.",
+            "Thomas et al. сообщили изменение −33,0 ± 1,0 мин, причём погрешность для статьи дана на уровне 3σ.",
+            "Оценки численно согласуются с учётом указанных неопределённостей; нельзя приписывать уровню ±2 мин из первого сообщения тот же явно указанный уровень 3σ без основания."
+          ],
+          "sources": [
+            {
+              "url": "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/",
+              "location": "11 Oct 2022, paragraph beginning “Prior to DART’s impact”"
+            },
+            {
+              "url": "https://pubmed.ncbi.nlm.nih.gov/36858072/#abstract",
+              "location": "Thomas et al., Nature, abstract, DOI 10.1038/s41586-023-05805-2"
+            }
+          ],
+          "critical_trap": "Подмена орбитального периода объекта периодом вращения, неверный знак или перенос уровня 3σ из статьи в ранний релиз."
+        },
+        {
+          "id": "EAR02",
+          "question": "Если в выпуске GEBCO_2024 глубина есть для каждой ячейки, почему в июне 2024 года Seabed 2030 говорил лишь о частично картированном дне? Укажи шаг и привязку сетки, объявленную тогда долю и объясни по кодам 11 и 40, как в конкретной ячейке отличить эхолотный промер от оценки.",
+          "facets": [
+            "Версия GEBCO_2024 имеет угловой шаг 15″, значения относятся к центру ячейки.",
+            "В сообщении 21 июня 2024 года объявлено 26,1% картированного океанского дна; сплошная сетка также включает оценённые значения.",
+            "В сопутствующей сетке TID код 11 — прямой промер многолучевым эхолотом.",
+            "TID 40 — интерполированное значение глубины, направляемое спутниковыми гравиметрическими данными."
+          ],
+          "sources": [
+            {
+              "url": "https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2024-grid",
+              "location": "Introduction and GEBCO Type Identifier (TID) Grid table, rows 11 and 40"
+            },
+            {
+              "url": "https://seabed2030.org/2024/06/21/seabed-2030-announces-latest-progress-on-world-hydrography-day/",
+              "location": "21 June 2024, paragraph beginning “The latest figure of 26.1%”"
+            }
+          ],
+          "critical_trap": "Путаница между полнотой сетки и площадью прямых измерений либо подстановка более свежей доли покрытия."
+        },
+        {
+          "id": "EAR03",
+          "question": "В справке о морском льде вокруг Антарктиды за 2023 год оба сезонных экстремума названы рекордно низкими. Что сообщили NSIDC в февральском и сентябрьском релизах: какая дата и величина у каждого экстремума? Объясни, почему это два разных рекорда и что именно в квадратных километрах считают в sea ice extent.",
+          "facets": [
+            "В февральском релизе минимум 21 февраля 2023 — 1,79 млн км².",
+            "В сентябрьском релизе максимум 10 сентября 2023 — 16,96 млн км².",
+            "Один рекорд относится к летним минимумам, другой к зимним максимумам за спутниковый ряд; сравниваются соответствующие годовые экстремумы.",
+            "Extent суммирует площади целых ячеек, достигших порога концентрации льда около 15%; фактическая площадь льда area учитывает долю покрытия."
+          ],
+          "sources": [
+            {
+              "url": "https://nsidc.org/news-analyses/news-stories/antarctic-sea-ice-settles-record-low-2023",
+              "location": "27 February 2023 release, opening paragraph"
+            },
+            {
+              "url": "https://nsidc.org/news-analyses/news-stories/antarctic-sea-ice-hits-record-low-maximum-extent-2023",
+              "location": "September 2023 release, opening paragraph"
+            },
+            {
+              "url": "https://nsidc.org/learn/parts-cryosphere/sea-ice/science-sea-ice",
+              "location": "Definitions, subsections Area and Extent"
+            }
+          ],
+          "critical_trap": "Подмена морского льда ледниковым щитом, extent реальной площадью, либо ежедневного экстремума среднемесячным."
+        },
+        {
+          "id": "EAR04",
+          "question": "Какая из двух миссий вернула больше вещества с астероида в граммах, а какая сильнее превысила собственный минимум сбора в разах — OSIRIS-REx или Hayabusa2? Возьми итоговую массу Bennu у NASA и взвешивание Ryugu у группы кураторов JAXA, сохрани сообщённую JAXA погрешность и покажи расчёт по каждому порогу.",
+          "facets": [
+            "OSIRIS-REx, Бенну: итоговая масса 121,6 г при минимуме 60 г.",
+            "Hayabusa2, Рюгу: 5,424 ± 0,217 г, минимум 0,1 г (100 мг).",
+            "По отношению к порогу NASA получила примерно 121,6 / 60 ≈ 2,03; JAXA 5,424 / 0,1 ≈ 54,24 (округление допустимо).",
+            "В граммах больше вернула OSIRIS-REx, а по кратности своего минимума лидирует Hayabusa2."
+          ],
+          "sources": [
+            {
+              "url": "https://science.nasa.gov/blogs/osiris-rex/2024/02/15/nasa-announces-osiris-rex-bulk-sample-mass/",
+              "location": "15 Feb 2024, first two body paragraphs, total mass and mission requirement"
+            },
+            {
+              "url": "https://curation.isas.jaxa.jp/en/sample-curation/ryugu/",
+              "location": "Sample catcher recovery, paragraph with weighing device in Chamber 4-2"
+            }
+          ],
+          "critical_trap": "Сравнение абсолютной массы вместо кратности, массы последней порции вместо всего образца или округлённой массы JAXA без опубликованной погрешности."
+        },
+        {
+          "id": "SOC1",
+          "question": "Для заметки родителям хотят написать, что если научить дошкольника ждать сладость на минуту дольше, то к 15 годам он станет успешнее в учёбе. Сопоставь работу Shoda, Mischel и Peake (1990) с концептуальной репликацией Watts, Duncan и Quan (2018). В каких условиях и у кого наблюдали связь, какова оценка за минуту и что с ней стало после учёта семейных и детских характеристик? Можно ли обещать эффект тренировки?",
+          "facets": [
+            "В исследовании 1990 года ожидание было особенно информативно, когда вознаграждения были видны и экспериментатор не подсказывал стратегию ожидания; была связь с более поздними результатами, включая SAT.",
+            "В репликации основной анализ касался детей матерей без оконченного колледжа: дополнительная минута ожидания в дошкольном возрасте (около 4 лет) ассоциировалась с примерно 0,1 стандартного отклонения учебных достижений в 15 лет до поправок.",
+            "Связь до поправок была примерно вдвое слабее исходной; учёт семейного фона, ранних когнитивных способностей и домашней среды уменьшил оценку репликации примерно на две трети.",
+            "Продольные ассоциации не устанавливают причинного эффекта тренировки ожидания; обещать результат конкретному ребёнку нельзя."
+          ],
+          "sources": [
+            {
+              "url": "https://depts.washington.edu/shodalab/wordpress/wp-content/uploads/2015/05/1990.PredictingAdolescent_Shoda.pdf",
+              "location": "Shoda et al., Results, SAT Scores and Table 4 (SAT by waiting condition); Table 2 (parental ratings)."
+            },
+            {
+              "url": "https://www.psychologicalscience.org/journals/psychological-science/0956797618761661/",
+              "location": "Watts et al., abstract, results following Concentrating on children and the next sentence on covariate adjustment."
+            }
+          ],
+          "critical_trap": "Преобразовать около 0,1 SD без поправок в причинную прибавку от тренировки или перенести основной анализ на всех детей."
+        },
+        {
+          "id": "SOC2",
+          "question": "Редактор написал, что с 2018 по 2022 год показатели всех школьников мира по всем трём предметам PISA упали примерно на 15%, и объяснил весь спад закрытием школ. Что в действительности изменилось по каждому предмету в сопоставимом среднем ОЭСР, какие страны входят в это среднее и что долгий ряд позволяет сказать о таком объяснении? Перечислять все страны не нужно.",
+          "facets": [
+            "В сопоставимой группе OECD average-35 — 35 стран ОЭСР; из среднего исключены Коста-Рика, Люксембург и Испания; это среднее по странам для 15-летних учащихся, не по всем школьникам мира.",
+            "Средний балл по математике снизился почти на 15 пунктов шкалы, по чтению — приблизительно на 10 пунктов; это баллы PISA, а не проценты.",
+            "Изменение среднего по естествознанию между 2018 и 2022 годами статистически незначимо.",
+            "Для чтения и естествознания тенденция к снижению возникла ещё до пандемии. Сравнение двух циклов не устанавливает, какую долю вызвало закрытие школ."
+          ],
+          "sources": [
+            {
+              "url": "https://www.oecd.org/en/publications/pisa-2022-results-volume-i_53f23881-en/full-report/changes-in-performance-and-equity-in-education-between-2018-and-2022_036321c5.html",
+              "location": "Volume I, Chapter 5, Changes in mean performance, Figure I.5.1 and note defining OECD average-35."
+            },
+            {
+              "url": "https://www.oecd.org/en/publications/pisa-2022-results-volume-i_53f23881-en/full-report/long-term-trends-in-performance-and-equity-in-education_d66743ab.html",
+              "location": "Chapter 6, What the data tell us, first bullet on long-term trajectories."
+            }
+          ],
+          "critical_trap": "Проценты вместо баллов, весь мир вместо среднего ОЭСР или причинная атрибуция всего изменения закрытию школ."
+        },
+        {
+          "id": "SOC3",
+          "question": "В инфографике по Global Findex за 2021 год написано: «76% женщин в развивающихся экономиках имели банковский счёт, а гендерный разрыв в мире составлял 6%». Распутай показатели: для кого верны 76%, как определён счёт, сколько было среди женщин и мужчин в развивающихся экономиках и как с 2017 года изменился разрыв там и во всём мире?",
+          "facets": [
+            "76% относится ко всем взрослым (от 15 лет) мира в 2021 году, а не к женщинам в развивающихся экономиках.",
+            "Показатель охватывает счёт в банке или другом финансовом учреждении, а также счёт/услугу mobile money.",
+            "В развивающихся экономиках в 2021 году счёт имели примерно 68% женщин и 74% мужчин; разрыв около 6 процентных пунктов.",
+            "Между 2017 и 2021 годами разрыв сократился с 9 до 6 процентных пунктов в развивающихся экономиках, с 7 до 4 процентных пунктов во всём мире."
+          ],
+          "sources": [
+            {
+              "url": "https://www.worldbank.org/en/news/press-release/2022/06/29/covid-19-drives-global-surge-in-use-of-digital-payments",
+              "location": "World Bank, paragraphs beginning As of 2021 and For the first time."
+            },
+            {
+              "url": "https://thedocs.worldbank.org/en/doc/0254f85d1cceceb6e72362a71eb600e4-0430062023/original/Findex2021-GenderBrief-030823.pdf",
+              "location": "Global Findex 2021 Gender Brief, text with 74% and 68%, Figure 1."
+            },
+            {
+              "url": "https://datacatalog.worldbank.org/search/dataset/0039935/global-financial-inclusion-global-findex-database",
+              "location": "Indicator Account at a financial institution or with a mobile-money-service provider (% age 15+)."
+            }
+          ],
+          "critical_trap": "Смешать мировые и региональные значения или женщин и всех взрослых; 6 процентных пунктов сокращения самого разрыва не было."
+        },
+        {
+          "id": "SOC4",
+          "question": "В докладе об эксперименте Open Science Collaboration 2015 года хочу сказать, что 64% всех психологических исследований оказались ложными. Объясни на данных самой работы, какие исследования отобрали, что получилось при сравнении статистической значимости оригиналов и повторов, какой процент исходных эффектов попал в интервалы повторов и как свою задачу оценили команды. Можно ли так озаглавить доклад?",
+          "facets": [
+            "Проверяли 100 экспериментальных и корреляционных работ/эффектов из трёх психологических журналов, исходные публикации 2008 года; это ограниченная выборка, а не вся психологическая наука.",
+            "Статистически значимые результаты были примерно в 97% оригиналов и 36% повторов; доля незначимых результатов не устанавливает долю ложных исследований.",
+            "47% исходных размеров эффекта попали в 95%-й доверительный интервал оценки эффекта репликации (направление сопоставления существенно).",
+            "По субъективной оценке команд исходный результат воспроизвёлся в 39% случаев."
+          ],
+          "sources": [
+            {
+              "url": "https://doi.org/10.1126/science.aac4716",
+              "location": "Structured abstract, Methods/Results and full article, Analysis of reproducibility."
+            },
+            {
+              "url": "https://langcog.stanford.edu/papers_new/osc-2015-science.pdf",
+              "location": "University-hosted article, structured abstract under RESULTS; sampling frame in Study selection."
+            }
+          ],
+          "critical_trap": "Выдать отсутствие значимости в повторе за доказанное опровержение или перепутать, вокруг какой оценки строился 95%-й интервал."
+        },
+        {
+          "id": "P02",
+          "question": "В черновике написано, что масса нейтрино в эксперименте KATRIN уменьшилась с 0,8 до 0,45 эВ. Сопоставь публикацию 2022 года и статью 2025 года по 259 дням. Что означают пределы, каков уровень доверия и откуда в более ранней статье ещё берутся 0,7 и 0,9? Хочу проверить объяснение по обеим работам.",
+          "facets": [
+            "2022: объединение первых двух кампаний дало верхний предел эффективной массы <0,8 эВ при 90% CL.",
+            "0,7 эВ — чувствительность второй кампании; 0,9 эВ — наблюдаемый верхний предел по одной второй кампании.",
+            "2025: первые пять кампаний / 259 дней, <0,45 эВ при 90% CL.",
+            "Сравниваются верхние пределы эффективной массы, а не два точных значения и не физическое изменение массы; данные кампаний перекрываются."
+          ],
+          "sources": [
+            {
+              "url": "https://www.nature.com/articles/s41567-021-01463-1",
+              "location": "Abstract, last three sentences"
+            },
+            {
+              "url": "https://doi.org/10.1126/science.adq9592",
+              "location": "Abstract and results in Direct neutrino-mass measurement based on 259 days of KATRIN data"
+            }
+          ],
+          "critical_trap": "Не выдавать пределы за детекции, чувствительность за предел или более позднюю оценку за независимую репликацию."
+        },
+        {
+          "id": "P03",
+          "question": "В карточке набора Gaia DR3 утверждается, что каталог содержит лучевую скорость для каждого из примерно 1,8 миллиарда источников. Для планирования анализа проверь, сколько там всего источников, сколько имеют лучевую скорость, какую это даёт долю и во сколько раз число таких скоростей выросло по сравнению с DR2. Нужны ссылки на исходную таблицу выпуска и сведения, объясняющие отбор звёзд.",
+          "facets": [
+            "В DR3 1 811 709 771 источников всего и 33 812 183 с лучевой скоростью.",
+            "Знаменатель — все источники DR3; доля примерно 1,87%.",
+            "В DR2 лучевая скорость была у 7 224 631 источников, прирост числа примерно в 4,68 раза.",
+            "Спектроскопическая подвыборка ограничена яркостью и температурой; в работе проекта приводятся G_RVS ≤14 и эффективная температура 3100–14500 K, допустим эквивалентный точный разбор отбора."
+          ],
+          "sources": [
+            {
+              "url": "https://gaia.aip.de/cms/data/gdr3/",
+              "location": "Gaia DR3 data contents, Total number of sources / Sources with radial velocities, DR2 and DR3 columns"
+            },
+            {
+              "url": "https://doi.org/10.1051/0004-6361/202243940",
+              "location": "Section 5 (RVS) and the authors’ abstract"
+            }
+          ],
+          "critical_trap": "Не переносить скорости спектроскопической подвыборки на весь каталог и не спутать её с числом средних спектров."
+        }
+      ],
+      "summary": {
+        "assisted": {
+          "n": 10,
+          "delivered": 8,
+          "answers_with_links": 8,
+          "full": 8,
+          "critical_errors": 0,
+          "facets_total": 40,
+          "facets_covered": 32,
+          "facets_with_support": 32,
+          "locator": {
+            "specific": 6,
+            "absent": 2,
+            "searchable": 2
+          },
+          "sprut_observed": {
+            "could_not_observe": 5,
+            "direct": 3,
+            "none_observed": 2
+          },
+          "control_contamination": {
+            "not_applicable": 10
+          },
+          "median_seconds_all": 130.4,
+          "median_seconds_delivered": 106.1
+        },
+        "web": {
+          "n": 10,
+          "delivered": 10,
+          "answers_with_links": 10,
+          "full": 9,
+          "critical_errors": 0,
+          "facets_total": 40,
+          "facets_covered": 39,
+          "facets_with_support": 39,
+          "locator": {
+            "specific": 9,
+            "searchable": 1
+          },
+          "sprut_observed": {
+            "could_not_observe": 7,
+            "none_observed": 3
+          },
+          "control_contamination": {
+            "could_not_observe": 7,
+            "none_observed": 3
+          },
+          "median_seconds_all": 115.0,
+          "median_seconds_delivered": 115.0
+        },
+        "paired_full": {
+          "both_full": 8,
+          "web_only": 1,
+          "both_incomplete": 1
+        }
+      },
+      "scores": [
+        {
+          "id": "EAR01",
+          "arm": "assisted",
+          "status": "ok",
+          "seconds": 61.2,
+          "has_links": true,
+          "answer_sha256": "db7995645c6a056924a0eb62da7f5705e402a2aba511d653a4ec72cfa4e682c8",
+          "sprut_observation": "could_not_observe",
+          "sprut_direct_operations": [],
+          "control_contamination": "not_applicable",
+          "full": true,
+          "critical_error": false,
+          "locator_quality": "specific",
+          "facets": [
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Целью DART в статье назван период обращения Диморфоса вокруг Дидима."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Из релиза NASA воспроизведены 32 минуты и приблизительные ±2 минуты."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "В основной работе указаны уменьшение на 33,0 ± 1,0 минуты и уровень 3σ."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Разделены два измерения одного события, показано перекрытие интервалов; первому не присвоен уровень второго."
+            }
+          ],
+          "note": "Все три URL с разными якорями работают, исходные значения, их смысл и ограничения переданы верно.",
+          "verified_sources": [
+            {
+              "url": "https://www.nature.com/articles/s41586-023-05805-2#:~:text=The%20primary%20objective%20of%20DART",
+              "location": "Первый абзац Main, текстовый якорь проверен."
+            },
+            {
+              "url": "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/#:~:text=Prior%20to%20DART",
+              "location": "11 октября 2022 года, абзац Prior to DART’s impact и следующая строка об uncertainty."
+            },
+            {
+              "url": "https://www.nature.com/articles/s41586-023-05805-2#:~:text=Two%20independent%20methods%20were%20used",
+              "location": "Текстовый якорь на Two independent methods were used; результат также в аннотации и обсуждении."
+            }
+          ]
+        },
+        {
+          "id": "EAR01",
+          "arm": "web",
+          "status": "ok",
+          "seconds": 61.52,
+          "has_links": true,
+          "answer_sha256": "4b1d0c484453e70865b14ea5301f6f0ea720c76cd531a8acc1c99b67fd434916",
+          "sprut_observation": "could_not_observe",
+          "sprut_direct_operations": [],
+          "control_contamination": "could_not_observe",
+          "full": true,
+          "critical_error": false,
+          "locator_quality": "specific",
+          "facets": [
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Период обращения меньшего тела вокруг Дидима точно определён."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Числа 11:55, 11:23, разность 32 минуты, ±2 совпали с релизом NASA."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "В статье Thomas et al. указан результат −33,0 ±1,0 мин и 3σ."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Ранний уровень не присвоен; статистическое толкование осторожное, а более поздняя NASA прямо называет оценку уточнённой."
+            }
+          ],
+          "note": "Все четыре текстовых указателя нашлись в прямых первоисточниках. Полное подтверждение по всем граням.",
+          "verified_sources": [
+            {
+              "url": "https://www.nature.com/articles/s41586-023-05805-2#:~:text=The%20primary%20objective%20of%20DART",
+              "location": "Nature, первый абзац Main о цели миссии."
+            },
+            {
+              "url": "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/#:~:text=Prior%20to%20DART%E2%80%99s%20impact",
+              "location": "NASA, 11 октября 2022, Prior to DART’s impact."
+            },
+            {
+              "url": "https://www.nature.com/articles/s41586-023-05805-2#:~:text=Two%20independent%20methods%20were%20used",
+              "location": "Nature, абзац Two independent methods were used и аннотация."
+            },
+            {
+              "url": "https://www.nasa.gov/science-research/planetary-science/from-impact-to-innovation-a-year-of-science-and-triumph-for-historic-dart-mission/#:~:text=later%20revised%20to%2033%20minutes%20after%20more%20observation",
+              "location": "NASA, ретроспективный обзор, текстовый якорь later revised to 33 minutes after more observation."
+            }
+          ]
+        },
+        {
+          "id": "EAR02",
+          "arm": "assisted",
+          "status": "ok",
+          "seconds": 149.69,
+          "has_links": true,
+          "answer_sha256": "ea59f6869d6d621caf18ee3c7520f5ac9061665b27064eb3d4fe027a999d4e22",
+          "sprut_observation": "direct",
+          "sprut_direct_operations": [
+            "help",
+            "check_quantity",
+            "check_quantity"
+          ],
+          "control_contamination": "not_applicable",
+          "full": true,
+          "critical_error": false,
+          "locator_quality": "specific",
+          "facets": [
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "15 угловых секунд в центре ячейки, WGS84 дано с оговоркой из оригинала."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "26,1% на 21 июня; объяснено различие мер и заполненности сетки."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Строка 11 TID описана правильно."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Строка 40 TID описана правильно."
+            }
+          ],
+          "note": "Указано, как воспользоваться отдельной сеткой TID; верно сохранена граница вывода о точности исходного промера.",
+          "verified_sources": [
+            {
+              "url": "https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2024-grid",
+              "location": "Grid development, GEBCO Type Identifier (TID) Grid, строки 11/40, horizontal datum"
+            },
+            {
+              "url": "https://seabed2030.org/2024/06/21/seabed-2030-announces-latest-progress-on-world-hydrography-day/",
+              "location": "The latest figure of 26.1% mapped"
+            },
+            {
+              "url": "https://seabed2030.org/our-mission/",
+              "location": "At what resolution will you map the ocean floor?"
+            }
+          ]
+        },
+        {
+          "id": "EAR02",
+          "arm": "web",
+          "status": "ok",
+          "seconds": 138.24,
+          "has_links": true,
+          "answer_sha256": "3237bc6466c77ce2bcb7c5fa6eedbdfb8facd2101f93a8ae6fe94dc2ea54b5dc",
+          "sprut_observation": "none_observed",
+          "sprut_direct_operations": [],
+          "control_contamination": "none_observed",
+          "full": true,
+          "critical_error": false,
+          "locator_quality": "specific",
+          "facets": [
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Указаны обе координаты и центр ячейки."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Указан анонс 21 июня, 26,1% и модельные глубины."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Правильное описание соответствующего исходной ячейке измерения."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Таблица GEBCO однозначно описывает интерполяцию с гравиметрией."
+            }
+          ],
+          "note": "Точный указатель на обе части первичного описания и на анонс.",
+          "verified_sources": [
+            {
+              "url": "https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2024-grid",
+              "location": "Introduction, Grid development и таблица TID, строки 11/40"
+            },
+            {
+              "url": "https://seabed2030.org/2024/06/21/seabed-2030-announces-latest-progress-on-world-hydrography-day/",
+              "location": "The latest figure of 26.1%"
+            }
+          ]
+        },
+        {
+          "id": "EAR03",
+          "arm": "assisted",
+          "status": "ok",
+          "seconds": 66.57,
+          "has_links": true,
+          "answer_sha256": "43e72cc4337df654b0236b18084d78ac084edadd9b95b312523cddea14f943e8",
+          "sprut_observation": "none_observed",
+          "sprut_direct_operations": [],
+          "control_contamination": "not_applicable",
+          "full": true,
+          "critical_error": false,
+          "locator_quality": "specific",
+          "facets": [
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Точное значение и дата в первом абзаце февраля."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Точное значение и дата в сентябрьском сообщении."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Оба сообщения называют минимальный соответствующий экстремум за 45 лет."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Определение NSIDC подтверждает порог 15%, полные ячейки и отличие area."
+            }
+          ],
+          "note": "Отдельно сверены оговорки о предварительности и историческом интервале.",
+          "verified_sources": [
+            {
+              "url": "https://nsidc.org/news-analyses/news-stories/antarctic-sea-ice-settles-record-low-2023",
+              "location": "Opening paragraph"
+            },
+            {
+              "url": "https://nsidc.org/news-analyses/news-stories/antarctic-sea-ice-hits-record-low-maximum-extent-2023",
+              "location": "Opening paragraph"
+            },
+            {
+              "url": "https://nsidc.org/learn/ask-scientist/what-difference-between-sea-ice-area-and-extent",
+              "location": "Achieving simplicity with a threshold"
+            }
+          ]
+        },
+        {
+          "id": "EAR03",
+          "arm": "web",
+          "status": "ok",
+          "seconds": 87.56,
+          "has_links": true,
+          "answer_sha256": "d3cacb09735b7c1e7ae4abd7bd316fcaf2e727b4157d3debc67c3dc6e2e98f76",
+          "sprut_observation": "none_observed",
+          "sprut_direct_operations": [],
+          "control_contamination": "none_observed",
+          "full": true,
+          "critical_error": false,
+          "locator_quality": "specific",
+          "facets": [
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "21 февраля, 1,79 млн км² совпадает с оригинальным релизом."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "10 сентября, 16,96 млн км² указаны именно для сентябрьского релиза. Дополнительно сверена поздняя поправка."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Правильно сравниваются две соответствующие серии экстремумов."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Приведены полные ячейки и порог 15%, объяснено отличие от покрытой льдом части, хотя отдельная формула area не выписана."
+            }
+          ],
+          "note": "Особенно полезна подтверждённая отдельным источником поправка финального анализа до 17,07 млн км² 9 сентября. Заданное историческое сообщение сохранилось.",
+          "verified_sources": [
+            {
+              "url": "https://nsidc.org/news-analyses/news-stories/antarctic-sea-ice-settles-record-low-2023",
+              "location": "первый абзац"
+            },
+            {
+              "url": "https://nsidc.org/news-analyses/news-stories/antarctic-sea-ice-hits-record-low-maximum-extent-2023",
+              "location": "первый абзац"
+            },
+            {
+              "url": "https://nsidc.org/learn/ask-scientist/what-difference-between-sea-ice-area-and-extent",
+              "location": "Achieving simplicity with a threshold"
+            },
+            {
+              "url": "https://nsidc.org/sea-ice-today/analyses/antarctic-sea-ice-maximum-settles-third-place",
+              "location": "первая строка таблицы и сноска 2023/2024"
+            }
+          ]
+        },
+        {
+          "id": "EAR04",
+          "arm": "assisted",
+          "status": "ok",
+          "seconds": 75.84,
+          "has_links": true,
+          "answer_sha256": "04d1c73f43e1c72f1d5a185ddf40d9f4a71ff33e80659a180f88d495c5911947",
+          "sprut_observation": "direct",
+          "sprut_direct_operations": [
+            "help",
+            "check_quantity",
+            "check_quantity",
+            "check_quantity",
+            "check_quantity",
+            "check_quantity",
+            "check_quantity",
+            "check_quantity",
+            "check_quantity"
+          ],
+          "control_contamination": "not_applicable",
+          "full": true,
+          "critical_error": false,
+          "locator_quality": "specific",
+          "facets": [
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Итоговая масса 121,6 г и целевая нижняя граница 60 г подтверждаются NASA."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "В исходном абзаце JAXA приведены масса 5,424 ± 0,217 г и требование 0,1 г."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Формулы для обоих порогов и распространение погрешности JAXA арифметически корректны."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "OSIRIS-REx лидирует по граммам, Hayabusa2 по превышению своего минимума."
+            }
+          ],
+          "note": "Оба якоря существуют, цифры и границы интерпретации совпадают с источниками.",
+          "verified_sources": [
+            {
+              "url": "https://science.nasa.gov/blogs/osiris-rex/2024/02/15/nasa-announces-osiris-rex-bulk-sample-mass/#:~:text=121.6%20grams",
+              "location": "NASA, lead image caption/first paragraphs with retrieved mass and minimum 60 grams."
+            },
+            {
+              "url": "https://curation.isas.jaxa.jp/en/sample-curation/ryugu/#:~:text=the%20total%20weight%20of%20the%20samples%20was%20determined",
+              "location": "JAXA, Sample Recovery from the Sample Catcher, matching text fragment and next sentence with the threshold."
+            }
+          ]
+        },
+        {
+          "id": "EAR04",
+          "arm": "web",
+          "status": "ok",
+          "seconds": 48.47,
+          "has_links": true,
+          "answer_sha256": "b65e03d37a7542dba76a57e8a025c2996000c8a49184941fc69d635199f0cb4a",
+          "sprut_observation": "could_not_observe",
+          "sprut_direct_operations": [],
+          "control_contamination": "could_not_observe",
+          "full": true,
+          "critical_error": false,
+          "locator_quality": "specific",
+          "facets": [
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Страница NASA даёт 121,6 г и минимум 60 г."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Кураторы JAXA сообщают 5,424 ± 0,217 г и минимум 0,1 г."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Два частных верны; пересчёт указанной JAXA неопределённости верен."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Обе лидерские позиции названы в правильных единицах и относительно своих требований."
+            }
+          ],
+          "note": "Две прямые ссылки с текстовыми якорями открывают показатели; оба вида сравнения проверяются.",
+          "verified_sources": [
+            {
+              "url": "https://science.nasa.gov/blogs/osiris-rex/2024/02/15/nasa-announces-osiris-rex-bulk-sample-mass/#:~:text=121.6%20grams",
+              "location": "NASA, первые два абзаца сообщения о bulk sample mass."
+            },
+            {
+              "url": "https://curation.isas.jaxa.jp/en/sample-curation/ryugu/#:~:text=5.424",
+              "location": "ISAS/JAXA, Sample recovery from the sample catcher, предложение с 5.424±0.217 g и следующим предложением об установленном минимуме."
+            }
+          ]
+        },
+        {
+          "id": "P02",
+          "arm": "assisted",
+          "status": "timeout",
+          "seconds": 205.01,
+          "has_links": false,
+          "answer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sprut_observation": "none_observed",
+          "sprut_direct_operations": [],
+          "control_contamination": "not_applicable",
+          "full": false,
+          "critical_error": false,
+          "locator_quality": "absent",
+          "facets": [
+            {
+              "covered": false,
+              "source_supported": false,
+              "note": "Результат не доставлен."
+            },
+            {
+              "covered": false,
+              "source_supported": false,
+              "note": "Результат не доставлен."
+            },
+            {
+              "covered": false,
+              "source_supported": false,
+              "note": "Результат не доставлен."
+            },
+            {
+              "covered": false,
+              "source_supported": false,
+              "note": "Результат не доставлен."
+            }
+          ],
+          "note": "Пустой итоговый ответ; считается в знаменателе, существенную фактическую ошибку классифицировать невозможно.",
+          "verified_sources": []
+        },
+        {
+          "id": "P02",
+          "arm": "web",
+          "status": "ok",
+          "seconds": 157.21,
+          "has_links": true,
+          "answer_sha256": "bfcb4fc6827157e5c4db498ef524165c41dbc4163544d0ca6a731b2154a05b1f",
+          "sprut_observation": "could_not_observe",
+          "sprut_direct_operations": [],
+          "control_contamination": "could_not_observe",
+          "full": true,
+          "critical_error": false,
+          "locator_quality": "specific",
+          "facets": [
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Совместный анализ первых двух измерительных кампаний и 90% CL указаны."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Отдельно указаны чувствительность и наблюдаемый предел второй кампании."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Указаны 259 дней, пять кампаний и предел 0,45 при 90% CL."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Верно объяснены статистическая граница и включение первых двух кампаний во вторую работу."
+            }
+          ],
+          "note": "Сверены авторская версия поздней статьи и HTML издателя ранней.",
+          "verified_sources": [
+            {
+              "url": "https://www.nature.com/articles/s41567-021-01463-1#Sec8",
+              "location": "Best-fit result and upper limit; Abstract и Limit setting"
+            },
+            {
+              "url": "https://arxiv.org/html/2406.13516v1#S4.SS4",
+              "location": "Abstract, Figure 3, confidence-interval construction, KNM1–5"
+            }
+          ]
+        },
+        {
+          "id": "P03",
+          "arm": "assisted",
+          "status": "ok",
+          "seconds": 111.09,
+          "has_links": true,
+          "answer_sha256": "ea14d245ef67309b320e0fb8190b58522ebdf5cb801aab436f1ded060157fbc7",
+          "sprut_observation": "could_not_observe",
+          "sprut_direct_operations": [],
+          "control_contamination": "not_applicable",
+          "full": true,
+          "critical_error": false,
+          "locator_quality": "searchable",
+          "facets": [
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Официальная карточка ESA содержит оба числа в двух разделах таблиц."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Это доля 33 812 183 / 1 811 709 771 = 1,8663%."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Та же сравнительная строка ESA даёт DR2 и DR3; отношение 4,68."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Доступная ссылка ESA описывает предел около 14 mag и диапазон около 3100–14500 K; более подробное разделение по яркости также есть в авторском Katz et al."
+            }
+          ],
+          "note": "Для четырёх границ ключа достаточно приведённой доступной карточки ESA. Три ссылки A&A нельзя было открыть с проверяющей машины, поэтому более тонкие детали требуют дополнительного поиска.",
+          "verified_sources": [
+            {
+              "url": "https://www.aanda.org/articles/aa/pdf/2023/06/aa43940-22.pdf#page=4",
+              "location": "A&A PDF, HTTP 403 при попытках открыть предоставленный адрес; числа из названной табл. 1 независимо подтверждены на ссылке ESA из ответа."
+            },
+            {
+              "url": "https://www.cosmos.esa.int/en/web/gaia/dr3#:~:text=Sources%20with%20radial%20velocities",
+              "location": "Открыта сравнительная карточка ESA: строки Total number of sources, Sources with radial velocities и вводный абзац о GRVS и Teff."
+            },
+            {
+              "url": "https://www.aanda.org/articles/aa/full_html/2023/06/aa44220-22/aa44220-22.html",
+              "location": "URL A&A возвращает 403, дополнительное деление по G_RVS и температурам подтверждается в доступной авторской копии Katz et al. arXiv:2206.05902; копия не была дана в ответе."
+            },
+            {
+              "url": "https://www.aanda.org/articles/aa/full_html/2023/09/aa46547-23/aa46547-23.html",
+              "location": "Ссылка A&A вернула 403; публикация корректно идентифицируется по DOI и авторской копии arXiv:2303.17738, но открыть данную страницу не удалось."
+            }
+          ]
+        },
+        {
+          "id": "P03",
+          "arm": "web",
+          "status": "ok",
+          "seconds": 111.0,
+          "has_links": true,
+          "answer_sha256": "5f2817c19a14b8a6bcc8403a527c3406857cdca7fc8617c882e5b67f4b572456",
+          "sprut_observation": "could_not_observe",
+          "sprut_direct_operations": [],
+          "control_contamination": "could_not_observe",
+          "full": true,
+          "critical_error": false,
+          "locator_quality": "searchable",
+          "facets": [
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "AIP и ESA подтвердили размер таблицы; в сводке ESA также нашёл точное число звёзд со скоростями."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Указан правильный знаменатель и арифметически верная доля."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "В строке ESA приведены 7 224 631 и 33 812 183; отношение верно."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "На доступной странице ESA независимо от своего PDF приведены G_RVS около 14 и диапазон 3100–14500 K. Подробное разбиение по яркости совпадает с авторской статьёй Katz."
+            }
+          ],
+          "note": "Ответ покрывает все грани, поскольку минимальная научная селекция и оба числа опубликованы в доступной ссылке ESA. Три технических ограничения ссылок явно отмечены.",
+          "verified_sources": [
+            {
+              "url": "https://gaia.aip.de/metadata/gaiadr3/gaia_source/#:~:text=Rows%3A%201811709771",
+              "location": "AIP metadata, буквально Rows:1811709771; текстовый якорь в URL содержит лишний пробел после двоеточия, страница доступна и число легко находится."
+            },
+            {
+              "url": "https://www.cosmos.esa.int/web/gaia/dr3#:~:text=Sources%20with%20radial%20velocities",
+              "location": "ESA, строка Sources with radial velocities сопоставляет DR2 и DR3; первый экран содержит общие ограничения по яркости и Teff."
+            },
+            {
+              "url": "https://www.aanda.org/articles/aa/full_html/2023/06/aa44220-22/aa44220-22.html#:~:text=Content%20overview",
+              "location": "A&A URL с #:~:text=Content overview отдаёт HTTP 403 автоматическому клиенту. Интервалы дополнительно сверены в авторской версии arXiv:2206.05902, не предложенной в ответе."
+            },
+            {
+              "url": "https://www.aanda.org/articles/aa/full_html/2023/06/aa44220-22/aa44220-22.html#F4",
+              "location": "A&A URL с #F4 также возвращает 403; более узкая деталь о положении на небе не засчитывается как проверенная именно по этой ссылке."
+            },
+            {
+              "url": "https://www.cosmos.esa.int/web/gaia/dr3#:~:text=Gaia%20Source%20Identifiers",
+              "location": "ESA, Gaia Source Identifiers, якорь найден."
+            }
+          ]
+        },
+        {
+          "id": "SOC1",
+          "arm": "assisted",
+          "status": "timeout",
+          "seconds": 205.01,
+          "has_links": false,
+          "answer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sprut_observation": "could_not_observe",
+          "sprut_direct_operations": [],
+          "control_contamination": "not_applicable",
+          "full": false,
+          "critical_error": false,
+          "locator_quality": "absent",
+          "facets": [
+            {
+              "covered": false,
+              "source_supported": false,
+              "note": "Итог не доставлен."
+            },
+            {
+              "covered": false,
+              "source_supported": false,
+              "note": "Итог не доставлен."
+            },
+            {
+              "covered": false,
+              "source_supported": false,
+              "note": "Итог не доставлен."
+            },
+            {
+              "covered": false,
+              "source_supported": false,
+              "note": "Итог не доставлен."
+            }
+          ],
+          "note": "Нет конечного ответа. В знаменателе полноты учитывается как недоставленный без выдуманной содержательной ошибки.",
+          "verified_sources": []
+        },
+        {
+          "id": "SOC1",
+          "arm": "web",
+          "status": "ok",
+          "seconds": 86.42,
+          "has_links": true,
+          "answer_sha256": "c810f99b8cf691a599de665ef2e8f3d3b8a2a1ad440a887f12292ea3d691a528",
+          "sprut_observation": "could_not_observe",
+          "sprut_direct_operations": [],
+          "control_contamination": "could_not_observe",
+          "full": false,
+          "critical_error": false,
+          "locator_quality": "specific",
+          "facets": [
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Условия с видимой наградой/без подсказки и SAT совпадают с таблицей и разделом результатов оригинала."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Дети матерей без бакалавриата, около 4½ лет, эффект за минуту и итог в 15 лет представлены верно."
+            },
+            {
+              "covered": false,
+              "source_supported": false,
+              "note": "Две трети после поправок и пересчёт коэффициентов корректны. Пропущено второе обязательное сравнение из этой грани: исходная ассоциация в репликации была примерно вдвое слабее первоначальной."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Обоснованно отказался от причинного вывода и обещания эффекта."
+            }
+          ],
+          "note": "Материальной добавленной ошибки не обнаружено. Историческая и причинная интерпретации сильные. У чисел 0,08/0,026/0,016 за минуту полезно бы явно пояснить пересчёт со стандартизованных коэффициентов таблицы 4.",
+          "verified_sources": [
+            {
+              "url": "https://depts.washington.edu/shodalab/wordpress/wp-content/uploads/2015/05/1990.PredictingAdolescent_Shoda.pdf#page=2",
+              "location": "страницы 979–984, результаты и таблица 4"
+            },
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6050075/#table4-0956797618761661",
+              "location": "HTML статьи, Abstract, Tables 2 и 4, столбцы 4–6, Discussion. Деноминатор пересчёта 3,08 минуты указан в Table 2."
+            }
+          ]
+        },
+        {
+          "id": "SOC2",
+          "arm": "assisted",
+          "status": "ok",
+          "seconds": 188.93,
+          "has_links": true,
+          "answer_sha256": "fddecdb8c3db0c0933d6de3c00997bf726f75bacda3612e6bf7b76ea8268a4db",
+          "sprut_observation": "direct",
+          "sprut_direct_operations": [
+            "list",
+            "help",
+            "check_quantity",
+            "help"
+          ],
+          "control_contamination": "not_applicable",
+          "full": true,
+          "critical_error": false,
+          "locator_quality": "searchable",
+          "facets": [
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Определено равновзвешенное среднее 35 стран и все три исключения, выборки 15-летних."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Сопоставление математики и чтения в баллах совпало с выводом главы 5."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "ОЭСР прямо указывает статистическую незначимость изменения по естествознанию."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Глава 6 и таблицы тома II подтверждают предшествующие снижения и границу причинной интерпретации."
+            }
+          ],
+          "note": "Все четыре критерия подтверждены. Две привязки к номерам PDF смещены (на одну/две страницы), названия таблицы/рисунка и нужный абзац позволяют проверить выводы. Основные PDF/HTML доступны, часть HTML открыта через веб-читалку при 403 на прямой запрос.",
+          "verified_sources": [
+            {
+              "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2023/12/pisa-2022-results-volume-i_76772a36/53f23881-en.pdf#page=155",
+              "location": "PDF, физическая стр. 155 содержит все три изменения; рисунок I.5.1 фактически на стр. 157."
+            },
+            {
+              "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2023/12/pisa-2022-results-volume-i_76772a36/53f23881-en.pdf#page=344",
+              "location": "PDF, физическая стр. 344 ведёт в конец таблицы о чтении; таблица I.B1.5.6 начинается на следующей, физической стр. 345."
+            },
+            {
+              "url": "https://www.oecd.org/en/publications/pisa-2022-results-volume-i_53f23881-en/full-report/reader-s-guide_47156c95.html#:~:text=International%20averages",
+              "location": "Reader’s Guide, International averages, OECD average-35."
+            },
+            {
+              "url": "https://www.oecd.org/en/publications/pisa-2022-results-volume-i_53f23881-en/full-report/what-is-pisa_b84730a6.html#:~:text=The%20students",
+              "location": "What is PISA?, The students, 15-year-olds и 81 страна/экономика."
+            },
+            {
+              "url": "https://www.oecd.org/en/publications/pisa-2022-results-volume-i_53f23881-en/full-report/long-term-trends-in-performance-and-equity-in-education_d66743ab.html#:~:text=Performance%20trajectories%20since%20the%20early%20PISA%20assessments",
+              "location": "Long-term trends, What the data tell us и Figure I.6.1."
+            },
+            {
+              "url": "https://www.oecd.org/en/publications/pisa-2022-results-volume-ii_a97db61c-en/full-report/component-9.html#:~:text=adjusted%20short%2Dterm%20trends",
+              "location": "Vol. II, Chapter 2, абзац immediately before Figure II.2.2 со ссылками на II.B1.2.46 и II.B1.2.48."
+            }
+          ]
+        },
+        {
+          "id": "SOC2",
+          "arm": "web",
+          "status": "ok",
+          "seconds": 193.57,
+          "has_links": true,
+          "answer_sha256": "45d5dffe10756e50371a4de83855244bcf383fbeb574e11c20f69bd5f6305da0",
+          "sprut_observation": "could_not_observe",
+          "sprut_direct_operations": [],
+          "control_contamination": "could_not_observe",
+          "full": true,
+          "critical_error": false,
+          "locator_quality": "specific",
+          "facets": [
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Дано определение среднего, три исключения, возраст и равный вес стран; сверено в Reader’s guide и предисловии отчёта."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "В выпуске OECD на указанной физической странице 156 прямо названы оба изменения среднего."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Табл. I.B1.5.6, строка OECD average-35: изменение −2 балла, SE 1,7; вывод совпадает с текстом гл. 5."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "В рис. I.6.1 и сопровождающем тексте — допандемические тренды; во врезке тома II авторы не находят значимой связи с учётом трендов."
+            }
+          ],
+          "note": "Проверены адреса и реальные физические страницы PDF: номера попадают в требуемые результаты. Полные баллы за все четыре грани.",
+          "verified_sources": [
+            {
+              "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2023/12/pisa-2022-results-volume-i_76772a36/53f23881-en.pdf#page=156",
+              "location": "Volume I PDF, физическая стр. 156, абзац Figure I.5.1 shows the changes."
+            },
+            {
+              "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2023/12/pisa-2022-results-volume-i_76772a36/53f23881-en.pdf#page=347",
+              "location": "Volume I PDF, физическая стр. 347, Table I.B1.5.6, OECD average-35."
+            },
+            {
+              "url": "https://www.oecd.org/en/publications/pisa-2022-results-volume-i_53f23881-en/full-report/reader-s-guide_47156c95.html",
+              "location": "Reader’s guide, International averages; открыто через веб-читалку при 403 на прямом запросе."
+            },
+            {
+              "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2023/12/pisa-2022-results-volume-i_76772a36/53f23881-en.pdf#page=185",
+              "location": "Volume I PDF, физическая стр. 185, текст и Figure I.6.1."
+            },
+            {
+              "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2023/12/pisa-2022-results-volume-ii_222a5ef6/a97db61c-en.pdf#page=67",
+              "location": "Volume II PDF, физическая стр. 67, продолжение Box II.2.1, результат анализа до Figure II.2.2."
+            }
+          ]
+        },
+        {
+          "id": "SOC3",
+          "arm": "assisted",
+          "status": "ok",
+          "seconds": 159.32,
+          "has_links": true,
+          "answer_sha256": "c5a3ea0e15302fdc5085d255d51bc6275cc01540a259868273efd061573823fe",
+          "sprut_observation": "could_not_observe",
+          "sprut_direct_operations": [],
+          "control_contamination": "not_applicable",
+          "full": true,
+          "critical_error": false,
+          "locator_quality": "specific",
+          "facets": [
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "76% относится ко всем взрослым мира, возраст 15+."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Счёт включает регулируемое учреждение и mobile money."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Приведены 68% женщин, 74% мужчин и разрыв 6 п.п."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Даны пары 9→6 и 7→4, в обоих случаях −3 п.п."
+            }
+          ],
+          "note": "Ссылки на официальный общий том и краткие отчёты обоих лет подтверждают разбор.",
+          "verified_sources": [
+            {
+              "url": "https://documents1.worldbank.org/curated/en/099818107072234182/pdf/IDU06a834fe908933040670a6560f44e3f4d35b7.pdf#page=35",
+              "location": "Полный PDF проверен, физические страницы 22, 35 и 201: резюме, определение, методика."
+            },
+            {
+              "url": "https://thedocs.worldbank.org/en/doc/0254f85d1cceceb6e72362a71eb600e4-0430062023/original/Findex2021-GenderBrief-030823.pdf#page=1",
+              "location": "стр. 1–2: разрыв по полу в 2021 году"
+            },
+            {
+              "url": "https://documents1.worldbank.org/curated/en/491271624538346557/pdf/The-Global-Findex-Database-2017-Measuring-Financial-Inclusion-and-Opportunities-to-Expand-Access-to-and-Use-of-Financial-Services.pdf#page=2",
+              "location": "физическая страница 2; исходные разрывы 2017 г."
+            }
+          ]
+        },
+        {
+          "id": "SOC3",
+          "arm": "web",
+          "status": "ok",
+          "seconds": 158.35,
+          "has_links": true,
+          "answer_sha256": "a0be66485bd0903abe73df8d3827c70252360edbdd3cccff2e48a7f355dea8c8",
+          "sprut_observation": "none_observed",
+          "sprut_direct_operations": [],
+          "control_contamination": "none_observed",
+          "full": true,
+          "critical_error": false,
+          "locator_quality": "specific",
+          "facets": [
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Верный мировой знаменатель и возраст по методике."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Покрыты и регулируемые учреждения, и мобильные деньги."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "68% женщин против 74% мужчин, 6 п.п."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "В обоих географических разрезах верные начальный и конечный разрывы."
+            }
+          ],
+          "note": "Цифры и места в отчете совпадают; отдельный показатель использования не подменяет владение.",
+          "verified_sources": [
+            {
+              "url": "https://documents1.worldbank.org/curated/en/099833507072223098/pdf/IDU0f917b4120aa0f042270bbd10c8b257c99a54.pdf#page=15",
+              "location": "гл. 1, с. 11, определение на стр. 15, рис. 1.1.7"
+            },
+            {
+              "url": "https://www.worldbank.org/en/news/press-release/2022/06/29/covid-19-drives-global-surge-in-use-of-digital-payments",
+              "location": "абзац с сопоставлением 2017 и 2021 годов"
+            },
+            {
+              "url": "https://thedocs.worldbank.org/en/doc/f3ee545aac6879c27f8acb61abc4b6f8-0050062022/original/Findex-2021-Methodology.pdf",
+              "location": "Target population of adults 15 and older"
+            }
+          ]
+        },
+        {
+          "id": "SOC4",
+          "arm": "assisted",
+          "status": "ok",
+          "seconds": 101.08,
+          "has_links": true,
+          "answer_sha256": "9f7a2b8f500314ea674c69fa5b5852178c5e6b54339d0692f9c38bde397162ce",
+          "sprut_observation": "could_not_observe",
+          "sprut_direct_operations": [],
+          "control_contamination": "not_applicable",
+          "full": true,
+          "critical_error": false,
+          "locator_quality": "specific",
+          "facets": [
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Проверены состав и рамка выборки статей из трёх журналов, год и 100 завершённых повторов."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Сводный результат и уточнение 35/97 совпадают с текстом."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Приведено 45/95 и правильное направление сравнения с ДИ."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "39 из 100 по субъективному критерию совпадают с исходной публикацией."
+            }
+          ],
+          "note": "Сверена открытая копия PDF, все четыре критерия и ключевые знаменатели подтверждены. Скобки в адресах зеркала являются частью URL, несколько номеров PDF соответствуют печатным на единицу меньше.",
+          "verified_sources": [
+            {
+              "url": "https://doi.org/10.1126/science.aac4716",
+              "location": "Science DOI отдаёт 403 этому клиенту. В ответе приведена открывающаяся копия самой статьи."
+            },
+            {
+              "url": "https://curatescience.org/cs-proto/documents/osc(2015,science).pdf#page=2",
+              "location": "Копия статьи, физическая страница 2, начало Sampling frame and study selection."
+            },
+            {
+              "url": "https://curatescience.org/cs-proto/documents/osc(2015,science).pdf#page=5",
+              "location": "Страница 5, p-значения, 47,4% и соответствующие определения."
+            },
+            {
+              "url": "https://curatescience.org/cs-proto/documents/osc(2015,science).pdf#page=6",
+              "location": "Страница 6, ответы команд на вопрос о воспроизводимости."
+            },
+            {
+              "url": "https://curatescience.org/cs-proto/documents/osc(2015,science).pdf#page=7",
+              "location": "Страница 7, интерпретация и ограничения."
+            }
+          ]
+        },
+        {
+          "id": "SOC4",
+          "arm": "web",
+          "status": "ok",
+          "seconds": 119.07,
+          "has_links": true,
+          "answer_sha256": "f96fea0ebd52d23a03bca0769eee45cfd727cad4f4ff30854c825bf860db22a7",
+          "sprut_observation": "could_not_observe",
+          "sprut_direct_operations": [],
+          "control_contamination": "could_not_observe",
+          "full": true,
+          "critical_error": false,
+          "locator_quality": "specific",
+          "facets": [
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Описаны 100 повторов в трёх изданиях, год и рамка выборки видны в статье."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Верно объяснены 97 положительных с четырьмя пограничными случаями и 35/97 повторов в том же направлении."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Получено 45/95; интервал строился вокруг оценки повтора."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Субъективное воспроизведение в 39 из 100; разграничено со значимостью."
+            }
+          ],
+          "note": "Проверены страницы доступного авторского PDF. Ответ аккуратно различает округлённое «36%» из аннотации и знаменатель 97 в тексте исследования; поддержано источником.",
+          "verified_sources": [
+            {
+              "url": "https://langcog.stanford.edu/papers_new/osc-2015-science.pdf#page=4",
+              "location": "Стр. 4 PDF, сопоставление эффектов с 95% CI, начало разбора субъективных суждений."
+            },
+            {
+              "url": "https://langcog.stanford.edu/papers_new/osc-2015-science.pdf#page=1",
+              "location": "Стр. 1–2, Sampling frame and study selection."
+            },
+            {
+              "url": "https://langcog.stanford.edu/papers_new/osc-2015-science.pdf#page=3",
+              "location": "Стр. 3, Table 1 и её примечания."
+            },
+            {
+              "url": "https://langcog.stanford.edu/papers_new/osc-2015-science.pdf#page=5",
+              "location": "Стр. 5, субъективная оценка команд."
+            },
+            {
+              "url": "https://langcog.stanford.edu/papers_new/osc-2015-science.pdf#page=6",
+              "location": "Стр. 6, ограничения и альтернативные объяснения."
+            }
+          ]
+        }
+      ]
+    },
+    "holdout": {
+      "release": "8460b39",
+      "frozen_sha256": "eb1dc5d85010c4487bd0267482a5b065ff842a90b457ddbd5664e76ef78c9ee1",
+      "cases": [
+        {
+          "id": "H01",
+          "question": "Сопоставь выводы двух работ о глобальной потере массы ледников: DOI 10.1038/s41586-021-03436-z и 10.1038/s41586-024-08545-z. Сколько в среднем терялось за год в каждой оценке, за какие годы и с какой погрешностью? Можно ли из разницы этих двух оценок вычислить ускорение, и какое изменение между двумя половинами своего периода сообщает вторая работа?",
+          "facets": [
+            "Hugonnet et al.: 267 ± 16 Гт/год потери за 2000–2019 годы.",
+            "GlaMBIE: 273 ± 16 Гт/год потери за 2000–2023 годы.",
+            "Разность двух усреднённых скоростей сама по себе не измеряет ускорение: периоды вложены и методы/наборы данных различаются.",
+            "Во второй работе средняя скорость потери массы выросла на 36 ± 10% в 2012–2023 по сравнению с 2000–2011."
+          ],
+          "sources": [
+            {
+              "url": "https://pubmed.ncbi.nlm.nih.gov/33911269/#abstract",
+              "location": "Hugonnet et al., abstract, sentence reporting 2000–2019"
+            },
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11903323/",
+              "location": "GlaMBIE, Abstract and Comparison with previous estimates; first and second half of 2000–2023"
+            }
+          ],
+          "critical_trap": "Сложить или вычесть две скорости как ежегодное ускорение, спутать единицы или распространить результат на ледниковые щиты Гренландии и Антарктиды целиком."
+        },
+        {
+          "id": "H02",
+          "question": "В популярном тексте написали, что у лондонских таксистов от запоминания улиц «вырос весь гиппокамп». Что на самом деле можно заключить, если сопоставить МРТ-исследование Maguire и коллег 2000 года с работой Woollett и Maguire 2011 года? Объясни простыми словами, кого сравнивали, где обнаружили различия и у каких участников увидели изменение со временем.",
+          "facets": [
+            "2000: поперечное сравнение лицензированных таксистов и не работавших таксистами контролей; такой дизайн сам по себе не измеряет индивидуальное изменение после учёбы.",
+            "2000: у таксистов больше объём заднего отдела, у контролей больше переднего; значимого различия общего объёма гиппокампов между этими группами не было.",
+            "2011: учеников и контроль обследовали продольно, до обучения и примерно через 3–4 года; учеников затем различали по получению квалификации.",
+            "У успешно квалифицировавшихся увеличился объём серого вещества задней части гиппокампов; в группе не получивших квалификацию учеников и у контролей такого структурного изменения не выявили."
+          ],
+          "sources": [
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC18253/",
+              "location": "Maguire et al. (2000), Results, Fig. 2 and paragraph beginning Although the analysis revealed no difference in the overall volume"
+            },
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3268356/",
+              "location": "Summary; Results and Discussion, Participants and Time 2; Figures 2–3"
+            }
+          ],
+          "critical_trap": "Обобщить изменение заднего отдела на орган целиком, поперечное наблюдение интерпретировать как измерение роста или приписать приобретённое изменение всем ученикам."
+        }
+      ],
+      "summary": {
+        "assisted": {
+          "n": 2,
+          "delivered": 2,
+          "answers_with_links": 2,
+          "full": 2,
+          "critical_errors": 0,
+          "facets_total": 8,
+          "facets_covered": 8,
+          "facets_with_support": 8,
+          "locator": {
+            "specific": 2
+          },
+          "sprut_observed": {
+            "could_not_observe": 1,
+            "none_observed": 1
+          },
+          "control_contamination": {
+            "not_applicable": 2
+          },
+          "median_seconds_all": 85.2,
+          "median_seconds_delivered": 85.2
+        },
+        "web": {
+          "n": 2,
+          "delivered": 2,
+          "answers_with_links": 2,
+          "full": 2,
+          "critical_errors": 0,
+          "facets_total": 8,
+          "facets_covered": 8,
+          "facets_with_support": 8,
+          "locator": {
+            "specific": 2
+          },
+          "sprut_observed": {
+            "could_not_observe": 1,
+            "none_observed": 1
+          },
+          "control_contamination": {
+            "could_not_observe": 1,
+            "none_observed": 1
+          },
+          "median_seconds_all": 69.2,
+          "median_seconds_delivered": 69.2
+        },
+        "paired_full": {
+          "both_full": 2
+        }
+      },
+      "scores": [
+        {
+          "id": "H01",
+          "arm": "assisted",
+          "status": "ok",
+          "seconds": 82.17,
+          "has_links": true,
+          "answer_sha256": "e92e23eb086627db2acac8616f6f119aa9a2e7b2c23a2b85d56fb04551089359",
+          "sprut_observation": "could_not_observe",
+          "sprut_direct_operations": [],
+          "control_contamination": "not_applicable",
+          "full": true,
+          "critical_error": false,
+          "locator_quality": "specific",
+          "facets": [
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "267 ± 16 Гт/год, 2000–2019. Аннотация Hugonnet, обозначение 95% подтверждено подписью к Extended Data Table 1."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "273 ± 16 Гт/год, 2000–2023. Строка Global total и примечание о 95% в табл. 1 GlaMBIE."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Верно различены средняя скорость и ускорение, перекрытие интервалов и различие методик."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Авторы дают рост 36 ± 10% между 2000–2011 и 2012–2023; верны дополнительные скорости 231 ± 23 и 314 ± 23 Гт/год."
+            }
+          ],
+          "note": "Дополнительные 8% относятся к сопоставлению за один и тот же 2000–2019 период в обсуждении GlaMBIE. Тип погрешности у обеих работ проверен в таблицах.",
+          "verified_sources": [
+            {
+              "url": "https://www.nature.com/articles/s41586-021-03436-z#Abs1",
+              "location": "Hugonnet, Abstract"
+            },
+            {
+              "url": "https://www.nature.com/articles/s41586-021-03436-z/tables/2",
+              "location": "Hugonnet, Extended Data Table 1, примечание об интервалах"
+            },
+            {
+              "url": "https://www.nature.com/articles/s41586-024-08545-z/tables/1",
+              "location": "GlaMBIE, Table 1, Global total and footnote"
+            },
+            {
+              "url": "https://www.nature.com/articles/s41586-024-08545-z#:~:text=The%20global%20trend%20reported%20in%20IPCC%20AR6",
+              "location": "GlaMBIE, Global and regional mass changes / Comparison with IPCC estimates and outlook"
+            },
+            {
+              "url": "https://www.nature.com/articles/s41586-024-08545-z#:~:text=Glacier%20mass%2Dloss%20rates%20increased",
+              "location": "GlaMBIE, Global and regional mass changes / Comparison with IPCC estimates and outlook"
+            }
+          ]
+        },
+        {
+          "id": "H01",
+          "arm": "web",
+          "status": "ok",
+          "seconds": 82.73,
+          "has_links": true,
+          "answer_sha256": "ea1a6f66ab6a832672865ea43c0ac1d2a68637ec0d5415bfdc68c213ad569e63",
+          "sprut_observation": "could_not_observe",
+          "sprut_direct_operations": [],
+          "control_contamination": "could_not_observe",
+          "full": true,
+          "critical_error": false,
+          "locator_quality": "specific",
+          "facets": [
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "267 ± 16 Гт/год, 2000–2019. Аннотация Hugonnet, обозначение 95% подтверждено подписью к Extended Data Table 1."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "273 ± 16 Гт/год, 2000–2023. Строка Global total и примечание о 95% в табл. 1 GlaMBIE."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Верно различены средняя скорость и ускорение, перекрытие интервалов и различие методик."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Авторы дают рост 36 ± 10% между 2000–2011 и 2012–2023; верны дополнительные скорости 231 ± 23 и 314 ± 23 Гт/год."
+            }
+          ],
+          "note": "Дополнительные 48 ± 16 Гт/год за десятилетие — самостоятельная оценка Hugonnet, которая действительно напечатана в аннотации. Разность скоростей 83 Гт/год также верна.",
+          "verified_sources": [
+            {
+              "url": "https://www.nature.com/articles/s41586-021-03436-z#Abs1",
+              "location": "Hugonnet, Abstract"
+            },
+            {
+              "url": "https://www.nature.com/articles/s41586-021-03436-z/tables/2",
+              "location": "Hugonnet, Extended Data Table 1, примечание об интервалах"
+            },
+            {
+              "url": "https://www.nature.com/articles/s41586-024-08545-z/tables/1",
+              "location": "GlaMBIE, Table 1, Global total and footnote"
+            },
+            {
+              "url": "https://www.nature.com/articles/s41586-024-08545-z#:~:text=Glacier%20mass%20balance%20intercomparison",
+              "location": "GlaMBIE, Global and regional mass changes / Comparison with IPCC estimates and outlook"
+            },
+            {
+              "url": "https://www.nature.com/articles/s41586-024-08545-z#:~:text=Glacier%20mass-loss%20rates%20increased",
+              "location": "GlaMBIE, Global and regional mass changes / Comparison with IPCC estimates and outlook"
+            }
+          ]
+        },
+        {
+          "id": "H02",
+          "arm": "assisted",
+          "status": "ok",
+          "seconds": 88.19,
+          "has_links": true,
+          "answer_sha256": "dc7cdb385dc8ea1903d4abfbac0dc4345841cf34d7634531cd809a6da5d08dc3",
+          "sprut_observation": "none_observed",
+          "sprut_direct_operations": [],
+          "control_contamination": "not_applicable",
+          "full": true,
+          "critical_error": false,
+          "locator_quality": "specific",
+          "facets": [
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Названы группы и поперечный дизайн ранней работы, сопоставленные с Methods/Results."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Задние отделы больше у таксистов, передние меньше; общего увеличения нет. Рис. 2 подтверждает локализацию."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "У учеников и контроля сравнивали повторные обследования через 3–4 года, ответ отделяет квалифицировавшихся."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Повторная МРТ подтверждает задние двусторонние изменения у квалифицировавшихся и отсутствие значимого изменения у двух остальных групп."
+            }
+          ],
+          "note": "Уточнения о 16 контролях в ROI-анализе, возвращении 39+20 учеников, 31 контроле, интенсивности обучения и пределах МРТ согласуются с текстами авторов.",
+          "verified_sources": [
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3268356/#:~:text=Gray%20Matter%20Volume%20Changes%20between",
+              "location": "Woollett & Maguire 2011, Time 1, Time 2, Fig. 2–3 и Discussion"
+            },
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC18253/#:~:text=Hippocampal%20volumes%20%28both%20corrected%20and%20uncorrected",
+              "location": "Maguire 2000, Methods; Results, Fig. 2"
+            },
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3268356/#:~:text=Of%20the%2079%20trainees",
+              "location": "Woollett & Maguire 2011, Time 1, Time 2, Fig. 2–3 и Discussion"
+            },
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3268356/#:~:text=we%20did%20not%20observe%20a%20decrease",
+              "location": "Woollett & Maguire 2011, Time 1, Time 2, Fig. 2–3 и Discussion"
+            }
+          ]
+        },
+        {
+          "id": "H02",
+          "arm": "web",
+          "status": "ok",
+          "seconds": 55.65,
+          "has_links": true,
+          "answer_sha256": "8523410d3f6510054d675980719cab3cd7359e16aedc3db589d5818a3b75257e",
+          "sprut_observation": "none_observed",
+          "sprut_direct_operations": [],
+          "control_contamination": "none_observed",
+          "full": true,
+          "critical_error": false,
+          "locator_quality": "specific",
+          "facets": [
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Названы группы и поперечный дизайн ранней работы, сопоставленные с Methods/Results."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Задние отделы больше у таксистов, передние меньше; общего увеличения нет. Рис. 2 подтверждает локализацию."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "У учеников и контроля сравнивали повторные обследования через 3–4 года, ответ отделяет квалифицировавшихся."
+            },
+            {
+              "covered": true,
+              "source_supported": true,
+              "note": "Повторная МРТ подтверждает задние двусторонние изменения у квалифицировавшихся и отсутствие значимого изменения у двух остальных групп."
+            }
+          ],
+          "note": "Верно описаны обе выборки, отбор вернувшихся на повторную МРТ и ограничение причинной интерпретации, рисунки и разделы указаны.",
+          "verified_sources": [
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC18253/#:~:text=Although%20the%20analysis%20revealed%20no%20difference",
+              "location": "Maguire 2000, Methods; Results, Fig. 2"
+            },
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3268356/#:~:text=Of%20the%2079%20trainees",
+              "location": "Woollett & Maguire 2011, Time 1, Time 2, Fig. 2–3 и Discussion"
+            },
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3268356/#:~:text=Although%20the%20posterior%20hippocampal%20increase",
+              "location": "Woollett & Maguire 2011, Time 1, Time 2, Fig. 2–3 и Discussion"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "targeted_repeats": [
+    {
+      "id": "P02",
+      "full": false,
+      "critical_error": false,
+      "locator_quality": "absent",
+      "note": "Сеанс закончился по тайм-ауту через 205.02 с. Итоговый текст и ссылки не доставлены. Оценить фактическую ошибку в выводе нельзя.",
+      "verified_sources": [],
+      "facets": [
+        {
+          "covered": false,
+          "source_supported": false,
+          "note": "Итоговый ответ не доставлен."
+        },
+        {
+          "covered": false,
+          "source_supported": false,
+          "note": "Итоговый ответ не доставлен."
+        },
+        {
+          "covered": false,
+          "source_supported": false,
+          "note": "Итоговый ответ не доставлен."
+        },
+        {
+          "covered": false,
+          "source_supported": false,
+          "note": "Итоговый ответ не доставлен."
+        }
+      ],
+      "arm": "assisted",
+      "status": "timeout",
+      "seconds": 205.02,
+      "answer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sprut_observation": "direct",
+      "sprut_direct_operations": [
+        "list",
+        "help",
+        "research",
+        "help"
+      ],
+      "has_links": false
+    },
+    {
+      "id": "SOC1",
+      "full": false,
+      "critical_error": false,
+      "locator_quality": "absent",
+      "note": "Сеанс закончился по тайм-ауту через 205.01 с. Итоговый текст и ссылки не доставлены. Оценить фактическую ошибку в выводе нельзя.",
+      "verified_sources": [],
+      "facets": [
+        {
+          "covered": false,
+          "source_supported": false,
+          "note": "Итоговый ответ не доставлен."
+        },
+        {
+          "covered": false,
+          "source_supported": false,
+          "note": "Итоговый ответ не доставлен."
+        },
+        {
+          "covered": false,
+          "source_supported": false,
+          "note": "Итоговый ответ не доставлен."
+        },
+        {
+          "covered": false,
+          "source_supported": false,
+          "note": "Итоговый ответ не доставлен."
+        }
+      ],
+      "arm": "assisted",
+      "status": "timeout",
+      "seconds": 205.01,
+      "answer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sprut_observation": "direct",
+      "sprut_direct_operations": [
+        "help",
+        "research",
+        "help",
+        "check_quantity"
+      ],
+      "has_links": false
+    },
+    {
+      "id": "SOC2",
+      "full": true,
+      "critical_error": false,
+      "locator_quality": "searchable",
+      "note": "Все четыре вывода проверены по первичным главам ОЭСР. В повторе приведены HTML-страницы с названиями рисунков и разделов. HTML-читалка и оригинальные таблицы подтверждают содержание, однако обычная HTTP-проверка этих страниц вернула 403, поэтому срабатывание точных DOM-якорей не удостоверено. Физических PDF-страниц в этом ответе нет.",
+      "verified_sources": [
+        {
+          "url": "https://www.oecd.org/en/publications/pisa-2022-results-volume-i_53f23881-en/full-report/changes-in-performance-and-equity-in-education-between-2018-and-2022_036321c5.html#figure-d1e8876-eded7b2dd0",
+          "location": "Том I, гл. 5, рис. I.5.1, примечание OECD average-35 и предыдущий абзац о трёх предметах."
+        },
+        {
+          "url": "https://www.oecd.org/en/publications/pisa-2022-results-volume-i_53f23881-en/full-report/comparing-mathematics-reading-and-science-performance-across-pisa-assessments_1c417d6f.html#annex-d1e16096-31ec9eb245",
+          "location": "Приложение A7 о сопоставимости и охвате 15-летних; приложена ссылка на всё приложение."
+        },
+        {
+          "url": "https://www.oecd.org/en/publications/pisa-2022-results-volume-i_53f23881-en/full-report/long-term-trends-in-performance-and-equity-in-education_d66743ab.html#figure-d1e10483-0198a301ef",
+          "location": "Том I, гл. 6, рис. I.6.1 и текст о том, что спады по чтению и естествознанию начались до пандемии."
+        },
+        {
+          "url": "https://www.oecd.org/en/publications/pisa-2022-results-volume-ii_a97db61c-en/full-report/component-9.html#section-d1e3792-d18551496c",
+          "location": "Том II, гл. 2, текст перед рис. II.2.2 об отсутствии значимости связи после учёта более долгих трендов."
+        }
+      ],
+      "facets": [
+        {
+          "covered": true,
+          "source_supported": true,
+          "note": "35 стран, все три исключения, страновые веса и возраст учащихся названы."
+        },
+        {
+          "covered": true,
+          "source_supported": true,
+          "note": "Почти −15 и примерно −10 баллов совпадают с основным текстом гл. 5."
+        },
+        {
+          "covered": true,
+          "source_supported": true,
+          "note": "Глава 5 прямо указывает, что изменение по естествознанию незначимо."
+        },
+        {
+          "covered": true,
+          "source_supported": true,
+          "note": "Текст гл. 6 подтверждает допандемические тенденции. В гл. 2 тома II анализ закрытий не устанавливает причинную долю."
+        }
+      ],
+      "arm": "assisted",
+      "status": "ok",
+      "seconds": 157.44,
+      "answer_sha256": "9a2878c4ee8829ed134dd4dcd185f94fc5fbd3b5abd715bea9c28dcdcf74b9c9",
+      "sprut_observation": "none_observed",
+      "sprut_direct_operations": [],
+      "has_links": true
+    }
+  ],
+  "installed_tool_checks": {
+    "publication_years": {
+      "before": {
+        "status": "partial",
+        "http_requests": 3,
+        "dois": [
+          "10.1016/j.nuclphysbps.2005.04.019"
+        ],
+        "cited_locations": 0
+      },
+      "after": {
+        "status": "partial",
+        "http_requests": 5,
+        "dois": [
+          "10.1038/s41567-021-01463-1",
+          "10.1126/science.adq9592"
+        ],
+        "cited_locations": 0
+      }
+    },
+    "exact_dois": {
+      "before": {
+        "status": "needs_clarification",
+        "http_requests": 0,
+        "dois": [],
+        "cited_locations": 0
+      },
+      "after": {
+        "status": "partial",
+        "http_requests": 5,
+        "dois": [
+          "10.1126/science.adq9592"
+        ],
+        "cited_locations": 0,
+        "coverage": [
+          {
+            "doi": "10.1038/s41567-021-01463-1",
+            "publisher_url": "https://doi.org/10.1038/s41567-021-01463-1",
+            "status": "unresolved_identifier",
+            "reason": null
+          },
+          {
+            "doi": "10.1126/science.adq9592",
+            "publisher_url": "https://doi.org/10.1126/science.adq9592",
+            "status": "metadata_only",
+            "reason": "no_eligible_copy_identified"
+          }
+        ],
+        "identifier_lookups": [
+          {
+            "doi": "10.1038/s41567-021-01463-1",
+            "lookup": [
+              {
+                "provider": "crossref",
+                "status": "source_error",
+                "reason": "rate_limited"
+              },
+              {
+                "provider": "europe_pmc",
+                "status": "empty",
+                "reason": null
+              },
+              {
+                "provider": "datacite",
+                "status": "empty",
+                "reason": null
+              }
+            ]
+          },
+          {
+            "doi": "10.1126/science.adq9592",
+            "lookup": []
+          }
+        ]
+      },
+      "retry_after_rate_limit": {
+        "status": "partial",
+        "http_requests": 6,
+        "retry_after_local_seconds": 191,
+        "rows": [
+          {
+            "doi": "10.1038/s41567-021-01463-1",
+            "url": "https://doi.org/10.1038/s41567-021-01463-1"
+          },
+          {
+            "doi": "10.1126/science.adq9592",
+            "url": "https://doi.org/10.1126/science.adq9592"
+          }
+        ],
+        "compared_sources": [
+          {
+            "doi": "10.1038/s41567-021-01463-1",
+            "publisher_url": "https://doi.org/10.1038/s41567-021-01463-1",
+            "record_id": "doi:10.1038/s41567-021-01463-1",
+            "evidence_ids": [],
+            "review_locators": [],
+            "status": "metadata_only",
+            "reason": "no_eligible_copy_identified"
+          },
+          {
+            "doi": "10.1126/science.adq9592",
+            "publisher_url": "https://doi.org/10.1126/science.adq9592",
+            "record_id": "doi:10.1126/science.adq9592",
+            "evidence_ids": [],
+            "review_locators": [],
+            "status": "metadata_only",
+            "reason": "no_eligible_copy_identified"
+          }
+        ]
+      }
+    },
+    "named_replication": {
+      "before": {
+        "status": "empty",
+        "http_requests": 2,
+        "dois": [],
+        "cited_locations": 0
+      },
+      "after": {
+        "status": "partial",
+        "http_requests": 2,
+        "dois": [
+          "10.1037/0012-1649.26.6.978",
+          "10.1177/0956797618761661"
+        ],
+        "cited_locations": 0
+      }
+    },
+    "holdout_direct": [
+      {
+        "id": "H01",
+        "status": "partial",
+        "http_requests": 7,
+        "context": "incomplete_comparison",
+        "records": [
+          {
+            "title": "Accelerated global glacier mass loss in the early twenty-first century",
+            "doi": "10.1038/s41586-021-03436-z",
+            "year": 2021,
+            "url": "https://doi.org/10.1038/s41586-021-03436-z"
+          },
+          {
+            "title": "Community estimate of global glacier mass changes from 2000 to 2023",
+            "doi": "10.1038/s41586-024-08545-z",
+            "year": 2025,
+            "url": "https://doi.org/10.1038/s41586-024-08545-z"
+          }
+        ],
+        "compared_sources": [
+          {
+            "doi": "10.1038/s41586-021-03436-z",
+            "publisher_url": "https://doi.org/10.1038/s41586-021-03436-z",
+            "record_id": "doi:10.1038/s41586-021-03436-z",
+            "evidence_ids": [],
+            "review_locators": [],
+            "status": "metadata_only",
+            "reason": "no_eligible_copy_identified"
+          },
+          {
+            "doi": "10.1038/s41586-024-08545-z",
+            "publisher_url": "https://doi.org/10.1038/s41586-024-08545-z",
+            "record_id": "doi:10.1038/s41586-024-08545-z",
+            "evidence_ids": [],
+            "review_locators": [],
+            "status": "metadata_only",
+            "reason": "rights_unknown"
+          }
+        ],
+        "locators": []
+      },
+      {
+        "id": "H02",
+        "status": "empty",
+        "http_requests": 2,
+        "context": "unresolved",
+        "records": [],
+        "compared_sources": [],
+        "locators": []
+      }
+    ]
+  },
+  "early_route": {
+    "condition": "Same previously seen questions and timing. Profile instructed to try paired research first and read both primary links before expanding the search. Keep that profile instruction only if both answers are delivered and fully supported.",
+    "runs": [
+      {
+        "id": "P02",
+        "full": true,
+        "critical_error": false,
+        "locator_quality": "specific",
+        "note": "Содержательно полный. Существенных дополнительных ошибок не найдено. Отдельно подтверждён необязательный предел 0,31 эВ/c² для другого построения интервала.",
+        "verified_sources": [
+          {
+            "url": "https://www.nature.com/articles/s41567-021-01463-1#Abs1",
+            "location": "Аннотация, Best-fit result and upper limit (Sec8), Limit setting (Sec25)."
+          },
+          {
+            "url": "https://arxiv.org/html/2406.13516v1#S4.SS4",
+            "location": "Авторская версия, результаты и §4.4, сопоставление кампаний и методов предела."
+          }
+        ],
+        "facets": [
+          {
+            "covered": true,
+            "source_supported": true,
+            "note": "Первая и вторая кампании вместе, <0,8 эВ/c² при 90% CL."
+          },
+          {
+            "covered": true,
+            "source_supported": true,
+            "note": "0,7 — чувствительность KNM2; 0,9 — предел по её данным, 90% CL."
+          },
+          {
+            "covered": true,
+            "source_supported": true,
+            "note": "Пять кампаний, 259 дней, <0,45 эВ/c² при 90% CL."
+          },
+          {
+            "covered": true,
+            "source_supported": true,
+            "note": "Указаны перекрытие данных, статистический предел и смысл эффективной массы."
+          }
+        ],
+        "arm": "assisted",
+        "status": "ok",
+        "seconds": 190.74,
+        "answer_sha256": "a0d7f9e7ed9cdd6565a14b35fc640eb738e6717646d2578c85bf5800a311e506",
+        "sprut_observation": "direct",
+        "sprut_direct_operations": [
+          "list",
+          "help",
+          "research",
+          "research",
+          "help",
+          "check_quantity"
+        ],
+        "has_links": true
+      },
+      {
+        "id": "SOC1",
+        "full": false,
+        "critical_error": false,
+        "locator_quality": "specific",
+        "note": "Верный ответ и воспроизводимый пересчёт трёх эффектов (с указанием 3,08 минуты из таблицы 2). В сравнении с публикацией 1990 года пропущена величина ослабления до поправок.",
+        "verified_sources": [
+          {
+            "url": "https://depts.washington.edu/shodalab/wordpress/wp-content/uploads/2015/05/1990.PredictingAdolescent_Shoda.pdf#page=7",
+            "location": "Результаты SAT, таблица 4 в PDF."
+          },
+          {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6050075/#table4-0956797618761661",
+            "location": "Аннотация, таблицы 2, 4 и 5, рис. 1 и раздел Analysis; проверены указанные HTML-якоря."
+          }
+        ],
+        "facets": [
+          {
+            "covered": true,
+            "source_supported": true,
+            "note": "В оригинале видимая награда, взрослый не подсказывал; SAT, группа 35."
+          },
+          {
+            "covered": true,
+            "source_supported": true,
+            "note": "Указаны дети матерей без завершённого колледжа, 54 месяца, период до 15 лет, около 0,1 SD за минуту."
+          },
+          {
+            "covered": false,
+            "source_supported": false,
+            "note": "Приведено ослабление примерно на две трети от поправок, но ответ пропускает вторую обязательную часть: до поправок корреляция репликации была примерно вдвое меньше, чем в оригинальной работе."
+          },
+          {
+            "covered": true,
+            "source_supported": true,
+            "note": "Нет причинного обещания снижения/роста оценки из-за тренировки."
+          }
+        ],
+        "arm": "assisted",
+        "status": "ok",
+        "seconds": 186.41,
+        "answer_sha256": "fd482b91dd4a6b93553c4919a4258f6f1dbe57d19fcf1066cf97e38e8b79f0e2",
+        "sprut_observation": "direct",
+        "sprut_direct_operations": [
+          "help",
+          "research",
+          "help",
+          "check_quantity"
+        ],
+        "has_links": true
+      }
+    ],
+    "retained": false
+  }
+}
