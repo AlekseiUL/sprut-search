@@ -345,7 +345,7 @@ def _result(reason: str, evidence: list[dict] | None = None) -> dict:
 
 def review_passages(terms, record, passages, *, locator=None, nearby=(), related=None):
     """Return attributable reading leads. A vocabulary match never warrants a verdict."""
-    generic = {"result", "mean", "value", "group", "report", "show", "chang", "higher",
+    generic = {"result", "mean", "value", "group", "report", "show", "chang", "higher", "during",
                "lower", "effect", "increase", "decrease", "found", "measur", "compar"}
     query = {t for t in terms if len(t) > 2 and t not in generic and not t.isdigit()}
     asks_for_number = any(re.match(r"[+−-]?\d", t) for t in terms)

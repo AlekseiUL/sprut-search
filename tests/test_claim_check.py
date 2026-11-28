@@ -32,7 +32,8 @@ class ClaimCheckTests(unittest.TestCase):
                                             ("Southern", "PM2.5", "0.042", southern),
                                             ("Northern", "PM10", "0.107", northern_other)):
             with self.subTest(group=group, metric=metric, value=value):
-                claim = f"The mean {metric} concentration in the {group} region survey was {value} mg/m³."
+                claim = (f"The mean {metric} concentration in the {group} region survey during "
+                         f"2015–2019 was {value} mg/m³.")
                 result = assess(claim, RECORD, [discussion, southern, northern_other, northern])
                 self.assertEqual(result["verdict"], "insufficient")
                 self.assertEqual(result["evidence"], [])
