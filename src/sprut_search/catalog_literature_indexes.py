@@ -9,6 +9,7 @@ from xml.etree import ElementTree as ET
 
 from .catalog_literature_common import card, data, doi, located_passage, optional_doi, passage_in_scope, require, safe_link, url, xml, year
 from .source_http import SourceError, reserve_pacing_interval
+from .discovery import framework_pattern, matches_framework_topic
 from .source_fields import _types
 from .source_jats import parse_passages
 
@@ -21,7 +22,6 @@ OPENALEX_BUDGET = "https://api.openalex.org/rate-limit"
 DOAJ = "https://doaj.org/api/"
 BXR = "https://api.biorxiv.org/details/"
 _ARXIV_ID = r"(?:\d{4}\.\d{4,5}|[a-z][a-z.-]*/\d{7})(?:v[1-9]\d*)?"
-_ARXIV_LOCK = threading.Lock()
 _NCBI_LOCK = threading.Lock()
 
 
@@ -44,16 +44,22 @@ def _paced(get, lock, interval):
 
 def arxiv(op, value, limit, get):
     query = {"max_results": limit}
+    phrase = None
     if op == "resolve":
         target = require(_ARXIV_ID, value.removeprefix("arXiv:"), "arXiv identifier")
         query["id_list"] = target
+    elif named := re.fullmatch(r'"([\w]+(?:[ -][\w]+){0,8})"(?: ([\w -]+))?', value):
+        name, context = named.groups()
+        phrase = framework_pattern(name)
+        terms = (context or "").split()
+        query["search_query"] = " AND ".join([f'abs:"{name}"', *(f'all:"{word}"' for word in terms)])
     else:
         words = list(dict.fromkeys(re.findall(r"[\w]+(?:-[\w]+)*", value)))
         if not words:
             raise ValueError("Expected searchable words")
         # Separate topic words need not occur as one verbatim phrase in the record.
         query["search_query"] = " AND ".join('all:"' + word + '"' for word in words)
-    raw = _paced(get, _ARXIV_LOCK, 3.05)(url(ARXIV, **query), headers={"Accept": "application/atom+xml"})
+    raw = get(url(ARXIV, **query), headers={"Accept": "application/atom+xml"})
     if raw is None:
         return []
     feed = xml(raw, "arxiv")
@@ -83,9 +89,25 @@ def arxiv(op, value, limit, get):
             else:
                 kind = "journal_version_doi" if entry.findtext(arxiv_ns + "journal_ref") else "associated_doi"
             relations.append(dict(type=kind, id=related))
+        abstract_fields = {}
+        if phrase:
+            summary = " ".join(entry.findtext(atom + "summary", "").split())
+            title = entry.findtext(atom + "title", "")
+            if not phrase.search(summary) or not matches_framework_topic(terms, title + " " + summary):
+                continue
+            # Only descriptive API metadata (including the abstract) is CC0.
+            # Hand off a complete sentence for inspection; a name alone does not prove use.
+            sentences = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])", summary)
+            authors = [node.text.strip() for node in entry.findall(atom + "author/" + atom + "name") if node.text]
+            for position, sentence in enumerate(sentences, 1):
+                if phrase.search(sentence) and authors and len(sentence) <= 650:
+                    abstract_fields = dict(text=sentence, locator=f"abstract/sentence[{position}]",
+                                           attribution=", ".join(authors[:3]) + (" et al." if len(authors) > 3 else ""),
+                                           license_url="https://creativecommons.org/publicdomain/zero/1.0/")
+                    break
         out.append(card(ident, entry.findtext(atom + "title"), "https://arxiv.org/abs/" + ident,
                         "preprint", version=v[0] if v else None, year=year(entry.findtext(atom + "published")),
-                        relations=relations or None))
+                        relations=relations or None, **abstract_fields))
     return out[:limit]
 
 

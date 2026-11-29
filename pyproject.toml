@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sprut-search"
-version = "0.2.0.dev12"
+version = "0.2.0.dev13"
 authors = [{name = "AlekseiUL"}]
 description = "Local CLI and MCP server for scientific literature, research data, public statistics and citable evidence"
 readme = "README.md"

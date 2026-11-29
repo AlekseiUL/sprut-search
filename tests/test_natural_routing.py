@@ -98,3 +98,99 @@ class NaturalObservations(unittest.TestCase):
             self.assertEqual(Engine("offline").research(q)["http_requests"], 0)
             self.assertEqual(Engine().research("Confidential: "+q)["status"], "needs_clarification")
             get.assert_not_called()
+
+
+class FrameworkDiscovery(unittest.TestCase):
+    @staticmethod
+    def feed(rows):
+        import xml.etree.ElementTree as xml
+        feed = xml.Element("feed", xmlns="http://www.w3.org/2005/Atom")
+        for i, (title, abstract, author) in enumerate(rows):
+            entry = xml.SubElement(feed, "entry")
+            xml.SubElement(entry, "id").text = f"https://arxiv.org/abs/2211.1000{i}v2"
+            xml.SubElement(entry, "title").text = title
+            xml.SubElement(entry, "summary").text = abstract
+            xml.SubElement(entry, "published").text = "2022-01-01"
+            if author:
+                xml.SubElement(xml.SubElement(entry, "author"), "name").text = author
+        return xml.tostring(feed)
+
+    def test_search_and_research_verify_abstract_identity_topic_and_keep_uncertainty(self):
+        from urllib.parse import parse_qs, urlsplit
+        from sprut_search.brief import brief_report
+        feed = self.feed([
+            ("Spring temperatures", "We ran BrightScope on lakes. Water warmed in spring.", "A. Author"),
+            ("Lake sediments", "We did not use BrightScope to measure lakes.", "B. Author"),
+            ("Lake sediments", "BrightSCOPE is a different model used for lakes.", "C. Author"),
+            ("Ocean sediment", "We used BrightScope to model oceans.", "D. Author"),
+            ("Lake bathymetry", "We used BrightScope for lakes.", None),
+        ])
+        q = "В каких работах использовали фреймворк BrightScope для изучения озёр? Укажи для каждой, где это видно."
+        with patch("sprut_search.source_http.fetch", return_value=feed) as get:
+            research = Engine().research(q, query_en="BrightScope lakes")
+            search = Engine().search(q, query_en="BrightScope lakes")
+        self.assertEqual(get.call_count, 2)
+        self.assertEqual(parse_qs(urlsplit(get.call_args.args[1]).query)["search_query"],
+                         ['abs:"BrightScope" AND all:"lakes"'])
+        self.assertEqual((research["status"], search["status"]), ("partial", "ok"))
+        self.assertEqual([r["title"] for r in research["records"]], ["Spring temperatures", "Lake sediments", "Lake bathymetry"])
+        self.assertEqual([r["title"] for r in search["records"]], [r["title"] for r in research["records"]])
+        self.assertNotIn("review_passages", search)
+        self.assertTrue(all(r["read_scope"] == "metadata" for r in search["records"]))
+        self.assertEqual(research["records"][-1]["read_scope"], "metadata")
+        brief = brief_report(research)
+        self.assertEqual(brief["findings"], [])
+        yes, no = brief["manual_review"]
+        self.assertEqual((yes["attribution"], yes["locator"], yes["url"], yes["license_url"]),
+                         ("A. Author", "abstract/sentence[1]", "https://arxiv.org/abs/2211.10000v2",
+                          "https://creativecommons.org/publicdomain/zero/1.0/"))
+        self.assertIn("not use", no["text"])
+
+    def test_preserve_topic_and_skip_non_software_questions(self):
+        q = "Find primary papers that ran experiments using Orchard Agent from Example Labs. Cite the original source."
+        r = Engine().research(q, dry_run=True)
+        self.assertEqual(r["plan"]["search_query"], '"Orchard Agent"')
+        q = "Какие работы использовали фреймворк Orchard Agent? Объясни, что с его помощью проверяли."
+        self.assertEqual(Engine().research(q, dry_run=True)["plan"]["search_query"], '"Orchard Agent"')
+        q = "Which studies used the Orchard Agent framework for lake sediments?"
+        r = Engine().research(q, query_en="Orchard Agent", dry_run=True)
+        self.assertEqual(r["plan"]["search_query"], '"Orchard Agent" lake sediments')
+        for q in ["Which studies used New York schools to study agent outcomes?",
+                  "Which studies used “heart rate” to assess exercise?", "What studies used HbA1c to predict diabetes?",
+                  "Which studies used SunScope and MoonScope?", "Which papers used the frameworks “Orchard” and “Beach”?"]:
+            with self.subTest(q=q):
+                self.assertNotIn("framework_phrase", Engine().research(q, dry_run=True)["plan"])
+
+    def test_bibliographic_fallback_on_arxiv_error_and_primary_source_gap(self):
+        from sprut_search.sources import SourceError
+        from sprut_search.source_fields import _base
+
+        def provider(index, query, limit, kind):
+            if index == "arxiv":
+                raise SourceError(index, "unavailable")
+            if index == "crossref":
+                def study(i, name):
+                    record = _base(index, name, "10.1000/" + str(i), None, "https://doi.org/10.1000/" + str(i))
+                    return dict(record, kind="publication")
+                return [study(1, "Cloudy skies"), study(2, "Lake sediments in Orchard-Agent"), study(3, "Measuring air in Orchard Agent")]
+            return []
+        q = "Which papers used the Orchard Agent framework for lake sediments?"
+        with patch("sprut_search.sources.search", side_effect=provider):
+            r = Engine().research(q)
+        self.assertEqual(r["status"], "partial")
+        self.assertEqual([p["provider"] for p in r["coverage"]], ["arxiv", "crossref", "europe_pmc"])
+        self.assertEqual([row["title"] for row in r["records"]], ["Lake sediments in Orchard-Agent"])
+        self.assertEqual((r["claims"], r["review_passages"]), ([], []))
+        self.assertIn("passage", r["passage_gap"])
+
+    def test_no_result_with_untranslated_subject_explains_next_query_and_privacy(self):
+        q = "В каких работах использовали инструмент BrightScope для изучения озёр?"
+        with patch("sprut_search.sources.search", return_value=[]):
+            r = Engine().research(q)
+        self.assertEqual(r["status"], "empty")
+        self.assertIn("озёр", r["plan"]["framework_terms"])
+        self.assertTrue(any("query_en" in gap for gap in r["gaps"]))
+        with patch("sprut_search.source_http.fetch") as get:
+            self.assertEqual(Engine("offline").research(q)["http_requests"], 0)
+            self.assertEqual(Engine().research("Confidential: " + q)["status"], "needs_clarification")
+            get.assert_not_called()

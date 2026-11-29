@@ -36,3 +36,9 @@ For `manual_only`, open the returned link yourself. For `blocked`, consult the s
 `SPRUT_NCBI_EMAIL` — отдельный добровольный контакт для библиографических запросов PubMed и PMC через Entrez. Эти операции работают и без адреса. / `SPRUT_NCBI_EMAIL` is an optional contact for PubMed and PMC bibliographic queries through Entrez. These operations also work anonymously.
 
 Официальные условия, примеры идентификаторов и результаты проверок по каждой операции собраны в реестре. / The registry links each operation to its official terms, example input and verification record. [Реестр источников / Source coverage](coverage.md)
+
+## arXiv requests
+
+CLI and MCP processes using the same local user cache on one machine take turns connecting to the arXiv API. Each leaves at least three seconds between connections. If the research time budget expires while waiting, the report identifies the missed request. Deployments spanning several machines or user accounts need to coordinate their combined requests. arXiv makes descriptive metadata, including abstracts, available under CC0. Check the individual manuscript’s license before reusing its text. [arXiv API terms](https://info.arxiv.org/help/api/tou.html)
+
+Процессы CLI и MCP с общим локальным кэшем пользователя обращаются к API arXiv по очереди, с интервалом не менее трёх секунд. При истечении бюджета ожидания из отчёта видно, что запрос не состоялся. Если сервис работает на нескольких компьютерах или под разными учётными записями, их запросы нужно согласовывать отдельно. Для метаданных, включая аннотации, arXiv указывает CC0. Условия использования текста рукописи указаны на странице самой работы. [Условия API arXiv](https://info.arxiv.org/help/api/tou.html)

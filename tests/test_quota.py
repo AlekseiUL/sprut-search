@@ -1,6 +1,7 @@
 import multiprocessing
 import sqlite3
 import tempfile
+import time
 import unittest
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import closing
@@ -11,6 +12,14 @@ from sprut_search import quota
 
 
 HOST = "api.openaire.eu"
+
+
+def arxiv_request_window(path):
+    with patch.object(quota, "_database_path", return_value=Path(path)), patch.object(quota, "_ARXIV_INTERVAL", 0.05):
+        with quota.connection_slot("export.arxiv.org", time.monotonic() + 5):
+            start = time.monotonic()
+            time.sleep(0.07)
+            return start, time.monotonic()
 
 
 def reserve_batch(path, attempts):
@@ -27,6 +36,24 @@ def reserve_batch(path, attempts):
 
 
 class QuotaTests(unittest.TestCase):
+    def test_arxiv_serializes_independent_clients_and_preserves_the_gap(self):
+        with tempfile.TemporaryDirectory() as root:
+            path = str(Path(root) / "quota.sqlite3")
+            with ProcessPoolExecutor(max_workers=2, mp_context=multiprocessing.get_context("spawn")) as pool:
+                windows = sorted(pool.map(arxiv_request_window, [path] * 4))
+            for (_, previous_end), (next_start, _) in zip(windows, windows[1:]):
+                self.assertGreaterEqual(next_start - previous_end, 0.04)
+
+    def test_busy_arxiv_slot_respects_deadline_without_blocking_other_providers(self):
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "quota.sqlite3"
+            with patch.object(quota, "_database_path", return_value=path), patch.object(quota, "_ARXIV_INTERVAL", 0.01):
+                with quota.connection_slot("export.arxiv.org", time.monotonic() + 1):
+                    with self.assertRaises(quota.SlotTimeout), quota.connection_slot("export.arxiv.org", time.monotonic() + 0.06):
+                        self.fail("second connection entered while the first was open")
+                    with quota.connection_slot("api.crossref.org", time.monotonic() + 0.01):
+                        pass
+
     def test_processes_share_exactly_sixty_slots(self):
         with tempfile.TemporaryDirectory() as root:
             path = Path(root) / "cache" / "quota.sqlite3"

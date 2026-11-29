@@ -14,7 +14,7 @@ from .source_http import (MAX_RUN_SECONDS, attempts, bounded_run, deadline_reaso
                           reserve_for_second_study, run_deadline, valid_budget)
 from .source_open_article import run_deposit, use_run_deposits
 from .cancel import checkpoint
-from .discovery import EDUCATION, suggestions
+from .discovery import EDUCATION, framework_pattern, framework_query, matches_framework_topic, suggestions
 from .records import compatible, parse_id, reconcile
 from .registry import REGISTRY
 from .search_tasks import TASKS
@@ -82,7 +82,8 @@ def invoke(report, provider, operation, request, deadline, record_id=None):
         results = request()
     except sources.SourceError as exc:
         skipped = exc.code == "cooldown" or (exc.code in (
-            "time_budget_exhausted", "study_time_budget_exhausted", "study_request_budget_exhausted"
+            "time_budget_exhausted", "study_time_budget_exhausted", "study_request_budget_exhausted",
+            "provider_slot_unavailable", "quota_store_unavailable", "budget_exhausted",
         ) and attempts() == before)
         state = "not_called" if skipped else "source_error"
         coverage(report, provider, operation, state, reason=exc.code, record_id=record_id)
@@ -112,6 +113,14 @@ def select_candidates(plan, rows, target):
     merged = reconcile(rows)
     if target:
         candidates = [r for r in merged if r.get(target[0]) == target[1]]
+    elif plan.get("framework_phrase"):
+        # The arXiv adapter checked the author abstract. Bibliographic fallbacks
+        # must instead identify both the software and the topic in their title.
+        phrase = framework_pattern(plan["framework_phrase"])
+        candidates = [r for r in merged if _eligible_work(r) and
+                      (r["provider"] == "arxiv" or (phrase.search(r["title"]) and
+                       matches_framework_topic(plan["framework_terms"], r["title"])))]
+        candidates.sort(key=lambda r: (r["provider"] != "arxiv", min(r["source_ranks"].values())))
     elif plan.get("named_paper"):
         key = research_routes.title_key(plan["named_paper"])
         kinds = {"publication"} if plan.get("exclude_reviews") else {"publication", "review"}
@@ -449,10 +458,19 @@ class Engine:
             plan["clarification"] = None
         topic = question + " " + plan["search_query"]
         providers = routes(plan["kind"], target, topic)
+        framework = None
+        if effective != "offline" and not (target or named or plan["compared_publication_years"]):
+            framework = framework_query(topic_question, plan["search_query"], query_en)
+        if framework:
+            name, terms = framework
+            providers = list(dict.fromkeys(["arxiv", *routes("publication", None, topic)]))
+            plan.update(framework_phrase=name, framework_terms=terms, kind="publication", discovery_only=False,
+                        search_query=" ".join([f'"{name}"', *terms]), fallback_providers=providers[1:])
         if not target:
             report["additional_sources"] = suggestions(topic)
         plan.update(providers=providers, identifier=target[1] if target else None,
-                    limit=limit, candidates_per_provider=max(12, 2 * limit), selection="context-and-title+rrf-v2", dry_run=dry_run)
+                    limit=limit, candidates_per_provider=max(12, 2 * limit),
+                    selection="abstract-phrase-and-topic" if framework else "context-and-title+rrf-v2", dry_run=dry_run)
         report["plan"] = plan
         years = plan.get("compared_publication_years") if not target and plan["kind"] == "publication" else None
         method = "resolve" if target else "search"
@@ -488,6 +506,8 @@ class Engine:
             for p in providers:
                 if target:
                     request = lambda p=p: sources.resolve(p, target[1])
+                elif framework and p != "arxiv":
+                    request = lambda p=p: sources.search(p, plan["search_query"].replace('"', ''), max(12, 2 * limit), "publication")
                 elif p == "crossref" and years:
                     for year in years:
                         request = lambda year=year: sources.search_journal_titles(
@@ -504,6 +524,8 @@ class Engine:
                     request = lambda p=p: sources.search(p, plan["search_query"], max(12, 2 * limit), plan["kind"])
                 page = invoke(report, p, method, request, deadline)
                 rows.extend((record, rank) for rank, record in enumerate(page, 1))
+                if framework and p == "arxiv" and select_candidates(plan, rows, target)[1]:
+                    break
                 if stage_archive and p == "europe_pmc" and any(r.get("pmcid") for r in page):
                     # An exact archived copy is available. Read it before the supplemental
                     # registry lookup; the final records still govern release of the text.
@@ -544,7 +566,25 @@ class Engine:
                                          "The indexes disagree on identifiers. Check the versions at the source."))
         if operation == "research" and not target and plan.get("discovery_only"):
             report["answer_scope"] = "bibliography_requested"
-        if operation == "research" and effective != "offline" and not report.get("answer_scope"):
+        if operation == "research" and framework and report["records"]:
+            matches = {row["native_id"]: row["abstract_match"] for row, _ in rows if row.get("abstract_match")}
+            report["review_passages"] = [
+                dict(matches[r["native_id"]], record_id=r["record_id"], read_scope="abstract_passage",
+                     section="Abstract", license="CC0 1.0")
+                for r in report["records"] if r.get("native_id") in matches
+            ]
+            if report["review_passages"]:
+                report["passage_gap"] = tr(
+                    "Проверьте в авторской аннотации, тот ли это инструмент и использовали ли его "
+                    "авторы при запрошенных условиях. Другие записи могут содержать только библиографию.",
+                    "Check the author abstract for the tool’s identity and actual use under the requested "
+                    "conditions. Other records may contain bibliographic metadata only.")
+            else:
+                report["passage_gap"] = tr(
+                    "Доступны карточки. Нужен авторский фрагмент, связывающий инструмент с запрошенным применением.",
+                    "Only bibliographic records are available. A passage linking the tool to the requested use is missing.")
+            report["gaps"].append(report["passage_gap"])
+        elif operation == "research" and effective != "offline" and not report.get("answer_scope"):
             # Inspect a few alternatives when the top card lacks a usable passage.
             record_limit = limit if years else max(limit, 3)
             report["records"] = candidates[:record_limit]
@@ -563,13 +603,16 @@ class Engine:
                 selected_ids = {r["record_id"] for r in report["records"]}
                 report["review_passages"] = [p for p in report["review_passages"] if p["record_id"] in selected_ids]
         if not report["records"]:
+            if framework and not query_en and any(re.search("[а-яё]", t, re.I) for t in plan["framework_terms"]):
+                report["gaps"].append("В запросе к индексам остались русские предметные слова. Передайте query_en "
+                                      "с названием инструмента, объектом, условиями и показателем по-английски.")
             if any(c["status"] in ("ok", "empty") for c in report["coverage"]):
                 report["gaps"].append(tr("В просмотренной выборке нет подходящей записи.",
                                          "No matching record was found in the retrieved sample."))
             else:
                 report["gaps"].append(tr("Получить выдачу от источников не удалось.",
                                          "No source returned search results."))
-        elif (operation == "research" and effective != "offline" and not report["claims"]
+        elif (operation == "research" and effective != "offline" and not report["claims"] and not report.get("passage_gap")
               and report.get("answer_scope") != "bibliography_requested"):
             reads = [c for c in report["coverage"] if c["operation"] == "read_passages"]
             if any(c["status"] == "ok" for c in reads):

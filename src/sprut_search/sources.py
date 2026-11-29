@@ -153,6 +153,8 @@ def search(provider, query, limit=5, kind=None, *, foundational=False):
                 item["kind"] = "software"
             if provider == "arxiv":
                 item["kind"] = "preprint"
+                if card.get("text") and card.get("locator"):
+                    item["abstract_match"] = {k: card[k] for k in ("text", "url", "locator", "attribution", "license_url")}
             result.append(item)
         return result
     return search_core(provider, query, limit, kind, foundational=foundational)

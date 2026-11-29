@@ -34,7 +34,7 @@ _lock = threading.Lock()
 _window = ContextVar("sprut_request_window", default=None)
 _peer_reserve = ContextVar("sprut_peer_reserve", default=None)
 _next_request = {}
-_intervals = {"export.arxiv.org": 3.1, "eutils.ncbi.nlm.nih.gov": 0.4, "doaj.org": 0.55,
+_intervals = {"eutils.ncbi.nlm.nih.gov": 0.4, "doaj.org": 0.55,
               "api.github.com": 1.0, "api.biorxiv.org": 1.0, "www.openml.org": 0.55,
               "www.ncbi.nlm.nih.gov": 0.4, "openlibrary.org": 1.1, "index.commoncrawl.org": 1.1,
               "rest.kegg.jp": 0.4, "www.guidetopharmacology.org": 1.1}
@@ -190,7 +190,6 @@ def fetch(provider, url, *, xml=False, prefixes=None, headers=None):
         "User-Agent": f"sprut-search/{__version__}",
         **(headers or {}),
     })
-    opener = build_opener(_NoRedirects())
     timeout = FULL_TEXT_TIMEOUT if xml else METADATA_TIMEOUT
     deadline = time.monotonic() + timeout + 4
     window = _window.get()
@@ -225,31 +224,42 @@ def fetch(provider, url, *, xml=False, prefixes=None, headers=None):
             quota.reserve(dest.hostname)
         except quota.LimitReached as exc:
             raise SourceError(provider, str(exc)) from None
-        remaining = deadline - time.monotonic()
-        if remaining <= 0:
-            raise SourceError(provider, deadline_reason(deadline))
-        if window:
-            window["attempts"] += 1
-            window["hosts"].append(dest.hostname)
         try:
-            with opener.open(request, timeout=min(timeout, remaining)) as response:
-                return _read_limited(response, provider, _MAX_XML if xml else _MAX_JSON, deadline)
+            with quota.connection_slot(dest.hostname, deadline):
+                checkpoint()
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise SourceError(provider, deadline_reason(deadline))
+                opener = build_opener(_NoRedirects())
+                if window:
+                    window["attempts"] += 1
+                    window["hosts"].append(dest.hostname)
+                try:
+                    with opener.open(request, timeout=min(timeout, remaining)) as response:
+                        return _read_limited(response, provider, _MAX_XML if xml else _MAX_JSON, deadline)
+                except HTTPError as error:
+                    error.close()
+                    raise
+        except quota.SlotTimeout:
+            reason = deadline_reason(deadline)
+            raise SourceError(provider, "provider_slot_unavailable" if reason == "timeout" else reason) from None
+        except quota.LimitReached as exc:
+            raise SourceError(provider, str(exc)) from None
         except HTTPError as error:
-            with error:
-                delay = _retry_after(error.headers.get("Retry-After"))
-                if error.code == 429 or (error.code == 503 and (delay or 0) > 2):
-                    reason = "rate_limited" if error.code == 429 else "unavailable"
-                    with _lock:
-                        until = time.monotonic() + (delay if delay is not None else 30)
-                        if until > _cooldowns.get(provider, (0, ""))[0]:
-                            _cooldowns[provider] = (until, reason)
-                    raise SourceError(provider, reason) from None
-                if error.code == 404:
-                    return None
-                if error.code in (401, 403):
-                    raise SourceError(provider, "access_denied") from None
-                if error.code not in (502, 503, 504) or attempt or (delay or 0) > 2:
-                    raise SourceError(provider, "unavailable") from None
+            delay = _retry_after(error.headers.get("Retry-After"))
+            if error.code == 429 or (error.code == 503 and (delay or 0) > 2):
+                reason = "rate_limited" if error.code == 429 else "unavailable"
+                with _lock:
+                    until = time.monotonic() + (delay if delay is not None else 30)
+                    if until > _cooldowns.get(provider, (0, ""))[0]:
+                        _cooldowns[provider] = (until, reason)
+                raise SourceError(provider, reason) from None
+            if error.code == 404:
+                return None
+            if error.code in (401, 403):
+                raise SourceError(provider, "access_denied") from None
+            if error.code not in (502, 503, 504) or attempt or (delay or 0) > 2:
+                raise SourceError(provider, "unavailable") from None
         except (TimeoutError, URLError, OSError, http.client.HTTPException) as error:
             if isinstance(getattr(error, "reason", error), (TimeoutError, ssl.SSLError)):
                 code = "timeout" if isinstance(getattr(error, "reason", error), TimeoutError) else "tls_error"

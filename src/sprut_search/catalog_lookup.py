@@ -72,7 +72,8 @@ def lookup(source, method, value="", *, families, profile="free-only", limit=3, 
             result = source_http.fetch(source, url, prefixes=family.BASES[adapter], headers=headers)
         except source_http.SourceError as exc:
             if exc.code not in ("blocked_endpoint", "budget_exhausted", "time_budget_exhausted", "cooldown", "local_hourly_limit",
-                                "quota_store_unavailable"):
+                                "quota_store_unavailable", "provider_slot_unavailable",
+                                "study_time_budget_exhausted", "study_request_budget_exhausted"):
                 called = True
             raise
         called = True

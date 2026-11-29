@@ -38,7 +38,7 @@ _RULES = {
         "Pass the PMCID, including its PMC prefix."),
     ("arxiv", "search"): (
         "Find a preprint in fields such as physics, mathematics, astronomy or computer science.",
-        "Use a few distinctive topic or title words. The adapter requires every word, so omit question wording and query operators."),
+        'Use a few distinctive words for topic search. To look for a named tool in the authors’ abstracts, put its name in double quotes and add required topic words outside them, e.g. "Example Framework" turbines. Inspect the returned abstract sentence for actual use.'),
     ("arxiv", "resolve"): (
         "Identify a preprint or the exact revision cited by an author.",
         "Copy the arXiv ID and retain vN for a specific revision. Treat any journal DOI as a related publication."),

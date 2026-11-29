@@ -1,18 +1,23 @@
-"""Cross-process rolling-hour admission for anonymous OpenAIRE requests."""
+"""Coordinate provider request limits across CLI and MCP processes on this host."""
 import os
 import sqlite3
 import sys
 import time
-from contextlib import closing
+from contextlib import closing, contextmanager
 from pathlib import Path
 
 
 _HOUR_NS = 3600 * 1_000_000_000
 _ATTEMPTS_PER_HOUR = 60
+_ARXIV_INTERVAL = 3.1
 
 
 class LimitReached(Exception):
     """Safe reason for declining an HTTP attempt."""
+
+
+class SlotTimeout(Exception):
+    """The provider's next request cannot start within the current search budget."""
 
 
 def _database_path():
@@ -25,6 +30,39 @@ def _database_path():
         xdg = os.environ.get("XDG_CACHE_HOME", "")
         root = Path(xdg) if os.path.isabs(xdg) else Path.home() / ".cache"
     return root / "sprut-search" / "openaire-quota.sqlite3"
+
+
+@contextmanager
+def connection_slot(host, deadline):
+    """Serialize arXiv requests, including retries, until the response is closed."""
+    if host != "export.arxiv.org":
+        yield
+        return
+    wait = deadline - time.monotonic() - _ARXIV_INTERVAL
+    if wait <= 0:
+        raise SlotTimeout
+    db = None
+    try:
+        try:
+            path = _database_path().with_name("arxiv-connection.sqlite3")
+            path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+            db = sqlite3.connect(path, timeout=wait, isolation_level=None)
+            # This database serves only as a process lock. SQLite releases the
+            # writer slot even if the client is killed in the middle of a read.
+            db.execute("BEGIN IMMEDIATE")
+        except (OSError, RuntimeError, sqlite3.Error) as exc:
+            if isinstance(exc, sqlite3.OperationalError) and str(exc) == "database is locked":
+                raise SlotTimeout from None
+            raise LimitReached("quota_store_unavailable") from None
+        if time.monotonic() + _ARXIV_INTERVAL >= deadline:
+            raise SlotTimeout
+        # Wait after acquiring the slot so a previous client's early exit or
+        # crash cannot skip the minimum gap. No request text is stored.
+        time.sleep(_ARXIV_INTERVAL)
+        yield
+    finally:
+        if db is not None:
+            db.close()
 
 
 def reserve(host):

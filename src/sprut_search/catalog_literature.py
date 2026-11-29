@@ -62,7 +62,10 @@ def entry(name, owner, docs, terms, aliases, **operations):
 ENTRIES = {
     "arxiv": entry("arXiv", "arXiv", "https://info.arxiv.org/help/api/user-manual.html",
                    "https://info.arxiv.org/help/api/tou.html", ["arXiv.org"],
-                   search=op("solar cells", "topic", "preprint metadata", fields=("year", "version", "relations"), cap="one connection; at least 3 seconds between API requests"),
+                   search=op("solar cells", "topic or quoted tool name with optional topic words", "preprint metadata",
+                             fields=("year", "version", "relations", "text", "locator", "attribution", "license_url"),
+                             cap="one connection; at least 3 seconds between API requests",
+                             reuse="arXiv API descriptive metadata including author abstracts is CC0 1.0. Article rights vary."),
                    resolve=op("1706.03762", "arXiv ID, optionally versioned", "preprint metadata", fields=("year", "version", "relations"), cap="one connection; at least 3 seconds between API requests")),
     "pubmed": entry("PubMed", "US National Library of Medicine", PUBMED, NCBI_TERMS, ["MEDLINE", "PMID"],
                     search=op("FAIR guiding principles", "topic", fields=NCBI_FIELDS, cap="one ESearch + one ESummary, shared E-utilities limit 3 requests/second"),
