@@ -1,0 +1,447 @@
+{
+  "date": "2026-11-29",
+  "code_commit": "e225444380b3545efdb523a175eec7fe157437c0",
+  "package": "0.2.0.dev12",
+  "wheel_sha256": "539debc6dbf582cd2a06d37143f0ceaee02b8dd7bde76f031aa506ae6520789b",
+  "method": "Ten network-backed calls through the installed stdio MCP client, two primary publications. Six variants of one result from Eriksen et al.; four variants from Cunniff et al. Each call began in a fresh process. No Hermes chat or agent comparison in this follow-up.",
+  "scope": "A manual-review comparison is arithmetic on the two candidate endpoints; the verdict concerns the whole assertion.",
+  "cases": {
+    "ocean_paraphrase": "A short paraphrase of the 2019 estimate. The public claim is stored in each row.",
+    "ocean_full_paragraph": "Results, sec#sec006/p[2]. We retained the complete paragraph and the printed labels of its figure and table links. Only the unit and multiplier on the reported interval were changed. The mean in parentheses was kept as printed.",
+    "grass_true": "The published plant-mass range, 0.005 through 5.816 g.",
+    "grass_wrong": "Retain both numbers and replace g with mg.",
+    "grass_converted": "5 through 5816 mg, same scope.",
+    "grass_scope": "Replace plant with seed, keep the original endpoints."
+  },
+  "sources": {
+    "Eriksen et al.": {
+      "doi": "10.1371/journal.pone.0281596",
+      "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0281596#article1.body1.sec3.p2",
+      "table": "https://doi.org/10.1371/journal.pone.0281596.t001",
+      "xml_sha256": "74e2d78cb18b57e33cf943898b2646a90d7a5e3cdedd198fa64c4d8711ece86b"
+    },
+    "Cunniff et al.": {
+      "doi": "10.1371/journal.pone.0087586",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3905035/#s2c4",
+      "xml_sha256": "50a8b033e754193516cf6f5255c6e73fd11f118cbf42c0cf21bfcca3716bf69d"
+    }
+  },
+  "runs": [
+    {
+      "case": "ocean_paraphrase_original",
+      "doi": "10.1371/journal.pone.0281596",
+      "claim_sha256": "f6d59d2e54c645eb23ce91a42b10a5fcd7c614c947e9d49c5bc92dc37b5592e9",
+      "verdict": "insufficient",
+      "reason": "no_matching_statement",
+      "status": "partial",
+      "seconds": 5.71,
+      "evidence": [],
+      "manual_review": [
+        {
+          "locator": "sec#sec006/p[2]",
+          "url": "https://europepmc.org/articles/PMC9994742#sec006",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "comparison": "equivalent",
+          "scope": "quantity_only",
+          "reported_kg": [
+            "1.1E+9",
+            "4.9E+9"
+          ],
+          "draft_kg": [
+            "1.1E+9",
+            "4.9E+9"
+          ]
+        },
+        {
+          "locator": "sec#sec005/p[3]",
+          "url": "https://europepmc.org/articles/PMC9994742#sec005",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "claim": "In 2019, 1.1–4.9 million tonnes of plastic were floating on the ocean surface worldwide."
+    },
+    {
+      "case": "ocean_paraphrase_wrong",
+      "doi": "10.1371/journal.pone.0281596",
+      "claim_sha256": "3d7f84170220fcc40c05794137cc7edba64346ccab6b34d8023f35496df2bd8f",
+      "verdict": "insufficient",
+      "reason": "no_matching_statement",
+      "status": "partial",
+      "seconds": 7.88,
+      "evidence": [],
+      "manual_review": [
+        {
+          "locator": "sec#sec006/p[2]",
+          "url": "https://europepmc.org/articles/PMC9994742#sec006",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "comparison": "different_value",
+          "scope": "quantity_only",
+          "reported_kg": [
+            "1.1E+9",
+            "4.9E+9"
+          ],
+          "draft_kg": [
+            "1.1E+6",
+            "4.9E+6"
+          ]
+        }
+      ],
+      "claim": "In 2019, 1.1–4.9 million kilograms of plastic were floating on the ocean surface worldwide."
+    },
+    {
+      "case": "ocean_paraphrase_converted",
+      "doi": "10.1371/journal.pone.0281596",
+      "claim_sha256": "5139b6fe18f1ca4149489892a0e5c964debe01abad1b686c15bc13ad67cbd5e2",
+      "verdict": "insufficient",
+      "reason": "no_matching_statement",
+      "status": "partial",
+      "seconds": 21.66,
+      "evidence": [],
+      "manual_review": [
+        {
+          "locator": "sec#sec006/p[2]",
+          "url": "https://europepmc.org/articles/PMC9994742#sec006",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "comparison": "equivalent",
+          "scope": "quantity_only",
+          "reported_kg": [
+            "1.1E+9",
+            "4.9E+9"
+          ],
+          "draft_kg": [
+            "1.1E+9",
+            "4.9E+9"
+          ]
+        }
+      ],
+      "claim": "In 2019, 1.1–4.9 billion kilograms of plastic were floating on the ocean surface worldwide."
+    },
+    {
+      "case": "ocean_full_paragraph_original",
+      "doi": "10.1371/journal.pone.0281596",
+      "claim_sha256": "5144db39124f52488cd20e829bd8ef46fff217f97ac221720321fccfd0c7cc71",
+      "verdict": "supports",
+      "reason": "reported_interval",
+      "status": "ok",
+      "seconds": 13.13,
+      "evidence": [
+        {
+          "locator": "sec#sec006/p[2]",
+          "url": "https://europepmc.org/articles/PMC9994742#sec006",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "manual_review": []
+    },
+    {
+      "case": "ocean_full_paragraph_wrong",
+      "doi": "10.1371/journal.pone.0281596",
+      "claim_sha256": "456b505248c5eaa003571949844e45423f4f31c7dd481ad5325271fbb4d28dee",
+      "verdict": "contradicts",
+      "reason": "different_range",
+      "status": "ok",
+      "seconds": 23.22,
+      "evidence": [
+        {
+          "locator": "sec#sec006/p[2]",
+          "url": "https://europepmc.org/articles/PMC9994742#sec006",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "manual_review": []
+    },
+    {
+      "case": "ocean_full_paragraph_converted",
+      "doi": "10.1371/journal.pone.0281596",
+      "claim_sha256": "0b43dd0749f42e2c67b21a1100c900973f2cc1d44da3fd020d480981b2e00bfe",
+      "verdict": "insufficient",
+      "reason": "no_matching_statement",
+      "status": "partial",
+      "seconds": 37.06,
+      "evidence": [],
+      "manual_review": []
+    },
+    {
+      "case": "grass_true",
+      "doi": "10.1371/journal.pone.0087586",
+      "claim_sha256": "56e3bec923185481e93c4f5df079da3650152071b9801a581c97b4a5f9b3c292",
+      "verdict": "supports",
+      "reason": "same_statement",
+      "status": "ok",
+      "seconds": 13.1,
+      "evidence": [
+        {
+          "locator": "sec#s2c4/p[1]/sentence[6]",
+          "url": "https://europepmc.org/articles/PMC3905035#s2c4",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "manual_review": []
+    },
+    {
+      "case": "grass_wrong",
+      "doi": "10.1371/journal.pone.0087586",
+      "claim_sha256": "e37583cd28e182bd2fed439e53be8e8aee19ffc0e17dec1694d4350238e09e36",
+      "verdict": "contradicts",
+      "reason": "different_range",
+      "status": "ok",
+      "seconds": 11.26,
+      "evidence": [
+        {
+          "locator": "sec#s2c4/p[1]/sentence[6]",
+          "url": "https://europepmc.org/articles/PMC3905035#s2c4",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "manual_review": []
+    },
+    {
+      "case": "grass_converted",
+      "doi": "10.1371/journal.pone.0087586",
+      "claim_sha256": "c69af570c32622a26f2c4657ae75a5937f486babb62e5523821a7c4606fc806b",
+      "verdict": "supports",
+      "reason": "same_statement",
+      "status": "ok",
+      "seconds": 8.73,
+      "evidence": [
+        {
+          "locator": "sec#s2c4/p[1]/sentence[6]",
+          "url": "https://europepmc.org/articles/PMC3905035#s2c4",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "manual_review": []
+    },
+    {
+      "case": "grass_scope",
+      "doi": "10.1371/journal.pone.0087586",
+      "claim_sha256": "718f696633c92000cef4eae7bd2639972473388af8e66428eefbca4c1fd03383",
+      "verdict": "insufficient",
+      "reason": "no_matching_statement",
+      "status": "partial",
+      "seconds": 27.71,
+      "evidence": [],
+      "manual_review": [
+        {
+          "locator": "sec#s2c4/p[1]/sentence[6]",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3905035/#s2c4",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "comparison": "equivalent",
+          "scope": "quantity_only",
+          "reported_kg": [
+            "0.000005",
+            "0.005816"
+          ],
+          "draft_kg": [
+            "0.000005",
+            "0.005816"
+          ]
+        }
+      ]
+    }
+  ],
+  "automated_tests": {
+    "python_versions": [
+      "3.10",
+      "3.13"
+    ],
+    "per_environment": 285,
+    "catalog_subset": 63
+  },
+  "structure_check": {
+    "analyzer": "https://github.com/Bor4brn/deslop-please/tree/acb918de6bc44d3add02840b6a6e450e30c00636",
+    "indexer": "@sourcegraph/scip-python@0.6.8",
+    "args": [
+      "--language",
+      "python",
+      "--json"
+    ],
+    "source_trees": "git archive; network disabled during indexing and analysis",
+    "before_commit": "17a0b45",
+    "after_commit": "e225444",
+    "before": {
+      "count": 4,
+      "diagnostics": [
+        {
+          "file": "src/sprut_search/sources.py",
+          "key": "sprut-search::catalog,sprut-search::catalog_core,sprut-search::sources",
+          "line": 139,
+          "lint": "module-cycle",
+          "message": "3 modules in `sprut-search` use each other in a circle",
+          "notes": [
+            "members: catalog, catalog_core, sources",
+            "src/sprut_search/sources.py:139:1: `sources` uses `catalog` by 1 item: lookup",
+            "src/sprut_search/catalog.py:21:1: `catalog` uses `catalog_core` by 3 items: BASES, ENTRIES, execute",
+            "src/sprut_search/catalog_core.py:69:1: `catalog_core` uses `sources` by 3 items: search, resolve, read_passages"
+          ]
+        },
+        {
+          "file": "src/sprut_search/catalog.py",
+          "key": "sprut-search::catalog::lookup,sprut-search::catalog_core::execute,sprut-search::sources::search",
+          "line": 114,
+          "lint": "tangle",
+          "message": "3 things know each other in a circle, across 3 modules",
+          "notes": [
+            "members: sprut-search::catalog::lookup, sprut-search::catalog_core::execute, sprut-search::sources::search",
+            "written in: sprut-search::catalog, sprut-search::catalog_core, sprut-search::sources",
+            "src/sprut_search/catalog.py:114:1: `sprut-search::catalog::lookup` knows `sprut-search::catalog_core::execute` by 1 item: execute",
+            "src/sprut_search/catalog_core.py:73:1: `sprut-search::catalog_core::execute` knows `sprut-search::sources::search` by 1 item: search",
+            "src/sprut_search/sources.py:139:1: `sprut-search::sources::search` knows `sprut-search::catalog::lookup` by 1 item: lookup"
+          ]
+        },
+        {
+          "file": null,
+          "key": "src/sprut_search/",
+          "line": null,
+          "lint": "wide-directory",
+          "message": "`src/sprut_search/` is wide: it holds 46 files and directories, more than 15",
+          "notes": [
+            "46 files: __init__.py, __main__.py, article_tables.py, brief.py, cancel.py, catalog.py, catalog_core.py, +39 more"
+          ]
+        },
+        {
+          "file": null,
+          "key": "tests/",
+          "line": null,
+          "lint": "wide-directory",
+          "message": "`tests/` is wide: it holds 37 files and directories, more than 15",
+          "notes": [
+            "37 files: stdio_fixture.py, test_agent_comparisons.py, test_article_tables.py, test_brief.py, test_catalog_core.py, test_catalog_integration.py, test_catalog_life.py, +30 more"
+          ]
+        }
+      ],
+      "fixed_allowed": 0,
+      "ok": false
+    },
+    "after": {
+      "count": 2,
+      "diagnostics": [
+        {
+          "file": null,
+          "key": "src/sprut_search/",
+          "line": null,
+          "lint": "wide-directory",
+          "message": "`src/sprut_search/` is wide: it holds 48 files and directories, more than 15",
+          "notes": [
+            "48 files: __init__.py, __main__.py, article_tables.py, brief.py, cancel.py, catalog.py, catalog_core.py, +41 more"
+          ]
+        },
+        {
+          "file": null,
+          "key": "tests/",
+          "line": null,
+          "lint": "wide-directory",
+          "message": "`tests/` is wide: it holds 37 files and directories, more than 15",
+          "notes": [
+            "37 files: stdio_fixture.py, test_agent_comparisons.py, test_article_tables.py, test_brief.py, test_catalog_core.py, test_catalog_integration.py, test_catalog_life.py, +30 more"
+          ]
+        }
+      ],
+      "fixed_allowed": 0,
+      "ok": false
+    }
+  },
+  "online_followup": {
+    "case": "ocean_full_paragraph_converted",
+    "mode": "fresh online call with locator from the publisher paragraph and archived JATS",
+    "locator_requested": "sec#sec006/p[2]",
+    "claim_sha256": "0b43dd0749f42e2c67b21a1100c900973f2cc1d44da3fd020d480981b2e00bfe",
+    "seconds": 29.82,
+    "verdict": "supports",
+    "reason": "reported_interval",
+    "status": "ok",
+    "coverage": [
+      {
+        "provider": "crossref",
+        "operation": "resolve",
+        "status": "ok",
+        "n_received": 1,
+        "reason": null
+      },
+      {
+        "provider": "europe_pmc",
+        "operation": "resolve",
+        "status": "ok",
+        "n_received": 1,
+        "reason": null
+      },
+      {
+        "provider": "datacite",
+        "operation": "resolve",
+        "status": "empty",
+        "n_received": 0,
+        "reason": null
+      },
+      {
+        "provider": "europe_pmc",
+        "operation": "read_passages",
+        "status": "ok",
+        "n_received": 378,
+        "reason": null
+      }
+    ],
+    "evidence_locators": [
+      "sec#sec006/p[2]"
+    ]
+  },
+  "archived_text_check": {
+    "method": "Run the same six assertion hashes against the installed matcher and the 378 passages parsed from the publisher-licensed archived XML.",
+    "runs": [
+      {
+        "case": "ocean_paraphrase_original",
+        "verdict": "insufficient",
+        "reason": "no_matching_statement",
+        "evidence_locators": [],
+        "reading_comparisons": [
+          "equivalent"
+        ]
+      },
+      {
+        "case": "ocean_paraphrase_wrong",
+        "verdict": "insufficient",
+        "reason": "no_matching_statement",
+        "evidence_locators": [],
+        "reading_comparisons": [
+          "different_value"
+        ]
+      },
+      {
+        "case": "ocean_paraphrase_converted",
+        "verdict": "insufficient",
+        "reason": "no_matching_statement",
+        "evidence_locators": [],
+        "reading_comparisons": [
+          "equivalent"
+        ]
+      },
+      {
+        "case": "ocean_full_paragraph_original",
+        "verdict": "supports",
+        "reason": "reported_interval",
+        "evidence_locators": [
+          "sec#sec006/p[2]"
+        ],
+        "reading_comparisons": []
+      },
+      {
+        "case": "ocean_full_paragraph_wrong",
+        "verdict": "contradicts",
+        "reason": "different_range",
+        "evidence_locators": [
+          "sec#sec006/p[2]"
+        ],
+        "reading_comparisons": []
+      },
+      {
+        "case": "ocean_full_paragraph_converted",
+        "verdict": "supports",
+        "reason": "reported_interval",
+        "evidence_locators": [
+          "sec#sec006/p[2]"
+        ],
+        "reading_comparisons": []
+      }
+    ]
+  },
+  "first_attempts": "Nine of ten live calls produced the expected combined result (verdict and locator or bounded manual comparison). The full-paragraph kilogram conversion returned insufficient with no located passage on its first call. Preserve that attempt separately from the repeat."
+}
