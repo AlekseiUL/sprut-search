@@ -20,11 +20,31 @@ For a public question about studies that used named software, start with one `sp
 
 Once a checked example answers the question, send the finding with its title, link and locator. Include other already checked results and say which requested part remains open. If that source fails, make a targeted check of another candidate or report what evidence was missing. A returned tool result and a delivered answer have separate elapsed times.
 
+#### Screen studies against a condition
+
+Apply the reader’s condition to each candidate. For example, “the authors ran this system themselves and measured an outcome” calls for checking the named system, who ran it and what the paper reports from those runs. Where the reader specifies a task, population or metric, check that the cited result covers it. Attribute reused values, including baselines copied into a comparison table, to their original study. A positive decision requires an outcome from the current authors’ own runs.
+
+- **Meets the condition.** The primary study reports the authors’ own runs of the requested system and an outcome from those runs that matches the condition.
+- **Does not meet the condition.** The paper directly establishes a mismatch with the requested system, method or outcome. An architectural comparison based on source code can establish the study’s scope.
+- **Unclear.** The available text cannot settle at least one required point. State what evidence is missing, such as an outcome linked to the run or a methods section that identifies the system. When only an abstract or record is available, state that scope.
+
+Give one short entry per study in a supplied list. Include the title and paper version, the decision, the decisive observation or specific gap, and the primary link and locator. Name the software version when reported. For an open search, put confirmed matches in the answer and label unresolved leads explicitly if they are useful. Count only confirmed matches.
+
 ### Ответ на вопрос о применении программы
 
 Начните с одного `sprut-search-call --brief research` с исходным публичным вопросом. В `query_en` добавляйте английские термины, если вопрос задаёт отдельный предмет исследования. В полном отчёте MCP проверьте `answer_context.first_check`, в кратком — `first_check`. Оно указывает на предложение в авторской аннотации. Откройте указанную версию работы и проверьте контекст. Уточните, какую программу применили сами авторы и что они с ней сделали. Для вывода об эффекте нужны соответствующие результаты.
 
 Когда подтверждённый пример закрывает вопрос, отправьте вывод с названием работы, ссылкой и местом в источнике. Добавьте уже проверенные примеры и назовите оставшийся пробел. Если ссылка недоступна, точечно проверьте другую работу или объясните, какого доказательства не хватило. Возврат результата инструмента и доставка ответа измеряются отдельно.
+
+#### Отбор работ по условию
+
+Примените условие читателя к каждой работе. Для условия «авторы сами запустили систему и измерили результат» проверьте, какая система участвовала, кто её запускал и что авторы сообщают по итогам этих запусков. Если читатель назвал задачу, популяцию или показатель, проверьте, что результат относится именно к ним. Заимствованные значения, включая базовые результаты, перенесённые в сравнительную таблицу, отнесите к исходной работе. Для положительного решения нужен результат собственных запусков проверяемых авторов.
+
+- **Подходит.** Первоисточник сообщает о запуске нужной системы самими авторами и приводит результат этих запусков, отвечающий условию.
+- **Не подходит.** Работа прямо показывает несовпадение системы, метода или результата с условием. Например, описание метода может установить, что сравнение ограничивалось анализом исходного кода.
+- **Неясно.** Доступный текст не позволяет проверить хотя бы один обязательный пункт. Назовите недостающее свидетельство, например результат конкретного запуска или раздел методов, который указывает систему. Отметьте, если доступна только аннотация или карточка.
+
+Для заданного списка дайте короткую строку по каждой статье. Включите название и версию работы, решение, подтверждающий факт или конкретный пробел, ссылку на первоисточник и точное место. Укажите версию программы, если авторы её сообщили. При открытом поиске в основной ответ включите подтверждённые работы. Если неподтверждённая находка помогает читателю, укажите её статус явно. Засчитывайте только подтверждённые работы.
 
 When translating a measurement or changing its prefix, copy the value and unit from the primary source, then compare the draft locally. For example, `sprut-search check-quantity '14 μcd/m²' '0.014 mcd/m²'` returns `equivalent`. The same original paired with `14 mcd/m²` returns `different_value`. For a result with an uncertainty, compare the point estimate and error separately and retain the type of interval. The result covers the two quantities supplied. Cite the paper and its location for the scientific claim. When a PDF text layer is ambiguous, check the printed table or the publisher's HTML and retain the original symbol. When checking a translated measurement, flag a terminology error only if a source shows that the translation changes the quantity being measured.
 
