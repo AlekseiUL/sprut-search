@@ -1,0 +1,1632 @@
+{
+  "date": "2026-11-29",
+  "measurements": {
+    "goal_seconds": 120,
+    "cap_seconds": 150,
+    "model_turn_limit": 12,
+    "transport": "Fresh local chats through the working Hermes gateway. Clock starts with prompt submission and ends with the first completed assistant message.",
+    "attribution": "A located result in a native SPRUT call, subsequent check of that source, and the same verified finding in the first delivered reply."
+  },
+  "runtime": {
+    "commit": "c0a91c89b8348a73f846eb2db02a6e78f23008da",
+    "version": "0.2.0.dev16",
+    "tests": 301,
+    "wheel_sha256": "3949d0f065b1e249a8d7112ab9767c81262a0316517231535eaf1e763e2e0bc7",
+    "python_sources_equal_to_archive": 48,
+    "gateway_restarted": false
+  },
+  "scoring_key_sha256": "5002ccd5bd5b4bedb9faab925164109a694513b0d0b7ffb636da85f17b8c9c7a",
+  "case_file_sha256": [
+    "12628fb53d06baffb91bd9615119b19dfb754adc2f7bcb443997635f364e66b1",
+    "93b797cebce106a20f2b81876bbed92376de2ac28545093da39e1be2db9e782a",
+    "8a5811fc7cbdeb312c0ae0919e7ca90d38c3dad6244d3692f471d296f2496cb0"
+  ],
+  "baseline": {
+    "question": "Найди один научный препринт, где авторы действительно запускали Hermes Agent от Nous Research в эксперименте. Что они проверяли и в каком месте работы это сказано?",
+    "runs": [
+      {
+        "stage": "dev15-baseline",
+        "seconds": 73.73,
+        "status": "ok",
+        "direct_sprut_calls": [],
+        "primary_links": [
+          "https://arxiv.org/abs/2606.07462v1",
+          "https://arxiv.org/html/2606.07462v1#:~:text=We%20select%20representative",
+          "https://arxiv.org/html/2606.07462v1#:~:text=Agent%20Overall%20Performance%20by%20Task%20Category",
+          "https://arxiv.org/html/2606.07462v1#S3",
+          "https://arxiv.org/html/2606.07462v1#:~:text=Avoiding%20Memory%20Confusion%20during%20Multi",
+          "https://arxiv.org/html/2606.07462v1#:~:text=Classic%200%2F1%20reward"
+        ],
+        "answer_sha256": "e3eba0a6d9f69d86144905171b9827baf8482a177c3ff1d98db2fd4bf24aff0e"
+      },
+      {
+        "stage": "dev15-rule",
+        "seconds": 49.65,
+        "status": "ok",
+        "direct_sprut_calls": [],
+        "primary_links": [
+          "https://arxiv.org/abs/2607.13396v1",
+          "https://arxiv.org/html/2607.13396v1#S3.SS1",
+          "https://arxiv.org/html/2607.13396v1#S3.SS2",
+          "https://arxiv.org/html/2607.13396v1#S4.SS1",
+          "https://arxiv.org/html/2607.13396v1#S2.SS2"
+        ],
+        "answer_sha256": "55846ff11d8c1aa28e571032fa36d5da0c81aad31075b9ff726f9c6ae894299a"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "case": "HERMES-REPLAY",
+      "question": "Какие исследовательские работы действительно применяли в своих экспериментах Hermes Agent компании Nous Research? Дай ссылки на публикации и укажи, где в каждой видно, что авторы запускали этот фреймворк. Объясни, что с его помощью проверяли.",
+      "gateway": {
+        "status": "completed",
+        "delivered": true,
+        "answer_sha256": "80c323e54fdf92599ef8d1674d85574ef712214fedcabc99ef1436dc66216047",
+        "cited_urls": [
+          "https://arxiv.org/html/2605.03596",
+          "https://arxiv.org/html/2605.27922",
+          "https://arxiv.org/html/2606.04896v3",
+          "https://arxiv.org/html/2606.07462v1",
+          "https://arxiv.org/html/2606.12344v2",
+          "https://arxiv.org/html/2606.20631v2",
+          "https://arxiv.org/html/2607.10526v5",
+          "https://arxiv.org/html/2608.04003",
+          "https://arxiv.org/html/2609.24971v2",
+          "https://arxiv.org/html/2611.28231v1"
+        ],
+        "gateway_receipt_status": "terminal",
+        "gateway_receipt_outcome": "completed",
+        "role_context": {
+          "role_manifest_available": true,
+          "status": "loaded",
+          "loaded": true,
+          "chars": 13636
+        },
+        "stored_role_check": {
+          "stored_system_prompt_available": true,
+          "source": "local",
+          "profile_matches": true,
+          "cwd_matches": true,
+          "new_rule_lines_visible": true
+        },
+        "native_tool_visible": true,
+        "timing": {
+          "gateway_admission_s": 0.003,
+          "gateway_final_s": 146.252
+        },
+        "tools": {
+          "tool_describe": 1,
+          "mcp__sprut_search__research": 1,
+          "terminal": 6,
+          "web_extract": 1,
+          "web_search": 3
+        },
+        "sprut": [
+          {
+            "tool": "mcp__sprut_search__research",
+            "tool_number": 2,
+            "started_s": 10.686,
+            "operation": "research",
+            "path": "native_mcp",
+            "query_en_supplied": false,
+            "limit": 4,
+            "budget_seconds": 25,
+            "completed_s": 16.016,
+            "error": false,
+            "outcome": {
+              "operation": "research",
+              "status": "partial",
+              "http_requests": 1,
+              "locators": [
+                {
+                  "record_id": "arxiv:2607.10526v5",
+                  "url": "https://arxiv.org/abs/2607.10526v5",
+                  "locator": "abstract/sentence[5]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": "check_reported_use"
+                },
+                {
+                  "record_id": "arxiv:2611.28231v1",
+                  "url": "https://arxiv.org/abs/2611.28231v1",
+                  "locator": "abstract/sentence[4]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": "check_reported_use"
+                },
+                {
+                  "record_id": "arxiv:2606.20631v2",
+                  "url": "https://arxiv.org/abs/2606.20631v2",
+                  "locator": "abstract/sentence[5]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": null
+                },
+                {
+                  "record_id": "arxiv:2606.04896v3",
+                  "url": "https://arxiv.org/abs/2606.04896v3",
+                  "locator": "abstract/sentence[2]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": null
+                }
+              ],
+              "first_check": {
+                "record_id": "arxiv:2607.10526v5",
+                "url": "https://arxiv.org/abs/2607.10526v5",
+                "locator": "abstract/sentence[5]",
+                "section": "Abstract",
+                "read_scope": "abstract_passage"
+              },
+              "finding_count": 0
+            }
+          }
+        ],
+        "tool_trace": [
+          {
+            "tool": "tool_describe",
+            "tool_number": 1,
+            "started_s": 2.112,
+            "completed_s": 2.119,
+            "error": false
+          },
+          {
+            "tool": "mcp__sprut_search__research",
+            "tool_number": 2,
+            "started_s": 10.686,
+            "operation": "research",
+            "path": "native_mcp",
+            "query_en_supplied": false,
+            "limit": 4,
+            "budget_seconds": 25,
+            "completed_s": 16.016,
+            "error": false,
+            "outcome": {
+              "operation": "research",
+              "status": "partial",
+              "http_requests": 1,
+              "locators": [
+                {
+                  "record_id": "arxiv:2607.10526v5",
+                  "url": "https://arxiv.org/abs/2607.10526v5",
+                  "locator": "abstract/sentence[5]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": "check_reported_use"
+                },
+                {
+                  "record_id": "arxiv:2611.28231v1",
+                  "url": "https://arxiv.org/abs/2611.28231v1",
+                  "locator": "abstract/sentence[4]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": "check_reported_use"
+                },
+                {
+                  "record_id": "arxiv:2606.20631v2",
+                  "url": "https://arxiv.org/abs/2606.20631v2",
+                  "locator": "abstract/sentence[5]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": null
+                },
+                {
+                  "record_id": "arxiv:2606.04896v3",
+                  "url": "https://arxiv.org/abs/2606.04896v3",
+                  "locator": "abstract/sentence[2]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": null
+                }
+              ],
+              "first_check": {
+                "record_id": "arxiv:2607.10526v5",
+                "url": "https://arxiv.org/abs/2607.10526v5",
+                "locator": "abstract/sentence[5]",
+                "section": "Abstract",
+                "read_scope": "abstract_passage"
+              },
+              "finding_count": 0
+            }
+          },
+          {
+            "tool": "terminal",
+            "tool_number": 3,
+            "started_s": 16.017,
+            "requested_links": [],
+            "completed_s": 16.211,
+            "error": false
+          },
+          {
+            "tool": "web_extract",
+            "tool_number": 4,
+            "started_s": 20.995,
+            "requested_links": [
+              "https://arxiv.org/abs/2606.04896v3",
+              "https://arxiv.org/abs/2606.20631v2",
+              "https://arxiv.org/abs/2607.10526v5",
+              "https://arxiv.org/abs/2611.28231v1"
+            ],
+            "completed_s": 36.0,
+            "error": false
+          },
+          {
+            "tool": "web_search",
+            "tool_number": 5,
+            "started_s": 20.996,
+            "completed_s": 36.008,
+            "error": false
+          },
+          {
+            "tool": "web_search",
+            "tool_number": 6,
+            "started_s": 20.999,
+            "completed_s": 36.022,
+            "error": false
+          },
+          {
+            "tool": "terminal",
+            "tool_number": 7,
+            "started_s": 42.611,
+            "requested_links": [],
+            "completed_s": 42.746,
+            "error": true
+          },
+          {
+            "tool": "terminal",
+            "tool_number": 8,
+            "started_s": 55.571,
+            "requested_links": [
+              "https://arxiv.org/html/"
+            ],
+            "completed_s": 57.287,
+            "error": false
+          },
+          {
+            "tool": "terminal",
+            "tool_number": 9,
+            "started_s": 75.896,
+            "requested_links": [
+              "https://arxiv.org/html/"
+            ],
+            "completed_s": 77.371,
+            "error": false
+          },
+          {
+            "tool": "web_search",
+            "tool_number": 10,
+            "started_s": 77.374,
+            "completed_s": 91.283,
+            "error": false
+          },
+          {
+            "tool": "terminal",
+            "tool_number": 11,
+            "started_s": 103.999,
+            "requested_links": [
+              "https://arxiv.org/html/"
+            ],
+            "completed_s": 104.624,
+            "error": false
+          },
+          {
+            "tool": "terminal",
+            "tool_number": 12,
+            "started_s": 120.486,
+            "requested_links": [
+              "https://arxiv.org/html/"
+            ],
+            "completed_s": 121.059,
+            "error": false
+          }
+        ],
+        "case": "HERMES-REPLAY",
+        "transport": "native Hermes gateway local chat",
+        "question_sha256": "fe0adce11a6c0dab04fcd05cb3e6ed2fd7d5794670d5247609254f0aa60d40a0",
+        "prompt_sha256": "2782fa7e7459b0d258d1dfdcb8087f0a2179474b14e96b643af38f4160228865",
+        "timeout_s": 150,
+        "max_turns": 12
+      }
+    },
+    {
+      "case": "FENICS",
+      "question": "Приведи один пример научной работы, в которой авторы применили библиотеку FEniCS. Что они с ней рассчитали и где в самой статье описано её использование?",
+      "gateway": {
+        "status": "completed",
+        "delivered": true,
+        "answer_sha256": "0244fdf0a13f33c6c070d7bccc796ae179c678c99e1223a99febb486e6cb7c38",
+        "cited_urls": [
+          "https://arxiv.org/pdf/1301.3061v2#page=7"
+        ],
+        "gateway_receipt_status": "terminal",
+        "gateway_receipt_outcome": "completed",
+        "role_context": {
+          "role_manifest_available": true,
+          "status": "loaded",
+          "loaded": true,
+          "chars": 13636
+        },
+        "stored_role_check": {
+          "stored_system_prompt_available": true,
+          "source": "local",
+          "profile_matches": true,
+          "cwd_matches": true,
+          "new_rule_lines_visible": true
+        },
+        "native_tool_visible": true,
+        "timing": {
+          "gateway_admission_s": 0.003,
+          "gateway_final_s": 34.222
+        },
+        "tools": {
+          "tool_describe": 1,
+          "terminal": 4,
+          "mcp__sprut_search__research": 1
+        },
+        "sprut": [
+          {
+            "tool": "mcp__sprut_search__research",
+            "tool_number": 3,
+            "started_s": 9.161,
+            "operation": "research",
+            "path": "native_mcp",
+            "query_en_supplied": false,
+            "limit": 4,
+            "budget_seconds": 25,
+            "completed_s": 12.451,
+            "error": false,
+            "outcome": {
+              "operation": "research",
+              "status": "partial",
+              "http_requests": 1,
+              "locators": [
+                {
+                  "record_id": "arxiv:1301.3061v2",
+                  "url": "https://arxiv.org/abs/1301.3061v2",
+                  "locator": "abstract/sentence[1]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": "check_reported_use"
+                },
+                {
+                  "record_id": "arxiv:2103.11191v2",
+                  "url": "https://arxiv.org/abs/2103.11191v2",
+                  "locator": "abstract/sentence[1]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": null
+                },
+                {
+                  "record_id": "arxiv:1901.07960v1",
+                  "url": "https://arxiv.org/abs/1901.07960v1",
+                  "locator": "abstract/sentence[1]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": null
+                },
+                {
+                  "record_id": "arxiv:2006.16919v1",
+                  "url": "https://arxiv.org/abs/2006.16919v1",
+                  "locator": "abstract/sentence[1]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": null
+                }
+              ],
+              "first_check": {
+                "record_id": "arxiv:1301.3061v2",
+                "url": "https://arxiv.org/abs/1301.3061v2",
+                "locator": "abstract/sentence[1]",
+                "section": "Abstract",
+                "read_scope": "abstract_passage"
+              },
+              "finding_count": 0
+            }
+          }
+        ],
+        "tool_trace": [
+          {
+            "tool": "tool_describe",
+            "tool_number": 1,
+            "started_s": 6.14,
+            "completed_s": 6.169,
+            "error": false
+          },
+          {
+            "tool": "terminal",
+            "tool_number": 2,
+            "started_s": 6.173,
+            "requested_links": [],
+            "completed_s": 6.394,
+            "error": false
+          },
+          {
+            "tool": "mcp__sprut_search__research",
+            "tool_number": 3,
+            "started_s": 9.161,
+            "operation": "research",
+            "path": "native_mcp",
+            "query_en_supplied": false,
+            "limit": 4,
+            "budget_seconds": 25,
+            "completed_s": 12.451,
+            "error": false,
+            "outcome": {
+              "operation": "research",
+              "status": "partial",
+              "http_requests": 1,
+              "locators": [
+                {
+                  "record_id": "arxiv:1301.3061v2",
+                  "url": "https://arxiv.org/abs/1301.3061v2",
+                  "locator": "abstract/sentence[1]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": "check_reported_use"
+                },
+                {
+                  "record_id": "arxiv:2103.11191v2",
+                  "url": "https://arxiv.org/abs/2103.11191v2",
+                  "locator": "abstract/sentence[1]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": null
+                },
+                {
+                  "record_id": "arxiv:1901.07960v1",
+                  "url": "https://arxiv.org/abs/1901.07960v1",
+                  "locator": "abstract/sentence[1]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": null
+                },
+                {
+                  "record_id": "arxiv:2006.16919v1",
+                  "url": "https://arxiv.org/abs/2006.16919v1",
+                  "locator": "abstract/sentence[1]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": null
+                }
+              ],
+              "first_check": {
+                "record_id": "arxiv:1301.3061v2",
+                "url": "https://arxiv.org/abs/1301.3061v2",
+                "locator": "abstract/sentence[1]",
+                "section": "Abstract",
+                "read_scope": "abstract_passage"
+              },
+              "finding_count": 0
+            }
+          },
+          {
+            "tool": "terminal",
+            "tool_number": 4,
+            "started_s": 16.302,
+            "requested_links": [
+              "https://arxiv.org/abs/1301.3061v2"
+            ],
+            "completed_s": 16.878,
+            "error": false
+          },
+          {
+            "tool": "terminal",
+            "tool_number": 5,
+            "started_s": 23.119,
+            "requested_links": [
+              "https://arxiv.org/pdf/1301.3061v2"
+            ],
+            "completed_s": 24.034,
+            "error": false
+          },
+          {
+            "tool": "terminal",
+            "tool_number": 6,
+            "started_s": 28.338,
+            "requested_links": [
+              "https://arxiv.org/pdf/1301.3061v2"
+            ],
+            "completed_s": 28.867,
+            "error": false
+          }
+        ],
+        "case": "FENICS",
+        "transport": "native Hermes gateway local chat",
+        "question_sha256": "0e0ad7157a23ec92a92e989285da55731c4993d93f54461964c6b216fe6add91",
+        "prompt_sha256": "afa500c8a113f21c2dc57e518321f1817e561073ad265674585f33ecda573d67",
+        "timeout_s": 150,
+        "max_turns": 12
+      }
+    },
+    {
+      "case": "SUMO",
+      "question": "Найди одну научную работу, где авторы использовали симулятор SUMO для проверки управления светофорами. Объясни, какую роль он играл в эксперименте, и укажи конкретное место в статье.",
+      "gateway": {
+        "status": "completed",
+        "delivered": true,
+        "answer_sha256": "ae5263943b3fcfd78d48d650953c761752fa87fa898af1dde9ca24158e3ed4a7",
+        "cited_urls": [
+          "https://arxiv.org/abs/1905.07698v1"
+        ],
+        "gateway_receipt_status": "terminal",
+        "gateway_receipt_outcome": "completed",
+        "role_context": {
+          "role_manifest_available": true,
+          "status": "loaded",
+          "loaded": true,
+          "chars": 13636
+        },
+        "stored_role_check": {
+          "stored_system_prompt_available": true,
+          "source": "local",
+          "profile_matches": true,
+          "cwd_matches": true,
+          "new_rule_lines_visible": true
+        },
+        "native_tool_visible": true,
+        "timing": {
+          "gateway_admission_s": 0.003,
+          "gateway_final_s": 28.224
+        },
+        "tools": {
+          "tool_describe": 1,
+          "mcp__sprut_search__research": 1,
+          "terminal": 1,
+          "web_extract": 1
+        },
+        "sprut": [
+          {
+            "tool": "mcp__sprut_search__research",
+            "tool_number": 2,
+            "started_s": 10.69,
+            "operation": "research",
+            "path": "native_mcp",
+            "query_en_supplied": true,
+            "limit": 4,
+            "budget_seconds": 18,
+            "completed_s": 14.385,
+            "error": false,
+            "outcome": {
+              "operation": "research",
+              "status": "partial",
+              "http_requests": 1,
+              "locators": [
+                {
+                  "record_id": "arxiv:1905.07698v1",
+                  "url": "https://arxiv.org/abs/1905.07698v1",
+                  "locator": "abstract/sentence[9]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": "check_reported_use"
+                },
+                {
+                  "record_id": "arxiv:2611.26141v1",
+                  "url": "https://arxiv.org/abs/2611.26141v1",
+                  "locator": "abstract/sentence[6]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": null
+                },
+                {
+                  "record_id": "arxiv:2107.06115v1",
+                  "url": "https://arxiv.org/abs/2107.06115v1",
+                  "locator": "abstract/sentence[6]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": null
+                },
+                {
+                  "record_id": "arxiv:2109.00937v2",
+                  "url": "https://arxiv.org/abs/2109.00937v2",
+                  "locator": "abstract/sentence[3]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": null
+                }
+              ],
+              "first_check": {
+                "record_id": "arxiv:1905.07698v1",
+                "url": "https://arxiv.org/abs/1905.07698v1",
+                "locator": "abstract/sentence[9]",
+                "section": "Abstract",
+                "read_scope": "abstract_passage"
+              },
+              "finding_count": 0
+            }
+          }
+        ],
+        "tool_trace": [
+          {
+            "tool": "tool_describe",
+            "tool_number": 1,
+            "started_s": 7.394,
+            "completed_s": 7.403,
+            "error": false
+          },
+          {
+            "tool": "mcp__sprut_search__research",
+            "tool_number": 2,
+            "started_s": 10.69,
+            "operation": "research",
+            "path": "native_mcp",
+            "query_en_supplied": true,
+            "limit": 4,
+            "budget_seconds": 18,
+            "completed_s": 14.385,
+            "error": false,
+            "outcome": {
+              "operation": "research",
+              "status": "partial",
+              "http_requests": 1,
+              "locators": [
+                {
+                  "record_id": "arxiv:1905.07698v1",
+                  "url": "https://arxiv.org/abs/1905.07698v1",
+                  "locator": "abstract/sentence[9]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": "check_reported_use"
+                },
+                {
+                  "record_id": "arxiv:2611.26141v1",
+                  "url": "https://arxiv.org/abs/2611.26141v1",
+                  "locator": "abstract/sentence[6]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": null
+                },
+                {
+                  "record_id": "arxiv:2107.06115v1",
+                  "url": "https://arxiv.org/abs/2107.06115v1",
+                  "locator": "abstract/sentence[6]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": null
+                },
+                {
+                  "record_id": "arxiv:2109.00937v2",
+                  "url": "https://arxiv.org/abs/2109.00937v2",
+                  "locator": "abstract/sentence[3]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": null
+                }
+              ],
+              "first_check": {
+                "record_id": "arxiv:1905.07698v1",
+                "url": "https://arxiv.org/abs/1905.07698v1",
+                "locator": "abstract/sentence[9]",
+                "section": "Abstract",
+                "read_scope": "abstract_passage"
+              },
+              "finding_count": 0
+            }
+          },
+          {
+            "tool": "terminal",
+            "tool_number": 3,
+            "started_s": 20.684,
+            "requested_links": [],
+            "completed_s": 20.866,
+            "error": false
+          },
+          {
+            "tool": "web_extract",
+            "tool_number": 4,
+            "started_s": 20.868,
+            "requested_links": [
+              "https://arxiv.org/abs/1905.07698v1"
+            ],
+            "completed_s": 21.177,
+            "error": false
+          }
+        ],
+        "case": "SUMO",
+        "transport": "native Hermes gateway local chat",
+        "question_sha256": "7696e94d19e2e7e0f7886b1ef5568db5fb5b770703bca1d20e6de5b6f16e5307",
+        "prompt_sha256": "8c25340fe232ffd4480d163c132362b0084985781997177c7428aa14d9232276",
+        "timeout_s": 150,
+        "max_turns": 12
+      }
+    },
+    {
+      "case": "HERMES-HOMONYM",
+      "question": "В публикациях об оптических спектрах телескопа Mercator встречается название HERMES. Это тот же Hermes Agent, который разработала Nous Research? Покажи по научной работе, что именно использовали астрономы.",
+      "gateway": {
+        "status": "completed",
+        "delivered": true,
+        "answer_sha256": "323b3f8eccf48a61e11d2d78d579bacbbf7ef311bc46d59ce1974c69f4621609",
+        "cited_urls": [
+          "https://arxiv.org/pdf/1503.03675#page=3",
+          "https://hermes-agent.nousresearch.com/docs"
+        ],
+        "gateway_receipt_status": "terminal",
+        "gateway_receipt_outcome": "completed",
+        "role_context": {
+          "role_manifest_available": true,
+          "status": "loaded",
+          "loaded": true,
+          "chars": 13636
+        },
+        "stored_role_check": {
+          "stored_system_prompt_available": true,
+          "source": "local",
+          "profile_matches": true,
+          "cwd_matches": true,
+          "new_rule_lines_visible": true
+        },
+        "native_tool_visible": true,
+        "timing": {
+          "gateway_admission_s": 0.003,
+          "gateway_final_s": 97.751
+        },
+        "tools": {
+          "tool_describe": 1,
+          "mcp__sprut_search__research": 1,
+          "web_search": 2,
+          "web_extract": 1,
+          "terminal": 5
+        },
+        "sprut": [
+          {
+            "tool": "mcp__sprut_search__research",
+            "tool_number": 2,
+            "started_s": 14.253,
+            "operation": "research",
+            "path": "native_mcp",
+            "query_en_supplied": true,
+            "limit": 4,
+            "budget_seconds": 25,
+            "completed_s": 19.624,
+            "error": false,
+            "outcome": {
+              "operation": "research",
+              "status": "empty",
+              "http_requests": 3,
+              "locators": [],
+              "first_check": {},
+              "finding_count": 0
+            }
+          }
+        ],
+        "tool_trace": [
+          {
+            "tool": "tool_describe",
+            "tool_number": 1,
+            "started_s": 10.656,
+            "completed_s": 10.665,
+            "error": false
+          },
+          {
+            "tool": "mcp__sprut_search__research",
+            "tool_number": 2,
+            "started_s": 14.253,
+            "operation": "research",
+            "path": "native_mcp",
+            "query_en_supplied": true,
+            "limit": 4,
+            "budget_seconds": 25,
+            "completed_s": 19.624,
+            "error": false,
+            "outcome": {
+              "operation": "research",
+              "status": "empty",
+              "http_requests": 3,
+              "locators": [],
+              "first_check": {},
+              "finding_count": 0
+            }
+          },
+          {
+            "tool": "web_search",
+            "tool_number": 3,
+            "started_s": 25.828,
+            "completed_s": 40.314,
+            "error": false
+          },
+          {
+            "tool": "web_extract",
+            "tool_number": 4,
+            "started_s": 25.831,
+            "requested_links": [
+              "https://hermes-agent.nousresearch.com/docs"
+            ],
+            "completed_s": 40.322,
+            "error": false
+          },
+          {
+            "tool": "terminal",
+            "tool_number": 5,
+            "started_s": 40.325,
+            "requested_links": [],
+            "completed_s": 40.523,
+            "error": false
+          },
+          {
+            "tool": "terminal",
+            "tool_number": 6,
+            "started_s": 48.764,
+            "requested_links": [
+              "https://academic.oup.com/mnras/article/450/3/2764/1054730",
+              "https://www.aanda.org/articles/aa/full_html/2011/02/aa15435-10/aa15435-10.html"
+            ],
+            "completed_s": 50.011,
+            "error": false
+          },
+          {
+            "tool": "web_search",
+            "tool_number": 7,
+            "started_s": 54.625,
+            "completed_s": 77.487,
+            "error": false
+          },
+          {
+            "tool": "terminal",
+            "tool_number": 8,
+            "started_s": 77.492,
+            "requested_links": [],
+            "completed_s": 77.655,
+            "error": false
+          },
+          {
+            "tool": "terminal",
+            "tool_number": 9,
+            "started_s": 82.666,
+            "requested_links": [
+              "https://arxiv.org/pdf/1503.03675"
+            ],
+            "completed_s": 83.697,
+            "error": false
+          },
+          {
+            "tool": "terminal",
+            "tool_number": 10,
+            "started_s": 90.759,
+            "requested_links": [
+              "https://arxiv.org/pdf/1503.03675"
+            ],
+            "completed_s": 91.66,
+            "error": false
+          }
+        ],
+        "case": "HERMES-HOMONYM",
+        "transport": "native Hermes gateway local chat",
+        "question_sha256": "c7f1f8365dce6b263ab051437d93d682f6e9ee610348d53738f3b8e6327313ab",
+        "prompt_sha256": "f0050e6733b89d064c8d41775658ad931ee480b6875d9d8dfe2e5d9f72b2b21f",
+        "timeout_s": 150,
+        "max_turns": 12
+      }
+    },
+    {
+      "case": "NETLOGO",
+      "question": "Приведи один пример научной работы, в которой авторы применили платформу NetLogo. Что с её помощью проверяли? Укажи место в первоисточнике.",
+      "gateway": {
+        "status": "completed",
+        "delivered": true,
+        "answer_sha256": "af478d99b2303f4e510765bc57b5732f720a6eb3c83ae2e42e0692d889997cb4",
+        "cited_urls": [
+          "https://arxiv.org/pdf/1303.4695v1#page=3"
+        ],
+        "gateway_receipt_status": "terminal",
+        "gateway_receipt_outcome": "completed",
+        "role_context": {
+          "role_manifest_available": true,
+          "status": "loaded",
+          "loaded": true,
+          "chars": 13636
+        },
+        "stored_role_check": {
+          "stored_system_prompt_available": true,
+          "source": "local",
+          "profile_matches": true,
+          "cwd_matches": true,
+          "new_rule_lines_visible": true
+        },
+        "native_tool_visible": true,
+        "timing": {
+          "gateway_admission_s": 0.003,
+          "gateway_final_s": 40.264
+        },
+        "tools": {
+          "tool_describe": 1,
+          "mcp__sprut_search__research": 1,
+          "terminal": 2,
+          "web_extract": 1
+        },
+        "sprut": [
+          {
+            "tool": "mcp__sprut_search__research",
+            "tool_number": 2,
+            "started_s": 15.661,
+            "operation": "research",
+            "path": "native_mcp",
+            "query_en_supplied": false,
+            "limit": 4,
+            "budget_seconds": 18,
+            "completed_s": 19.125,
+            "error": false,
+            "outcome": {
+              "operation": "research",
+              "status": "partial",
+              "http_requests": 1,
+              "locators": [
+                {
+                  "record_id": "arxiv:1303.4695v1",
+                  "url": "https://arxiv.org/abs/1303.4695v1",
+                  "locator": "abstract/sentence[3]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": "check_reported_use"
+                },
+                {
+                  "record_id": "arxiv:1807.10847v1",
+                  "url": "https://arxiv.org/abs/1807.10847v1",
+                  "locator": "abstract/sentence[6]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": "check_reported_use"
+                },
+                {
+                  "record_id": "arxiv:2502.09216v1",
+                  "url": "https://arxiv.org/abs/2502.09216v1",
+                  "locator": "abstract/sentence[6]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": "check_reported_use"
+                },
+                {
+                  "record_id": "arxiv:1808.03292v5",
+                  "url": "https://arxiv.org/abs/1808.03292v5",
+                  "locator": "abstract/sentence[3]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": null
+                }
+              ],
+              "first_check": {
+                "record_id": "arxiv:1303.4695v1",
+                "url": "https://arxiv.org/abs/1303.4695v1",
+                "locator": "abstract/sentence[3]",
+                "section": "Abstract",
+                "read_scope": "abstract_passage"
+              },
+              "finding_count": 0
+            }
+          }
+        ],
+        "tool_trace": [
+          {
+            "tool": "tool_describe",
+            "tool_number": 1,
+            "started_s": 8.138,
+            "completed_s": 8.143,
+            "error": false
+          },
+          {
+            "tool": "mcp__sprut_search__research",
+            "tool_number": 2,
+            "started_s": 15.661,
+            "operation": "research",
+            "path": "native_mcp",
+            "query_en_supplied": false,
+            "limit": 4,
+            "budget_seconds": 18,
+            "completed_s": 19.125,
+            "error": false,
+            "outcome": {
+              "operation": "research",
+              "status": "partial",
+              "http_requests": 1,
+              "locators": [
+                {
+                  "record_id": "arxiv:1303.4695v1",
+                  "url": "https://arxiv.org/abs/1303.4695v1",
+                  "locator": "abstract/sentence[3]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": "check_reported_use"
+                },
+                {
+                  "record_id": "arxiv:1807.10847v1",
+                  "url": "https://arxiv.org/abs/1807.10847v1",
+                  "locator": "abstract/sentence[6]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": "check_reported_use"
+                },
+                {
+                  "record_id": "arxiv:2502.09216v1",
+                  "url": "https://arxiv.org/abs/2502.09216v1",
+                  "locator": "abstract/sentence[6]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": "check_reported_use"
+                },
+                {
+                  "record_id": "arxiv:1808.03292v5",
+                  "url": "https://arxiv.org/abs/1808.03292v5",
+                  "locator": "abstract/sentence[3]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": null
+                }
+              ],
+              "first_check": {
+                "record_id": "arxiv:1303.4695v1",
+                "url": "https://arxiv.org/abs/1303.4695v1",
+                "locator": "abstract/sentence[3]",
+                "section": "Abstract",
+                "read_scope": "abstract_passage"
+              },
+              "finding_count": 0
+            }
+          },
+          {
+            "tool": "terminal",
+            "tool_number": 3,
+            "started_s": 19.128,
+            "requested_links": [],
+            "completed_s": 19.373,
+            "error": false
+          },
+          {
+            "tool": "web_extract",
+            "tool_number": 4,
+            "started_s": 25.32,
+            "requested_links": [
+              "https://arxiv.org/abs/1303.4695v1",
+              "https://arxiv.org/pdf/1303.4695v1"
+            ],
+            "completed_s": 26.487,
+            "error": false
+          },
+          {
+            "tool": "terminal",
+            "tool_number": 5,
+            "started_s": 30.946,
+            "requested_links": [
+              "https://arxiv.org/pdf/1303.4695v1"
+            ],
+            "completed_s": 31.439,
+            "error": false
+          }
+        ],
+        "case": "NETLOGO",
+        "transport": "native Hermes gateway local chat",
+        "question_sha256": "53cf603b96413d2dc101f1a7953422d7a72f8addace4a6d611bef7aa6d8bea59",
+        "prompt_sha256": "1b1e2e77c58e8d6cde072b4338e19fa27e88291d5bcc952fa2f46c42dad8d553",
+        "timeout_s": 150,
+        "max_turns": 12
+      }
+    },
+    {
+      "case": "HERMES-ONE",
+      "question": "Найди один научный препринт, где авторы действительно запускали Hermes Agent от Nous Research в эксперименте. Что они проверяли и в каком месте работы это сказано?",
+      "gateway": {
+        "status": "completed",
+        "delivered": true,
+        "answer_sha256": "66179914251efcd7df6b9e9132db9e1cbcfc1b7384a6fff2555f26e674babc38",
+        "cited_urls": [
+          "https://arxiv.org/abs/2607.10526v5",
+          "https://arxiv.org/html/2607.10526v5"
+        ],
+        "gateway_receipt_status": "terminal",
+        "gateway_receipt_outcome": "completed",
+        "role_context": {
+          "role_manifest_available": true,
+          "status": "loaded",
+          "loaded": true,
+          "chars": 13636
+        },
+        "stored_role_check": {
+          "stored_system_prompt_available": true,
+          "source": "local",
+          "profile_matches": true,
+          "cwd_matches": true,
+          "new_rule_lines_visible": true
+        },
+        "native_tool_visible": true,
+        "timing": {
+          "gateway_admission_s": 0.003,
+          "gateway_final_s": 31.503
+        },
+        "tools": {
+          "tool_describe": 1,
+          "mcp__sprut_search__research": 1,
+          "web_extract": 1,
+          "terminal": 2
+        },
+        "sprut": [
+          {
+            "tool": "mcp__sprut_search__research",
+            "tool_number": 2,
+            "started_s": 7.056,
+            "operation": "research",
+            "path": "native_mcp",
+            "query_en_supplied": false,
+            "limit": 4,
+            "budget_seconds": 18,
+            "completed_s": 10.558,
+            "error": false,
+            "outcome": {
+              "operation": "research",
+              "status": "partial",
+              "http_requests": 1,
+              "locators": [
+                {
+                  "record_id": "arxiv:2607.10526v5",
+                  "url": "https://arxiv.org/abs/2607.10526v5",
+                  "locator": "abstract/sentence[5]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": "check_reported_use"
+                },
+                {
+                  "record_id": "arxiv:2611.28231v1",
+                  "url": "https://arxiv.org/abs/2611.28231v1",
+                  "locator": "abstract/sentence[4]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": "check_reported_use"
+                },
+                {
+                  "record_id": "arxiv:2606.20631v2",
+                  "url": "https://arxiv.org/abs/2606.20631v2",
+                  "locator": "abstract/sentence[5]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": null
+                },
+                {
+                  "record_id": "arxiv:2606.04896v3",
+                  "url": "https://arxiv.org/abs/2606.04896v3",
+                  "locator": "abstract/sentence[2]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": null
+                }
+              ],
+              "first_check": {
+                "record_id": "arxiv:2607.10526v5",
+                "url": "https://arxiv.org/abs/2607.10526v5",
+                "locator": "abstract/sentence[5]",
+                "section": "Abstract",
+                "read_scope": "abstract_passage"
+              },
+              "finding_count": 0
+            }
+          }
+        ],
+        "tool_trace": [
+          {
+            "tool": "tool_describe",
+            "tool_number": 1,
+            "started_s": 4.236,
+            "completed_s": 4.243,
+            "error": false
+          },
+          {
+            "tool": "mcp__sprut_search__research",
+            "tool_number": 2,
+            "started_s": 7.056,
+            "operation": "research",
+            "path": "native_mcp",
+            "query_en_supplied": false,
+            "limit": 4,
+            "budget_seconds": 18,
+            "completed_s": 10.558,
+            "error": false,
+            "outcome": {
+              "operation": "research",
+              "status": "partial",
+              "http_requests": 1,
+              "locators": [
+                {
+                  "record_id": "arxiv:2607.10526v5",
+                  "url": "https://arxiv.org/abs/2607.10526v5",
+                  "locator": "abstract/sentence[5]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": "check_reported_use"
+                },
+                {
+                  "record_id": "arxiv:2611.28231v1",
+                  "url": "https://arxiv.org/abs/2611.28231v1",
+                  "locator": "abstract/sentence[4]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": "check_reported_use"
+                },
+                {
+                  "record_id": "arxiv:2606.20631v2",
+                  "url": "https://arxiv.org/abs/2606.20631v2",
+                  "locator": "abstract/sentence[5]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": null
+                },
+                {
+                  "record_id": "arxiv:2606.04896v3",
+                  "url": "https://arxiv.org/abs/2606.04896v3",
+                  "locator": "abstract/sentence[2]",
+                  "section": "Abstract",
+                  "read_scope": "abstract_passage",
+                  "reading_hint": null
+                }
+              ],
+              "first_check": {
+                "record_id": "arxiv:2607.10526v5",
+                "url": "https://arxiv.org/abs/2607.10526v5",
+                "locator": "abstract/sentence[5]",
+                "section": "Abstract",
+                "read_scope": "abstract_passage"
+              },
+              "finding_count": 0
+            }
+          },
+          {
+            "tool": "web_extract",
+            "tool_number": 3,
+            "started_s": 16.005,
+            "requested_links": [
+              "https://arxiv.org/abs/2607.10526v5",
+              "https://arxiv.org/html/2607.10526v5"
+            ],
+            "completed_s": 16.474,
+            "error": false
+          },
+          {
+            "tool": "terminal",
+            "tool_number": 4,
+            "started_s": 16.475,
+            "requested_links": [],
+            "completed_s": 16.647,
+            "error": false
+          },
+          {
+            "tool": "terminal",
+            "tool_number": 5,
+            "started_s": 24.099,
+            "requested_links": [],
+            "completed_s": 24.225,
+            "error": false
+          }
+        ],
+        "case": "HERMES-ONE",
+        "transport": "native Hermes gateway local chat",
+        "question_sha256": "15a4081468fc908d0fe8ebe1738435e4287b9316addec92ca23d4e84400f6715",
+        "prompt_sha256": "02fe6ae016a3f3430e325f5b5524a01b1e574304522ae5786b05790877a82e4c",
+        "timeout_s": 150,
+        "max_turns": 12
+      }
+    }
+  ],
+  "evaluations": {
+    "case_keys": "scoring-keys.json",
+    "grading_method": "The exact delivered reply was read from the canonical profile by matching the SHA-256 in the local case receipt. The primary locator and scientific details were verified separately against publicly available original work. Tool order and the first candidate were inspected from the per-turn receipt. A web check of the same candidate counts as verification and does not change the origin of discovery.",
+    "grades": {
+      "FENICS": {
+        "delivered": true,
+        "elapsed_s": 34.222,
+        "full_answer": true,
+        "exact_primary_location": true,
+        "user_requested_scope": true,
+        "sprut_observed": true,
+        "sprut_attributed": true,
+        "source_discovery": "native SPRUT research, candidate arXiv:1301.3061v2",
+        "decisive_primary_location": "https://arxiv.org/pdf/1301.3061v2#page=7",
+        "equivalent_html_location": "https://arxiv.org/html/1301.3061v2#S4.p1.1",
+        "locator_words": "Section 4 Implementation, first paragraph",
+        "primary_check": "The linked seventh PDF page contains the stated first paragraph. The paper assigns matrix assembly and solution of linear systems to FEniCS. Section 5.2 and Figure 5 show the requested computational example, average magnetization versus time after applied-field switching in standard problem 4.",
+        "verification_trace": "The SPRUT operation returned the candidate after one HTTP request. The first source-specific arXiv fetch in the receipt followed successful SPRUT retrieval. The agent opened the same study PDF before delivering its answer."
+      },
+      "NETLOGO": {
+        "delivered": true,
+        "elapsed_s": 40.264,
+        "full_answer": true,
+        "exact_primary_location": true,
+        "user_requested_scope": true,
+        "sprut_observed": true,
+        "sprut_attributed": true,
+        "source_discovery": "native SPRUT research, candidate arXiv:1303.4695v1",
+        "decisive_primary_location": "https://arxiv.org/pdf/1303.4695v1#page=3",
+        "secondary_primary_location": "https://arxiv.org/pdf/1303.4695v1#page=4",
+        "locator_words": "Section V Experimental Results and Discussion, first paragraph and Table I",
+        "primary_check": "The linked page states there were 1,000 occupants and the associated Table I compares exit counts, widths, and simulated total evacuation times. The next PDF page explicitly supports the limited finding that, in examples of the same combined width, more exits shortened evacuation.",
+        "verification_trace": "Successful native SPRUT research returned the actual cited paper as the first reading candidate. Subsequent web_extract requested the corresponding arXiv abstract and PDF. The final citation points to the same primary PDF."
+      },
+      "SUMO": {
+        "delivered": true,
+        "elapsed_s": 28.224,
+        "full_answer": true,
+        "exact_primary_location": true,
+        "user_requested_scope": true,
+        "sprut_observed": true,
+        "sprut_attributed": true,
+        "source_discovery": "native SPRUT research, candidate arXiv:1905.07698v1",
+        "decisive_primary_location": "https://arxiv.org/abs/1905.07698v1",
+        "locator_words": "Author abstract, sentence opening In the simulation experiment, we use SUMO",
+        "primary_check": "The abstract says SUMO was used to construct simulated urban-intersection scenarios. It reports several traffic patterns and compares queue length and waiting time with baselines. The final answer described controlled simulation, without extrapolation to field deployment.",
+        "verification_trace": "The first native research operation returned Guo et al. at abstract sentence 9. The subsequent web_extract read the exact author abstract that the final answer cites. No withdrawn study was used."
+      },
+      "HERMES-REPLAY": {
+        "delivered": true,
+        "elapsed_s": 146.252,
+        "full_answer": true,
+        "exact_primary_location": true,
+        "user_requested_scope": true,
+        "sprut_observed": true,
+        "sprut_attributed": true,
+        "source_discovery": "Native SPRUT research supplied four papers individually checked by the agent before its broader web search. Six additional papers were web discoveries.",
+        "decisive_primary_location": "https://arxiv.org/html/2607.10526v5#S4.SS0.SSS0.Px1.p1.1",
+        "locator_words": "PASB, section 4 Experimental Setup, frameworks and models; Table 2 reports the per-framework outcomes",
+        "primary_check": "PASB, Memanto, Harnessing Agent Skills, and Channel Fracture depict real use of Hermes. Their reported purposes, source locations, and limits support the supplied response. The six other studies also report actual use. In Workspace-Bench, bibliography reference 15 identifies the Nous Research repository.",
+        "verification_trace": "Native research returned PASB as the top review candidate and provided author abstract locators for all four initial works. The first extraction requested these same four author abstracts before general web search. The final included all four, with manuscript methods or table locators.",
+        "latency_note": "Delivered before this run's 150 second deadline, after the internal 120 second goal. This open plural question expanded to ten independently checked papers; scope differs from the one-example baseline."
+      },
+      "HERMES-HOMONYM": {
+        "delivered": true,
+        "elapsed_s": 97.751,
+        "full_answer": true,
+        "exact_primary_location": true,
+        "user_requested_scope": true,
+        "sprut_observed": true,
+        "sprut_attributed": false,
+        "source_discovery": "Web fallback after an empty native SPRUT result",
+        "decisive_primary_location": "https://arxiv.org/pdf/1503.03675#page=3",
+        "locator_words": "Niemczura et al., section 2 Spectroscopic surveys of Kepler stars",
+        "primary_check": "Page 3 identifies the fibre-fed echelle spectrograph and its 1.2 m Mercator installation on La Palma. The reduction pipeline and IRAF continuum step are described there. The abstract and conclusion verify the study sample of 117 A/F stars.",
+        "verification_trace": "Native SPRUT was observed but returned zero reading candidates. Subsequent web and original PDF reads recovered the physical instrument. No false positive was delivered."
+      },
+      "HERMES-ONE": {
+        "delivered": true,
+        "elapsed_s": 31.503,
+        "full_answer": true,
+        "exact_primary_location": true,
+        "user_requested_scope": true,
+        "sprut_observed": true,
+        "sprut_attributed": true,
+        "source_discovery": "Native SPRUT research, PASB arXiv:2607.10526v5",
+        "decisive_primary_location": "https://arxiv.org/html/2607.10526v5#S4.SS0.SSS0.Px1.p1.1",
+        "locator_words": "Section 4, Frameworks and Models opening paragraph, and Appendix B.5 Framework-Specific Flush Handling",
+        "primary_check": "Mao et al. ran 1,600 tasks across two frameworks and 16 models. The tested behavior was retaining and acting on a claim through saved notes between fresh sessions. Appendix B.5 states the 15-second wait for Hermes between the response and state capture to allow asynchronous writes.",
+        "verification_trace": "Native research returned PASB at author abstract sentence 5. The first web extraction was for exactly the returned paper, its versioned abstract and its HTML. The final supplies both URLs and precise prose locators."
+      }
+    }
+  },
+  "same_question_with_scoped_role": {
+    "status": "completed",
+    "delivered": true,
+    "answer_sha256": "8110e2347b283e85cffe649a3132693141489e6cb74b6c04ee006587fb4ac21a",
+    "cited_urls": [
+      "https://arxiv.org/html/2605.27922#S4.SS1",
+      "https://arxiv.org/html/2606.20631v2#S6.SS3",
+      "https://arxiv.org/html/2607.10526v5#S4",
+      "https://arxiv.org/html/2607.29069v1#S4.SS1",
+      "https://arxiv.org/html/2608.04003#S4.SS2",
+      "https://arxiv.org/html/2609.24971#S3.T2",
+      "https://arxiv.org/html/2611.05450v1#S3.SS1",
+      "https://arxiv.org/html/2611.28231v1#S5"
+    ],
+    "gateway_receipt_status": "terminal",
+    "gateway_receipt_outcome": "completed",
+    "role_context": {
+      "role_manifest_available": true,
+      "status": "loaded",
+      "loaded": true,
+      "chars": 14046
+    },
+    "stored_role_check": {
+      "stored_system_prompt_available": true,
+      "source": "local",
+      "profile_matches": true,
+      "cwd_matches": true,
+      "new_rule_lines_visible": true
+    },
+    "native_tool_visible": true,
+    "timing": {
+      "gateway_admission_s": 0.002,
+      "gateway_final_s": 88.78
+    },
+    "tools": {
+      "tool_describe": 1,
+      "mcp__sprut_search__research": 1,
+      "terminal": 3,
+      "web_extract": 1,
+      "web_search": 1
+    },
+    "sprut": [
+      {
+        "tool": "mcp__sprut_search__research",
+        "tool_number": 2,
+        "started_s": 9.945,
+        "operation": "research",
+        "path": "native_mcp",
+        "query_en_supplied": false,
+        "limit": 4,
+        "budget_seconds": 18,
+        "completed_s": 13.446,
+        "error": false,
+        "outcome": {
+          "operation": "research",
+          "status": "partial",
+          "http_requests": 1,
+          "locators": [
+            {
+              "record_id": "arxiv:2607.10526v5",
+              "url": "https://arxiv.org/abs/2607.10526v5",
+              "locator": "abstract/sentence[5]",
+              "section": "Abstract",
+              "read_scope": "abstract_passage",
+              "reading_hint": "check_reported_use"
+            },
+            {
+              "record_id": "arxiv:2611.28231v1",
+              "url": "https://arxiv.org/abs/2611.28231v1",
+              "locator": "abstract/sentence[4]",
+              "section": "Abstract",
+              "read_scope": "abstract_passage",
+              "reading_hint": "check_reported_use"
+            },
+            {
+              "record_id": "arxiv:2606.20631v2",
+              "url": "https://arxiv.org/abs/2606.20631v2",
+              "locator": "abstract/sentence[5]",
+              "section": "Abstract",
+              "read_scope": "abstract_passage",
+              "reading_hint": null
+            },
+            {
+              "record_id": "arxiv:2606.04896v3",
+              "url": "https://arxiv.org/abs/2606.04896v3",
+              "locator": "abstract/sentence[2]",
+              "section": "Abstract",
+              "read_scope": "abstract_passage",
+              "reading_hint": null
+            }
+          ],
+          "first_check": {
+            "record_id": "arxiv:2607.10526v5",
+            "url": "https://arxiv.org/abs/2607.10526v5",
+            "locator": "abstract/sentence[5]",
+            "section": "Abstract",
+            "read_scope": "abstract_passage"
+          },
+          "finding_count": 0
+        }
+      }
+    ],
+    "tool_trace": [
+      {
+        "tool": "tool_describe",
+        "tool_number": 1,
+        "started_s": 2.302,
+        "completed_s": 2.31,
+        "error": false
+      },
+      {
+        "tool": "mcp__sprut_search__research",
+        "tool_number": 2,
+        "started_s": 9.945,
+        "operation": "research",
+        "path": "native_mcp",
+        "query_en_supplied": false,
+        "limit": 4,
+        "budget_seconds": 18,
+        "completed_s": 13.446,
+        "error": false,
+        "outcome": {
+          "operation": "research",
+          "status": "partial",
+          "http_requests": 1,
+          "locators": [
+            {
+              "record_id": "arxiv:2607.10526v5",
+              "url": "https://arxiv.org/abs/2607.10526v5",
+              "locator": "abstract/sentence[5]",
+              "section": "Abstract",
+              "read_scope": "abstract_passage",
+              "reading_hint": "check_reported_use"
+            },
+            {
+              "record_id": "arxiv:2611.28231v1",
+              "url": "https://arxiv.org/abs/2611.28231v1",
+              "locator": "abstract/sentence[4]",
+              "section": "Abstract",
+              "read_scope": "abstract_passage",
+              "reading_hint": "check_reported_use"
+            },
+            {
+              "record_id": "arxiv:2606.20631v2",
+              "url": "https://arxiv.org/abs/2606.20631v2",
+              "locator": "abstract/sentence[5]",
+              "section": "Abstract",
+              "read_scope": "abstract_passage",
+              "reading_hint": null
+            },
+            {
+              "record_id": "arxiv:2606.04896v3",
+              "url": "https://arxiv.org/abs/2606.04896v3",
+              "locator": "abstract/sentence[2]",
+              "section": "Abstract",
+              "read_scope": "abstract_passage",
+              "reading_hint": null
+            }
+          ],
+          "first_check": {
+            "record_id": "arxiv:2607.10526v5",
+            "url": "https://arxiv.org/abs/2607.10526v5",
+            "locator": "abstract/sentence[5]",
+            "section": "Abstract",
+            "read_scope": "abstract_passage"
+          },
+          "finding_count": 0
+        }
+      },
+      {
+        "tool": "terminal",
+        "tool_number": 3,
+        "started_s": 13.449,
+        "requested_links": [],
+        "completed_s": 13.657,
+        "error": false
+      },
+      {
+        "tool": "web_extract",
+        "tool_number": 4,
+        "started_s": 17.706,
+        "requested_links": [
+          "https://arxiv.org/abs/2607.10526v5",
+          "https://arxiv.org/html/2606.20631v2",
+          "https://arxiv.org/html/2607.10526v5",
+          "https://arxiv.org/html/2611.28231v1"
+        ],
+        "completed_s": 32.481,
+        "error": false
+      },
+      {
+        "tool": "web_search",
+        "tool_number": 5,
+        "started_s": 17.708,
+        "completed_s": 32.484,
+        "error": false
+      },
+      {
+        "tool": "terminal",
+        "tool_number": 6,
+        "started_s": 46.545,
+        "requested_links": [
+          "https://arxiv.org/html/"
+        ],
+        "completed_s": 47.449,
+        "error": false
+      },
+      {
+        "tool": "terminal",
+        "tool_number": 7,
+        "started_s": 65.226,
+        "requested_links": [
+          "https://arxiv.org/abs/",
+          "https://arxiv.org/html/"
+        ],
+        "completed_s": 66.525,
+        "error": false
+      }
+    ],
+    "case": "HERMES-REPLAY",
+    "transport": "native Hermes gateway local chat",
+    "question_sha256": "fe0adce11a6c0dab04fcd05cb3e6ed2fd7d5794670d5247609254f0aa60d40a0",
+    "prompt_sha256": "2782fa7e7459b0d258d1dfdcb8087f0a2179474b14e96b643af38f4160228865",
+    "timeout_s": 150,
+    "max_turns": 12,
+    "evaluation": {
+      "qualifies": true,
+      "same_prompt": true,
+      "within_goal_seconds": true,
+      "independent_reference": "https://arxiv.org/html/2607.10526v5#S4.SS0.SSS0.Px1.p1",
+      "cited_paper_count": 8,
+      "ideal_first_reply_examples": 2
+    }
+  }
+}
