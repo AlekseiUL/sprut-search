@@ -4,6 +4,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from sprut_search import catalog_literature as literature
+from sprut_search import sources
 from sprut_search.catalog import lookup
 from sprut_search.catalog_literature_indexes import pmc_article_passages
 from sprut_search.source_http import SourceError
@@ -30,6 +31,18 @@ def oai(body, grant="by"):
 
 
 class LiteratureTests(unittest.TestCase):
+    def test_search_uses_literature_catalog_without_loading_other_families(self):
+        payload = {"items": [{"full_name": "sample/entry", "private": False}]}
+        with patch("sprut_search.catalog.families", side_effect=AssertionError("full catalog loaded")), \
+                patch("sprut_search.source_http.fetch", return_value=json.dumps(payload).encode()) as fetch:
+            with self.assertRaisesRegex(SourceError, "private_input"):
+                sources.search("github", "private: internal repository")
+            fetch.assert_not_called()
+
+            record, = sources.search("github", "public catalogues")
+            self.assertEqual((record["native_id"], record["kind"]), ("sample/entry", "software"))
+            fetch.assert_called_once()
+
     def test_registry_and_default_coverage(self):
         self.assertEqual(len(literature.ENTRIES), 17)
         for name, e in literature.ENTRIES.items():

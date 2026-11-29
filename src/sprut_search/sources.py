@@ -135,8 +135,10 @@ def _request_rows(provider, suffix="", params=None, singleton=False):
 def search(provider, query, limit=5, kind=None, *, foundational=False):
     """Search at most 20 candidates in one public index, preserving its rank."""
     if provider in ("zenodo", "github", "arxiv", "pubmed"):
-        from .catalog import lookup
-        report = lookup(provider, "search", query, limit=min(10, limit))
+        from . import catalog_literature, catalog_lookup
+        report = catalog_lookup.lookup(
+            provider, "search", query, families=(catalog_literature,), limit=min(10, limit)
+        )
         if report["status"] not in ("ok", "empty"):
             raise SourceError(provider, report["coverage"][0]["reason"] or "unavailable")
         result = []
@@ -153,6 +155,11 @@ def search(provider, query, limit=5, kind=None, *, foundational=False):
                 item["kind"] = "preprint"
             result.append(item)
         return result
+    return search_core(provider, query, limit, kind, foundational=foundational)
+
+
+def search_core(provider, query, limit=5, kind=None, *, foundational=False):
+    """Search one of the four original indexes directly, including from the catalog."""
     if provider not in BASE:
         raise ValueError("unknown provider")
     if not isinstance(query, str) or not query.strip() or len(query) > 1500:

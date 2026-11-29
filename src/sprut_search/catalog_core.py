@@ -70,7 +70,7 @@ def execute(source, operation, value, limit, get):
         return located_passage(source, parsed[1], locator, paragraphs, "https://europepmc.org/articles/" + parsed[1])
     target = None
     if operation == "search":
-        rows = sources.search(source, value, limit)
+        rows = sources.search_core(source, value, limit)
     else:
         field = operation.removeprefix("resolve_")
         target = parse_id(value)

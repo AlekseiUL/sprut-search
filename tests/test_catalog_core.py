@@ -52,7 +52,7 @@ class CoreCatalogTests(unittest.TestCase):
                 catalog_core.execute("europe_pmc","read_licensed_passage","PMC42#sec#r/p[1]",1,Mock())
 
     def test_wrong_identifier_type_and_offline_make_no_call(self):
-        with patch("sprut_search.sources.resolve") as resolve, patch("sprut_search.sources.search") as search:
+        with patch("sprut_search.sources.resolve") as resolve, patch("sprut_search.sources.search_core") as search:
             for source, op, val in [("eric","resolve_eric","PMC42"),("datacite","resolve_doi","26"),
                                     ("europe_pmc","resolve_pmid","ED123456")]:
                 with self.subTest(op=op):
@@ -63,7 +63,8 @@ class CoreCatalogTests(unittest.TestCase):
 
     def test_search_uses_native_adapter_search_only(self):
         native = dict(title="Article 4", eric="EJ123456", url="https://eric.ed.gov/?id=EJ123456",kind="review")
-        with patch("sprut_search.sources.search",return_value=[native]) as search:
+        with patch("sprut_search.sources.search_core", return_value=[native]) as search, \
+                patch("sprut_search.sources.search", side_effect=AssertionError("general search re-entered")):
             out = catalog_core.execute("eric","search","public catalogues",1,Mock())
             self.assertEqual(out[0]["id"],"EJ123456")
             search.assert_called_once_with("eric","public catalogues",1)
