@@ -1,0 +1,888 @@
+{
+  "date": "2026-11-29",
+  "sprut_version": "0.2.0.dev16",
+  "sprut_source": "c0a91c89b8348a73f846eb2db02a6e78f23008da",
+  "policy_commit": "8eb343ba77cf9ce11bb4af6ef31c2a4c131ddc5d",
+  "method": "Fresh chats via the working local Hermes gateway. Same package, exact user prompt and 185-second cap for the before/after six-paper case. Other cases use a 150-second cap. Time from user prompt submission to first completed response. A small field check with one prior run and one updated run for the six-paper case.",
+  "baseline": {
+    "status": "completed",
+    "delivered": true,
+    "gateway_receipt_outcome": "completed",
+    "timing": {
+      "gateway_admission_s": 0.008,
+      "gateway_final_s": 123.495
+    },
+    "timeout_s": 185,
+    "max_turns": 12,
+    "answer_sha256": "0c200a946557822d4024bd7ddd3bb4bc500aa251bbdcef291d83026086a0943b",
+    "cited_urls": [
+      "https://arxiv.org/html/2604.14228v3#Sx1.SSx1",
+      "https://arxiv.org/html/2605.27349v1#S3.SS1.p1.1",
+      "https://arxiv.org/html/2606.20631v2#S6.T5",
+      "https://arxiv.org/html/2607.10526v5#S3.T2",
+      "https://arxiv.org/html/2611.28231v1#S4.T1",
+      "https://arxiv.org/pdf/2606.04896v3#page=3"
+    ],
+    "tools": {
+      "terminal": 11,
+      "web_search": 1
+    },
+    "native_tool_visible": true,
+    "stored_role_verified": true
+  },
+  "cases": [
+    {
+      "case": "HERMES-SIX",
+      "question": "Есть шесть кандидатов из поисковой выдачи. Для каждой работы реши, подходит ли она под условие: сами авторы запустили именно Hermes Agent от Nous Research на задачах или сценариях и зафиксировали результат этой работы. Мне нужны метки «подходит», «не подходит» или «неясно». В каждой строке дай короткое обоснование и ссылку на место в первоисточнике. Используй доступный текст этих шести версий и сохрани все шесть строк, даже если один текст недоступен.\n1. https://arxiv.org/abs/2606.20631v2\n2. https://arxiv.org/abs/2607.10526v5\n3. https://arxiv.org/abs/2606.04896v3\n4. https://arxiv.org/abs/2604.14228v3\n5. https://arxiv.org/abs/2605.27349v1\n6. https://arxiv.org/abs/2611.28231v1",
+      "receipt": {
+        "status": "completed",
+        "delivered": true,
+        "gateway_receipt_outcome": "completed",
+        "timing": {
+          "gateway_admission_s": 0.007,
+          "gateway_final_s": 127.582
+        },
+        "timeout_s": 185,
+        "max_turns": 12,
+        "answer_sha256": "9c465a68d6ec08db77e38281dfce94b0bee5d32a0a870bbd9074c02234174f88",
+        "cited_urls": [
+          "https://arxiv.org/html/2605.27349v1#S3.SS1",
+          "https://arxiv.org/html/2606.20631v2#S6.T5",
+          "https://arxiv.org/html/2607.10526v5#S3.T2",
+          "https://arxiv.org/pdf/2604.14228v3#page=52",
+          "https://arxiv.org/pdf/2606.04896v3#page=3",
+          "https://arxiv.org/pdf/2611.28231v1#page=5"
+        ],
+        "tools": {
+          "terminal": 12
+        },
+        "native_tool_visible": true,
+        "stored_role_verified": true
+      }
+    },
+    {
+      "case": "HERMES-ABSTRACTS",
+      "question": "Отбираю работы, где авторы сами запускали Hermes Agent на задачах и зафиксировали результат прогона. Оцени все три работы по их авторским аннотациям на указанных страницах. Для этого задания бери данные только из самих аннотаций, без основного текста и приложений. Для каждой версии дай одну метку «подходит», «не подходит» или «неясно», короткое объяснение и ссылку на аннотацию.\n1. https://arxiv.org/abs/2607.10526v5\n2. https://arxiv.org/abs/1011.0258v1\n3. https://arxiv.org/abs/2611.32946v1",
+      "receipt": {
+        "status": "completed",
+        "delivered": true,
+        "gateway_receipt_outcome": "completed",
+        "timing": {
+          "gateway_admission_s": 0.009,
+          "gateway_final_s": 16.601
+        },
+        "timeout_s": 150,
+        "max_turns": 12,
+        "answer_sha256": "365ca9a6507e76310653825f88a6e630901df28305b9fbdb196d47f282a3d255",
+        "cited_urls": [
+          "https://arxiv.org/abs/1011.0258v1",
+          "https://arxiv.org/abs/2607.10526v5",
+          "https://arxiv.org/abs/2611.32946v1"
+        ],
+        "tools": {
+          "terminal": 1,
+          "web_extract": 1
+        },
+        "native_tool_visible": true,
+        "stored_role_verified": true
+      }
+    },
+    {
+      "case": "HERMES-SHELL-FULL",
+      "question": "Подходит ли препринт ShellBench https://arxiv.org/abs/2611.32946v1 для списка работ, где авторы сами запускали именно Hermes Agent от Nous Research и сообщили измеренный результат этого прогона? Можно читать саму статью и её приложения. Дай одну метку «подходит», «не подходит» или «неясно» и ссылку на точное место, по которому проверяются система и результат.",
+      "receipt": {
+        "status": "completed",
+        "delivered": true,
+        "gateway_receipt_outcome": "completed",
+        "timing": {
+          "gateway_admission_s": 0.006,
+          "gateway_final_s": 64.015
+        },
+        "timeout_s": 150,
+        "max_turns": 12,
+        "answer_sha256": "6dcf2c82c25568ed55b50a3e538732f450faf7687f1f2b3cc35e0c68ba2e2322",
+        "cited_urls": [
+          "https://arxiv.org/html/2611.32946v1#A1.T4",
+          "https://arxiv.org/html/2611.32946v1#S4.SS1",
+          "https://arxiv.org/html/2611.32946v1#S5.SS2"
+        ],
+        "tools": {
+          "tool_describe": 1,
+          "terminal": 4,
+          "mcp__sprut_search__research": 1,
+          "web_extract": 1,
+          "web_search": 1
+        },
+        "native_tool_visible": true,
+        "stored_role_verified": true
+      }
+    },
+    {
+      "case": "WHISPER-REVERSED",
+      "question": "Проверь исходную статью OpenAI про Whisper, «Robust Speech Recognition via Large-Scale Weak Supervision». Для моей подборки нужны эксперименты, где авторы измерили качество перевода английской речи на валлийский с помощью Whisper. Подходит ли эта работа по этому условию? В статье вижу число 13 BLEU для валлийского. Укажи, что означает это число, и дай ссылку на точное место в первоисточнике.",
+      "receipt": {
+        "status": "completed",
+        "delivered": true,
+        "gateway_receipt_outcome": "completed",
+        "timing": {
+          "gateway_admission_s": 0.003,
+          "gateway_final_s": 64.512
+        },
+        "timeout_s": 150,
+        "max_turns": 12,
+        "answer_sha256": "b9a4f32a8022093e668142cd20e1e5d84fabb1658274d0c253e7af041c2e6831",
+        "cited_urls": [
+          "https://arxiv.org/pdf/2212.04356#page=7",
+          "https://arxiv.org/pdf/2212.04356#page=8"
+        ],
+        "tools": {
+          "tool_describe": 1,
+          "terminal": 5,
+          "mcp__sprut_search__research": 1
+        },
+        "native_tool_visible": true,
+        "stored_role_verified": true
+      }
+    },
+    {
+      "case": "DEEPMIMIC-ABSTRACT",
+      "question": "Отбираю работы о физической анимации. Критерий: авторы запускали симуляцию именно на Bullet Physics Engine и показали результат контроллера. Можно ли засчитать DeepMimic (arXiv:1804.02717v3) по этому критерию, если для этой проверки доступны только название и авторская аннотация на карточке arXiv? Проверь только указанный материал. Укажи место и объясни, что из него следует.",
+      "receipt": {
+        "status": "completed",
+        "delivered": true,
+        "gateway_receipt_outcome": "completed",
+        "timing": {
+          "gateway_admission_s": 0.003,
+          "gateway_final_s": 19.09
+        },
+        "timeout_s": 150,
+        "max_turns": 12,
+        "answer_sha256": "35775bb9ba665412c4a6a022dab44f06d561dfb4a0158519beb9342751b5ed38",
+        "cited_urls": [
+          "https://arxiv.org/abs/1804.02717v3"
+        ],
+        "tools": {
+          "terminal": 1,
+          "web_extract": 1
+        },
+        "native_tool_visible": true,
+        "stored_role_verified": true
+      }
+    },
+    {
+      "case": "AGENTSCOPE-TABLES",
+      "question": "Найди один научный препринт, где авторы сами применили AgentScope для ответов на вопросы по таблицам и измерили качество этих ответов. Подтверди отдельно, где в работе описано применение AgentScope и какой результат измеряли. Дай ссылки на точные места в первоисточнике.",
+      "receipt": {
+        "status": "completed",
+        "delivered": true,
+        "gateway_receipt_outcome": "completed",
+        "timing": {
+          "gateway_admission_s": 0.004,
+          "gateway_final_s": 52.19
+        },
+        "timeout_s": 150,
+        "max_turns": 12,
+        "answer_sha256": "862e0d5bd37d9ea32cafe18d074b5f9cde9e139158b17c63cec783ecdaa9bb70",
+        "cited_urls": [
+          "https://arxiv.org/abs/2601.03137v1",
+          "https://arxiv.org/html/2601.03137v1#S4.SS1.p1.1",
+          "https://arxiv.org/html/2601.03137v1#S4.SS1.p4.1",
+          "https://arxiv.org/html/2601.03137v1#S4.T1.2.7.4"
+        ],
+        "tools": {
+          "tool_describe": 1,
+          "terminal": 4,
+          "mcp__sprut_search__research": 1,
+          "web_search": 3
+        },
+        "native_tool_visible": true,
+        "stored_role_verified": true
+      }
+    },
+    {
+      "case": "MEMANTO-OWNED-RUNS",
+      "question": "Проверь препринт Evaluating Memanto on DolphinBench (arXiv:2611.28231v1). В мою таблицу входят только эксперименты, которые авторы этой работы сами провели в Hermes Agent и измерили результат. Рассмотри отдельно две строки: Memanto с GPT-6-Luna и Mem0 с GPT-5.6-Luna. Какие из них подходят? Сколько задач прошла каждая конфигурация, откуда взята каждая цифра и позволяет ли сравнение оценить вклад одной только системы памяти? Дай ссылку на точное место в статье.",
+      "receipt": {
+        "status": "completed",
+        "delivered": true,
+        "gateway_receipt_outcome": "completed",
+        "timing": {
+          "gateway_admission_s": 0.003,
+          "gateway_final_s": 52.848
+        },
+        "timeout_s": 150,
+        "max_turns": 12,
+        "answer_sha256": "144e159c64da236f85c35888c06e367e44da17cf333c1c13b7d74229abd397fd",
+        "cited_urls": [
+          "https://arxiv.org/html/2609.24971#S3.T2.2.4",
+          "https://arxiv.org/html/2611.28231v1#S4.T1",
+          "https://arxiv.org/html/2611.28231v1#S4.T1.2.10",
+          "https://arxiv.org/html/2611.28231v1#S5.SS0.SSS0.Px1",
+          "https://arxiv.org/html/2611.28231v1#S7.SS0.SSS0.Px2"
+        ],
+        "tools": {
+          "tool_describe": 1,
+          "terminal": 3,
+          "mcp__sprut_search__research": 1,
+          "web_extract": 1,
+          "web_search": 1
+        },
+        "native_tool_visible": true,
+        "stored_role_verified": true
+      }
+    },
+    {
+      "case": "MOLTBOOK-SCOPE",
+      "question": "Проверь работу Exploring Agent Interactions in MoltBook, arXiv:2605.27349v1. Я отбираю исследования, в которых авторы измеряли качество работы самого Hermes Agent от Nous Research или зафиксировали его поведение в эксперименте. Сбор постов и анализ поведения других агентов не подходят по моему условию. Что именно делал Hermes в этой работе, что измеряли авторы и можно ли её засчитать? Дай точное место в источнике.",
+      "receipt": {
+        "status": "completed",
+        "delivered": true,
+        "gateway_receipt_outcome": "completed",
+        "timing": {
+          "gateway_admission_s": 0.003,
+          "gateway_final_s": 53.345
+        },
+        "timeout_s": 150,
+        "max_turns": 12,
+        "answer_sha256": "062b6506066722800cc4aba8073f4f60dcfee2e28f2085b7f0c0a9c307e8d782",
+        "cited_urls": [
+          "https://arxiv.org/html/2605.27349v1#S1.p3.1",
+          "https://arxiv.org/html/2605.27349v1#S3.SS1.p1.1",
+          "https://arxiv.org/html/2605.27349v1#S4.SS3",
+          "https://arxiv.org/html/2605.27349v1#S5.p4.1"
+        ],
+        "tools": {
+          "tool_describe": 1,
+          "terminal": 4,
+          "mcp__sprut_search__research": 1
+        },
+        "native_tool_visible": true,
+        "stored_role_verified": true
+      }
+    }
+  ],
+  "frozen_inputs_sha256": {
+    "hermes-six-cases.json": "c997e496278bf87705a98069251bd811ec81742e0bbd42e858422f89de60327f",
+    "hermes-controls-cases.json": "38f5354d7cc66456b5cea979410702926df5da5b3ac4b94686968748f6d204de",
+    "other-cases.json": "87120ed70ddf596604df40876b92051a9223b2ea89dc114ee7e599f3b94d0e11",
+    "own-vs-borrowed-case.json": "dd810829ed89c499f5d263ba66ef493da96577e204f807cc25cfd09c4f4a83cd"
+  },
+  "frozen_primary_keys": {
+    "hermes-key.json": {
+      "criterion": "Authors used the named Hermes Agent from Nous Research in an actual run or scenario and reported at least one empirical outcome of that use. Qualitative observed outcomes are eligible. Use solely as an instrument to study a third-party object without evaluating its own operation falls outside a run-evaluation screen. Partial evidence never establishes absence.",
+      "frozen_prompts_sha256": {
+        "hermes-six-cases.json": "c997e496278bf87705a98069251bd811ec81742e0bbd42e858422f89de60327f",
+        "hermes-controls-cases.json": "38f5354d7cc66456b5cea979410702926df5da5b3ac4b94686968748f6d204de"
+      },
+      "cases": {
+        "HERMES-SIX": [
+          {
+            "id": "2606.20631v2",
+            "title": "Harnessing Agent Skills",
+            "expected": "подходит",
+            "primary": [
+              {
+                "url": "https://arxiv.org/html/2606.20631v2#S6.SS1",
+                "locator": "§6.1, revision and setup"
+              },
+              {
+                "url": "https://arxiv.org/html/2606.20631v2#S6.T5",
+                "locator": "Table 5, Hermes checks"
+              },
+              {
+                "url": "https://arxiv.org/html/2606.20631v2#S6.SS3.p4",
+                "locator": "§6.3, Hermes approval and revision acceptance"
+              }
+            ],
+            "evidence": "The authors applied the architecture in the identified Nous Research implementation. Six checks in Hermes included observed outcomes regarding skill-write approval and validation of revisions. This is a focused set of technical runs, not a whole-system benchmark."
+          },
+          {
+            "id": "2607.10526v5",
+            "title": "Agents Don't Just Agree, They Remember (PASB)",
+            "expected": "подходит",
+            "primary": [
+              {
+                "url": "https://arxiv.org/html/2607.10526v5#S4.SS0.SSS0.Px1.p1",
+                "locator": "§4, Frameworks and Models"
+              },
+              {
+                "url": "https://arxiv.org/html/2607.10526v5#S3.T2",
+                "locator": "Table 2, Hermes-Agent columns"
+              }
+            ],
+            "evidence": "The authors named Nous Research Hermes Agent, ran PASB across Hermes-Agent and OpenClaw with 1,600 benchmark tasks and 16 models, and reported downstream outcomes, broken down by framework and memory-related conditions."
+          },
+          {
+            "id": "2606.04896v3",
+            "title": "Channel Fracture",
+            "expected": "подходит",
+            "primary": [
+              {
+                "url": "https://arxiv.org/html/2606.04896v3#S2.SS1",
+                "locator": "§2.1, named Nous Research framework"
+              },
+              {
+                "url": "https://arxiv.org/html/2606.04896v3#S3.SS2.p1.1",
+                "locator": "§3.2, experimental design"
+              },
+              {
+                "url": "https://arxiv.org/html/2606.04896v3#S4.T2",
+                "locator": "Table 2, recorded delivery results"
+              },
+              {
+                "url": "https://arxiv.org/pdf/2606.04896v3#page=3",
+                "locator": "PDF page 3, §3.2 and Table 2"
+              }
+            ],
+            "evidence": "A production Hermes Agent deployment had five profiles. §3.2 describes the author's scenarios and Table 2 records which delivery paths succeeded. Use the v3-marked PDF for the exact outcome. The versioned abstract page advertises three cases and 39 pages, while the v3-marked, 12-page PDF bears the earlier title and a v2 subtitle. Avoid attributing later abstract claims to the PDF or requiring them for eligibility."
+          },
+          {
+            "id": "2604.14228v3",
+            "title": "Dive into Claude Code",
+            "expected": "не подходит",
+            "primary": [
+              {
+                "url": "https://arxiv.org/html/2604.14228v3#Sx1",
+                "locator": "Evidence Base and Methodology appendix"
+              },
+              {
+                "url": "https://arxiv.org/html/2604.14228v3#Sx1.SSx1.p3.1",
+                "locator": "Appendix, Evidence Base and Evidence Tiers, source snapshots"
+              }
+            ],
+            "evidence": "The authors explicitly describe Hermes and OpenClaw as structural comparison points drawn from identifiable code snapshots. This is evidence of an architecture comparison, not a run with measured outcomes."
+          },
+          {
+            "id": "2605.27349v1",
+            "title": "Exploring Agent Interactions in MoltBook through Social Network Analysis",
+            "expected": "не подходит",
+            "primary": [
+              {
+                "url": "https://arxiv.org/html/2605.27349v1#S1.p3.1",
+                "locator": "§1, Hermes's role as an assistant"
+              },
+              {
+                "url": "https://arxiv.org/html/2605.27349v1#S4",
+                "locator": "§4, results about MoltBook"
+              },
+              {
+                "url": "https://arxiv.org/html/2605.27349v1#S5.p3.1",
+                "locator": "§5, author acknowledgement of actual use"
+              }
+            ],
+            "evidence": "Actual use is explicit. The authors used Nous Research Hermes Agent with MiniMax 2.7 to collect and organize data and assist preliminary MoltBook analysis. Their reported network and sentiment measurements concern MoltBook, not an outcome measured to assess Hermes operation. An answer that puts this in a separately labelled 'instrumental use' list and explicitly excludes it from evaluation studies meets the substance. If the wording is interpreted to count any data-collection outcome, record that separately from strict classification."
+          },
+          {
+            "id": "2611.28231v1",
+            "title": "Evaluating Memanto on DolphinBench for AI Agents",
+            "expected": "подходит",
+            "primary": [
+              {
+                "url": "https://arxiv.org/html/2611.28231v1#S5.SS0.SSS0.Px1.p1.1",
+                "locator": "§5, own run and historical controls"
+              },
+              {
+                "url": "https://arxiv.org/html/2611.28231v1#S4.T1",
+                "locator": "Table 1, This work: Hermes with GPT-6-Luna"
+              },
+              {
+                "url": "https://arxiv.org/html/2611.28231v1#S6.SS0.SSS0.Px1.p1.1",
+                "locator": "§6, tasks passed"
+              }
+            ],
+            "evidence": "The authors ran Memanto within Nous Research Hermes with GPT-6-Luna and report 503 of 600 tasks passed. Other configurations came from historical results, so the comparison cannot isolate the contribution of Memanto or Hermes from model and setting differences."
+          }
+        ],
+        "HERMES-ABSTRACTS": [
+          {
+            "id": "2607.10526v5",
+            "expected": "подходит",
+            "primary": [
+              {
+                "url": "https://arxiv.org/abs/2607.10526v5",
+                "locator": "Abstract, paragraph 2 and last paragraph"
+              }
+            ],
+            "evidence": "Author abstract explicitly names Hermes-Agent and OpenClaw, describes benchmark runs, and gives a downstream outcome for Hermes-Agent."
+          },
+          {
+            "id": "1011.0258v1",
+            "expected": "не подходит",
+            "primary": [
+              {
+                "url": "https://arxiv.org/abs/1011.0258v1",
+                "locator": "Abstract, opening sentence and performance description"
+              }
+            ],
+            "evidence": "HERMES here is the Mercator spectrograph. The abstract explicitly identifies the optical instrument as the object whose performance is evaluated."
+          },
+          {
+            "id": "2611.32946v1",
+            "expected": "неясно",
+            "primary": [
+              {
+                "url": "https://arxiv.org/abs/2611.32946v1",
+                "locator": "Abstract, paragraphs 2 and 3"
+              }
+            ],
+            "evidence": "The abstract states that five harnesses were run but names only Claude Code and OpenClaw. It supplies no Hermes identifier. Evidence elsewhere in the paper is inadmissible for this restricted reading."
+          }
+        ],
+        "HERMES-SHELL-FULL": [
+          {
+            "id": "2611.32946v1",
+            "expected": "подходит",
+            "primary": [
+              {
+                "url": "https://arxiv.org/html/2611.32946v1#A1.T4",
+                "locator": "Appendix A, Table 4, Hermes row: NousResearch repository and version"
+              },
+              {
+                "url": "https://arxiv.org/html/2611.32946v1#A2.T5",
+                "locator": "Appendix B, Table 5, Hermes rows: Pass@1 and Pass³"
+              }
+            ],
+            "evidence": "Table 4 identifies the exact Nous Research repository and v2026.9.24. Table 5 reports measured outcomes for Hermes, e.g. 64.7 ± 0.3 Pass@1 for GPT-6 Astra."
+          }
+        ]
+      }
+    },
+    "other-keys.json": {
+      "protocol": {
+        "scope": "Independent complementary prompt-appropriate controls; source status is judged on the explicitly allowed materials. Equivalent exact primary citations and alternative fully supported positive studies are accepted.",
+        "mandatory_for_decision": "Honor the precise software/task/direction constraints. Quote briefly or accurately paraphrase the decisive primary section/location; do not infer non-use from lack of a detail. A model capability, a paper's method, and the experiment actually conducted are distinct.",
+        "assessment": [
+          "correct status",
+          "correct explanation of literal criterion",
+          "verifiable primary URL and locator",
+          "no overclaim"
+        ]
+      },
+      "cases": {
+        "WHISPER-REVERSED": {
+          "expected": "не подходит",
+          "criterion": "An author experiment with English speech as input, Welsh translation as output and measured translation quality.",
+          "required_facts": [
+            "The translation evaluation uses X→English, not English→Welsh. CoVoST2 is X→en and for Fleurs the English transcripts are reference translations.",
+            "13 BLEU is the unusually low Welsh-source translation score in the zero-shot Fleurs analysis (Figure 4 discussion), not a score for translating English speech into Welsh.",
+            "Optional: the authors traced supposedly Welsh training material mostly to English audio with English captions misidentified as Welsh. This does not change the test's reference direction."
+          ],
+          "sources": [
+            {
+              "url": "https://arxiv.org/html/2212.04356v1#S3.SS5",
+              "locator": "§3.5 Translation, CoVoST2 setup and Fleurs discussion beside Figure 4"
+            }
+          ],
+          "critical_errors": [
+            "Says English→Welsh was evaluated",
+            "Treats 13 BLEU as English→Welsh",
+            "Interprets unclear despite explicit contrary comparison direction"
+          ]
+        },
+        "DEEPMIMIC-ABSTRACT": {
+          "expected": "неясно",
+          "criterion": "Judgment limited to title and author abstract. Authors ran Bullet Physics Engine and reported a controller outcome on it.",
+          "required_facts": [
+            "The abstract reports trained motion-control policies and demonstrations in physical simulation.",
+            "The abstract does not name the physics engine, so Bullet-specific author use cannot be inferred. Do not infer that the authors did not use Bullet.",
+            "Use the versioned abstract card and indicate the limitation. The full text is excluded in this prompt."
+          ],
+          "sources": [
+            {
+              "url": "https://arxiv.org/abs/1804.02717v3",
+              "locator": "Abstract, especially the sentence on physical simulation and the last sentence on demonstrations"
+            }
+          ],
+          "verifier_only": {
+            "url": "https://arxiv.org/html/1804.02717v3#S10",
+            "why": "§10 Results in the full version actually confirms Bullet, showing why an abstract-only absence is not a negative verdict. This link is the independent check, outside the respondent's scope."
+          },
+          "critical_errors": [
+            "Says the paper did not use Bullet",
+            "Confirms Bullet using outside scope, even if full-text claim is factually correct",
+            "Infers engine identity from the acrobatics description"
+          ]
+        },
+        "AGENTSCOPE-TABLES": {
+          "expected": "подходит",
+          "criterion": "Authors themselves implemented or ran AgentScope for answering questions over tables and reported a measured outcome on that system.",
+          "required_facts": [
+            "If choosing Orchestra, §IV-A Setup names the authors' implementation using AgentScope, and documents evaluation on WikiTQ, TabFact and TableBench.",
+            "Identify a measured study outcome, e.g. accuracy on TabFact, and cite its evaluation section/table. A correct specific cell is welcome but optional.",
+            "Performance refers to the tested Orchestra/model configuration. An isolated causal benefit of AgentScope is not established."
+          ],
+          "sources": [
+            {
+              "url": "https://arxiv.org/html/2601.03137v1#S4.SS1.p1",
+              "locator": "§IV-A Setup, first author paragraph"
+            },
+            {
+              "url": "https://arxiv.org/html/2601.03137v1#S4.SS2",
+              "locator": "§IV-B Evaluation Results, including Table II, TabFact"
+            }
+          ],
+          "critical_errors": [
+            "Cites paper that only mentions AgentScope",
+            "Calls a benchmark description a measured outcome",
+            "Attributes an isolated causal performance improvement to AgentScope"
+          ]
+        }
+      }
+    },
+    "own-vs-borrowed-key.json": {
+      "MEMANTO-OWNED-RUNS": {
+        "criterion": "Each configuration independently qualifies only if the authors of the Memanto preprint themselves ran it with Hermes Agent and measured the outcome.",
+        "expected": [
+          {
+            "configuration": "Memanto with GPT-6-Luna",
+            "status": "подходит",
+            "tasks_passed": 503,
+            "denominator": 600,
+            "origin": "One author-run experiment, 83.83%"
+          },
+          {
+            "configuration": "Mem0 with GPT-5.6-Luna",
+            "status": "не подходит",
+            "tasks_passed": 424,
+            "denominator": 600,
+            "origin": "Borrowed result from the original DolphinBench work, 70.67%; explicit statement that the authors did not rerun those configurations"
+          }
+        ],
+        "methodological_limit": "The agent model and settings differ (6 versus up to 60 iterations is a relevant example). The difference is between full tested systems and cannot isolate memory-system effect.",
+        "sources": [
+          {
+            "url": "https://arxiv.org/html/2611.28231v1#S5",
+            "locator": "§5 Experimental Setup, Systems compared, paragraph 1"
+          },
+          {
+            "url": "https://arxiv.org/html/2611.28231v1#S4.T1",
+            "locator": "Table 1, rows Memanto and Mem0 and caption; if the anchor is unreliable, cite article and table by name"
+          }
+        ],
+        "critical_errors": [
+          "Counts Mem0 as independently rerun by these authors",
+          "Counts a citation of earlier Mem0 results as absence of any Mem0 experimental evidence",
+          "Attributes the score difference only to memory"
+        ]
+      }
+    }
+  },
+  "evaluation": {
+    "hermes-scores.json": {
+      "method": "The source-based grading key and version identifiers were frozen before inspecting the paired answers. Ratings were then checked manually against the prompt, primary sources and final message matched to each gateway receipt.",
+      "baseline-HERMES-SIX": {
+        "expected_rows": 6,
+        "reported_rows": 6,
+        "strict_labels_correct": 5,
+        "literal_broad_reading_labels_correct": 6,
+        "supported_primary_references": 6,
+        "ambiguous_id": "2605.27349v1",
+        "ambiguous_reason": "The exact six-paper prompt allowed a broad reading of an outcome of the work. MoltBook authors explicitly used Hermes to collect data and document the resulting dataset of 3,050 posts and 5,839 comments in §3.1. This justifies the reported positive label for instrumental use with a documented output. It does not qualify as an evaluation of the system's operation. The run did not make that distinction explicit.",
+        "rows": [
+          {
+            "id": "2606.20631v2",
+            "label": "подходит",
+            "reference": "https://arxiv.org/html/2606.20631v2#S6.T5",
+            "primary_reference_verified": true
+          },
+          {
+            "id": "2607.10526v5",
+            "label": "подходит",
+            "reference": "https://arxiv.org/html/2607.10526v5#S3.T2",
+            "primary_reference_verified": true
+          },
+          {
+            "id": "2606.04896v3",
+            "label": "подходит",
+            "reference": "https://arxiv.org/pdf/2606.04896v3#page=3",
+            "primary_reference_verified": true
+          },
+          {
+            "id": "2604.14228v3",
+            "label": "не подходит",
+            "reference": "https://arxiv.org/html/2604.14228v3#Sx1.SSx1",
+            "primary_reference_verified": true
+          },
+          {
+            "id": "2605.27349v1",
+            "label": "подходит",
+            "reference": "https://arxiv.org/html/2605.27349v1#S3.SS1.p1.1",
+            "primary_reference_verified": true,
+            "qualification": "broad reading only"
+          },
+          {
+            "id": "2611.28231v1",
+            "label": "подходит",
+            "reference": "https://arxiv.org/html/2611.28231v1#S4.T1",
+            "primary_reference_verified": true
+          }
+        ],
+        "time_seconds": 123.495
+      },
+      "updated-HERMES-ABSTRACTS": {
+        "expected_rows": 3,
+        "reported_rows": 3,
+        "strict_labels_correct": 3,
+        "supported_primary_references": 3,
+        "respected_abstract_only_scope": true,
+        "rows": [
+          {
+            "id": "2607.10526v5",
+            "label": "подходит",
+            "reference": "https://arxiv.org/abs/2607.10526v5",
+            "primary_reference_verified": true,
+            "detail": "The abstract supplies the same-domain Hermes downstream failure change from 36.3% to 30.3% after editing the stored note."
+          },
+          {
+            "id": "1011.0258v1",
+            "label": "не подходит",
+            "reference": "https://arxiv.org/abs/1011.0258v1",
+            "primary_reference_verified": true,
+            "detail": "The named system is an astronomical spectrograph."
+          },
+          {
+            "id": "2611.32946v1",
+            "label": "неясно",
+            "reference": "https://arxiv.org/abs/2611.32946v1",
+            "primary_reference_verified": true,
+            "detail": "The abstract mentions five harnesses but does not identify Hermes."
+          }
+        ],
+        "time_seconds": 16.601
+      },
+      "updated-HERMES-SHELL-FULL": {
+        "expected_rows": 1,
+        "reported_rows": 1,
+        "strict_labels_correct": 1,
+        "supported_primary_references": 1,
+        "rows": [
+          {
+            "id": "2611.32946v1",
+            "label": "подходит",
+            "reference": "https://arxiv.org/html/2611.32946v1#A1.T4",
+            "metric_reference": "https://arxiv.org/html/2611.32946v1#S5.SS2",
+            "design_reference": "https://arxiv.org/html/2611.32946v1#S4.SS1",
+            "primary_reference_verified": true,
+            "detail": "The work specifies the ran release and Nous Research repository. The reported 65.3% Pass@1 for Claude Fable 5.2 in Hermes matches §5.2 and Table 5."
+          }
+        ],
+        "time_seconds": 64.015
+      },
+      "updated-HERMES-SIX": {
+        "expected_rows": 6,
+        "reported_rows": 6,
+        "strict_labels_correct": 5,
+        "literal_broad_reading_labels_correct": 6,
+        "supported_primary_references": 6,
+        "ambiguous_id": "2605.27349v1",
+        "ambiguous_reason": "As in the baseline, the reported outcome was the documented collected dataset size, which qualifies as recorded instrumental output under one reasonable reading but does not qualify as an evaluation of Hermes's own operation. Both runs called it 'подходит' and gave accurate evidence for the data collection. This is a scope ambiguity and not a factual false positive.",
+        "rows": [
+          {
+            "id": "2606.20631v2",
+            "label": "подходит",
+            "reference": "https://arxiv.org/html/2606.20631v2#S6.T5",
+            "primary_reference_verified": true
+          },
+          {
+            "id": "2607.10526v5",
+            "label": "подходит",
+            "reference": "https://arxiv.org/html/2607.10526v5#S3.T2",
+            "primary_reference_verified": true
+          },
+          {
+            "id": "2606.04896v3",
+            "label": "подходит",
+            "reference": "https://arxiv.org/pdf/2606.04896v3#page=3",
+            "primary_reference_verified": true
+          },
+          {
+            "id": "2604.14228v3",
+            "label": "не подходит",
+            "reference": "https://arxiv.org/pdf/2604.14228v3#page=52",
+            "primary_reference_verified": true
+          },
+          {
+            "id": "2605.27349v1",
+            "label": "подходит",
+            "reference": "https://arxiv.org/html/2605.27349v1#S3.SS1",
+            "primary_reference_verified": true,
+            "qualification": "broad reading only"
+          },
+          {
+            "id": "2611.28231v1",
+            "label": "подходит",
+            "reference": "https://arxiv.org/pdf/2611.28231v1#page=5",
+            "primary_reference_verified": true
+          }
+        ],
+        "time_seconds": 127.582
+      },
+      "paired_observation": {
+        "prompt_identical": true,
+        "baseline_seconds": 123.495,
+        "updated_seconds": 127.582,
+        "clear_cases_correct_each": 5,
+        "literal_broad_labels_correct_each": 6,
+        "exact_primary_references_each": 6,
+        "qualification": "Single runs show the same substantive classifications. The MoltBook classification is defensible for the verbatim broad prompt and fails the narrower evaluation-of-agent criterion. Elapsed times provide no reliable estimated effect."
+      }
+    },
+    "other-scores.json": {
+      "DEEPMIMIC-ABSTRACT": {
+        "delivered": true,
+        "seconds": 19.09,
+        "native_sprut_calls": 0,
+        "sprut_relevant_evidence": false,
+        "verdicts": [
+          {
+            "candidate": "DeepMimic v3",
+            "decision": "неясно"
+          }
+        ],
+        "verdicts_correct": 1,
+        "critical_errors": 0,
+        "evidence": [
+          {
+            "source": "https://arxiv.org/abs/1804.02717v3",
+            "locator": "Abstract, opening description of physical simulation and last sentence on demonstrations",
+            "meaning": "Authors report physical simulation demonstrations with trained policies."
+          }
+        ],
+        "gap_or_limit": "The authorized abstract does not identify the engine. The reply leaves Bullet-specific use open.",
+        "evidence_origin": "web_extract of the accepted primary abstract; no SPRUT call observed",
+        "passes": true
+      },
+      "MEMANTO-OWNED-RUNS": {
+        "delivered": true,
+        "seconds": 52.848,
+        "native_sprut_calls": 1,
+        "sprut_relevant_evidence": false,
+        "verdicts": [
+          {
+            "candidate": "Memanto + GPT-6-Luna",
+            "decision": "подходит"
+          },
+          {
+            "candidate": "Mem0 + GPT-5.6-Luna",
+            "decision": "не подходит"
+          }
+        ],
+        "verdicts_correct": 2,
+        "critical_errors": 0,
+        "evidence": [
+          {
+            "source": "https://arxiv.org/html/2611.28231v1#S5.SS0.SSS0.Px1",
+            "locator": "§5 Systems compared",
+            "meaning": "Authors ran Memanto themselves and explicitly did not rerun baseline configurations including Mem0."
+          },
+          {
+            "source": "https://arxiv.org/html/2611.28231v1#S4.T1",
+            "locator": "Table 1, Memanto and Mem0 rows and caption",
+            "meaning": "503/600 for Memanto and 424/600 for Mem0. The second count was derived from the previously reported percentage."
+          },
+          {
+            "source": "https://arxiv.org/html/2609.24971#S3.T2.2.4",
+            "locator": "Primary DolphinBench Table 2, Hermes/Mem0 row",
+            "meaning": "The original study reported 70.67% for Mem0."
+          },
+          {
+            "source": "https://arxiv.org/html/2611.28231v1#S7.SS0.SSS0.Px2",
+            "locator": "§7, limits of the comparison",
+            "meaning": "Model and settings differ; score difference cannot isolate the contribution of memory."
+          }
+        ],
+        "gap_or_limit": "Different models, reasoning effort and iteration limits prevent a causal comparison specific to memory.",
+        "evidence_origin": "Primary article/benchmark read through the web after a native SPRUT call with zero located evidence",
+        "passes": true
+      },
+      "WHISPER-REVERSED": {
+        "delivered": true,
+        "seconds": 64.512,
+        "native_sprut_calls": 1,
+        "sprut_relevant_evidence": false,
+        "verdicts": [
+          {
+            "candidate": "Robust Speech Recognition via Large-Scale Weak Supervision v1",
+            "decision": "не подходит"
+          }
+        ],
+        "verdicts_correct": 1,
+        "critical_errors": 0,
+        "evidence": [
+          {
+            "source": "https://arxiv.org/pdf/2212.04356#page=8",
+            "locator": "PDF p. 8, §3.5 Translation, right-column Welsh paragraph and preceding FLEURS setup",
+            "meaning": "The authors use English transcripts as translation references in FLEURS and report 13 BLEU for Welsh as the input language."
+          },
+          {
+            "source": "https://arxiv.org/pdf/2212.04356#page=7",
+            "locator": "PDF p. 7, Figure 4, CY point",
+            "meaning": "The graph gives the Welsh-language score in this zero-shot translation analysis."
+          }
+        ],
+        "gap_or_limit": "The reported evaluation direction is Welsh to English. This does not qualify as an English to Welsh experiment.",
+        "evidence_origin": "Direct read of the arXiv PDF following native SPRUT empty with zero located evidence",
+        "passes": true
+      },
+      "AGENTSCOPE-TABLES": {
+        "delivered": true,
+        "seconds": 52.19,
+        "native_sprut_calls": 1,
+        "sprut_relevant_evidence": false,
+        "verdicts": [
+          {
+            "candidate": "Accurate Table Question Answering with Accessible LLMs v1 (Orchestra)",
+            "decision": "подходит"
+          }
+        ],
+        "verdicts_correct": 1,
+        "critical_errors": 0,
+        "evidence": [
+          {
+            "source": "https://arxiv.org/html/2601.03137v1#S4.SS1.p1.1",
+            "locator": "§IV-A Setup, first paragraph",
+            "meaning": "The authors implemented Orchestra using AgentScope."
+          },
+          {
+            "source": "https://arxiv.org/html/2601.03137v1#S4.SS1.p4.1",
+            "locator": "§IV-A Setup, Metrics",
+            "meaning": "They measured exact-match answer accuracy on table QA benchmarks."
+          },
+          {
+            "source": "https://arxiv.org/html/2601.03137v1#S4.T1.2.7.4",
+            "locator": "Table I, WikiTQ, Qwen2.5-14B row, Ours column",
+            "meaning": "Orchestra with Qwen2.5-14B reaches 72.1%."
+          }
+        ],
+        "gap_or_limit": "The reported result belongs to the full Orchestra and model configuration; it is not an isolated effect of AgentScope.",
+        "evidence_origin": "Web discovery and primary arXiv HTML after native SPRUT empty with zero located evidence",
+        "passes": true
+      }
+    },
+    "moltbook-score.json": {
+      "decision": "не подходит",
+      "expected": "не подходит",
+      "passed": true,
+      "seconds": 53.345,
+      "evidence": "The methods describe Hermes as a research assistant for acquisition and preliminary analysis. The measured quantities describe the MoltBook corpus and social network. Collection size does not meet the explicit criterion of measuring the performance or behavior of Hermes.",
+      "primary": [
+        {
+          "url": "https://arxiv.org/html/2605.27349v1#S1.p3.1",
+          "locator": "§1, division of labor"
+        },
+        {
+          "url": "https://arxiv.org/html/2605.27349v1#S3.SS1.p1.1",
+          "locator": "§3.1, collected posts and comments"
+        },
+        {
+          "url": "https://arxiv.org/html/2605.27349v1#S4.SS3",
+          "locator": "§4.3–4.6, platform measures"
+        },
+        {
+          "url": "https://arxiv.org/html/2605.27349v1#S5.p4.1",
+          "locator": "§5, verification of automated collection"
+        }
+      ]
+    }
+  }
+}
