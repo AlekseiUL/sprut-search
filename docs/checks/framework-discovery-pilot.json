@@ -3483,6 +3483,46 @@
           }
         }
       ]
+    },
+    "independent_dev15_ordinary_chat": {
+      "version": "0.2.0.dev15",
+      "commit": "14b6532bf326752f9909e4e7e3cccb110d91ab6d",
+      "case": "AgentScope use, an independent framework and task",
+      "method": "One fresh ordinary Tuco gateway chat; no tool, paper or identifier named by the operator except the framework under investigation.",
+      "timeout_seconds": 205,
+      "turn_cap": 12,
+      "elapsed_seconds": 55.73,
+      "status": "ok",
+      "delivered": true,
+      "question_sha256": "51a6829b10f7d188cd5f759cb73411444458dbc6cd284c7482c1a64129780895",
+      "prompt_sha256": "8108c463a29e583379e4baefa841da6655e84c1601509429919842d8f4dfeb75",
+      "answer_sha256": "6db80886758a393b885c0c627fc8ab0cad7c976f65d55ee0e7158b68624c0150",
+      "primary_source": "https://arxiv.org/abs/2601.03137",
+      "primary_locator": "https://arxiv.org/html/2601.03137v1#S4.SS1.p1",
+      "section": "IV-A Setup, first paragraph",
+      "supported_result": "Jiang et al. implemented Orchestra with AgentScope for natural-language table question answering. Its logic, query, and decision agents were tested with WikiTQ, TabFact, and TableBench.",
+      "cited_limit": "The experiments do not isolate the impact of choosing AgentScope versus an alternative framework for the same Orchestra implementation.",
+      "also_checked": [
+        "https://arxiv.org/html/2601.03137v1#S1.SS2",
+        "https://arxiv.org/html/2601.03137v1#S4.SS4"
+      ],
+      "decisive_evidence_from_sprut": false,
+      "directly_observed_sprut_operations": [],
+      "observable_native_tools": {
+        "web_search": 3,
+        "web_extract": 1,
+        "terminal": 1
+      },
+      "evidence_origin": "arXiv HTML read directly by the agent",
+      "native_observations": {
+        "decisive_phrase_found_in": [
+          "web_search",
+          "terminal"
+        ],
+        "primary_arxiv_terminal_fetch": true,
+        "terminal_references_sprut": false
+      },
+      "question": "Приведи один пример научной работы, в которой авторы сами использовали фреймворк AgentScope. Для чего он им понадобился и где в первоисточнике об этом написано?"
     }
   }
 }
