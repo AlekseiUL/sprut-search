@@ -1,5 +1,6 @@
 """Subject-specific discovery routes and manually opened resources."""
 import re
+from typing import NamedTuple
 
 from . import interpret
 from .question import references_in
@@ -41,6 +42,33 @@ _PRESENTATION = re.compile(r"^(?:(?:укажи|покажи|поясни|при�
                            r"(?:where|how)\s+(?:is|was)\s+(?:this|its use)\s+(?:shown|documented|confirmed))", re.I)
 
 
+class FrameworkQuery(NamedTuple):
+    name: str
+    terms: list
+    hint_note: str | None = None
+    name_only_question: bool = False
+
+
+# Broader discovery is opt-in by the wording of the original question. Every
+# word must refer to the named software, its owner, or the ordinary request for
+# studies, authors and citations. Unrecognized words retain the stricter search.
+_NAME_ONLY_WORDS = set("""
+a an the in with from by of and for that did they their it its have has was were
+what which where how when find give show cite provide list me please any
+actual actually really used use using ran run employed applied sources links
+source references citations original primary research scientific papers paper
+studies study articles article publications publication authors author
+researchers experiments experiment software framework platform agent
+как какие каких где что от в во с по на и из у это этот его её их сами своих
+каждой которых чем мне дай найди покажи назови укажи приведи объясни видно
+помощью компании действительно фактически исследовательские научные научных
+работы работах публикации публикациях статьи статьях исследования исследованиях
+исследование авторы использовали использовался применяли запускали запускался
+запустили проверяли экспериментах эксперименты ссылки источники первоисточник
+фреймворк фреймворка платформа платформу библиотеку пакет агент агента
+""".split())
+
+
 def framework_query(question, public_query, query_en=None):
     """Return a single named tool and the requested subject words from the public plan."""
     if not (re.search(_USE, question, re.I) and re.search(_PAPERS, question, re.I)):
@@ -70,7 +98,19 @@ def framework_query(question, public_query, query_en=None):
     if not labelled and not re.fullmatch(r"[A-Z][a-z]{2,}(?:[A-Z][a-z]{2,}|[A-Z]{3,})+", names[0]):
         return None
     name = names[0]
-    owner_words = " ".join(m[0] for m in re.finditer(_OWNER, question))
+    # Remove only an owner attached to the tool name. An unrelated research
+    # field ("for Cancer Research") must survive both search and scope checking.
+    tagged = framework_pattern(name).sub(" § ", question)
+    owners = []
+    def strip_owner(match):
+        before, after = tagged[:match.start()], tagged[match.end():]
+        if (re.search(r"§\s*(?:(?:from|by|от|компании)\s+)?$", before, re.I)
+                or re.match(r"\s*§", after)):
+            owners.append(match[0])
+            return " "
+        return match[0]
+    remainder = re.sub(_OWNER, strip_owner, tagged)
+    owner_words = " ".join(owners)
     ignored = {s.casefold() for s in re.findall(r"\w+", name + " " + owner_words)}
 
     def subject_terms(text):
@@ -79,7 +119,7 @@ def framework_query(question, public_query, query_en=None):
 
     original = subject_terms(interpret.plan(topic)["search_query"] if query_en or topic != question else public_query)
     if not query_en:
-        return name, list(dict.fromkeys(original)), None
+        return FrameworkQuery(name, list(dict.fromkeys(original)))
     # A hint is topic vocabulary, not a bibliography to intersect. A list of
     # separate papers and their titles cannot safely be rewritten into a subject.
     ids, remaining = references_in(query_en)
@@ -87,7 +127,7 @@ def framework_query(question, public_query, query_en=None):
     work_ids.update(re.findall(r"\b(?:arxiv\s*:\s*|https?://arxiv\.org/abs/)"
                                r"(\d{4}\.\d{4,5})(?:v\d+)?\b", remaining, re.I))
     if len(work_ids) > 1:
-        return name, original, "multiple_work_ids"
+        return FrameworkQuery(name, original, "multiple_work_ids")
 
     def compact(text):
         return re.sub(r"[^a-z0-9]", "", text.casefold())
@@ -111,7 +151,10 @@ def framework_query(question, public_query, query_en=None):
     terms = subject_terms(public_query)
     if not re.search(r"[А-Яа-яЁё]", topic):
         terms += original
-    return name, list(dict.fromkeys(terms)), "normalized_search_hint" if clean != query_en else None
+    question_words = {word.casefold() for word in re.findall(r"\w+", remainder)}
+    name_only = not original and question_words <= _NAME_ONLY_WORDS
+    return FrameworkQuery(name, list(dict.fromkeys(terms)), "normalized_search_hint" if clean != query_en else None,
+                          name_only_question=name_only)
 
 
 def framework_pattern(name):

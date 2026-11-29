@@ -10,7 +10,7 @@ from threading import Lock
 
 from .world_bank import Clarification
 from . import __version__, catalog, catalog_routing, interpret, library as shelf, privacy, sources
-from .source_http import (MAX_RUN_SECONDS, attempts, bounded_run, deadline_reason, request_deadline,
+from .source_http import (MAX_RUN_ATTEMPTS, MAX_RUN_SECONDS, attempts, bounded_run, deadline_reason, request_deadline,
                           reserve_for_second_study, run_deadline, valid_budget)
 from .source_open_article import run_deposit, use_run_deposits
 from .cancel import checkpoint
@@ -462,7 +462,7 @@ class Engine:
         if effective != "offline" and not (target or named or plan["compared_publication_years"]):
             framework = framework_query(topic_question, plan["search_query"], query_en)
         if framework:
-            name, terms, hint_note = framework
+            name, terms, hint_note = framework.name, framework.terms, framework.hint_note
             providers = list(dict.fromkeys(["arxiv", *routes("publication", None, topic)]))
             if hint_note:
                 plan["framework_hint_note"] = hint_note
@@ -565,6 +565,33 @@ class Engine:
             rows.extend((record, rank) for rank, record in enumerate(page, 1))
             merged, candidates = select_candidates(plan, rows, target)
 
+        if (operation == "research" and framework and framework.name_only_question and framework.terms
+                and not candidates and attempts() < MAX_RUN_ATTEMPTS and time.monotonic() < request_deadline(deadline)
+                and all(c["status"] in ("ok", "empty") for c in report["coverage"])
+                and any(c["provider"] == "arxiv" and c["operation"] == "search" and c["status"] == "empty"
+                        for c in report["coverage"])):
+            broad = f'"{framework.name}"'
+            page = invoke(report, "arxiv", "search_original_name",
+                          lambda: sources.search("arxiv", broad, plan["candidates_per_provider"], "publication"), deadline)
+            rows.extend((record, rank) for rank, record in enumerate(page, 1))
+            merged, candidates = select_candidates(plan, rows, target)
+            report["framework_name_fallback"] = dict(
+                query=broad, strict_query=plan["search_query"], query_en=query_en, unverified_terms=framework.terms,
+                coverage=[{k: c[k] for k in ("provider", "operation", "status", "n_received", "reason", "called")}
+                          for c in report["coverage"]])
+            outcome = report["coverage"][-1]
+            if candidates:
+                gap = tr(f"Отдельный поиск по названию {broad} дал только материалы для ручной проверки.",
+                         f"The separate name-only search for {broad} returned leads for manual review only.")
+            elif outcome["status"] in ("ok", "empty"):
+                gap = tr(f"Дополнительный поиск по названию {broad} тоже не дал подходящих записей.",
+                         f"The separate name-only search for {broad} yielded no eligible records either.")
+            else:
+                gap = tr(f"Дополнительный поиск по названию {broad} не удалось завершить.",
+                         f"The separate name-only search for {broad} could not be completed.")
+            report["gaps"].append(gap + " " + tr(
+                f"Соответствие уточнениям английской подсказки «{query_en}» не установлено.",
+                f"The conditions in the English search hint “{query_en}” remain unverified."))
         if self.library and effective != "offline" and rows:
             try:
                 shelf.save(self.library, [row for row, _ in rows], report["checked_at"])

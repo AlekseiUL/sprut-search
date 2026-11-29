@@ -132,7 +132,7 @@ def brief_report(run):
                                 for record in run.get("records", [])]
         return brief
     brief.update(_fields(context, "result", "missing_evidence_years", "next_check"))
-    brief.update(_fields(run, "reason", "explanation", "verdict", "study_pair"))
+    brief.update(_fields(run, "reason", "explanation", "verdict", "study_pair", "framework_name_fallback"))
     if run.get("plan", {}).get("dry_run") and run.get("profile") != "offline":
         brief["plan"] = _fields(run["plan"], "dry_run", "search_query", "providers", "identifier")
     if run.get("profile") != "offline" and run.get("question") and run.get("verdict") in {"supports", "contradicts"}:

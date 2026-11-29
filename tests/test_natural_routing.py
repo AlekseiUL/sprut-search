@@ -231,3 +231,102 @@ class FrameworkDiscovery(unittest.TestCase):
                 r = Engine().research(q, query_en=hint, dry_run=True)
                 self.assertEqual(r["status"], "ok")
             get.assert_not_called()
+
+    def test_empty_hint_can_recover_once_with_labelled_manual_leads(self):
+        from sprut_search import sources
+        from sprut_search.brief import brief_report
+        real_search = sources.search
+        for name, terms in [("Orchard Agent", "violet archival curves"), ("DeltaScope", "alpine rhythm")]:
+            q = f"Which studies actually used the {name} framework?"
+            hint = name + " " + terms
+            feed = self.feed([("An independent experiment", f"We used {name} in our experiments.", "A. Author")])
+
+            def service(provider, query, limit, kind):
+                if provider == "arxiv" and query == f'"{name}"':
+                    return real_search(provider, query, limit, kind)
+                return []
+
+            with self.subTest(name=name), patch("sprut_search.source_http.fetch", return_value=feed), \
+                    patch("sprut_search.sources.search", side_effect=service) as search:
+                report = Engine().research(q, query_en=hint)
+            self.assertEqual([c.args[0] for c in search.call_args_list], ["arxiv", "crossref", "europe_pmc", "arxiv"])
+            self.assertEqual(report["status"], "partial")
+            brief = brief_report(report)
+            self.assertEqual(report["framework_name_fallback"], brief["framework_name_fallback"])
+            marker = brief["framework_name_fallback"]
+            self.assertEqual((marker["strict_query"], marker["query"], marker["unverified_terms"]),
+                             (f'"{name}" ' + terms, f'"{name}"', terms.split()))
+            self.assertEqual([(r["operation"], r["status"]) for r in marker["coverage"]],
+                             [("search", "empty"), ("search", "empty"), ("search", "empty"), ("search_original_name", "ok")])
+            self.assertEqual((brief["findings"], report["claims"], report["evidence"]), ([], [], []))
+            self.assertIn(hint, " ".join(brief["gaps"]))
+            self.assertEqual(brief["manual_review"][0]["locator"], "abstract/sentence[1]")
+
+    def test_name_only_recovery_requires_no_other_condition_in_the_original(self):
+        cases = [
+            ("Which studies used the Orchard Agent framework to check unfamiliar pelagic phases?", "Orchard Agent haloes"),
+            ("Which studies used Orchard Agent rather than radio sources?", "Orchard Agent haloes"),
+            ("Which studies used the Orchard Agent framework for Cancer Research?", "Orchard Agent haloes"),
+            ("Which studies used Orchard Agent, excluding reviews?", "Orchard Agent haloes"),
+            ("Which studies used Orchard Agent with DeltaScope?", "Orchard Agent haloes"),
+            ("Which studies used Orchard Agent? Give sources for lake deposits.", "Orchard Agent haloes"),
+            ("Which recent studies used Orchard Agent?", "Orchard Agent haloes"),
+            ("Which studies published since 2021 used Orchard Agent?", "Orchard Agent haloes"),
+            ("В каких работах использовали Orchard Agent для пузырьков?", "Orchard Agent haloes"),
+            ("В каких работах использовали Orchard Agent, а не озёрные измерения?", "Orchard Agent haloes"),
+            ("Какие работы применяли Orchard Agent и DeltaScope?", "Orchard Agent haloes"),
+            ("Which studies used Orchard Agent?", "Orchard Agent"),
+        ]
+        for q, hint in cases:
+            with self.subTest(q=q), patch("sprut_search.sources.search", return_value=[]) as search:
+                r = Engine().research(q, query_en=hint)
+                self.assertNotIn("framework_name_fallback", r)
+                self.assertLessEqual(sum(c.args[0] == "arxiv" for c in search.call_args_list), 1)
+        q = "Which studies used Orchard Agent?"
+        with patch("sprut_search.sources.search", return_value=[]) as search:
+            Engine().search(q, query_en="Orchard Agent haloes")
+            self.assertEqual(sum(c.args[0] == "arxiv" for c in search.call_args_list), 1)
+        with patch("sprut_search.sources.search") as search:
+            self.assertNotIn("framework_name_fallback", Engine("offline").research(q, query_en="Orchard Agent haloes"))
+            search.assert_not_called()
+
+    def test_name_only_recovery_skips_failures_exhausted_budget_and_qualified_cards(self):
+        from sprut_search.source_fields import _base
+        from sprut_search.source_http import MAX_RUN_ATTEMPTS, SourceError
+        q = "Which studies used the Orchard Agent framework?"
+        hint = "Orchard Agent lake deposits"
+        for mode in ("arxiv_error", "crossref_error", "budget", "strict_card", "deadline"):
+            def service(provider, query, limit, kind):
+                if mode == provider + "_error":
+                    raise SourceError(provider, "unavailable")
+                if mode == "strict_card" and provider == "crossref":
+                    record = _base(provider, "Lake deposits in Orchard-Agent", "10.1000/one", None, "https://doi.org/10.1000/one")
+                    return [dict(record, kind="publication")]
+                return []
+            from time import monotonic
+            deadline = monotonic() - 1 if mode == "deadline" else monotonic() + 10
+            with self.subTest(mode=mode), patch("sprut_search.sources.search", side_effect=service) as search, \
+                    patch("sprut_search.engine.attempts", return_value=MAX_RUN_ATTEMPTS if mode == "budget" else 0), \
+                    patch("sprut_search.engine.run_deadline", return_value=deadline):
+                r = Engine().research(q, query_en=hint)
+                self.assertNotIn("framework_name_fallback", r)
+                self.assertLessEqual(sum(c.args[0] == "arxiv" for c in search.call_args_list), 1)
+                if mode == "strict_card":
+                    self.assertEqual(r["records"][0]["doi"], "10.1000/one")
+
+
+    def test_empty_or_unavailable_name_search_does_not_promise_any_leads(self):
+        from sprut_search.brief import brief_report
+        from sprut_search.source_http import SourceError
+        q = "Which papers used the DeltaScope framework?"
+        for unavailable in (False, True):
+            def service(provider, query, limit, kind):
+                if unavailable and query == '"DeltaScope"':
+                    raise SourceError(provider, "unavailable")
+                return []
+            with self.subTest(unavailable=unavailable), patch("sprut_search.sources.search", side_effect=service):
+                brief = brief_report(Engine().research(q, query_en="DeltaScope kelp beds"))
+                marker = brief["framework_name_fallback"]
+                self.assertEqual(marker["coverage"][-1]["status"], "source_error" if unavailable else "empty")
+                self.assertFalse(brief["sources"])
+                self.assertIn("could not be completed" if unavailable else "no eligible records", " ".join(brief["gaps"]))
