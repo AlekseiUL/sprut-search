@@ -14,7 +14,8 @@ from .source_http import (MAX_RUN_ATTEMPTS, MAX_RUN_SECONDS, attempts, bounded_r
                           reserve_for_second_study, run_deadline, valid_budget)
 from .source_open_article import run_deposit, use_run_deposits
 from .cancel import checkpoint
-from .discovery import EDUCATION, framework_pattern, framework_query, matches_framework_topic, suggestions
+from .discovery import (EDUCATION, framework_passage_priority, framework_pattern, framework_query,
+                        matches_framework_topic, suggestions)
 from .records import compatible, parse_id, reconcile
 from .registry import REGISTRY
 from .search_tasks import TASKS
@@ -600,6 +601,14 @@ class Engine:
                                          "The local library could not be updated."))
         if years:
             candidates = _represent_years(candidates, years)
+        if operation == "research" and framework:
+            abstract_matches = {row["native_id"]: row["abstract_match"] for row, _ in rows if row.get("abstract_match")}
+            phrase = framework_pattern(framework.name)
+            # Hint words remain unverified when the search uses only the original name.
+            terms = [] if report.get("framework_name_fallback") else framework.terms
+            priorities = {rid: framework_passage_priority(p["text"], phrase, terms)
+                          for rid, p in abstract_matches.items()}
+            candidates.sort(key=lambda r: -priorities.get(r.get("native_id"), 0))
         report["records"] = candidates[:limit]
         if any(r.get("identity_conflict") for r in report["records"]):
             report["gaps"].append(tr("Расхождение идентификаторов в индексах. Проверьте версии на страницах источников.",
@@ -607,11 +616,11 @@ class Engine:
         if operation == "research" and not target and plan.get("discovery_only"):
             report["answer_scope"] = "bibliography_requested"
         if operation == "research" and framework and report["records"]:
-            matches = {row["native_id"]: row["abstract_match"] for row, _ in rows if row.get("abstract_match")}
             report["review_passages"] = [
-                dict(matches[r["native_id"]], record_id=r["record_id"], read_scope="abstract_passage",
-                     section="Abstract", license="CC0 1.0")
-                for r in report["records"] if r.get("native_id") in matches
+                dict(abstract_matches[r["native_id"]], record_id=r["record_id"], read_scope="abstract_passage",
+                     section="Abstract", license="CC0 1.0",
+                     reading_hint="check_reported_use" if priorities[r["native_id"]] else None)
+                for r in report["records"] if r.get("native_id") in abstract_matches
             ]
             if report["review_passages"]:
                 report["passage_gap"] = tr(

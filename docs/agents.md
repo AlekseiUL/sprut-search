@@ -14,6 +14,18 @@ sprut-search-call --brief research '{"question":"What does F1 mean in the FAIR p
 
 Use the passages under `findings` with their URL, locator and scope. Entries in `manual_review` require a reader to check them against the question. Match each requested outcome to a finding or name it as an open question. A source that could not be read leaves its result unknown. When one part is already verified, finish with the evidence in hand if another search would repeat the same work. The budget applies to network work within this call. The client and the agent need additional time to deliver an answer. Use an HTML fragment only when its target has been checked. Otherwise give the article URL or DOI and name the section, table, row or column.
 
+### Answer a framework-use question
+
+For a public question about studies that used named software, start with one `sprut-search-call --brief research` on the original question. Use `query_en` when there is a separate subject that needs English terms. In a full MCP report check `answer_context.first_check`. The short terminal report places it in `first_check`. It points to an author abstract sentence worth checking. Open that version of the source and read the identified sentence with its context. Confirm the software's identity, what the authors did and any condition the reader specified. The sentence is a lead for inspection. It does not establish an effect or an exhaustive list of studies.
+
+Once a checked example answers the question, send the finding with its title, link and locator. Include other already checked results and say which requested part remains open. If that source fails, make a targeted check of another candidate or report what evidence was missing. A returned tool result and a delivered answer have separate elapsed times.
+
+### Ответ на вопрос о применении программы
+
+Начните с одного `sprut-search-call --brief research` с исходным публичным вопросом. В `query_en` добавляйте английские термины, если вопрос задаёт отдельный предмет исследования. В полном отчёте MCP проверьте `answer_context.first_check`, в кратком — `first_check`. Оно указывает на предложение в авторской аннотации. Откройте указанную версию работы и проверьте контекст. Уточните, какую программу применили сами авторы и что они с ней сделали. Для вывода об эффекте нужны соответствующие результаты.
+
+Когда подтверждённый пример закрывает вопрос, отправьте вывод с названием работы, ссылкой и местом в источнике. Добавьте уже проверенные примеры и назовите оставшийся пробел. Если ссылка недоступна, точечно проверьте другую работу или объясните, какого доказательства не хватило. Возврат результата инструмента и доставка ответа измеряются отдельно.
+
 When translating a measurement or changing its prefix, copy the value and unit from the primary source, then compare the draft locally. For example, `sprut-search check-quantity '14 μcd/m²' '0.014 mcd/m²'` returns `equivalent`. The same original paired with `14 mcd/m²` returns `different_value`. For a result with an uncertainty, compare the point estimate and error separately and retain the type of interval. The result covers the two quantities supplied. Cite the paper and its location for the scientific claim. When a PDF text layer is ambiguous, check the printed table or the publisher's HTML and retain the original symbol. When checking a translated measurement, flag a terminology error only if a source shows that the translation changes the quantity being measured.
 
 If a public draft hinges on a disputed sign, unit, group or quotation, pass that statement in the paper's language and its DOI to `verify_claim`. A DOI found on the web works here. With exact table labels from the study, a single call can retrieve the cell:
@@ -76,6 +88,8 @@ mcp_servers:
     command: "/path/to/venv/bin/sprut-search"
     args: ["mcp", "--stdio"]
 ```
+
+Для запуска только научного поиска добавьте под этим сервером `tools.include: [research]`. В профиле с явным списком MCP-наборов доступ к серверу определяется набором `mcp-sprut_search`. Проверяйте доступность операции в новом чате.
 
 Проверьте соединение командой `hermes mcp test sprut_search` в этом профиле. Откройте новый диалог с соответствующим агентом и напишите обычный вопрос. При подключённом Telegram тот же инструмент доступен агенту через его привычный чат. [Hermes Agent MCP](https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp/)
 

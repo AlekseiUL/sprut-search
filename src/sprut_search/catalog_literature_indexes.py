@@ -9,7 +9,7 @@ from xml.etree import ElementTree as ET
 
 from .catalog_literature_common import card, data, doi, located_passage, optional_doi, passage_in_scope, require, safe_link, url, xml, year
 from .source_http import SourceError, reserve_pacing_interval
-from .discovery import framework_pattern, matches_framework_topic
+from .discovery import framework_passage_priority, framework_pattern, matches_framework_topic
 from .source_fields import _types
 from .source_jats import parse_passages
 
@@ -22,6 +22,11 @@ OPENALEX_BUDGET = "https://api.openalex.org/rate-limit"
 DOAJ = "https://doaj.org/api/"
 BXR = "https://api.biorxiv.org/details/"
 _ARXIV_ID = r"(?:\d{4}\.\d{4,5}|[a-z][a-z.-]*/\d{7})(?:v[1-9]\d*)?"
+_ARXIV_WITHDRAWAL = re.compile(r"^(?:\[withdrawn\]|withdrawn(?:$|\s+by\b|[:,.])|"
+                               r"this (?:work|paper|preprint|submission|article) "
+                               r"(?:has been|was|is) withdrawn\b)", re.I)
+_ARXIV_METHOD_WARNING = re.compile(r"\b(?:critical|serious|fundamental) (?:errors?|flaws?) in "
+                                   r"(?:the|our) (?:methodology|experimental (?:setup|design)|analysis)\b", re.I)
 _NCBI_LOCK = threading.Lock()
 
 
@@ -78,6 +83,13 @@ def arxiv(op, value, limit, get):
             continue
         v = re.search(r"v\d+$", ident)
         arxiv_ns = "{http://arxiv.org/schemas/atom}"
+        title = entry.findtext(atom + "title", "")
+        comment = entry.findtext(arxiv_ns + "comment", "").strip()
+        integrity = None
+        if _ARXIV_WITHDRAWAL.search(title.strip()) or _ARXIV_WITHDRAWAL.search(comment):
+            integrity = "withdrawn"
+        elif _ARXIV_METHOD_WARNING.search(comment):
+            integrity = "expression_of_concern"
         related = optional_doi(entry.findtext(arxiv_ns + "doi"))
         relations = []
         if related:
@@ -92,22 +104,23 @@ def arxiv(op, value, limit, get):
         abstract_fields = {}
         if phrase:
             summary = " ".join(entry.findtext(atom + "summary", "").split())
-            title = entry.findtext(atom + "title", "")
             if not phrase.search(summary) or not matches_framework_topic(terms, title + " " + summary):
                 continue
             # Only descriptive API metadata (including the abstract) is CC0.
             # Hand off a complete sentence for inspection; a name alone does not prove use.
             sentences = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])", summary)
             authors = [node.text.strip() for node in entry.findall(atom + "author/" + atom + "name") if node.text]
-            for position, sentence in enumerate(sentences, 1):
-                if phrase.search(sentence) and authors and len(sentence) <= 650:
+            if authors and not integrity:
+                matches = [(position, sentence) for position, sentence in enumerate(sentences, 1)
+                           if phrase.search(sentence) and len(sentence) <= 650]
+                if matches:
+                    position, sentence = max(matches, key=lambda item: framework_passage_priority(item[1], phrase, terms))
                     abstract_fields = dict(text=sentence, locator=f"abstract/sentence[{position}]",
                                            attribution=", ".join(authors[:3]) + (" et al." if len(authors) > 3 else ""),
                                            license_url="https://creativecommons.org/publicdomain/zero/1.0/")
-                    break
-        out.append(card(ident, entry.findtext(atom + "title"), "https://arxiv.org/abs/" + ident,
+        out.append(card(ident, title, "https://arxiv.org/abs/" + ident,
                         "preprint", version=v[0] if v else None, year=year(entry.findtext(atom + "published")),
-                        relations=relations or None, **abstract_fields))
+                        relations=relations or None, integrity=integrity, **abstract_fields))
     return out[:limit]
 
 

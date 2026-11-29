@@ -28,7 +28,8 @@ def suggestions(text=None):
 
 _USE = r"\b(?:us(?:e|ed|ing)|employ\w*|evaluat\w*|test(?:ed|ing)?|ran|run(?:ning)?|benchmark\w*|использ\w*|примен\w*|запуск\w*|запуст\w*|тестир\w*|проверял\w*|проверил\w*)\b"
 _PAPERS = r"\b(?:papers?|stud(?:y|ies)|articles?|publications?|preprints?|benchmarks?|работ\w*|исследован\w*|стать\w*|публикаци\w*|препринт\w*)\b"
-_SOFTWARE = r"\b(?:frameworks?|software|packages?|libraries|library|platforms?|toolkits?|[\w-]*agents?|фреймворк\w*|библиотек\w*|платформ\w*|пакет\w*|агент\w*)\b"
+_SOFTWARE = (r"\b(?:frameworks?|software|packages?|libraries|library|platforms?|toolkits?|simulators?|[\w-]*agents?|"
+             r"фреймворк\w*|библиотек\w*|платформ\w*|пакет\w*|симулятор\w*|агент\w*)\b")
 _NAME = r"[A-Za-z][A-Za-z0-9]*(?:[ -][A-Za-z0-9]+){0,8}"
 _OWNER = r"(?:[A-Z][A-Za-z0-9-]* +){1,3}(?:Research|Labs|Laboratory|Institute)"
 _SCAFFOLD = re.compile(r"(?:" + _USE + "|" + _PAPERS + "|" + _SOFTWARE + r"|primary|authors?|researchers?|experiments?|"
@@ -40,6 +41,25 @@ _PRESENTATION = re.compile(r"^(?:(?:укажи|покажи|поясни|при�
                            r"(?:как|чем|где)\s+(?:это|такое применение|применение)\s+(?:подтвержд|видно|показан)|"
                            r"(?:cite|give|provide|show)\s+(?:(?:an?|the|your|exact)\s+)*(?:source|citation|link|passage)|"
                            r"(?:where|how)\s+(?:is|was)\s+(?:this|its use)\s+(?:shown|documented|confirmed))", re.I)
+_COUNT_REQUEST = re.compile(
+    r"^(?:(?:найди|приведи|покажи)(?:те)?\s+(?:один|одну|два|две|три|несколько|\d{1,2})"
+    r"\s+(?:пример(?:а|ов)?\s+)?(?:научн\w*\s+)?(?:работ\w*|стат(?:ью|ьи|ей)|препринт\w*|исследовани\w*)"
+    r"|(?:find|give|show|name|provide)\s+(?:one|two|three|a|an|several|\d{1,2})\s+"
+    r"(?:examples? of\s+)?(?:primary\s+|scientific\s+|research\s+)?(?:papers?|stud(?:y|ies)|articles?|preprints?))"
+    r"\b(?:,?\s+(?:в котор(?:ой|ых)|where|in which|that))?", re.I)
+_CITATION_LOCATION = (
+    r"(?:место в первоисточнике|(?:точное|конкретное) место в (?:статье|работе|первоисточнике)|"
+    r"в каком месте (?:статьи|работы|первоисточника) это (?:сказано|описано)|"
+    r"где в (?:самой )?(?:статье|работе) описано (?:ее|её|его|их) использование)"
+)
+_GENERIC_DETAILS = re.compile(
+    r"(?:(?:укажи|покажи)(?:те)?\s+" + _CITATION_LOCATION
+    + r"|что (?:(?:они )?(?:с (?:ним|ней) )?(?:проверяли|исследовали|рассчитали)"
+    + r"|с (?:ее|её|его) помощью проверяли)(?:\s+и\s+" + _CITATION_LOCATION + r")?"
+    + r"|объясни(?:те)?,?\s+какую роль (?:он|она|оно) играл[ао]? в эксперименте"
+    + r"(?:,?\s+и (?:укажи|покажи)(?:те)?\s+" + _CITATION_LOCATION + r")?"
+    + r"|what did (?:the authors|they) (?:test|measure|calculate|do)(?: with it)?"
+    + r"(?:,?\s+and where (?:was that|is it) (?:reported|described|documented))?)\s*[.?!]*", re.I)
 
 
 class FrameworkQuery(NamedTuple):
@@ -58,14 +78,14 @@ what which where how when find give show cite provide list me please any
 actual actually really used use using ran run employed applied sources links
 source references citations original primary research scientific papers paper
 studies study articles article publications publication authors author
-researchers experiments experiment software framework platform agent
+researchers experiments experiment software framework platform simulator agent
 как какие каких где что от в во с по на и из у это этот его её их сами своих
 каждой которых чем мне дай найди покажи назови укажи приведи объясни видно
 помощью компании действительно фактически исследовательские научные научных
 работы работах публикации публикациях статьи статьях исследования исследованиях
 исследование авторы использовали использовался применяли запускали запускался
 запустили проверяли экспериментах эксперименты ссылки источники первоисточник
-фреймворк фреймворка платформа платформу библиотеку пакет агент агента
+фреймворк фреймворка платформа платформу библиотеку пакет симулятор симулятора агент агента
 """.split())
 
 
@@ -73,7 +93,9 @@ def framework_query(question, public_query, query_en=None):
     """Return a single named tool and the requested subject words from the public plan."""
     if not (re.search(_USE, question, re.I) and re.search(_PAPERS, question, re.I)):
         return None
-    clauses = re.split(r"(?<=[.?!;])\s+", question)
+    clauses = re.split(r"(?<=[.?!;])\s+", _COUNT_REQUEST.sub("", question).lstrip(" ,"))
+    clauses = [clauses[0], *(c for c in clauses[1:] if not _GENERIC_DETAILS.fullmatch(c))]
+    scoped_question = " ".join(clauses)
     topic = " ".join([clauses[0], *(c for c in clauses[1:] if not _PRESENTATION.match(c))])
     cleaned = re.sub(_OWNER, " ", topic)
     proposals = re.findall(r'["«“]([^"«“»”]+)["»”]', cleaned)
@@ -100,7 +122,7 @@ def framework_query(question, public_query, query_en=None):
     name = names[0]
     # Remove only an owner attached to the tool name. An unrelated research
     # field ("for Cancer Research") must survive both search and scope checking.
-    tagged = framework_pattern(name).sub(" § ", question)
+    tagged = framework_pattern(name).sub(" § ", scoped_question)
     owners = []
     def strip_owner(match):
         before, after = tagged[:match.start()], tagged[match.end():]
@@ -166,3 +188,33 @@ def framework_pattern(name):
 def matches_framework_topic(terms, text):
     available = {w.casefold().removesuffix("s") for w in re.findall(r"\w+", text)}
     return all(w.casefold().removesuffix("s") in available for term in terms for w in term.split("-"))
+
+
+# These forms rank author statements for reading. They do not verify a claim.
+_USE_ACTION = (r"(?:used|use|employed|applied|ran|run|running|implemented|built|developed|evaluated|tested|performed|"
+               r"conducted|conduct|obtained|simulated|simulat(?:e|ing))")
+_USE_LINK = r"(?:using|with|on(?: top of)?|in|through|via|based on)"
+_SOFTWARE_NAME = r"(?:(?:the|an?)\s+)?(?:(?:open[- ]source|agent|software|distributed)\s+){0,2}(?:framework\s+)?§"
+_SOFTWARE_LIST = r"(?:(?:\d+|two|three|four|several|multiple)\s+(?:\w+\s+){0,2}(?:frameworks|platforms|simulators)\s*[:,]\s*)?"
+_AUTHOR_USE = re.compile(
+    r"\bwe\s+(?:have\s+)?(?:used|use|employed|applied|ran|run)\s+" + _SOFTWARE_NAME
+    + r"|\b(?:we\s+(?:have\s+)?|(?:experiments?|tasks?|simulations?|tests?|system|approach|"
+    + r"calculations?|results?|models?|methods?)\b.{0,55}?)"
+    + _USE_ACTION + r"\b.{0,65}?\b" + _USE_LINK + r"\s+" + _SOFTWARE_LIST + _SOFTWARE_NAME
+    + r"|^\s*(?:implemented|running|run|built)\b.{0,55}?\b" + _USE_LINK + r"\s+"
+    + _SOFTWARE_NAME + r".{0,100}\b(?:our|we|results?|completes?|validat\w*|evaluat\w*)\b", re.I)
+_QUALIFIED_USE = re.compile(
+    r"\b(?:never|not(?!\s+only\b)|without|instead of|other than)\b"
+    r"|\b(?:would|could|may|can|plan(?:s|ned)? to|intend(?:s|ed)? to|will)\b.{0,30}\b"
+    + _USE_ACTION + r"\b"
+    + r"|\b(?:prior|previous|earlier|related) (?:works?|stud(?:y|ies)|research(?:ers)?)\b", re.I)
+_METHOD_CONTEXT = re.compile(r"\b(?:experiments?|tasks?|simulat\w*|deploy\w*|benchmark\w*|validat\w*|"
+                             r"train\w*|modelling|modeling|evaluat\w*|implement\w*|measur\w*)\b", re.I)
+
+
+def framework_passage_priority(sentence, phrase, terms):
+    """Promote a clear account of actual use with its topic, keeping other leads."""
+    tagged = phrase.sub("§", sentence)
+    if "§" not in tagged or _QUALIFIED_USE.search(tagged) or not _AUTHOR_USE.search(tagged):
+        return 0
+    return 1 + bool(_METHOD_CONTEXT.search(tagged)) + bool(terms and matches_framework_topic(terms, sentence))

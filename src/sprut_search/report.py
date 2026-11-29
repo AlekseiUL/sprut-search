@@ -278,6 +278,24 @@ def answer_context(run):
                       "словами направление и величину различия. Приведите значения из обеих работ со ссылками. Для "
                       "своего пересчёта покажите исходные числа, действие и знаменатель при делении вместе с единицами. "
                       "Если работы измеряют разное, объясните конкретное различие.")
+    if result == "passages_for_review" and run.get("plan", {}).get("framework_phrase"):
+        records = {r["record_id"]: r for r in run["records"] if r.get("version")}
+        passage = next((p for p in run["review_passages"]
+                        if p.get("reading_hint") == "check_reported_use" and p["record_id"] in records
+                        and all(p.get(k) for k in ("locator", "url", "text", "attribution", "license_url"))), None)
+        if passage:
+            keys = ("record_id", "url", "locator", "section", "read_scope")
+            context["first_check"] = {k: passage[k] for k in keys}
+            context["first_check"]["title"] = records[passage["record_id"]]["title"]
+            next_check = (
+                "Read the matched author sentence in manual_review. Check the exact software, what the authors "
+                "did and any conditions in the question. Once checked, give the example with its primary link "
+                "and location, and state what remains open."
+                if english else
+                "Прочитайте указанное авторское предложение в manual_review. Сверьте точное название программы, "
+                "действия авторов и условия вопроса. После проверки дайте пример со ссылкой и точным местом. "
+                "Укажите, что осталось открытым."
+            )
     if next_check:
         context["next_check"] = next_check
     return context

@@ -102,7 +102,7 @@ class NaturalObservations(unittest.TestCase):
 
 class FrameworkDiscovery(unittest.TestCase):
     @staticmethod
-    def feed(rows):
+    def feed(rows, comments=None):
         import xml.etree.ElementTree as xml
         feed = xml.Element("feed", xmlns="http://www.w3.org/2005/Atom")
         for i, (title, abstract, author) in enumerate(rows):
@@ -113,6 +113,8 @@ class FrameworkDiscovery(unittest.TestCase):
             xml.SubElement(entry, "published").text = "2022-01-01"
             if author:
                 xml.SubElement(xml.SubElement(entry, "author"), "name").text = author
+            if comments and i in comments:
+                xml.SubElement(entry, "{http://arxiv.org/schemas/atom}comment").text = comments[i]
         return xml.tostring(feed)
 
     def test_search_and_research_verify_abstract_identity_topic_and_keep_uncertainty(self):
@@ -160,6 +162,98 @@ class FrameworkDiscovery(unittest.TestCase):
                   "Which studies used SunScope and MoonScope?", "Which papers used the frameworks “Orchard” and “Beach”?"]:
             with self.subTest(q=q):
                 self.assertNotIn("framework_phrase", Engine().research(q, dry_run=True)["plan"])
+
+    def test_framework_delivery_ranks_actual_use_and_preserves_exact_location(self):
+        from sprut_search.brief import brief_report
+
+        feed = self.feed([
+            ("Software background", "Previous studies used BrightScope to examine lakes.", "A. Author"),
+            ("Planned study", "We intend to use BrightScope to examine lakes.", "B. Author"),
+            ("Negative study", "We did not use BrightScope to examine lakes.", "C. Author"),
+            ("Source comparison", "We compared the source code of BrightScope.", "D. Author"),
+            ("Measurements", "BrightScope is an open-source simulator. We ran simulations using BrightScope to study lake currents.", "E. Author"),
+        ])
+        q = "Which studies used the BrightScope simulator?"
+        with patch("sprut_search.source_http.fetch", return_value=feed) as get:
+            run = Engine().research(q, limit=1)
+            bibliography = Engine().search(q, limit=1)
+        self.assertEqual(get.call_count, 2)
+        brief = brief_report(run)
+        self.assertEqual(brief["status"], "partial")
+        self.assertEqual((run["claims"], run["evidence"], brief["findings"]), ([], [], []))
+        lead, = brief["manual_review"]
+        self.assertEqual(lead["text"], "We ran simulations using BrightScope to study lake currents.")
+        self.assertEqual((lead["reading_hint"], lead["locator"]), ("check_reported_use", "abstract/sentence[2]"))
+        self.assertEqual(lead["url"], "https://arxiv.org/abs/2211.10004v2")
+        self.assertEqual(lead["attribution"], "E. Author")
+        self.assertEqual(brief["first_check"], run["answer_context"]["first_check"])
+        self.assertEqual(brief["first_check"]["title"], "Measurements")
+        for key in ("record_id", "url", "locator", "section", "read_scope"):
+            self.assertEqual(lead[key], brief["first_check"][key])
+        self.assertEqual(bibliography["records"][0]["title"], "Software background")
+        self.assertIn("state what remains open", brief["next_check"])
+
+    def test_framework_alternatives_remain_available_for_manual_review(self):
+        from sprut_search.brief import brief_report
+
+        works = [
+            ("Mention", "We introduce BrightScope as a tool for lake simulations.", "A. Author"),
+            ("Potential use", "Future studies could use BrightScope for lake sediments.", "B. Author"),
+            ("Negative use", "We never used BrightScope when testing lake sediments.", "C. Author"),
+            ("Positive use", "Our benchmark contains 600 tasks run on two frameworks, BrightScope and StoneScope.", "D. Author"),
+        ]
+        q = "Which studies used the BrightScope framework?"
+        for include_positive in (False, True):
+            with self.subTest(include_positive=include_positive), patch(
+                    "sprut_search.source_http.fetch", return_value=self.feed(works if include_positive else works[:-1])):
+                b = brief_report(Engine().research(q))
+            self.assertEqual(len(b["manual_review"]), 4 if include_positive else 3)
+            self.assertEqual("first_check" in b, include_positive)
+            self.assertEqual(b["findings"], [])
+            if include_positive:
+                self.assertIn("600 tasks", b["manual_review"][0]["text"])
+            self.assertTrue(all("reading_hint" not in lead for lead in b["manual_review"][-3:]))
+
+    def test_framework_review_skips_author_warnings_and_withdrawal(self):
+        from sprut_search.brief import brief_report
+        from sprut_search.sources import search
+
+        feed = self.feed([
+            ("Warning", "We ran simulations in BrightScope.", "A. Author"),
+            ("Withdrawn", "We ran simulations in BrightScope.", "B. Author"),
+            ("Retained", "We ran simulations in BrightScope.", "C. Author"),
+        ], {
+            0: "A critical error in the methodology. The evaluation was invalid.",
+            1: "This preprint has been withdrawn by the authors.",
+            2: "The revision corrects typographical errors in the discussion.",
+        })
+        with patch("sprut_search.source_http.fetch", return_value=feed):
+            upstream = search("arxiv", '"BrightScope"', kind="publication")
+            b = brief_report(Engine().research("Which studies used the BrightScope simulator?"))
+        self.assertEqual([r["integrity"] for r in upstream], ["expression_of_concern", "withdrawn", "unknown"])
+        self.assertFalse(any("abstract_match" in r for r in upstream[:2]))
+        self.assertEqual([r["title"] for r in b["sources"]], ["Retained"])
+        self.assertEqual(b["first_check"]["title"], "Retained")
+
+    def test_count_and_citation_requests_do_not_filter_framework_results(self):
+        cases = [
+            ("Найди один научный препринт, где авторы действительно запускали BrightScope в эксперименте. "
+             "Что они проверяли и в каком месте работы это сказано?", None, []),
+            ("Приведи один пример научной работы, в которой авторы применили библиотеку BrightScope. "
+             "Что они с ней рассчитали и где в самой статье описано её использование?", None, []),
+            ("Найди одну научную работу, где авторы использовали симулятор SUMO для проверки управления светофорами. "
+             "Объясни, какую роль он играл в эксперименте, и укажи конкретное место в статье.",
+             "SUMO traffic signal", ["traffic", "signal"]),
+            ("Find one study where authors used the BrightScope simulator for lakes. What did they test with it?",
+             None, ["lakes"]),
+            ("Find one paper that used BrightScope to examine lakes rather than rivers.", None, ["lakes"]),
+        ]
+        for q, hint, expected in cases:
+            with self.subTest(q=q):
+                plan = Engine().research(q, query_en=hint, dry_run=True)["plan"]
+                self.assertEqual(plan["framework_terms"], expected)
+        self.assertNotIn("framework_phrase",
+                         Engine().research("Which papers used a simulator for signals?", dry_run=True)["plan"])
 
     def test_bibliographic_fallback_on_arxiv_error_and_primary_source_gap(self):
         from sprut_search.sources import SourceError

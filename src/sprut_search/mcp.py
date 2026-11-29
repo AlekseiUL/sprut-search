@@ -31,10 +31,13 @@ def tool_list():
     }
     handle = {"type": "string", "minLength": 1, "maxLength": 128}
     definitions = [
-        ("research", "Answer a scientific question by checking primary sources for supporting passages. "
-         "Use answer_context to find the passages behind each finding. Preserve the study conditions and cite "
-         "each primary link and locator. A bibliography_only result leaves the scientific question open. "
-         "If needs_clarification, ask the user the returned question.",
+        ("research", "Check primary sources for a scientific answer. For a question about which papers actually "
+         "used a named software framework, simulator, or library, call research once first with the original "
+         "public question and a short budget (25 seconds). Start at answer_context.first_check when present. "
+         "Read the matching author excerpt in review_passages and verify the software and requested use. "
+         "Give the checked example with its primary URL, exact location, and any remaining gap. Also use "
+         "answer_context to link findings to evidence and keep study conditions. If needs_clarification, "
+         "ask the user the returned question.",
          {**search_fields, "budget_seconds": {
              "type": "integer", "minimum": 1, "maximum": MAX_RUN_SECONDS,
              "description": "Time available for source requests across this call, including retries. "
@@ -110,7 +113,8 @@ def tool_list():
             "claims": {"type": "array", "items": {"type": "object"},
                        "description": "Statements supported by the referenced evidence IDs."},
             "answer_context": {"type": "object", "description": "Result type, findings indexed by evidence ID, "
-                               "scope of each cited passage, DOI-specific coverage in compared_sources for an explicit two-paper comparison, and a next check when more evidence is needed."},
+                               "scope of each cited passage, DOI-specific coverage in compared_sources, "
+                               "and first_check when a named-software excerpt is ready for manual verification."},
             "review_passages": {"type": "array", "items": {"type": "object"},
                                 "description": "Attributable primary-source excerpts for manual comparison. "
                                 "These locations alone do not establish the proposed claim."},
@@ -196,6 +200,9 @@ def create_server(engine):
             # Some clients truncate long text results before the evidence or next check reaches the agent.
             first = ("status", "verdict", "reason", "explanation", "clarification", "retry", "http_requests",
                      "answer_context", "evidence", "review_passages", "nearby_locations", "gaps")
+            result = {key: result[key] for key in first if key in result} | result
+        elif name == "research" and result.get("answer_context", {}).get("first_check"):
+            first = ("status", "answer_context", "review_passages", "gaps")
             result = {key: result[key] for key in first if key in result} | result
         compact = json.dumps(result, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
         return [types.TextContent(type="text", text=compact)], result

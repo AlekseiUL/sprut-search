@@ -23,7 +23,7 @@ def _citable(row):
 
 
 def _review_lead(row):
-    passage = _passage(row)
+    passage = {**_passage(row), **_fields(row, "reading_hint")}
     size = len(row["text"]) + sum(len(p["text"]) for p in row.get("context", []))
     if size > 1800:
         # Truncating an unverified passage can remove a negation or population qualifier.
@@ -125,6 +125,7 @@ def _attach_sources(run, context, brief):
 def brief_report(run):
     context = run.get("answer_context", {})
     brief = _fields(run, "operation", "status", "profile", "answer_scope", "clarification", "http_requests")
+    brief.update(_fields(context, "first_check"))
     brief.update(findings=[], gaps=list(run.get("gaps", [])), sources=[])
     if run["status"] in {"needs_clarification", "invalid_input"}:
         if run["status"] == "needs_clarification":
