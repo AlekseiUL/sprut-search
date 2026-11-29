@@ -194,3 +194,40 @@ class FrameworkDiscovery(unittest.TestCase):
             self.assertEqual(Engine("offline").research(q)["http_requests"], 0)
             self.assertEqual(Engine().research("Confidential: " + q)["status"], "needs_clarification")
             get.assert_not_called()
+
+    def test_noisy_agent_hint_with_same_repository_preserves_subject_qualifiers(self):
+        q = "В каких работах авторы использовали Example Labs Orchard Agent в экспериментах?"
+        hint = "Example Labs Orchard Agent examplelabs/orchard-agent framework harness experiments arXiv methods evaluation"
+        feed = self.feed([("Lake beds", "We used Orchard-Agent to study lake sediments.", "A. Author")])
+        with patch("sprut_search.source_http.fetch", return_value=feed) as get:
+            run = Engine().research(q, query_en=hint + " lake sediments")
+        self.assertEqual(get.call_count, 1)
+        self.assertEqual(run["plan"]["search_query"], '"Orchard Agent" lake sediments')
+        self.assertEqual(run["plan"]["framework_hint_note"], "normalized_search_hint")
+        self.assertEqual((run["status"], len(run["review_passages"])), ("partial", 1))
+
+        def terms(question, query):
+            return Engine().research(question, query_en=query, dry_run=True)["plan"]["framework_terms"]
+        self.assertEqual(terms(q, hint), [])
+        self.assertEqual(terms(q, "Orchard Agent memory skills"), ["memory", "skills"])
+        self.assertIn("harness", terms(q, "Orchard Agent harness design"))
+        for qualifier in ("numerical", "mixed"):
+            self.assertEqual(terms(q, "Orchard Agent arXiv " + qualifier + " methods"), [qualifier, "methods"])
+        self.assertIn("methods", terms("Which studies used Orchard Agent to compare forecasting methods?", "Orchard Agent"))
+        self.assertIn("anotherlab", terms(q, "anotherlab/orchard-agent"))
+
+    def test_distinct_ids_in_framework_hint_return_repair_guidance_before_http(self):
+        q = "Which studies used the Orchard Agent framework?"
+        with patch("sprut_search.source_http.fetch") as get:
+            for hint in ["Compare Cold Sky arXiv:2301.11001 and Hot Air arXiv:2305.18002",
+                         "Orchard Agent 10.1234/sample and arXiv:2304.11004"]:
+                r = Engine().research(q, query_en=hint)
+                self.assertEqual(r["status"], "invalid_input")
+                self.assertTrue(all(not c["called"] for c in r["coverage"]))
+                self.assertIn("separately by ID", r["gaps"][0])
+            for hint in ["Orchard Agent 10.48550/arXiv.2304.11004",
+                         "Orchard Agent 10.48550/arXiv.2304.11004 arXiv:2304.11004",
+                         "Orchard Agent 1204.1101 and 1205.1102"]:
+                r = Engine().research(q, query_en=hint, dry_run=True)
+                self.assertEqual(r["status"], "ok")
+            get.assert_not_called()

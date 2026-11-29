@@ -462,8 +462,10 @@ class Engine:
         if effective != "offline" and not (target or named or plan["compared_publication_years"]):
             framework = framework_query(topic_question, plan["search_query"], query_en)
         if framework:
-            name, terms = framework
+            name, terms, hint_note = framework
             providers = list(dict.fromkeys(["arxiv", *routes("publication", None, topic)]))
+            if hint_note:
+                plan["framework_hint_note"] = hint_note
             plan.update(framework_phrase=name, framework_terms=terms, kind="publication", discovery_only=False,
                         search_query=" ".join([f'"{name}"', *terms]), fallback_providers=providers[1:])
         if not target:
@@ -474,6 +476,17 @@ class Engine:
         report["plan"] = plan
         years = plan.get("compared_publication_years") if not target and plan["kind"] == "publication" else None
         method = "resolve" if target else "search"
+        if plan.get("framework_hint_note") == "multiple_work_ids":
+            report["status"] = "invalid_input"
+            report["gaps"].append(tr(
+                "В query_en перечислены идентификаторы разных работ. Для тематического поиска повторите "
+                "исходный вопрос с названием программы и предметными условиями в query_en. "
+                "Каждую известную работу проверьте отдельно по её идентификатору.",
+                "query_en lists identifiers of different papers. For topic discovery, repeat the original question "
+                "with the software name and requested subject terms in query_en. Look up each known paper separately by ID."))
+            for provider in providers:
+                coverage(report, provider, method, "not_called", reason="multiple_work_ids_in_query_hint")
+            return report
         if plan["clarification"]:
             report.update(status="needs_clarification", clarification=plan["clarification"])
             return report

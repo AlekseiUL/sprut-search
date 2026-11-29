@@ -2,6 +2,7 @@
 import re
 
 from . import interpret
+from .question import references_in
 
 EDUCATION = re.compile(r"\b(?:tutor\w*|school\w*|classroom\w*|teacher\w*|pedagog\w*|"
                        r"educati\w*|homework|phonics|literacy|"
@@ -69,15 +70,48 @@ def framework_query(question, public_query, query_en=None):
     if not labelled and not re.fullmatch(r"[A-Z][a-z]{2,}(?:[A-Z][a-z]{2,}|[A-Z]{3,})+", names[0]):
         return None
     name = names[0]
-    if not query_en and topic != question:
-        public_query = interpret.plan(topic)["search_query"]
-    if query_en and not re.search(r"[А-Яа-яЁё]", topic):
-        public_query += " " + interpret.plan(topic)["search_query"]
     owner_words = " ".join(m[0] for m in re.finditer(_OWNER, question))
     ignored = {s.casefold() for s in re.findall(r"\w+", name + " " + owner_words)}
-    terms = [word for word in re.findall(r"[\w]+(?:-[\w]+)*", public_query)
-             if word.casefold() not in ignored and not _SCAFFOLD.fullmatch(word)]
-    return name, list(dict.fromkeys(terms))
+
+    def subject_terms(text):
+        return [word for word in re.findall(r"[\w]+(?:-[\w]+)*", text)
+                if word.casefold() not in ignored and not _SCAFFOLD.fullmatch(word)]
+
+    original = subject_terms(interpret.plan(topic)["search_query"] if query_en or topic != question else public_query)
+    if not query_en:
+        return name, list(dict.fromkeys(original)), None
+    # A hint is topic vocabulary, not a bibliography to intersect. A list of
+    # separate papers and their titles cannot safely be rewritten into a subject.
+    ids, remaining = references_in(query_en)
+    work_ids = {value.removeprefix("10.48550/arxiv.") for _, value in ids}
+    work_ids.update(re.findall(r"\b(?:arxiv\s*:\s*|https?://arxiv\.org/abs/)"
+                               r"(\d{4}\.\d{4,5})(?:v\d+)?\b", remaining, re.I))
+    if len(work_ids) > 1:
+        return name, original, "multiple_work_ids"
+
+    def compact(text):
+        return re.sub(r"[^a-z0-9]", "", text.casefold())
+
+    def remove_named_repo(match):
+        if compact(match[2]) == compact(name) and compact(match[1]) == compact(owner_words):
+            return " "
+        return match[0]
+
+    clean = re.sub(r"(?:https?://github\.com/)?([\w.-]+)/([\w-]+)(?:\.git)?\b", remove_named_repo, query_en, flags=re.I)
+    if not original:
+        # The generic software-use question supplies no additional subject.
+        # Keep words such as "memory" or "wind turbine" supplied by the caller.
+        clean = re.sub(r"\bframework\s+(?:as an?\s+)?(?:experimental\s+)?harness\b", "framework", clean, flags=re.I)
+        # Only drop a methods-page label beside the index name or "section".
+        # "mixed methods" and "numerical methods" are substantive search terms.
+        clean = re.sub(r"\barxiv\s+methods(?=\s+(?:evaluat\w*|benchmarks?|experiments?)\b)|"
+                       r"\bmethods\s+sections?\b|\barxiv\b", " ", clean, flags=re.I)
+    if clean != query_en:
+        public_query = interpret.plan(topic, clean)["search_query"]
+    terms = subject_terms(public_query)
+    if not re.search(r"[А-Яа-яЁё]", topic):
+        terms += original
+    return name, list(dict.fromkeys(terms)), "normalized_search_hint" if clean != query_en else None
 
 
 def framework_pattern(name):
