@@ -71,3 +71,19 @@ class Quantities(unittest.TestCase):
         self.assertEqual(result["reported"]["unit"], "мккд/м²")
         self.assertEqual(result["reported"]["base_value"], "0.000014")
         self.assertEqual(result["draft"]["base_value"], "0.014")
+
+    def test_metric_mass_spelling_and_scale_are_exact(self):
+        for source, correct, wrong in (
+            ("1 t", "1000 kg", "1 kg"),
+            ("1.1 million tonnes", "1.1 billion kilograms", "1.1 million kilograms"),
+            ("4,9 млн тонн", "4.9 млрд кг", "4,9 млн кг"),
+            ("2.3 metric tons", "2300 kilograms", "2.3 kilograms"),
+            ("0.005 grams", "5 milligrams", "0.005 milligrams"),
+        ):
+            with self.subTest(source=source):
+                result = check_quantity(source, correct)
+                self.assertEqual((result["comparison"], result["reported"]["base_unit"],
+                                  result["reported"]["unit"]), ("equivalent", "kg", source.split(" ", 1)[1]))
+                self.assertEqual(check_quantity(source, wrong)["comparison"], "different_value")
+        for ambiguous in ("2 tons", "2 ton", "2 long tons", "2 short tons", "2 m tons", "2 million million kg"):
+            self.assertEqual(check_quantity(ambiguous, "2000 kg")["comparison"], "unrecognized")

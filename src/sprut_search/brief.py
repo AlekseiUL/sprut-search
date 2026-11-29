@@ -30,6 +30,8 @@ def _review_lead(row):
         for name in ("text", "context", "table"):
             passage.pop(name, None)
         passage["handoff"] = "Read the complete passage at this locator before drawing a conclusion."
+    elif row.get("quantity_comparison"):
+        passage["quantity_comparison"] = row["quantity_comparison"]
     return passage
 
 

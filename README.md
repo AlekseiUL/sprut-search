@@ -47,6 +47,8 @@ sprut-search check-quantity '14 μcd/m²' '0.014 mcd/m²'
 
 When preparing a numerical answer, keep the source’s unit alongside its value. The local `check-quantity` command compares the value in the source with the value in your draft, including a change of prefix. Keep the passage and its link for the scientific interpretation.
 
+For a range, compare each endpoint with its unit and multiplier. For example, `sprut-search check-quantity '1.1 million tonnes' '1.1 billion kilograms'` checks the lower endpoint. Repeat with the upper endpoint.
+
 ### Use it with an agent
 
 SPRUT runs as a local Model Context Protocol (MCP) server. On the computer where the agent runs, use the matching command from the repository root (macOS/Linux).
@@ -117,6 +119,8 @@ sprut-search check-quantity '14 μcd/m²' '0.014 mcd/m²'
 ```
 
 Сохраняйте единицу из первоисточника рядом с числом. Локальная команда `check-quantity` сравнивает значение в источнике со значением в черновике, в том числе при смене приставки. Для научного вывода приложите фрагмент статьи и ссылку.
+
+Проверяйте обе границы диапазона вместе с единицами и множителями. Например, команда `sprut-search check-quantity '1,1 млн тонн' '1,1 млрд кг'` проверяет нижнюю границу. Затем сравните верхнюю.
 
 ### Как подключить агента
 

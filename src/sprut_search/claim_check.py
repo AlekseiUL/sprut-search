@@ -12,6 +12,7 @@ from collections.abc import Iterable
 from decimal import Decimal, DecimalException, localcontext
 
 from .quantities import check_quantity
+from . import claim_ranges
 from .records import parse_id
 from .interpret import _terms
 from .source_http import SourceError
@@ -22,6 +23,8 @@ _EXPLANATIONS = {
     "same_statement": "The cited location states the claim with its scope and qualifiers.",
     "opposite_direction": "The cited location reports the opposite direction or explicitly negates that change under the same conditions.",
     "different_scaled_value": "The cited statement gives a different signed value after exact SI unit conversion.",
+    "different_range": "The cited measurement reports a different interval after exact conversion of both endpoints.",
+    "reported_interval": "The cited Results passage reports this interval under the stated conditions.",
     "different_value": "The cited location reports a different value for the same stated quantity and conditions.",
     "different_uncertainty": "The cited location reports a different uncertainty for the same estimate, unit and conditions.",
     "conflicting_passages": "The inspected locations disagree on this claim. The difference needs interpretation.",
@@ -157,6 +160,10 @@ def _compare(claim: str, statement: str) -> str | None:
     claim, statement = _scope_form(claim), _scope_form(statement)
     if claim == statement:
         return "same_statement"
+    if not _NONEXCLUSIVE.search(claim):
+        reason = claim_ranges.same_frame(claim, statement)
+        if reason:
+            return reason
     ours, theirs = _direction_frame(claim), _direction_frame(statement)
     if ours and theirs and ours[0] == theirs[0]:
         if ours[1:] == theirs[1:]:
@@ -253,6 +260,34 @@ def _statements(text: str) -> list[str]:
     return [text, *sentences] if len(sentences) > 1 else [text]
 
 
+def _reported_range(claim, passage):
+    """Verify a measurement in a complete quoted Results passage, including all its qualifications."""
+    if (passage.get("requires_context_review") or passage.get("kind") == "table_cell" or
+            passage.get("section", "").casefold() not in {"results", "findings"}):
+        return None
+    # Compare the printed labels of internal figure/table links. Bibliographic
+    # references, including numeric citations, still require manual interpretation.
+    label = r"\[ref: ((?:Fig\.?|Figure|Table) [0-9]+[a-z]?)\]"
+    source = re.sub(label, r"\1", passage["text"])
+    if "[ref" in source:
+        return None
+    proposed = list(claim_ranges.intervals(re.sub(label, r"\1", claim)))
+    observed = list(claim_ranges.intervals(_form(source)))
+    if len(proposed) != 1 or len(observed) != 1 or proposed[0][0] != observed[0][0]:
+        return None
+    sentence = next((s for s in _SENTENCES.split(source) if list(claim_ranges.intervals(s))), "")
+    if (not _statement_candidate(sentence) or _NONEXCLUSIVE.search(sentence) or
+            not re.search(r"\b(?:ranged|range|we (?:estimate[d]?|measured|observed|found|report(?:ed)?))\b",
+                          sentence, re.I)):
+        return None
+    reason = claim_ranges.compare_bounds(observed[0][1], proposed[0][1])
+    if reason:
+        return ("reported_interval" if reason == "same_statement" else reason, passage,
+                {"statement": sentence, "reported_interval": list(observed[0][1]),
+                 "unit": observed[0][1][-1]["unit"], "scope": "reported_interval"})
+    return None
+
+
 def _reason(claim: str, passage: dict) -> set[str]:
     if passage.get("kind") == "table_cell":
         match = _table_match(claim, passage)
@@ -279,6 +314,10 @@ def _quantity_context(claim: str, passage: dict) -> dict:
         return {k: table[k] for k in ("row_headers", "row", "column", "value", "caption", "note") if k in table}
     statement = next(s for s in _statements(passage["text"]) if _compare(claim, _form(s)))
     text = _form(statement)
+    bounds = list(claim_ranges.intervals(text))
+    if len(bounds) == 1:
+        return {"statement": statement, "reported_interval": list(bounds[0][1]),
+                "unit": bounds[0][1][-1]["unit"]}
     estimates = list(_MEASURE.finditer(text))
     estimate = estimates[0] if len(estimates) == 1 else None
     unit = radius = None
@@ -336,14 +375,24 @@ def _context_mismatch(claim: str, statement: str) -> str | None:
 
 
 def _result(reason: str, evidence: list[dict] | None = None) -> dict:
-    verdict = {"same_statement": "supports", "opposite_direction": "contradicts",
+    verdict = {"same_statement": "supports", "reported_interval": "supports", "opposite_direction": "contradicts",
                "different_value": "contradicts", "different_scaled_value": "contradicts",
+               "different_range": "contradicts",
                "different_uncertainty": "contradicts"}.get(reason, "insufficient")
     return {"verdict": verdict, "reason": reason, "explanation": _EXPLANATIONS[reason],
             "evidence": evidence or []}
 
 
-def review_passages(terms, record, passages, *, locator=None, nearby=(), related=None):
+def _reading_bounds(bounds):
+    """Identify candidate reading locations even when a draft swapped the unit on both bounds."""
+    signatures = set()
+    for field in ("value", "base_value"):
+        values = [Decimal(x[field].replace("−", "-").replace(",", ".")) for x in bounds]
+        signatures.add((field, bounds[0]["base_unit"], *values))
+    return signatures
+
+
+def review_passages(terms, record, passages, *, locator=None, nearby=(), related=None, claim=""):
     """Return attributable reading leads. A vocabulary match never warrants a verdict."""
     generic = {"result", "mean", "value", "group", "report", "show", "chang", "higher", "during",
                "lower", "effect", "increase", "decrease", "found", "measur", "compar"}
@@ -351,6 +400,13 @@ def review_passages(terms, record, passages, *, locator=None, nearby=(), related
     asks_for_number = any(re.match(r"[+−-]?\d", t) for t in terms)
     metric_codes = {t for t in query if re.fullmatch(r"[^\W\d_]+\d+(?:\.\d+)?", t)}
     preferred = {item["locator"] for item in nearby}
+    requested = list(claim_ranges.intervals(claim))
+    years = set(re.findall(r"\b(?:18|19|20)\d\d\b", claim))
+    topics, bounds = set(), set()
+    if len(requested) == 1:
+        frame, interval = requested[0]
+        topics = _terms(frame.replace("{range}", "")) & query
+        bounds = _reading_bounds(interval)
     choices = []
     for p in passages:
         if not _eligible(record, p) or (locator and locator != p["locator"]):
@@ -371,7 +427,11 @@ def review_passages(terms, record, passages, *, locator=None, nearby=(), related
                        if term in query and alternatives & words)
         surrounding = " ".join(x["text"] for x in p.get("context", []) if isinstance(x, dict) and x.get("text"))
         context_overlap = query & _terms(surrounding) if surrounding and len(overlap) >= 2 else set()
-        if not explicit and (len(overlap) < 2 or 2 * len(overlap | context_overlap) < len(query)):
+        matched_intervals = []
+        if topics & words and years <= words:
+            matched_intervals = [pair for _, pair in claim_ranges.intervals(p["text"])
+                                 if bounds & _reading_bounds(pair)]
+        if not explicit and not matched_intervals and (len(overlap) < 2 or 2 * len(overlap | context_overlap) < len(query)):
             continue
         numeric_result = bool(re.search(r"\d", p["text"]) and
                               re.search(r"\b(?:higher|lower|increased|decreased|reduced|greater|less|was|were)\b",
@@ -380,8 +440,17 @@ def review_passages(terms, record, passages, *, locator=None, nearby=(), related
         # useful for checking a group than a general discussion naming it.
         labelled = asks_for_number and metric_codes <= words and any(
             _terms(label) & overlap for label in _LABELLED_VALUE.findall(label_text))
-        choices.append((not explicit, -(len(overlap) + 2 * labelled), not labelled,
-                        not numeric_result, len(p["text"]), p["locator"], p))
+        lead = p
+        if len(matched_intervals) == 1:
+            reported = matched_intervals[0]
+            draft = requested[0][1]
+            equal = all(Decimal(a["base_value"]) == Decimal(b["base_value"]) for a, b in zip(reported, draft))
+            lead = dict(p, quantity_comparison={
+                "scope": "quantity_only", "comparison": "equivalent" if equal else "different_value",
+                "reported": dict(zip(("lower", "upper"), reported)), "draft": dict(zip(("lower", "upper"), draft)),
+            })
+        choices.append((not explicit, not matched_intervals, -(len(overlap) + 2 * labelled), not labelled,
+                        not numeric_result, len(p["text"]), p["locator"], lead))
     selected = []
     for *_, passage in sorted(choices, key=lambda entry: entry[:-1]):
         if any(passage["text"] in item["text"] or item["text"] in passage["text"] for item in selected):
@@ -407,20 +476,25 @@ def assess(claim: str, record: dict, passages: Iterable[dict], *, locator: str |
     if locator is not None and not any(p["locator"] == locator for p in eligible):
         return _result("locator_unavailable")
     normalized = _form(claim)
-    if not _statement_candidate(normalized):
+    matches = []
+    if _statement_candidate(normalized):
+        matches = [(reason, p, None) for p in eligible for reason in sorted(_reason(normalized, p))]
+    if list(claim_ranges.intervals(normalized)):
+        matches.extend(item for p in eligible if (item := _reported_range(normalized, p)))
+    if not matches and not _statement_candidate(normalized):
         return _result("no_matching_statement")
-    matches = [(reason, p) for p in eligible for reason in sorted(_reason(normalized, p))]
-    supporting = next((p for r, p in matches if r == "same_statement"), None)
-    opposing = next((p for r, p in matches if r != "same_statement"), None)
+    agreements = {"same_statement", "reported_interval"}
+    supporting = next((p for r, p, _ in matches if r in agreements), None)
+    opposing = next((p for r, p, _ in matches if r not in agreements), None)
     if supporting is not None and opposing is not None:
         return _result("conflicting_passages", [supporting, opposing])
-    for reason, p in matches:
+    for reason, p, context in matches:
         if locator is None or locator == p["locator"]:
             result = _result(reason, [p])
             if p.get("kind") == "table_cell":
                 result["scope"] = "reported_table_cell"
             if p.get("kind") == "table_cell" or re.search(r"\d", normalized):
-                result["quantitative_context"] = _quantity_context(normalized, p)
+                result["quantitative_context"] = context or _quantity_context(normalized, p)
             return result
     for p in eligible:
         if (locator and locator != p["locator"] or p.get("kind") == "table_cell" or
@@ -431,9 +505,9 @@ def assess(claim: str, record: dict, passages: Iterable[dict], *, locator: str |
             if reason:
                 result = _result(reason)
                 result["nearby_locations"] = [{k: p[k] for k in ("locator", "url")}]
-                result["review_passages"] = review_passages(_terms(claim), record, eligible, locator=locator,
+                result["review_passages"] = review_passages(_terms(claim), record, eligible, locator=locator, claim=claim,
                                                            nearby=result["nearby_locations"])
                 return result
     result = _result("no_matching_statement")
-    result["review_passages"] = review_passages(_terms(claim), record, eligible, locator=locator)
+    result["review_passages"] = review_passages(_terms(claim), record, eligible, locator=locator, claim=claim)
     return result

@@ -10,6 +10,7 @@ from decimal import Decimal
 # L uses m³ so e.g. a concentration expressed in mg/L and g/m³ can be compared.
 _UNITS = {
     "g": ((("kg", 1),), -3),
+    "t": ((("kg", 1),), 3),
     "m": ((("m", 1),), 0),
     "s": ((("s", 1),), 0),
     "L": ((("m", 3),), -3),
@@ -21,7 +22,7 @@ _UNITS = {
 }
 _PREFIX = {"": 0, "n": -9, "µ": -6, "μ": -6, "u": -6, "m": -3, "c": -2, "k": 3, "M": 6, "G": 9}
 _RU_UNITS = {"г": "g", "м": "m", "с": "s", "л": "L", "кд": "cd", "моль": "mol", "К": "K",
-             "Па": "Pa", "Вт": "W"}
+             "Па": "Pa", "Вт": "W", "т": "t"}
 _RU_PREFIX = {"": 0, "н": -9, "мк": -6, "м": -3, "с": -2, "к": 3, "М": 6, "Г": 9}
 _SYMBOLS = {}
 for unit, (dimension, scale) in _UNITS.items():
@@ -52,6 +53,13 @@ _CANDELA_WORDS = re.compile(r"(микро|милли)?кандел(?:а|ы|у|е
 _EN_CANDELA = re.compile(r"(micro|milli)?candelas? per square met(?:er|re)")
 _DEGREE_SCALES = {"°C": "°C", "°С": "°C", "°F": "°F"}
 _TEMPERATURE_SCALES = {"°C", "°F", "K"}
+_MAGNITUDES = {"million": 6, "billion": 9, "млн": 6, "млрд": 9}
+_MASS_WORDS = {
+    "tonne": "t", "tonnes": "t", "metric ton": "t", "metric tons": "t",
+    "metric tonne": "t", "metric tonnes": "t", "тонна": "t", "тонны": "t", "тонн": "t",
+    "kilogram": "kg", "kilograms": "kg", "килограмм": "kg", "килограмма": "kg", "килограммов": "kg",
+    "gram": "g", "grams": "g", "milligram": "mg", "milligrams": "mg",
+}
 _PARSEC_PREFIXES = {"pc": 0, "пк": 0, "kpc": 3, "кпк": 3, "Mpc": 6, "Мпк": 6, "Gpc": 9, "Гпк": 9}
 _EXPLANATIONS = {
     "equivalent": "Both supplied quantities have the same dimension and exact value after unit conversion.",
@@ -66,6 +74,14 @@ _EXPLANATIONS = {
 def _unit_parts(unit: str):
     literal = unicodedata.normalize("NFC", unit).replace("−", "-")
     literal = " ".join(literal.split())
+    prefix, _, following = literal.partition(" ")
+    if prefix in _MAGNITUDES:
+        symbol = _MASS_WORDS.get(following, following)
+        dimension, scale = _SYMBOLS.get(symbol, ((), 0))
+        if dimension == (("kg", 1),):
+            return "kg", scale + _MAGNITUDES[prefix]
+        return None
+    literal = _MASS_WORDS.get(literal, literal)
     if literal in _DEGREE_SCALES:
         return _DEGREE_SCALES[literal], 0
     if literal in _PARSEC_PREFIXES:

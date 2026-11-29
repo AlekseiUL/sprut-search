@@ -193,3 +193,47 @@ class ClaimCheckTests(unittest.TestCase):
             self.assertIsNone(select_evidence(count, RECORD, [excerpt(text)]))
         pooled = plan("How many studies were used in the orchard plots?")
         self.assertIsNone(select_evidence(pooled, RECORD, [excerpt("Three studies were used in the orchard plots.")]))
+
+
+class ReportedRanges(unittest.TestCase):
+    def test_exact_scope_and_both_endpoints(self):
+        text = "Plant mass in the data set ranged from 0.005 g to 5.816 g."
+        cases = (
+            ("0.005 g to 5.816 g", "supports"),
+            ("5 mg to 5816 mg", "supports"),
+            ("0.005 mg to 5.816 mg", "contradicts"),
+            ("5 mg to 5.816 mg", "contradicts"),
+            ("0.005 mg to 5816 mg", "contradicts"),
+            ("5.000 mg to 5816 mg", "insufficient"),
+            ("5 mg to 5816 m", "insufficient"),
+            ("5.816 g to 0.005 g", "insufficient"),
+        )
+        for value, expected in cases:
+            with self.subTest(value=value):
+                result = assess(text.replace("0.005 g to 5.816 g", value), RECORD, [excerpt(text)])
+                self.assertEqual(result["verdict"], expected)
+                if expected != "insufficient":
+                    limits = result["quantitative_context"]["reported_interval"]
+                    self.assertEqual([endpoint["value"] for endpoint in limits], ["0.005", "5.816"])
+        self.assertEqual(assess(text.replace("Plant", "Seed"), RECORD, [excerpt(text)])["verdict"], "insufficient")
+
+    def test_full_reported_range_keeps_context_and_internal_references(self):
+        first = "The early records could have been affected by missing values ([ref: Fig 3]). "
+        measured = ("Based on our model results, we estimate that fragments weighing "
+                    "1.1–4.9 million tonnes were present in 2019 ([ref: Table 1]).")
+        source = excerpt(first + measured)
+        printed = (first + measured).replace("[ref: Fig 3]", "Fig 3").replace("[ref: Table 1]", "Table 1")
+        for new_unit, verdict in (("million tonnes", "supports"), ("million kilograms", "contradicts"),
+                                  ("billion kilograms", "supports")):
+            with self.subTest(unit=new_unit):
+                result = assess(printed.replace("million tonnes", new_unit), RECORD, [source])
+                self.assertEqual(result["verdict"], verdict)
+                self.assertEqual(result["evidence"], [source])
+                self.assertEqual(result["quantitative_context"]["scope"], "reported_interval")
+        for unsupported in (measured, printed.replace("were present", "were measured"),
+                            printed.replace("in 2019", "in 2010"), printed.replace("Fig 3", "Fig 2"),
+                            printed.replace("our model results", "direct weighing")):
+            self.assertEqual(assess(unsupported, RECORD, [source])["verdict"], "insufficient")
+        for blocked in (dict(source, requires_context_review=True), dict(source, section="Introduction"),
+                        dict(source, text=source["text"].replace("[ref: Table 1]", "[ref: 1]"))):
+            self.assertEqual(assess(blocked["text"], RECORD, [blocked])["verdict"], "insufficient")

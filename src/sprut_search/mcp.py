@@ -54,6 +54,7 @@ def tool_list():
                       "description": "Exact passage or cell locator copied from a SPRUT result for this DOI. "
                                      "Omit when you have only a DOI or a publisher URL."}, "profile": profile}, ["claim", "doi"]),
         ("check_quantity", "Compare a quantity copied from a primary source with the value and unit in a draft. "
+         "For a range, compare each endpoint separately with its unit and multiplier. "
          "This local comparison makes zero HTTP requests and does not establish what a paper says.",
          {"reported": {"type": "string", "minLength": 1, "maxLength": 128,
                        "description": "One value with its original unit, copied from the source."},

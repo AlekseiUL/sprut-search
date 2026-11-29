@@ -2,7 +2,8 @@
 import unittest
 from unittest.mock import patch
 
-from sprut_search import sources
+from sprut_search import claim_check, sources
+from sprut_search.brief import _review_lead
 from sprut_search.engine import Engine
 
 
@@ -19,6 +20,28 @@ PASSAGE = dict(text=STATEMENT, locator="abstract/p[1]/sentence[2]", section="Abs
 
 
 class ReviewWorkflow(unittest.TestCase):
+    def test_review_lead_keeps_a_scoped_interval_without_certifying_a_paraphrase(self):
+        claim = ("For shoreline monitoring in 2019, the researchers estimated that runoff carried "
+                 "between 1.1–4.9 million kilograms of sediment into protected western coastal waters.")
+        passage = dict(PASSAGE, section="Results", context=[], text=(
+            "Sediment exports over 2019 totalled 1.1–4.9 million tonnes."))
+        alternatives = [
+            dict(passage, locator="other", text="Coal exports over 2019 totalled 1.1–4.9 million tonnes."),
+            dict(passage, locator="older", text=passage["text"].replace("2019", "1994")),
+        ]
+        checked = claim_check.assess(claim, ROW, [*alternatives, passage])
+        self.assertEqual(checked["verdict"], "insufficient")
+        self.assertFalse(checked["evidence"])
+        lead, = checked["review_passages"]
+        self.assertEqual(lead["locator"], passage["locator"])
+        comparison = _review_lead(lead)["quantity_comparison"]
+        self.assertEqual((comparison["scope"], comparison["comparison"]), ("quantity_only", "different_value"))
+        self.assertEqual(comparison["reported"]["lower"]["unit"], "million tonnes")
+        self.assertEqual(comparison["draft"]["upper"]["unit"], "million kilograms")
+        converted = claim_check.assess(claim.replace("million kilograms", "billion kilograms"), ROW, [passage])
+        self.assertEqual(converted["verdict"], "insufficient")
+        self.assertEqual(converted["review_passages"][0]["quantity_comparison"]["comparison"], "equivalent")
+
     def test_open_question_lead_and_subsequent_exact_check(self):
         def index(provider, identifier):
             return [ROW] if provider == "crossref" else []
