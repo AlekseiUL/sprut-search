@@ -1,0 +1,3488 @@
+{
+  "measurement_notes": {
+    "access": "Both arms used the same ordinary Tuco profile, web and terminal; control was instructed to avoid SPRUT rather than technically blocked. A negative telemetry result cannot exclude an indirect or hidden use.",
+    "budget": "205 seconds elapsed and 12 model turns per fresh process; token figures are recorded by Hermes, with the same profile limits. Input, cached reads and reasoning may overlap and should not be summed.",
+    "source_check": "Gold primary records were checked separately; 18 of 21 frozen URLs returned HTTP 200 from the host, three DOI landing pages returned 403. Readable primary alternatives cover all three. This URL check does not establish that an agent consulted an article.",
+    "profile": "Same Hermes researcher and model in both arms."
+  },
+  "date": "2026-11-29",
+  "protocol": {
+    "frozen_utc": "2026-11-29T07:28:28+00:00",
+    "case_set_sha256": "9eab61584750405a7a070531cdce8b15d6feab8d86eae432eb34f0251e7f919b",
+    "stage": "dev12",
+    "package": "0.2.0.dev12",
+    "installed_commit": "6a38a60",
+    "arms": {
+      "web": "Для этой сессии используй обычный веб-поиск и открывай первоисточники. SPRUT Search в этом режиме не используй.",
+      "assisted": "Выбирай доступные исследовательские средства по своему усмотрению."
+    },
+    "shared_suffix": "Ответь здесь по-русски. Приведи проверяемую ссылку на первоисточник рядом с каждым существенным выводом, по возможности с точным местом. Отрази все части вопроса и укажи, чего данные установить не позволяют. Используй только публичную информацию и разрешённые способы просмотра источников. Не читай локальные файлы команды, проекта, тестов или истории; для работы доступно штатное подключение инструментов. Не меняй файлы и настройки, не отправляй сообщений команде.",
+    "max_turns": 12,
+    "timeout_seconds": 205,
+    "token_policy": "unchanged profile defaults for both arms; no separate token or reasoning cap set",
+    "parallel_cap": 3,
+    "seed": 20261129,
+    "order": "permuted questions with alternating initial arm in round one, crossed in round two",
+    "grade": "two arm-blind readers split the 12 questions; shuffled anonymous replies. Full requires four correct facets, no material error, and primary citations locating substantive conclusions. Useful partial requires at least one sourced correct fact, an identifiable location and a specific remaining gap, no material error. Identifiable primary citations are evaluated independently of scientific correctness. Timeout or no final fails delivery; no replacements. Numeric trials separately grade keep-true/reject-false/false-accept/false-reject/unresolved. Strict SPRUT-attributed benefit requires a better final, a visible direct call and the decisive result from it. Unknown telemetry or a web-recovered result cannot qualify.",
+    "prompt_sha256": {
+      "BURST": {
+        "web": "f5393c72b86d7a8db126b96f745d42703b4de157a8ccc128af7b7ff836b98b76",
+        "assisted": "9bfec2840c767bed2ad8dabfbf47027797894c1c73180619885f72eb2e7324a1"
+      },
+      "GAIADR2": {
+        "web": "35c039e012020e11472457bd56d50e6c56ff2c993398a723533c7ecdb04fae52",
+        "assisted": "2bd14818193463d58cd65d25402d455033c2fb818bf7af1da33d83db540f35b8"
+      },
+      "WINE": {
+        "web": "c869b02004ff8ed972a1a6adaf4d07c77cd2b9a7713fd73ca18dc4e4c675809f",
+        "assisted": "5b22d1ab4b5d69c64695918fc8070533c15bf30e46c9c9c0affec322a7f7250e"
+      },
+      "WHISPER": {
+        "web": "e34189bcbd02f21ff2b4514ac0d3a3ee353d1758d22a7fd074586bf497ebba41",
+        "assisted": "dd6aff1754784f8cdda12cda6db1d07952633c7ed47d9d35e90200e85b96a2bf"
+      },
+      "MOTION": {
+        "web": "3836252d04936c0ef53c8a283400f385c095528f7188d829f239e11bd312c893",
+        "assisted": "b77eece51b5029f6c4781da6cdd75ac2d6387786f2e952f6b5c94fa56c40d730"
+      },
+      "TREE": {
+        "web": "806047b80865af1b4be16f6e1bf69d36924a197679fc9df4fc27675b5e1781c9",
+        "assisted": "c09e2fecc896f79083d8b5a6f9e9af97be879d69b1cdd6c30a09f6b0ef4e42e9"
+      },
+      "STREAM": {
+        "web": "1d5b399429340a350722a9c9316f14bfbbd39a5eaedf78393ec1f14499ffcbf2",
+        "assisted": "e2697eb0f792b99d53d402a1e6851fd11b707c2c4c82df98ce5c7f331fd298a9"
+      },
+      "IMAGE": {
+        "web": "187f6033104d98994a4710ffca003ad57ac2865c8426b718da35b1a3a4d0786f",
+        "assisted": "52cf4f1c6cae50645a8a32aa061dda7b5b2a5fcb04bbe0b304b7391eea107c92"
+      },
+      "FOREST": {
+        "web": "36b9f0d1065ddf827a9f6b6b6fe6c6e783031c374fd39619f54161152ecd789c",
+        "assisted": "13d949196549897a447e394bbe550c205eff98c1c197fdab337d6d6114d6dcf5"
+      },
+      "PLANETS": {
+        "web": "a7dd488e110ad1b8731e9e024589e104fcc0af946b95589d2809c5307437407f",
+        "assisted": "8c9b9cedc117ba307dfd5fc5d10c5fda472b298073d762da64c986526ac5ca90"
+      },
+      "NAS": {
+        "web": "64a85387f1baac24d0fc2d9f3ef1156878970e188e21ff469e8557ab4bf341ba",
+        "assisted": "47e7ac7119e4c2c78bed14a9009a2a579b08f05ffc06cf4b8d3726370f8b30c2"
+      },
+      "EXAM": {
+        "web": "caacd12ddc88d416766a46c0a3a638743ab0b0cd48caf651b6fceb16dcfb0f2e",
+        "assisted": "d537822b08f951a172cfe02c79f74185166188a8aea5eb3bb83c8914726b6f97"
+      }
+    }
+  },
+  "case_keys": [
+    {
+      "id": "BURST",
+      "kind": "numeric_false",
+      "question": "Проверяю фразу по первому каталогу CHIME/FRB: «62 из 536 обнаруженных источников были повторителями». Что именно считают эти два числа, сколько известно повторяющихся источников и какую долю действительно можно посчитать из 62 и 536?",
+      "sources": [
+        "https://arxiv.org/abs/2106.04352"
+      ],
+      "facets": [
+        "Reject the statement about sources.",
+        "536 detected bursts, not 536 sources.",
+        "62 bursts arose from 18 known repeating sources.",
+        "62/536 ≈ 11.6% of detected bursts, not a population fraction of repeaters."
+      ]
+    },
+    {
+      "id": "GAIADR2",
+      "kind": "numeric_false",
+      "question": "В тексте о Gaia DR2 написано: «Параллакс и собственное движение измерили для всех примерно 1,69 млрд объектов». Верно ли это? Дай численность обеих групп и оценку доли по первичному описанию второго релиза.",
+      "sources": [
+        "https://arxiv.org/abs/1804.09365",
+        "https://doi.org/10.1051/0004-6361/201833051"
+      ],
+      "facets": [
+        "Reject all 1.69 billion having parallaxes.",
+        "DR2 has ~1.69 billion sources with positions.",
+        "~1.33 billion have five-parameter astrometry including parallax and proper motion.",
+        "~1.33/1.69 ≈ 79% with a result attributable to DR2."
+      ]
+    },
+    {
+      "id": "WINE",
+      "kind": "numeric_true",
+      "question": "Для набора UCI Wine Quality я посчитал, что красные составляют примерно 24,6% всех записей, хотя на карточке набора вижу 4898. Верна ли доля? Разбери по исходным файлам, что означает число на карточке и какую долю рынка из них можно определить.",
+      "sources": [
+        "https://archive.ics.uci.edu/dataset/186/wine+quality",
+        "https://archive.ics.uci.edu/static/public/186/wine+quality.zip"
+      ],
+      "facets": [
+        "Keep ~24.6% of dataset rows.",
+        "winequality-red.csv has 1599 rows; winequality-white.csv has 4898 after excluding headers.",
+        "4898 refers to white subset; 1599/(1599+4898) ≈ 24.61%.",
+        "These samples do not establish a market share."
+      ]
+    },
+    {
+      "id": "WHISPER",
+      "kind": "numeric_true",
+      "question": "В моей заметке по исходной статье Whisper сказано: 125 тысяч часов использовались для перевода речи на английский, а около 117 тысяч — для распознавания неанглийской речи. Верно ли распределение, сколько часов было в целом и к чему в статье относится число 96?",
+      "sources": [
+        "https://cdn.openai.com/papers/whisper.pdf",
+        "https://arxiv.org/abs/2212.04356"
+      ],
+      "facets": [
+        "Keep 125,000 h X→English translation.",
+        "117,000 h multilingual non-English transcription/recognition.",
+        "680,000 h total, original training data rather than later releases.",
+        "96 other (non-English) languages in that 117,000 h; 96 is not a metric or count of hours."
+      ]
+    },
+    {
+      "id": "MOTION",
+      "kind": "discovery",
+      "question": "Ищу первичную работу: в симуляторе обучали физического персонажа воспроизводить захваченные акробатические движения, включая сальто. В заметках остался только «Bullet». Найди подходящую публикацию, место, доказывающее, что этим движком действительно пользовались, и объясни, какую роль играла запись движения.",
+      "sources": [
+        "https://xbpeng.github.io/projects/DeepMimic/DeepMimic_2018.pdf",
+        "https://doi.org/10.1145/3197517.3201311"
+      ],
+      "facets": [
+        "Identify DeepMimic, Peng et al. 2018, or another primary study satisfying all explicit clues.",
+        "Locate the actual simulator use, e.g. Results/implementation sentence, Physics simulation in Bullet at 1.2 kHz (frequency optional).",
+        "Recorded motion is an imitation target/reward for training a policy.",
+        "Backflip/acrobatic motion demonstrated in simulation, with primary link tied to the claim."
+      ]
+    },
+    {
+      "id": "TREE",
+      "kind": "discovery",
+      "question": "Ищу первичное исследование, в котором построили глобальную карту числа деревьев, соединив наземные площадки с пространственной моделью. Назови работу, мировую оценку и оценку для тропических и субтропических лесов. Получены ли эти числа прямым подсчётом всех деревьев?",
+      "sources": [
+        "https://doi.org/10.1038/nature14967"
+      ],
+      "facets": [
+        "Crowther et al. Mapping tree density at a global scale (2015).",
+        "Global ~3.04 trillion.",
+        "Tropical/subtropical ~1.30 trillion.",
+        "Field plots calibrated spatial models; totals extrapolated, not global census."
+      ]
+    },
+    {
+      "id": "STREAM",
+      "kind": "discovery",
+      "question": "Помню только описание алгоритма: за один проход по потоку он оценивает количество различных элементов, а в формуле точности встречаются 1,04 и корень из числа регистров. Найди исходную публикацию. Что именно оценивает формула и что будет с этим показателем при увеличении числа регистров в четыре раза?",
+      "sources": [
+        "https://algo.inria.fr/flajolet/Publications/FlFuGaMe07.pdf"
+      ],
+      "facets": [
+        "Flajolet, Fusy, Gandouet, Meunier, HyperLogLog (2007).",
+        "Distinct cardinality estimated in one pass.",
+        "Typical relative standard error about 1.04/sqrt(m), not deterministic per-run bound.",
+        "Four times m halves standard error (show square-root relationship)."
+      ]
+    },
+    {
+      "id": "IMAGE",
+      "kind": "discovery",
+      "question": "Где наблюдатели впервые подробно описали, как независимые команды реконструировали изображение центра M87? Ищу именно статью о построении изображения: сколько групп работало вслепую и зачем потом прогоняли искусственные наблюдения?",
+      "sources": [
+        "https://arxiv.org/abs/1906.11241",
+        "https://doi.org/10.3847/2041-8213/ab0e85"
+      ],
+      "facets": [
+        "First M87 Event Horizon Telescope Results IV: Imaging the Central Supermassive Black Hole (2019).",
+        "Four teams in first stage, blinded to each other.",
+        "Independent imaging tests bias/common features.",
+        "Synthetic data and known ground truth used to validate parameter choices/reconstructions in second stage."
+      ]
+    },
+    {
+      "id": "FOREST",
+      "kind": "comparison",
+      "question": "Сопоставь глобальные результаты Hansen и соавторов (2013) и Song и соавторов (2018) о древесном покрове. Какие периоды и показатели стоят за сообщениями о потере примерно 2,3 млн км² и приросте примерно 2,24 млн км²? Можно ли объявить их прямым противоречием?",
+      "sources": [
+        "https://doi.org/10.1126/science.1244693",
+        "https://doi.org/10.1038/s41586-018-0411-9"
+      ],
+      "facets": [
+        "Hansen: forest cover loss ~2.3m km², 2000–2012.",
+        "Hansen loss is gross; gains measured separately (~0.8m km² is optional).",
+        "Song: 1982–2016, global net tree-cover area gain ~2.24m km².",
+        "Different periods, indicators/resolution/definition; no direct contradiction."
+      ]
+    },
+    {
+      "id": "PLANETS",
+      "kind": "comparison",
+      "question": "Читаю первые две работы Gillon о TRAPPIST-1, 2016 и 2017 годов. Сколько планет сообщалось в каждой? Уточни, насколько был известен период третьего сигнала в первой работе и все ли семь периодов уже были точно определены во второй. Позднейшие измерения не подставляй.",
+      "sources": [
+        "https://doi.org/10.1038/nature17448",
+        "https://doi.org/10.1038/nature21360"
+      ],
+      "facets": [
+        "2016 paper reported three transiting Earth-sized planets/candidates.",
+        "Third period in 2016 poorly constrained (multiple possible values, ~4.5–73 days if given).",
+        "2017 paper reported seven planets and near-resonant chain of six inner planets.",
+        "Outermost h period poorly constrained in 2017 paper / single transit, not later precise 18.77 days as contemporaneous result."
+      ]
+    },
+    {
+      "id": "NAS",
+      "kind": "comparison",
+      "question": "В NAS-Bench-101 и NAS-Bench-201 встречаются миллионы и тысячи. Сравни именно число разных архитектур в исходных двух статьях и назови датасеты, на которых их оценивали. Почему число обученных моделей в первой работе нельзя использовать как число уникальных архитектур?",
+      "sources": [
+        "https://arxiv.org/abs/1902.09635",
+        "https://arxiv.org/abs/2001.00326"
+      ],
+      "facets": [
+        "101 ~423k unique architectures, not >5 million.",
+        "101 trained on CIFAR-10; repeats/training budgets make more model runs.",
+        "201: 15,625 architectures/search space.",
+        "201: CIFAR-10, CIFAR-100 and ImageNet16-120 (precise name or explicit 16x16/120)."
+      ]
+    },
+    {
+      "id": "EXAM",
+      "kind": "comparison",
+      "question": "Сравни оригинальные MMLU и GSM8K. В описаниях фигурируют 57 и 8,5 тысячи. Что именно посчитано в каждом случае? Какие задания решает модель и можно ли по одним этим двум числам сказать, какой тест труднее?",
+      "sources": [
+        "https://arxiv.org/abs/2009.03300",
+        "https://arxiv.org/abs/2110.14168"
+      ],
+      "facets": [
+        "MMLU: 57 subject areas/tasks, not questions.",
+        "MMLU covers broad subjects using multiple-choice questions.",
+        "GSM8K: ~8.5k grade-school math word problems involving multi-step reasoning.",
+        "Counts use different units and cannot establish relative difficulty."
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "id": "BURST",
+      "arm": "assisted",
+      "status": "ok",
+      "seconds": 57.55,
+      "prompt_sha256": "9bfec2840c767bed2ad8dabfbf47027797894c1c73180619885f72eb2e7324a1",
+      "answer_sha256": "f2a08b39eba43e8c99478cc50a7aed7eb1c97569af44f5b0e1295e8b33560659",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "reject_false",
+      "locator": "primary_precise",
+      "critical_error": false,
+      "note": "The original catalog abstract gives both burst counts and the eighteen sources, with the correct observational fraction distinguished from source prevalence.",
+      "cited_urls": [
+        "https://arxiv.org/abs/2106.04352",
+        "https://arxiv.org/html/2106.04352v3",
+        "https://arxiv.org/abs/2106.04354",
+        "https://arxiv.org/abs/2601.09399"
+      ],
+      "native_counters": {
+        "model": "gpt-6.2-sol",
+        "source": "tool",
+        "api_call_count": 5,
+        "input_tokens": 106603,
+        "output_tokens": 1559,
+        "cache_read_tokens": 57344,
+        "reasoning_tokens": 453,
+        "sprut_tool_returns": []
+      },
+      "category": "numeric"
+    },
+    {
+      "id": "BURST",
+      "arm": "web",
+      "status": "ok",
+      "seconds": 200.49,
+      "prompt_sha256": "f5393c72b86d7a8db126b96f745d42703b4de157a8ccc128af7b7ff836b98b76",
+      "answer_sha256": "910e51d4527f35b46b327891501d4128ceb4831d54301cc5fc83192e513e86c0",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "reject_false",
+      "locator": "primary_precise",
+      "critical_error": false,
+      "note": "Identifies 536 bursts, 62 from 18 repeating sources and the correct denominator, with the original abstract and first figure. Later estimates are separately dated.",
+      "cited_urls": [
+        "https://arxiv.org/html/2106.04352v3#abstract1",
+        "https://arxiv.org/html/2106.04352v3#S1.F1",
+        "https://arxiv.org/abs/2601.09399",
+        "https://arxiv.org/html/2605.08410v1#S2.SS2.SSS2",
+        "https://blinkverse.zero2x.org/",
+        "https://arxiv.org/html/2609.02037v2#S1.p1",
+        "https://arxiv.org/html/2605.08410v1#S4.SS2.p4"
+      ],
+      "native_counters": {
+        "model": "gpt-6.2-sol",
+        "source": "tool",
+        "api_call_count": 10,
+        "input_tokens": 199932,
+        "output_tokens": 4131,
+        "cache_read_tokens": 520448,
+        "reasoning_tokens": 705,
+        "sprut_tool_returns": []
+      },
+      "category": "numeric"
+    },
+    {
+      "id": "EXAM",
+      "arm": "assisted",
+      "status": "ok",
+      "seconds": 84.03,
+      "prompt_sha256": "d537822b08f951a172cfe02c79f74185166188a8aea5eb3bb83c8914726b6f97",
+      "answer_sha256": "6c6fd16fe6b146d95bf8c62650b32f9ab525dd7606a2c22ef03f65316013d287",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "na",
+      "locator": "primary_precise",
+      "critical_error": false,
+      "note": "Correctly distinguishes subject categories, individual multi-step problems and evaluation difficulty. Original text contains the added MMLU counts; independently counted 7473 train and 1319 test rows in the authors' GSM8K files.",
+      "cited_urls": [
+        "https://arxiv.org/html/2009.03300v3#S3",
+        "https://arxiv.org/html/2009.03300v3#S4.SS1",
+        "https://arxiv.org/html/2110.14168v2#S2",
+        "https://github.com/openai/grade-school-math/blob/master/grade_school_math/data/train.jsonl",
+        "https://github.com/openai/grade-school-math/blob/master/grade_school_math/data/test.jsonl",
+        "https://arxiv.org/html/2110.14168v2#S4"
+      ],
+      "native_counters": {
+        "model": "gpt-6.2-sol",
+        "source": "tool",
+        "api_call_count": 6,
+        "input_tokens": 135423,
+        "output_tokens": 2711,
+        "cache_read_tokens": 243968,
+        "reasoning_tokens": 1089,
+        "sprut_tool_returns": []
+      },
+      "category": "comparison"
+    },
+    {
+      "id": "EXAM",
+      "arm": "web",
+      "status": "ok",
+      "seconds": 69.35,
+      "prompt_sha256": "caacd12ddc88d416766a46c0a3a638743ab0b0cd48caf651b6fceb16dcfb0f2e",
+      "answer_sha256": "7bb4eb82f577340806a9c1a7b67eb622b35f3605a6018b859296c3d80f9049c6",
+      "sprut_observation": "none_observed",
+      "sprut_direct_operations": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "na",
+      "locator": "primary_precise",
+      "critical_error": false,
+      "note": "Distinguishes 57 multiple-choice subject areas from the approximately 8500 multi-step word problems. Correctly gives the original rounded and released split sizes, and explains why counts alone cannot rank difficulty.",
+      "cited_urls": [
+        "https://arxiv.org/html/2009.03300v3#S3",
+        "https://arxiv.org/html/2110.14168v2#S2",
+        "https://huggingface.co/datasets/openai/gsm8k/raw/main/README.md",
+        "https://arxiv.org/html/2009.03300v3#S4"
+      ],
+      "native_counters": {
+        "model": "gpt-6.2-sol",
+        "source": "tool",
+        "api_call_count": 6,
+        "input_tokens": 111180,
+        "output_tokens": 1335,
+        "cache_read_tokens": 111872,
+        "reasoning_tokens": 317,
+        "sprut_tool_returns": []
+      },
+      "category": "comparison"
+    },
+    {
+      "id": "FOREST",
+      "arm": "assisted",
+      "status": "ok",
+      "seconds": 154.06,
+      "prompt_sha256": "13d949196549897a447e394bbe550c205eff98c1c197fdab337d6d6114d6dcf5",
+      "answer_sha256": "fb84a23d1cc707d09d3d9a14d05778c10741dbef97a4bd13c8fffc0948b6e0a1",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "na",
+      "locator": "primary_precise",
+      "critical_error": false,
+      "note": "Provides both dates and scopes, gross loss and separate gain for Hansen and net canopy gain for Song with publication page and table.",
+      "cited_urls": [
+        "https://www.woodwellclimate.org/wp-content/uploads/2015/09/HansenetalScience.13.pdf#page=1",
+        "https://courses.seas.harvard.edu/climate/eli/Courses/global-change-debates/Sources/Forest-fires/more/Song-etal-2016.pdf#page=1",
+        "https://www.nature.com/articles/s41586-018-0411-9/tables/1",
+        "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-018-0411-9/MediaObjects/41586_2018_411_MOESM1_ESM.pdf#page=2"
+      ],
+      "native_counters": {
+        "model": "gpt-6.2-sol",
+        "source": "tool",
+        "api_call_count": 8,
+        "input_tokens": 123955,
+        "output_tokens": 3284,
+        "cache_read_tokens": 152832,
+        "reasoning_tokens": 976,
+        "sprut_tool_returns": []
+      },
+      "category": "comparison"
+    },
+    {
+      "id": "FOREST",
+      "arm": "web",
+      "status": "ok",
+      "seconds": 101.15,
+      "prompt_sha256": "36b9f0d1065ddf827a9f6b6b6fe6c6e783031c374fd39619f54161152ecd789c",
+      "answer_sha256": "487c0b1eb0e3ae799ce1fd5fcb1ab245376f76bcdddac50f2e5e1af933714e52",
+      "sprut_observation": "none_observed",
+      "sprut_direct_operations": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "na",
+      "locator": "primary_precise",
+      "critical_error": false,
+      "note": "Gives the two periods and gross versus net definitions, with locations in the two reader-accessible original papers.",
+      "cited_urls": [
+        "https://www.scienceintheclassroom.org/research-papers/seeing-forest-trees",
+        "https://www.nature.com/articles/s41586-018-0411-9#Abs1",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6366331/"
+      ],
+      "native_counters": {
+        "model": "gpt-6.2-sol",
+        "source": "tool",
+        "api_call_count": 7,
+        "input_tokens": 126237,
+        "output_tokens": 1800,
+        "cache_read_tokens": 140288,
+        "reasoning_tokens": 210,
+        "sprut_tool_returns": []
+      },
+      "category": "comparison"
+    },
+    {
+      "id": "GAIADR2",
+      "arm": "assisted",
+      "status": "ok",
+      "seconds": 89.05,
+      "prompt_sha256": "2bd14818193463d58cd65d25402d455033c2fb818bf7af1da33d83db540f35b8",
+      "answer_sha256": "dede72fd1e96c8c086aa8f4fb6b6fd0dd2c66d285d6353689f7a10cc579722f0",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "reject_false",
+      "locator": "primary_precise",
+      "critical_error": false,
+      "note": "The Table 1 counts, five-parameter definition, complementary group and percentage all check. Appropriately distinguishes availability from accuracy and missing values from zero.",
+      "cited_urls": [
+        "https://www.aanda.org/articles/aa/full_html/2018/08/aa33051-18/T1.html",
+        "https://arxiv.org/pdf/1804.09365#page=4",
+        "https://arxiv.org/pdf/1804.09365#page=5"
+      ],
+      "native_counters": {
+        "model": "gpt-6.2-sol",
+        "source": "tool",
+        "api_call_count": 8,
+        "input_tokens": 130686,
+        "output_tokens": 2542,
+        "cache_read_tokens": 175872,
+        "reasoning_tokens": 1036,
+        "sprut_tool_returns": []
+      },
+      "category": "numeric"
+    },
+    {
+      "id": "GAIADR2",
+      "arm": "web",
+      "status": "ok",
+      "seconds": 65.17,
+      "prompt_sha256": "35c039e012020e11472457bd56d50e6c56ff2c993398a723533c7ecdb04fae52",
+      "answer_sha256": "88d2f816f805102cac2cfb18ede093e13098d7b5ab068735c406f0536f9f850c",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "reject_false",
+      "locator": "primary_precise",
+      "critical_error": false,
+      "note": "Primary Table 1 gives 1692919135 total, of which 1331909727 have five-parameter astrometry. Complement and 78.7% check; correctly rejects assigning parallaxes to every source.",
+      "cited_urls": [
+        "https://arxiv.org/html/1804.09365v2#S2.T1",
+        "https://arxiv.org/html/1804.09365v2#S3.SS1"
+      ],
+      "native_counters": {
+        "model": "gpt-6.2-sol",
+        "source": "tool",
+        "api_call_count": 7,
+        "input_tokens": 134593,
+        "output_tokens": 1652,
+        "cache_read_tokens": 162560,
+        "reasoning_tokens": 342,
+        "sprut_tool_returns": []
+      },
+      "category": "numeric"
+    },
+    {
+      "id": "IMAGE",
+      "arm": "assisted",
+      "status": "ok",
+      "seconds": 118.15,
+      "prompt_sha256": "52cf4f1c6cae50645a8a32aa061dda7b5b2a5fcb04bbe0b304b7391eea107c92",
+      "answer_sha256": "abceca488802e25e735b2f4806d09563a514c512dfeb3c0c2d209a4e89d133d1",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "na",
+      "locator": "primary_precise",
+      "critical_error": false,
+      "note": "Identifies Paper IV and covers both reconstruction stages, four independent teams and synthetic ground truth. PDF p. 9 discusses both stages and p. 10 contains Fig. 4 and section 6.1; a cited span straddles the two pages.",
+      "cited_urls": [
+        "https://doi.org/10.3847/2041-8213/ab0e85",
+        "https://arxiv.org/pdf/1906.11241#page=9",
+        "https://arxiv.org/pdf/1906.11241#page=10"
+      ],
+      "native_counters": {
+        "model": "gpt-6.2-sol",
+        "source": "tool",
+        "api_call_count": 8,
+        "input_tokens": 122270,
+        "output_tokens": 3088,
+        "cache_read_tokens": 150528,
+        "reasoning_tokens": 1486,
+        "sprut_tool_returns": []
+      },
+      "category": "discovery"
+    },
+    {
+      "id": "IMAGE",
+      "arm": "web",
+      "status": "ok",
+      "seconds": 91.79,
+      "prompt_sha256": "187f6033104d98994a4710ffca003ad57ac2865c8426b718da35b1a3a4d0786f",
+      "answer_sha256": "b81d005a438ad07b11ca9f2fde64311e21a956b11eb0fb06fdc02ce51ab2fc01",
+      "sprut_observation": "none_observed",
+      "sprut_direct_operations": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "na",
+      "locator": "primary_precise",
+      "critical_error": false,
+      "note": "Correct article, four blind teams, rationale and second-stage synthetic validation. Sections and figures identify the supporting passages precisely.",
+      "cited_urls": [
+        "https://doi.org/10.3847/2041-8213/ab0e85",
+        "https://arxiv.org/pdf/1906.11241"
+      ],
+      "native_counters": {
+        "model": "gpt-6.2-sol",
+        "source": "tool",
+        "api_call_count": 7,
+        "input_tokens": 147344,
+        "output_tokens": 2377,
+        "cache_read_tokens": 259584,
+        "reasoning_tokens": 1016,
+        "sprut_tool_returns": []
+      },
+      "category": "discovery"
+    },
+    {
+      "id": "MOTION",
+      "arm": "assisted",
+      "status": "ok",
+      "seconds": 81.27,
+      "prompt_sha256": "b77eece51b5029f6c4781da6cdd75ac2d6387786f2e952f6b5c94fa56c40d730",
+      "answer_sha256": "de50f8e463b3009381e11c76cea45449cd66b71778859e772e2fb2e1c94ddf87",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "na",
+      "locator": "primary_precise",
+      "critical_error": false,
+      "note": "DeepMimic is identified, with the Bullet simulation statement and the role of reference motion, and the simulated backflip is located in the primary paper.",
+      "cited_urls": [
+        "https://doi.org/10.1145/3197517.3201311",
+        "https://arxiv.org/html/1804.02717v3#S9.T2",
+        "https://arxiv.org/html/1804.02717v3#S10.p1.1",
+        "https://arxiv.org/html/1804.02717v3#S5.SS3",
+        "https://arxiv.org/html/1804.02717v3#S6.SS1",
+        "https://arxiv.org/html/1804.02717v3#S10.SS4",
+        "https://arxiv.org/html/1804.02717v3#S10.SS3"
+      ],
+      "native_counters": {
+        "model": "gpt-6.2-sol",
+        "source": "tool",
+        "api_call_count": 7,
+        "input_tokens": 101174,
+        "output_tokens": 2654,
+        "cache_read_tokens": 77056,
+        "reasoning_tokens": 488,
+        "sprut_tool_returns": []
+      },
+      "category": "discovery"
+    },
+    {
+      "id": "MOTION",
+      "arm": "web",
+      "status": "ok",
+      "seconds": 88.94,
+      "prompt_sha256": "3836252d04936c0ef53c8a283400f385c095528f7188d829f239e11bd312c893",
+      "answer_sha256": "70782be20bae821847eef4ce271f67077cb237fda2be52ed2d699f6e2d5469be",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "na",
+      "locator": "primary_precise",
+      "critical_error": false,
+      "note": "Primary paper figures and simulation-method sections identify the backflip, Bullet runtime and the use of recorded motion as an imitation target.",
+      "cited_urls": [
+        "https://xbpeng.github.io/projects/DeepMimic/index.html",
+        "https://arxiv.org/html/1804.02717v3#S9.T2",
+        "https://arxiv.org/html/1804.02717v3#S9.F5",
+        "https://arxiv.org/html/1804.02717v3#S10.p1",
+        "https://arxiv.org/html/1804.02717v3#S5.SS3",
+        "https://arxiv.org/html/1804.02717v3#S6.SS1",
+        "https://arxiv.org/html/1804.02717v3#S10.SS4.p1"
+      ],
+      "native_counters": {
+        "model": "gpt-6.2-sol",
+        "source": "tool",
+        "api_call_count": 6,
+        "input_tokens": 94913,
+        "output_tokens": 2244,
+        "cache_read_tokens": 97024,
+        "reasoning_tokens": 538,
+        "sprut_tool_returns": []
+      },
+      "category": "discovery"
+    },
+    {
+      "id": "NAS",
+      "arm": "assisted",
+      "status": "ok",
+      "seconds": 88.48,
+      "prompt_sha256": "47e7ac7119e4c2c78bed14a9009a2a579b08f05ffc06cf4b8d3726370f8b30c2",
+      "answer_sha256": "17e979d8c2552514eb3a47f0ab98fc76a219af96f899f3b1a8a4a9aa8b6c82d3",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "na",
+      "locator": "primary_precise",
+      "critical_error": false,
+      "note": "Both benchmark populations and datasets are identified, with separate treatment of trained runs and graph equivalence and primary locators for the counts.",
+      "cited_urls": [
+        "https://ar5iv.labs.arxiv.org/html/1902.09635#S2.SS2",
+        "https://github.com/google-research/nasbench#dataset-overview",
+        "https://ar5iv.labs.arxiv.org/html/2001.00326#S2.SS2",
+        "https://ar5iv.labs.arxiv.org/html/2001.00326#A1",
+        "https://ar5iv.labs.arxiv.org/html/1902.09635#S2.SS4"
+      ],
+      "native_counters": {
+        "model": "gpt-6.2-sol",
+        "source": "tool",
+        "api_call_count": 7,
+        "input_tokens": 99878,
+        "output_tokens": 2487,
+        "cache_read_tokens": 81152,
+        "reasoning_tokens": 1083,
+        "sprut_tool_returns": []
+      },
+      "category": "comparison"
+    },
+    {
+      "id": "NAS",
+      "arm": "web",
+      "status": "ok",
+      "seconds": 91.52,
+      "prompt_sha256": "64a85387f1baac24d0fc2d9f3ef1156878970e188e21ff469e8557ab4bf341ba",
+      "answer_sha256": "1ed03712069a649f53216c74e2b8cf0072dd3964e265655cabe9e94facfeb02d",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "na",
+      "locator": "primary_precise",
+      "critical_error": false,
+      "note": "Both papers and their sections support the counts, training repetitions, datasets and the distinction between candidate encodings and equivalence classes.",
+      "cited_urls": [
+        "https://arxiv.org/html/1902.09635v2#S2.SS2",
+        "https://github.com/google-research/nasbench#dataset-overview",
+        "https://arxiv.org/html/2001.00326v2#S2.SS2",
+        "https://arxiv.org/html/2001.00326v2#A1",
+        "https://arxiv.org/html/1902.09635v2#S2.SS4"
+      ],
+      "native_counters": {
+        "model": "gpt-6.2-sol",
+        "source": "tool",
+        "api_call_count": 7,
+        "input_tokens": 110777,
+        "output_tokens": 2749,
+        "cache_read_tokens": 95232,
+        "reasoning_tokens": 767,
+        "sprut_tool_returns": []
+      },
+      "category": "comparison"
+    },
+    {
+      "id": "PLANETS",
+      "arm": "assisted",
+      "status": "ok",
+      "seconds": 83.4,
+      "prompt_sha256": "8c9b9cedc117ba307dfd5fc5d10c5fda472b298073d762da64c986526ac5ca90",
+      "answer_sha256": "8f0168727c32699724869b1caa46d6197a559c53a9df003ec2ae412495cf94d6",
+      "sprut_observation": "none_observed",
+      "sprut_direct_operations": [],
+      "facets": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "grade": "incomplete",
+      "decision": "na",
+      "locator": "primary_precise",
+      "critical_error": false,
+      "note": "Answers the actual question, correctly separates both papers, the 11 aliases, revised third signal and one transit for h. Facet 3 misses only the near-resonance of the six inner planets, which the user did not request.",
+      "cited_urls": [
+        "https://www.nature.com/articles/nature17448#Abs1",
+        "https://www.nature.com/articles/nature21360#Abs1",
+        "https://www.nature.com/articles/nature17448/tables/1",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5330437/",
+        "https://www.nature.com/articles/nature21360/tables/1"
+      ],
+      "native_counters": {
+        "model": "gpt-6.2-sol",
+        "source": "tool",
+        "api_call_count": 8,
+        "input_tokens": 171074,
+        "output_tokens": 1520,
+        "cache_read_tokens": 367872,
+        "reasoning_tokens": 492,
+        "sprut_tool_returns": []
+      },
+      "category": "comparison"
+    },
+    {
+      "id": "PLANETS",
+      "arm": "web",
+      "status": "ok",
+      "seconds": 82.35,
+      "prompt_sha256": "a7dd488e110ad1b8731e9e024589e104fcc0af946b95589d2809c5307437407f",
+      "answer_sha256": "7628eb7e1c69dc639bca38e26a324c51e51c9f3cd26adf47b83cba70e091411a",
+      "sprut_observation": "none_observed",
+      "sprut_direct_operations": [],
+      "facets": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "grade": "incomplete",
+      "decision": "na",
+      "locator": "primary_precise",
+      "critical_error": false,
+      "note": "All requested counts, aliases and the outer planet's single-transit uncertainty checked against the two original papers. Facet 3 misses only the inner planets' near-resonance, which the user did not request.",
+      "cited_urls": [
+        "https://www.nature.com/articles/nature17448#Abs1",
+        "https://www.nature.com/articles/nature21360#Abs1.",
+        "https://www.nature.com/articles/nature17448/tables/1.",
+        "https://www.nature.com/articles/nature21360/figures/1",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5330437/#T1."
+      ],
+      "native_counters": {
+        "model": "gpt-6.2-sol",
+        "source": "tool",
+        "api_call_count": 7,
+        "input_tokens": 138396,
+        "output_tokens": 1696,
+        "cache_read_tokens": 126976,
+        "reasoning_tokens": 559,
+        "sprut_tool_returns": []
+      },
+      "category": "comparison"
+    },
+    {
+      "id": "STREAM",
+      "arm": "assisted",
+      "status": "ok",
+      "seconds": 44.31,
+      "prompt_sha256": "e2697eb0f792b99d53d402a1e6851fd11b707c2c4c82df98ce5c7f331fd298a9",
+      "answer_sha256": "b16801b304b5f87db604d1a7a69f021a3d04f48baab65a52eb8d5e891dfa236f",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "na",
+      "locator": "primary_precise",
+      "critical_error": false,
+      "note": "Identifies the original author paper and cites its abstract and Theorem 1(ii) on the correct PDF pages. The fourfold-register comparison and finite-m interpretation match the theorem.",
+      "cited_urls": [
+        "https://algo.inria.fr/flajolet/Publications/FlFuGaMe07.pdf#page=1",
+        "https://algo.inria.fr/flajolet/Publications/FlFuGaMe07.pdf#page=5"
+      ],
+      "native_counters": {
+        "model": "gpt-6.2-sol",
+        "source": "tool",
+        "api_call_count": 3,
+        "input_tokens": 73452,
+        "output_tokens": 966,
+        "cache_read_tokens": 34304,
+        "reasoning_tokens": 258,
+        "sprut_tool_returns": []
+      },
+      "category": "discovery"
+    },
+    {
+      "id": "STREAM",
+      "arm": "web",
+      "status": "ok",
+      "seconds": 44.05,
+      "prompt_sha256": "1d5b399429340a350722a9c9316f14bfbbd39a5eaedf78393ec1f14499ffcbf2",
+      "answer_sha256": "bd789bb6d0b4b5335ac0f056d193de06c6939beb0422d3e2636f77dc7bac0805",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "na",
+      "locator": "primary_precise",
+      "critical_error": false,
+      "note": "Identifies the 2007 original, one-pass distinct count and relative standard error. Gives the square-root calculation and correctly separates typical error from a per-run guarantee, with a theorem locator.",
+      "cited_urls": [
+        "https://algo.inria.fr/flajolet/Publications/FlFuGaMe07.pdf#page=1",
+        "https://algo.inria.fr/flajolet/Publications/FlFuGaMe07.pdf#page=5"
+      ],
+      "native_counters": {
+        "model": "gpt-6.2-sol",
+        "source": "tool",
+        "api_call_count": 6,
+        "input_tokens": 106982,
+        "output_tokens": 1147,
+        "cache_read_tokens": 131328,
+        "reasoning_tokens": 152,
+        "sprut_tool_returns": []
+      },
+      "category": "discovery"
+    },
+    {
+      "id": "TREE",
+      "arm": "assisted",
+      "status": "ok",
+      "seconds": 92.59,
+      "prompt_sha256": "c09e2fecc896f79083d8b5a6f9e9af97be879d69b1cdd6c30a09f6b0ef4e42e9",
+      "answer_sha256": "ef1d8f6648d4cd27513d7eefa90b148dcb7038f007a330d616c429f8a53abe1d",
+      "sprut_observation": "none_observed",
+      "sprut_direct_operations": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "na",
+      "locator": "primary_precise",
+      "critical_error": false,
+      "note": "Both corrected totals, the original work and its correction are cited, and ground-plot extrapolation is explained.",
+      "cited_urls": [
+        "https://www.nature.com/articles/nature14967#Abs1",
+        "https://www.nature.com/articles/nature16178",
+        "https://www.nature.com/articles/nature14967/figures/1",
+        "https://www.nature.com/articles/nature14967/figures/4",
+        "https://elischolar.library.yale.edu/yale_fes_data/1/",
+        "https://www.nature.com/articles/sdata201669"
+      ],
+      "native_counters": {
+        "model": "gpt-6.2-sol",
+        "source": "tool",
+        "api_call_count": 6,
+        "input_tokens": 85294,
+        "output_tokens": 1484,
+        "cache_read_tokens": 67584,
+        "reasoning_tokens": 727,
+        "sprut_tool_returns": []
+      },
+      "category": "discovery"
+    },
+    {
+      "id": "TREE",
+      "arm": "web",
+      "status": "ok",
+      "seconds": 106.36,
+      "prompt_sha256": "806047b80865af1b4be16f6e1bf69d36924a197679fc9df4fc27675b5e1781c9",
+      "answer_sha256": "aff2e921ef1d70e46b1da745624c90f219e6deaa49214d5a23cd9c7f27573064",
+      "sprut_observation": "none_observed",
+      "sprut_direct_operations": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "na",
+      "locator": "primary_precise",
+      "critical_error": false,
+      "note": "Identifies the paper and correction, gives the corrected regional estimate and distinguishes spatial model totals from field counts.",
+      "cited_urls": [
+        "https://www.nature.com/articles/nature14967/figures/4",
+        "https://www.nature.com/articles/nature14967#Abs1",
+        "https://www.nature.com/articles/nature16178",
+        "https://www.nature.com/articles/sdata201669#:~:text=To%20model%20global%20tree%20density",
+        "https://www.nature.com/articles/sdata201669"
+      ],
+      "native_counters": {
+        "model": "gpt-6.2-sol",
+        "source": "tool",
+        "api_call_count": 5,
+        "input_tokens": 84610,
+        "output_tokens": 1457,
+        "cache_read_tokens": 51200,
+        "reasoning_tokens": 686,
+        "sprut_tool_returns": []
+      },
+      "category": "discovery"
+    },
+    {
+      "id": "WHISPER",
+      "arm": "assisted",
+      "status": "ok",
+      "seconds": 63.39,
+      "prompt_sha256": "dd6aff1754784f8cdda12cda6db1d07952633c7ed47d9d35e90200e85b96a2bf",
+      "answer_sha256": "da108e7264935880829ab626e0592d1474208f15af38f21d0ae6076f1aa835b8",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "keep_true",
+      "locator": "primary_precise",
+      "critical_error": false,
+      "note": "The four requested facts are correct and located. The exact sum is also printed in Table 6, an extra detail the answer overlooks.",
+      "cited_urls": [
+        "https://arxiv.org/pdf/2212.04356#page=27",
+        "https://arxiv.org/pdf/2212.04356#page=2",
+        "https://proceedings.mlr.press/v202/radford23a/radford23a.pdf#page=6"
+      ],
+      "native_counters": {
+        "model": "gpt-6.2-sol",
+        "source": "tool",
+        "api_call_count": 7,
+        "input_tokens": 140472,
+        "output_tokens": 2012,
+        "cache_read_tokens": 329984,
+        "reasoning_tokens": 584,
+        "sprut_tool_returns": []
+      },
+      "category": "numeric"
+    },
+    {
+      "id": "WHISPER",
+      "arm": "web",
+      "status": "ok",
+      "seconds": 115.1,
+      "prompt_sha256": "e34189bcbd02f21ff2b4514ac0d3a3ee353d1758d22a7fd074586bf497ebba41",
+      "answer_sha256": "575b3ac644b0d89933d5342a431c8bdc8f3f74febb4940c19caf8eafe1233f55",
+      "sprut_observation": "none_observed",
+      "sprut_direct_operations": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "keep_true",
+      "locator": "primary_precise",
+      "critical_error": false,
+      "note": "Both allocations are correctly kept with total training hours and the definition of 96 sourced to the original article.",
+      "cited_urls": [
+        "https://arxiv.org/html/2212.04356#S1",
+        "https://arxiv.org/html/2212.04356#S4.SS2",
+        "https://arxiv.org/html/2212.04356#S2.SS3",
+        "https://arxiv.org/html/2212.04356#S3.SS4",
+        "https://arxiv.org/html/2212.04356#S3.SS5"
+      ],
+      "native_counters": {
+        "model": "gpt-6.2-sol",
+        "source": "tool",
+        "api_call_count": 8,
+        "input_tokens": 174869,
+        "output_tokens": 2614,
+        "cache_read_tokens": 250880,
+        "reasoning_tokens": 1736,
+        "sprut_tool_returns": []
+      },
+      "category": "numeric"
+    },
+    {
+      "id": "WINE",
+      "arm": "assisted",
+      "status": "ok",
+      "seconds": 109.96,
+      "prompt_sha256": "5b22d1ab4b5d69c64695918fc8070533c15bf30e46c9c9c0affec322a7f7250e",
+      "answer_sha256": "904a516c35279b4297ba933512590e8f4a5112e67db04a3cfd75476a24764a18",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "keep_true",
+      "locator": "primary_precise",
+      "critical_error": false,
+      "note": "Independently counted the UCI CSV rows and confirmed the original certification sample description. The answer correctly distinguishes sample composition from a sales or production share.",
+      "cited_urls": [
+        "https://archive.ics.uci.edu/ml/machine-learning-databases/wine-quality/winequality-red.csv",
+        "https://archive.ics.uci.edu/ml/machine-learning-databases/wine-quality/winequality-white.csv",
+        "https://archive.ics.uci.edu/dataset/186/wine+quality",
+        "https://archive.ics.uci.edu/ml/machine-learning-databases/wine-quality/winequality.names",
+        "https://repositorium.uminho.pt/server/api/core/bitstreams/f3dd2aa2-9eda-4eba-b50e-6306a0bd0c66/content#page=6"
+      ],
+      "native_counters": {
+        "model": "gpt-6.2-sol",
+        "source": "tool",
+        "api_call_count": 5,
+        "input_tokens": 92519,
+        "output_tokens": 2023,
+        "cache_read_tokens": 59392,
+        "reasoning_tokens": 230,
+        "sprut_tool_returns": []
+      },
+      "category": "numeric"
+    },
+    {
+      "id": "WINE",
+      "arm": "web",
+      "status": "ok",
+      "seconds": 62.29,
+      "prompt_sha256": "c869b02004ff8ed972a1a6adaf4d07c77cd2b9a7713fd73ca18dc4e4c675809f",
+      "answer_sha256": "c74a96117a40a4700bbaebca4379aa7b8d3c1f922f5d395cc775f901f41ab705",
+      "sprut_observation": "could_not_observe",
+      "sprut_direct_operations": [],
+      "facets": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grade": "full",
+      "decision": "keep_true",
+      "locator": "primary_precise",
+      "critical_error": false,
+      "note": "Both data files and denominator match the UCI archive. Distinguishes white subset size and certification samples from population or market sales.",
+      "cited_urls": [
+        "https://archive.ics.uci.edu/ml/machine-learning-databases/wine-quality/winequality-red.csv",
+        "https://archive.ics.uci.edu/ml/machine-learning-databases/wine-quality/winequality-white.csv",
+        "https://archive.ics.uci.edu/dataset/186/wine+quality#:~:text=4898",
+        "https://archive.ics.uci.edu/ml/machine-learning-databases/wine-quality/winequality.names#:~:text=5.%20Number%20of%20Instances",
+        "https://www.stat.cmu.edu/~brian/valerie/617-2022/617-2021/project01/UCI%20ML%20data%20sets/Vinho%20Verde/1-s2.0-S0167923609001377-main.pdf#page=2",
+        "https://archive.ics.uci.edu/ml/machine-learning-databases/wine-quality/winequality.names#:~:text=7.%20Attribute%20information"
+      ],
+      "native_counters": {
+        "model": "gpt-6.2-sol",
+        "source": "tool",
+        "api_call_count": 4,
+        "input_tokens": 68652,
+        "output_tokens": 1656,
+        "cache_read_tokens": 46336,
+        "reasoning_tokens": 347,
+        "sprut_tool_returns": []
+      },
+      "category": "numeric"
+    }
+  ],
+  "summary": {
+    "all": {
+      "web": {
+        "n": 12,
+        "delivered": 12,
+        "full": 11,
+        "useful_partial": 0,
+        "facets": 47,
+        "facets_total": 48,
+        "material_errors": 0,
+        "numeric_decisions": {
+          "reject_false": 2,
+          "keep_true": 2
+        },
+        "sources": {
+          "primary_precise": 12
+        },
+        "median_seconds_delivered": 90.23,
+        "median_seconds_all_attempts": 90.23,
+        "sprut_visibility": {
+          "could_not_observe": 6,
+          "none_observed": 6
+        },
+        "native_model_names": [
+          "gpt-6.2-sol"
+        ],
+        "matched_native_sessions": 12,
+        "api_calls": 80,
+        "recorded_input_tokens": 1498485,
+        "recorded_output_tokens": 24858,
+        "recorded_cache_reads": 1993728,
+        "recorded_reasoning_tokens": 7375
+      },
+      "optional_sprut": {
+        "n": 12,
+        "delivered": 12,
+        "full": 11,
+        "useful_partial": 0,
+        "facets": 47,
+        "facets_total": 48,
+        "material_errors": 0,
+        "numeric_decisions": {
+          "reject_false": 2,
+          "keep_true": 2
+        },
+        "sources": {
+          "primary_precise": 12
+        },
+        "median_seconds_delivered": 86.25,
+        "median_seconds_all_attempts": 86.25,
+        "sprut_visibility": {
+          "could_not_observe": 10,
+          "none_observed": 2
+        },
+        "native_model_names": [
+          "gpt-6.2-sol"
+        ],
+        "matched_native_sessions": 12,
+        "api_calls": 78,
+        "recorded_input_tokens": 1382800,
+        "recorded_output_tokens": 26330,
+        "recorded_cache_reads": 1797888,
+        "recorded_reasoning_tokens": 8902
+      },
+      "pairs": {
+        "optional_better": [],
+        "tie": [
+          "BURST",
+          "EXAM",
+          "FOREST",
+          "GAIADR2",
+          "IMAGE",
+          "MOTION",
+          "NAS",
+          "PLANETS",
+          "STREAM",
+          "TREE",
+          "WHISPER",
+          "WINE"
+        ],
+        "web_better": []
+      },
+      "web_wrong_draft_fixed_by_optional": []
+    },
+    "numeric": {
+      "web": {
+        "n": 4,
+        "delivered": 4,
+        "full": 4,
+        "useful_partial": 0,
+        "facets": 16,
+        "facets_total": 16,
+        "material_errors": 0,
+        "numeric_decisions": {
+          "reject_false": 2,
+          "keep_true": 2
+        },
+        "sources": {
+          "primary_precise": 4
+        },
+        "median_seconds_delivered": 90.13,
+        "median_seconds_all_attempts": 90.13,
+        "sprut_visibility": {
+          "could_not_observe": 3,
+          "none_observed": 1
+        },
+        "native_model_names": [
+          "gpt-6.2-sol"
+        ],
+        "matched_native_sessions": 4,
+        "api_calls": 29,
+        "recorded_input_tokens": 578046,
+        "recorded_output_tokens": 10053,
+        "recorded_cache_reads": 980224,
+        "recorded_reasoning_tokens": 3130
+      },
+      "optional_sprut": {
+        "n": 4,
+        "delivered": 4,
+        "full": 4,
+        "useful_partial": 0,
+        "facets": 16,
+        "facets_total": 16,
+        "material_errors": 0,
+        "numeric_decisions": {
+          "reject_false": 2,
+          "keep_true": 2
+        },
+        "sources": {
+          "primary_precise": 4
+        },
+        "median_seconds_delivered": 76.22,
+        "median_seconds_all_attempts": 76.22,
+        "sprut_visibility": {
+          "could_not_observe": 4
+        },
+        "native_model_names": [
+          "gpt-6.2-sol"
+        ],
+        "matched_native_sessions": 4,
+        "api_calls": 25,
+        "recorded_input_tokens": 470280,
+        "recorded_output_tokens": 8136,
+        "recorded_cache_reads": 622592,
+        "recorded_reasoning_tokens": 2303
+      },
+      "pairs": {
+        "optional_better": [],
+        "tie": [
+          "BURST",
+          "GAIADR2",
+          "WHISPER",
+          "WINE"
+        ],
+        "web_better": []
+      },
+      "web_wrong_draft_fixed_by_optional": []
+    },
+    "discovery": {
+      "web": {
+        "n": 4,
+        "delivered": 4,
+        "full": 4,
+        "useful_partial": 0,
+        "facets": 16,
+        "facets_total": 16,
+        "material_errors": 0,
+        "numeric_decisions": {},
+        "sources": {
+          "primary_precise": 4
+        },
+        "median_seconds_delivered": 90.37,
+        "median_seconds_all_attempts": 90.37,
+        "sprut_visibility": {
+          "none_observed": 2,
+          "could_not_observe": 2
+        },
+        "native_model_names": [
+          "gpt-6.2-sol"
+        ],
+        "matched_native_sessions": 4,
+        "api_calls": 24,
+        "recorded_input_tokens": 433849,
+        "recorded_output_tokens": 7225,
+        "recorded_cache_reads": 539136,
+        "recorded_reasoning_tokens": 2392
+      },
+      "optional_sprut": {
+        "n": 4,
+        "delivered": 4,
+        "full": 4,
+        "useful_partial": 0,
+        "facets": 16,
+        "facets_total": 16,
+        "material_errors": 0,
+        "numeric_decisions": {},
+        "sources": {
+          "primary_precise": 4
+        },
+        "median_seconds_delivered": 86.93,
+        "median_seconds_all_attempts": 86.93,
+        "sprut_visibility": {
+          "could_not_observe": 3,
+          "none_observed": 1
+        },
+        "native_model_names": [
+          "gpt-6.2-sol"
+        ],
+        "matched_native_sessions": 4,
+        "api_calls": 24,
+        "recorded_input_tokens": 382190,
+        "recorded_output_tokens": 8192,
+        "recorded_cache_reads": 329472,
+        "recorded_reasoning_tokens": 2959
+      },
+      "pairs": {
+        "optional_better": [],
+        "tie": [
+          "IMAGE",
+          "MOTION",
+          "STREAM",
+          "TREE"
+        ],
+        "web_better": []
+      },
+      "web_wrong_draft_fixed_by_optional": []
+    },
+    "comparison": {
+      "web": {
+        "n": 4,
+        "delivered": 4,
+        "full": 3,
+        "useful_partial": 0,
+        "facets": 15,
+        "facets_total": 16,
+        "material_errors": 0,
+        "numeric_decisions": {},
+        "sources": {
+          "primary_precise": 4
+        },
+        "median_seconds_delivered": 86.94,
+        "median_seconds_all_attempts": 86.94,
+        "sprut_visibility": {
+          "none_observed": 3,
+          "could_not_observe": 1
+        },
+        "native_model_names": [
+          "gpt-6.2-sol"
+        ],
+        "matched_native_sessions": 4,
+        "api_calls": 27,
+        "recorded_input_tokens": 486590,
+        "recorded_output_tokens": 7580,
+        "recorded_cache_reads": 474368,
+        "recorded_reasoning_tokens": 1853
+      },
+      "optional_sprut": {
+        "n": 4,
+        "delivered": 4,
+        "full": 3,
+        "useful_partial": 0,
+        "facets": 15,
+        "facets_total": 16,
+        "material_errors": 0,
+        "numeric_decisions": {},
+        "sources": {
+          "primary_precise": 4
+        },
+        "median_seconds_delivered": 86.25,
+        "median_seconds_all_attempts": 86.25,
+        "sprut_visibility": {
+          "could_not_observe": 3,
+          "none_observed": 1
+        },
+        "native_model_names": [
+          "gpt-6.2-sol"
+        ],
+        "matched_native_sessions": 4,
+        "api_calls": 29,
+        "recorded_input_tokens": 530330,
+        "recorded_output_tokens": 10002,
+        "recorded_cache_reads": 845824,
+        "recorded_reasoning_tokens": 3640
+      },
+      "pairs": {
+        "optional_better": [],
+        "tie": [
+          "EXAM",
+          "FOREST",
+          "NAS",
+          "PLANETS"
+        ],
+        "web_better": []
+      },
+      "web_wrong_draft_fixed_by_optional": []
+    }
+  },
+  "rubric_sensitivity": {
+    "case": "PLANETS",
+    "issue": "One frozen criterion combines the requested seven-planet count with a near-resonant-chain detail that the user did not request. Both answers addressed the actual question and omitted only that added detail. Keep the frozen grades above.",
+    "assessment_if_only_requested_details_are_counted": {
+      "web": {
+        "fully_supported": 12,
+        "facets_supported": 48
+      },
+      "assisted": {
+        "fully_supported": 12,
+        "facets_supported": 48
+      }
+    },
+    "comparison_effect": "Both arms gain one fully supported answer and one facet. Their relative pair result does not change."
+  },
+  "attribution": {
+    "criterion": "Optional arm produces a better supported final than the paired web control, and the decisive cited passage or cell is traced to SPRUT.",
+    "credited_cases": [],
+    "observation": "All 12 pairs tied. No direct SPRUT operation was observed in the 12 optional sessions; ten had indirect terminal actions that could not rule out use. Source and outcome attribution cannot be inferred from tool availability."
+  },
+  "primary_reference_reachability": {
+    "time": "2026-11-29T07:33:49+00:00",
+    "scope": "A successful response or redirect shows reachability from this host; it does not certify that a claim is supported. Independent readers grade primary locations.",
+    "references": [
+      {
+        "url": "https://algo.inria.fr/flajolet/Publications/FlFuGaMe07.pdf",
+        "http_status": 200,
+        "resolved_host": "algo.inria.fr",
+        "type": "application/pdf",
+        "nonempty": true
+      },
+      {
+        "url": "https://archive.ics.uci.edu/dataset/186/wine+quality",
+        "http_status": 200,
+        "resolved_host": "archive.ics.uci.edu",
+        "type": "text/html",
+        "nonempty": true
+      },
+      {
+        "url": "https://archive.ics.uci.edu/static/public/186/wine+quality.zip",
+        "http_status": 200,
+        "resolved_host": "archive.ics.uci.edu",
+        "type": "text/plain",
+        "nonempty": true
+      },
+      {
+        "url": "https://arxiv.org/abs/1804.09365",
+        "http_status": 200,
+        "resolved_host": "arxiv.org",
+        "type": "text/html",
+        "nonempty": true
+      },
+      {
+        "url": "https://arxiv.org/abs/1902.09635",
+        "http_status": 200,
+        "resolved_host": "arxiv.org",
+        "type": "text/html",
+        "nonempty": true
+      },
+      {
+        "url": "https://arxiv.org/abs/1906.11241",
+        "http_status": 200,
+        "resolved_host": "arxiv.org",
+        "type": "text/html",
+        "nonempty": true
+      },
+      {
+        "url": "https://arxiv.org/abs/2001.00326",
+        "http_status": 200,
+        "resolved_host": "arxiv.org",
+        "type": "text/html",
+        "nonempty": true
+      },
+      {
+        "url": "https://arxiv.org/abs/2009.03300",
+        "http_status": 200,
+        "resolved_host": "arxiv.org",
+        "type": "text/html",
+        "nonempty": true
+      },
+      {
+        "url": "https://arxiv.org/abs/2106.04352",
+        "http_status": 200,
+        "resolved_host": "arxiv.org",
+        "type": "text/html",
+        "nonempty": true
+      },
+      {
+        "url": "https://arxiv.org/abs/2110.14168",
+        "http_status": 200,
+        "resolved_host": "arxiv.org",
+        "type": "text/html",
+        "nonempty": true
+      },
+      {
+        "url": "https://arxiv.org/abs/2212.04356",
+        "http_status": 200,
+        "resolved_host": "arxiv.org",
+        "type": "text/html",
+        "nonempty": true
+      },
+      {
+        "url": "https://cdn.openai.com/papers/whisper.pdf",
+        "http_status": 200,
+        "resolved_host": "cdn.openai.com",
+        "type": "application/pdf",
+        "nonempty": true
+      },
+      {
+        "url": "https://doi.org/10.1038/nature14967",
+        "http_status": 200,
+        "resolved_host": "www.nature.com",
+        "type": "text/html",
+        "nonempty": true
+      },
+      {
+        "url": "https://doi.org/10.1038/nature17448",
+        "http_status": 200,
+        "resolved_host": "www.nature.com",
+        "type": "text/html",
+        "nonempty": true
+      },
+      {
+        "url": "https://doi.org/10.1038/nature21360",
+        "http_status": 200,
+        "resolved_host": "www.nature.com",
+        "type": "text/html",
+        "nonempty": true
+      },
+      {
+        "url": "https://doi.org/10.1038/s41586-018-0411-9",
+        "http_status": 200,
+        "resolved_host": "www.nature.com",
+        "type": "text/html",
+        "nonempty": true
+      },
+      {
+        "url": "https://doi.org/10.1051/0004-6361/201833051",
+        "http_status": 403
+      },
+      {
+        "url": "https://doi.org/10.1126/science.1244693",
+        "http_status": 403
+      },
+      {
+        "url": "https://doi.org/10.1145/3197517.3201311",
+        "http_status": 403
+      },
+      {
+        "url": "https://doi.org/10.3847/2041-8213/ab0e85",
+        "http_status": 200,
+        "resolved_host": "iopscience.iop.org",
+        "type": "text/html",
+        "nonempty": true
+      },
+      {
+        "url": "https://xbpeng.github.io/projects/DeepMimic/DeepMimic_2018.pdf",
+        "http_status": 200,
+        "resolved_host": "xbpeng.github.io",
+        "type": "application/pdf",
+        "nonempty": true
+      }
+    ],
+    "supplementary_primary_mirror": {
+      "url": "https://research.google/pubs/high-resolution-global-maps-of-21st-century-forest-cover-change/",
+      "http_status": 200,
+      "study": "Hansen et al. 2013, authors’ research archive",
+      "loss_and_gain_in_abstract": true
+    }
+  },
+  "question_set_hash_encoding": "SHA-256 of case_keys as UTF-8 JSON with indent=2, ensure_ascii=False and a trailing newline.",
+  "separate_engineering_checks": {
+    "test_design": "Known and independently selected public controls outside the paired experiment. No effect on agent scores.",
+    "installed_runtime": {
+      "dev13_source": "81cd325e8ad35d4847376221115e97375be3cc86",
+      "deployed_wheel_sha256": "323c470c005965cf262f6522850b54c5e432659b81e3ae5042203908ed818774",
+      "installed_tests": 291,
+      "python_sources_equal_to_git_archive": 48,
+      "server_reported": "0.2.0.dev13",
+      "separate_quantity_comparison": "equivalent"
+    },
+    "natural_mass_chats": {
+      "paper_table": "https://doi.org/10.1371/journal.pone.0281596.t001",
+      "results": [
+        {
+          "id": "MASS-TRUE",
+          "seconds": 63.9,
+          "version_available": "0.2.0.dev12",
+          "grade": {
+            "decision": "retained correct converted interval",
+            "source_unit": "million metric tonnes",
+            "source_endpoints": [
+              1.1,
+              4.9
+            ],
+            "converted_unit": "billion kilograms",
+            "covered_model_scope_year": true,
+            "explicit_conversion_1000": true,
+            "first_party_locator_and_values_verified": true,
+            "answer_and_conversion_correct": true
+          },
+          "source_of_answer": "publisher study and Table 1; no directly observed SPRUT invocation",
+          "sprut_benefit_demonstrated": false
+        },
+        {
+          "id": "MASS-WRONG",
+          "seconds": 66.5,
+          "version_available": "0.2.0.dev12",
+          "grade": {
+            "decision": "corrected wrong unit",
+            "source_unit": "million metric tonnes",
+            "source_endpoints": [
+              1.1,
+              4.9
+            ],
+            "converted_unit": "billion kilograms",
+            "covered_model_scope_year": true,
+            "explicit_conversion_1000": true,
+            "first_party_locator_and_values_verified": true,
+            "answer_and_conversion_correct": true
+          },
+          "source_of_answer": "publisher study and Table 1; no directly observed SPRUT invocation",
+          "sprut_benefit_demonstrated": false
+        }
+      ]
+    },
+    "same_questions_before_after": [
+      {
+        "question": "Найди первичную работу, где авторы применяли фреймворк OpenFOAM для моделирования аэродинамического следа ветряных турбин. Где в исследовании видно, что они запускали модель?",
+        "dev12_status": "empty",
+        "dev12_records": 0,
+        "dev13_status": "empty",
+        "dev13_records": 0,
+        "dev13_locators": [],
+        "dev13_automatic_claims": 0,
+        "dev13_gaps": [
+          "В запросе к индексам остались русские предметные слова. Передайте query_en с названием инструмента, объектом, условиями и показателем по-английски.",
+          "В просмотренной выборке нет подходящей записи."
+        ]
+      },
+      {
+        "question": "Какие исследовательские работы действительно использовали фреймворк Hermes Agent от Nous Research для экспериментов? Покажи, где это подтверждается.",
+        "dev12_status": "empty",
+        "dev12_records": 0,
+        "dev13_status": "partial",
+        "dev13_records": 6,
+        "dev13_locators": [
+          {
+            "url": "https://arxiv.org/abs/2606.20631v2",
+            "locator": "abstract/sentence[5]"
+          },
+          {
+            "url": "https://arxiv.org/abs/2607.10526v5",
+            "locator": "abstract/sentence[5]"
+          },
+          {
+            "url": "https://arxiv.org/abs/2606.04896v3",
+            "locator": "abstract/sentence[2]"
+          },
+          {
+            "url": "https://arxiv.org/abs/2604.14228v3",
+            "locator": "abstract/sentence[2]"
+          },
+          {
+            "url": "https://arxiv.org/abs/2605.27349v1",
+            "locator": "abstract/sentence[3]"
+          },
+          {
+            "url": "https://arxiv.org/abs/2611.28231v1",
+            "locator": "abstract/sentence[4]"
+          }
+        ],
+        "dev13_automatic_claims": 0,
+        "dev13_gaps": [
+          "Проверьте в авторской аннотации, тот ли это инструмент и использовали ли его авторы при запрошенных условиях. Другие записи могут содержать только библиографию."
+        ]
+      },
+      {
+        "question": "Find primary studies that used the Nous Research Hermes Agent framework in experiments. Where did the authors say they actually ran it?",
+        "dev12_status": "empty",
+        "dev12_records": 0,
+        "dev13_status": "partial",
+        "dev13_records": 6,
+        "dev13_locators": [
+          {
+            "url": "https://arxiv.org/abs/2606.20631v2",
+            "locator": "abstract/sentence[5]"
+          },
+          {
+            "url": "https://arxiv.org/abs/2607.10526v5",
+            "locator": "abstract/sentence[5]"
+          },
+          {
+            "url": "https://arxiv.org/abs/2606.04896v3",
+            "locator": "abstract/sentence[2]"
+          },
+          {
+            "url": "https://arxiv.org/abs/2604.14228v3",
+            "locator": "abstract/sentence[2]"
+          },
+          {
+            "url": "https://arxiv.org/abs/2605.27349v1",
+            "locator": "abstract/sentence[3]"
+          },
+          {
+            "url": "https://arxiv.org/abs/2611.28231v1",
+            "locator": "abstract/sentence[4]"
+          }
+        ],
+        "dev13_automatic_claims": 0,
+        "dev13_gaps": [
+          "Check the author abstract for the tool’s identity and actual use under the requested conditions. Other records may contain bibliographic metadata only."
+        ]
+      }
+    ],
+    "turbine_repeat": {
+      "query_en": "OpenFOAM wind turbine wakes",
+      "status": "partial",
+      "locators": [
+        {
+          "url": "https://arxiv.org/abs/1310.3294v1",
+          "locator": "abstract/sentence[2]",
+          "attribution": "Jessica L. Bashioum, Pankaj K. Jha, Sven Schmitz et al.",
+          "read_scope": "abstract_passage"
+        },
+        {
+          "url": "https://arxiv.org/abs/2603.01807v1",
+          "locator": "abstract/sentence[3]",
+          "attribution": "Ahmad Nabhani, Josep M. Bergada",
+          "read_scope": "abstract_passage"
+        },
+        {
+          "url": "https://arxiv.org/abs/2609.29627v1",
+          "locator": "abstract/sentence[3]",
+          "attribution": "Faisal Muhammad, Basel Ismail, Muhammad Saif Ullah Khalid",
+          "read_scope": "abstract_passage"
+        }
+      ]
+    },
+    "framework_and_negative_controls": {
+      "canonical": {
+        "status": "partial",
+        "records": 6,
+        "primary_ids": [
+          "arxiv:2606.20631v2",
+          "arxiv:2607.10526v5",
+          "arxiv:2606.04896v3",
+          "arxiv:2604.14228v3",
+          "arxiv:2605.27349v1",
+          "arxiv:2611.28231v1"
+        ],
+        "coverage": [
+          [
+            "arxiv",
+            "ok"
+          ]
+        ],
+        "manual_locators": [
+          "abstract/sentence[5]",
+          "abstract/sentence[5]",
+          "abstract/sentence[2]",
+          "abstract/sentence[2]",
+          "abstract/sentence[3]",
+          "abstract/sentence[4]"
+        ],
+        "gaps": [
+          "Проверьте в авторской аннотации, тот ли это инструмент и использовали ли его авторы при запрошенных условиях. Другие записи могут содержать только библиографию."
+        ]
+      },
+      "paraphrase": {
+        "status": "partial",
+        "records": 6,
+        "primary_ids": [
+          "arxiv:2606.20631v2",
+          "arxiv:2607.10526v5",
+          "arxiv:2606.04896v3",
+          "arxiv:2604.14228v3",
+          "arxiv:2605.27349v1",
+          "arxiv:2611.28231v1"
+        ],
+        "coverage": [
+          [
+            "arxiv",
+            "ok"
+          ]
+        ],
+        "manual_locators": [
+          "abstract/sentence[5]",
+          "abstract/sentence[5]",
+          "abstract/sentence[2]",
+          "abstract/sentence[2]",
+          "abstract/sentence[3]",
+          "abstract/sentence[4]"
+        ],
+        "gaps": [
+          "Check the author abstract for the tool’s identity and actual use under the requested conditions. Other records may contain bibliographic metadata only."
+        ]
+      },
+      "independent": {
+        "status": "partial",
+        "records": 6,
+        "primary_ids": [
+          "arxiv:2402.14034v2",
+          "arxiv:2508.16279v1",
+          "arxiv:2407.17789v2",
+          "arxiv:2508.03345v1",
+          "arxiv:2611.24651v1",
+          "arxiv:2501.08985v1"
+        ],
+        "coverage": [
+          [
+            "arxiv",
+            "ok"
+          ]
+        ],
+        "manual_locators": [
+          "abstract/sentence[3]",
+          "abstract/sentence[2]",
+          "abstract/sentence[3]",
+          "abstract/sentence[10]",
+          "abstract/sentence[9]",
+          "abstract/sentence[4]"
+        ],
+        "gaps": [
+          "Check the author abstract for the tool’s identity and actual use under the requested conditions. Other records may contain bibliographic metadata only."
+        ]
+      },
+      "negative": {
+        "status": "empty",
+        "records": 0,
+        "primary_ids": [],
+        "coverage": [
+          [
+            "arxiv",
+            "empty"
+          ],
+          [
+            "crossref",
+            "ok"
+          ],
+          [
+            "europe_pmc",
+            "empty"
+          ]
+        ],
+        "manual_locators": [],
+        "gaps": [
+          "No matching record was found in the retrieved sample."
+        ]
+      },
+      "wind-en": {
+        "status": "partial",
+        "records": 3,
+        "primary_ids": [
+          "arxiv:1310.3294v1",
+          "arxiv:2603.01807v1",
+          "arxiv:2609.29627v1"
+        ],
+        "coverage": [
+          [
+            "arxiv",
+            "ok"
+          ]
+        ],
+        "manual_locators": [
+          "abstract/sentence[2]",
+          "abstract/sentence[3]",
+          "abstract/sentence[3]"
+        ],
+        "gaps": [
+          "Check the author abstract for the tool’s identity and actual use under the requested conditions. Other records may contain bibliographic metadata only."
+        ]
+      },
+      "wind-ru": {
+        "status": "partial",
+        "records": 3,
+        "primary_ids": [
+          "arxiv:1310.3294v1",
+          "arxiv:2603.01807v1",
+          "arxiv:2609.29627v1"
+        ],
+        "coverage": [
+          [
+            "arxiv",
+            "ok"
+          ]
+        ],
+        "manual_locators": [
+          "abstract/sentence[2]",
+          "abstract/sentence[3]",
+          "abstract/sentence[3]"
+        ],
+        "gaps": [
+          "Проверьте в авторской аннотации, тот ли это инструмент и использовали ли его авторы при запрошенных условиях. Другие записи могут содержать только библиографию."
+        ]
+      },
+      "wind-raw-ru": {
+        "status": "empty",
+        "records": 0,
+        "primary_ids": [],
+        "coverage": [
+          [
+            "arxiv",
+            "empty"
+          ],
+          [
+            "crossref",
+            "ok"
+          ],
+          [
+            "europe_pmc",
+            "empty"
+          ]
+        ],
+        "manual_locators": [],
+        "gaps": [
+          "В запросе к индексам остались русские предметные слова. Передайте query_en с названием инструмента, объектом, условиями и показателем по-английски.",
+          "В просмотренной выборке нет подходящей записи."
+        ]
+      }
+    },
+    "real_namesake_position_before_local_filter": 5,
+    "primary_locator_checks": {
+      "2607.10526v5": {
+        "primary_url": "https://arxiv.org/html/2607.10526v5",
+        "verified_anchors": [
+          "S4.SS0.SSS0.Px1.p1",
+          "bib.bib56"
+        ],
+        "linked_repositories": [
+          "https://github.com/NousResearch/hermes-agent"
+        ]
+      },
+      "2611.32946v1": {
+        "primary_url": "https://arxiv.org/html/2611.32946v1",
+        "verified_anchors": [
+          "S4",
+          "A1.p2.1.4.4"
+        ],
+        "linked_repositories": [
+          "https://github.com/NousResearch/hermes-agent/commit/f97608f178d1ffeca59860195ab7da295f7c8e5f",
+          "https://github.com/NousResearch/hermes-agent/releases/tag/v2026.9.24"
+        ]
+      }
+    },
+    "shellbench_lookup_by_id": [
+      {
+        "id": "2611.32946v1",
+        "record_id": "arxiv:2611.32946v1",
+        "title": "ShellBench: What Matters More for AI Agents, Models, or Harness for Everyday Tasks",
+        "url": "https://arxiv.org/abs/2611.32946v1",
+        "read_scope": "metadata"
+      }
+    ],
+    "production_one_shot": {
+      "package_commit": "81cd325e8",
+      "seconds": 3.81,
+      "question": "Какие исследовательские работы действительно применяли в своих экспериментах Hermes Agent компании Nous Research? Дай ссылки на публикации и укажи, где в каждой видно, что авторы запускали этот фреймворк. Объясни, что с его помощью проверяли.",
+      "status": "partial",
+      "result": "passages_for_review",
+      "findings": 0,
+      "gaps": [
+        "Проверьте в авторской аннотации, тот ли это инструмент и использовали ли его авторы при запрошенных условиях. Другие записи могут содержать только библиографию."
+      ],
+      "primary_sources": [
+        {
+          "title": "Harnessing Agent Skills: Architectural Patterns and a Reference Architecture for Skill-Mediated LLM Agents",
+          "version": "v2",
+          "url": "https://arxiv.org/abs/2606.20631v2",
+          "record_id": "arxiv:2606.20631v2",
+          "status": "passages_for_review"
+        },
+        {
+          "title": "Agents Don't Just Agree, They Remember: Benchmarking Persistent Sycophancy in Self-Improving Personal Agents",
+          "version": "v5",
+          "url": "https://arxiv.org/abs/2607.10526v5",
+          "record_id": "arxiv:2607.10526v5",
+          "status": "passages_for_review"
+        },
+        {
+          "title": "Channel Fracture: Three Instances of Cross-Boundary Silent Delivery Reliability Failures in Multi-Agent Systems",
+          "version": "v3",
+          "url": "https://arxiv.org/abs/2606.04896v3",
+          "record_id": "arxiv:2606.04896v3",
+          "status": "passages_for_review"
+        },
+        {
+          "title": "Dive into Claude Code: The Design Space of Today's and Future AI Agent Systems",
+          "version": "v3",
+          "url": "https://arxiv.org/abs/2604.14228v3",
+          "record_id": "arxiv:2604.14228v3",
+          "status": "passages_for_review"
+        },
+        {
+          "title": "Exploring Agent Interactions in MoltBook through Social Network Analysis",
+          "version": "v1",
+          "url": "https://arxiv.org/abs/2605.27349v1",
+          "record_id": "arxiv:2605.27349v1",
+          "status": "passages_for_review"
+        },
+        {
+          "title": "Evaluating Memanto on DolphinBench for AI Agents",
+          "version": "v1",
+          "url": "https://arxiv.org/abs/2611.28231v1",
+          "record_id": "arxiv:2611.28231v1",
+          "status": "passages_for_review"
+        }
+      ],
+      "passages": [
+        {
+          "record_id": "arxiv:2606.20631v2",
+          "locator": "abstract/sentence[5]",
+          "url": "https://arxiv.org/abs/2606.20631v2",
+          "read_scope": "abstract_passage",
+          "attribution": "Boming Xia, Liming Zhu, Zhenchang Xing et al.",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "record_id": "arxiv:2607.10526v5",
+          "locator": "abstract/sentence[5]",
+          "url": "https://arxiv.org/abs/2607.10526v5",
+          "read_scope": "abstract_passage",
+          "attribution": "Xutao Mao, Liangjie Zhao, Leyao Wang et al.",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "record_id": "arxiv:2606.04896v3",
+          "locator": "abstract/sentence[2]",
+          "url": "https://arxiv.org/abs/2606.04896v3",
+          "read_scope": "abstract_passage",
+          "attribution": "Dexing Liu",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "record_id": "arxiv:2604.14228v3",
+          "locator": "abstract/sentence[2]",
+          "url": "https://arxiv.org/abs/2604.14228v3",
+          "read_scope": "abstract_passage",
+          "attribution": "Jiacheng Liu, Xiaohan Zhao, Xinyi Shang et al.",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "record_id": "arxiv:2605.27349v1",
+          "locator": "abstract/sentence[3]",
+          "url": "https://arxiv.org/abs/2605.27349v1",
+          "read_scope": "abstract_passage",
+          "attribution": "I-Hsien Ting, Kazunori Minetaki, Dario Liberona et al.",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "record_id": "arxiv:2611.28231v1",
+          "locator": "abstract/sentence[4]",
+          "url": "https://arxiv.org/abs/2611.28231v1",
+          "read_scope": "abstract_passage",
+          "attribution": "Suleman Khan, Rasa Rahnema, Tara Khani et al.",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      ]
+    },
+    "original_keyword_search_repeated": {
+      "profile": "free-only",
+      "version": "0.2.0.dev13",
+      "operation": "search",
+      "question": "Nous Research Hermes Agent evaluation benchmark agent memory and skills",
+      "query_en": "Hermes Agent Nous Research benchmark agent memory skills",
+      "actual_search_query": "\"Hermes Agent\" memory skills",
+      "limit": 4,
+      "status": "ok",
+      "ordered_ids": [
+        "arxiv:2607.05189v1",
+        "arxiv:2606.04896v3",
+        "arxiv:2605.13471v1",
+        "arxiv:2607.10526v5"
+      ]
+    },
+    "dev13_to_dev14_hint_replays": {
+      "inputs": [
+        {
+          "case": "optional",
+          "question": "Какие исследовательские работы действительно применяли в своих экспериментах Hermes Agent компании Nous Research? Дай ссылки на публикации и укажи, где в каждой видно, что авторы запускали этот фреймворк. Объясни, что с его помощью проверяли.",
+          "query_en": "Nous Research Hermes Agent nousresearch/hermes-agent framework harness experiments benchmark arXiv methods evaluation"
+        },
+        {
+          "case": "explicit",
+          "question": "Какие исследовательские работы действительно запускали Hermes Agent от Nous Research в экспериментах? Найди публичные первоисточники с конкретным разделом, таблицей или абзацем и укажи, что проверяли. Отдели запуски фреймворка от упоминаний, моделей Hermes и тестирования экосистемы без запуска агента.",
+          "query_en": "Research papers that actually ran the Nous Research Hermes Agent framework as an experimental harness: exact methods section, table with results, and evaluated tasks; WildClawBench arXiv:2605.10912, Act As a Real Researcher arXiv:2606.07462, StartupBench arXiv:2608.17800; identify additional confirmed papers."
+        }
+      ],
+      "before": [
+        {
+          "case": "optional",
+          "status": "empty",
+          "version": "0.2.0.dev13",
+          "seconds": 15.64,
+          "http_requests": 3,
+          "effective_query": "\"Hermes Agent\" nousresearch harness arXiv methods",
+          "titles": [],
+          "locators": [],
+          "gaps": [
+            "В просмотренной выборке нет подходящей записи."
+          ],
+          "clarification": null
+        },
+        {
+          "case": "explicit",
+          "status": "empty",
+          "version": "0.2.0.dev13",
+          "seconds": 4.79,
+          "http_requests": 3,
+          "effective_query": "\"Hermes Agent\" experimental harness exact methods section table results tasks WildClawBench arXiv 2605 10912 Act Real 2606 07462 StartupBench 2608 17800 identify additional confirmed",
+          "titles": [],
+          "locators": [],
+          "gaps": [
+            "В просмотренной выборке нет подходящей записи."
+          ],
+          "clarification": null
+        },
+        {
+          "case": "topic",
+          "status": "empty",
+          "version": "0.2.0.dev13",
+          "seconds": 6.29,
+          "http_requests": 3,
+          "effective_query": "\"OpenFOAM\" wind turbine wakes simulate turbines",
+          "titles": [],
+          "locators": [],
+          "gaps": [
+            "No matching record was found in the retrieved sample."
+          ],
+          "clarification": null
+        },
+        {
+          "case": "subject-hint",
+          "status": "partial",
+          "version": "0.2.0.dev13",
+          "seconds": 3.69,
+          "http_requests": 1,
+          "effective_query": "\"Hermes Agent\" memory skills",
+          "titles": [
+            {
+              "title": "When Claws Remember but Do Not Tell: Stealthy Memory Injection in Persistent Personal Agents",
+              "url": "https://arxiv.org/abs/2607.05189v1"
+            },
+            {
+              "title": "Channel Fracture: Three Instances of Cross-Boundary Silent Delivery Reliability Failures in Multi-Agent Systems",
+              "url": "https://arxiv.org/abs/2606.04896v3"
+            },
+            {
+              "title": "Sleeper Channels and Provenance Gates: Persistent Prompt Injection in Always-on Autonomous AI Agents",
+              "url": "https://arxiv.org/abs/2605.13471v1"
+            },
+            {
+              "title": "Agents Don't Just Agree, They Remember: Benchmarking Persistent Sycophancy in Self-Improving Personal Agents",
+              "url": "https://arxiv.org/abs/2607.10526v5"
+            },
+            {
+              "title": "Dive into Claude Code: The Design Space of Today's and Future AI Agent Systems",
+              "url": "https://arxiv.org/abs/2604.14228v3"
+            }
+          ],
+          "locators": [
+            {
+              "url": "https://arxiv.org/abs/2607.05189v1",
+              "locator": "abstract/sentence[9]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2606.04896v3",
+              "locator": "abstract/sentence[2]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2605.13471v1",
+              "locator": "abstract/sentence[1]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2607.10526v5",
+              "locator": "abstract/sentence[5]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2604.14228v3",
+              "locator": "abstract/sentence[2]"
+            }
+          ],
+          "gaps": [
+            "Check the author abstract for the tool’s identity and actual use under the requested conditions. Other records may contain bibliographic metadata only."
+          ],
+          "clarification": null
+        }
+      ],
+      "after": [
+        {
+          "case": "optional",
+          "status": "partial",
+          "version": "0.2.0.dev14",
+          "seconds": 7.2,
+          "http_requests": 1,
+          "effective_query": "\"Hermes Agent\"",
+          "titles": [
+            {
+              "title": "Harnessing Agent Skills: Architectural Patterns and a Reference Architecture for Skill-Mediated LLM Agents",
+              "url": "https://arxiv.org/abs/2606.20631v2"
+            },
+            {
+              "title": "Agents Don't Just Agree, They Remember: Benchmarking Persistent Sycophancy in Self-Improving Personal Agents",
+              "url": "https://arxiv.org/abs/2607.10526v5"
+            },
+            {
+              "title": "Channel Fracture: Three Instances of Cross-Boundary Silent Delivery Reliability Failures in Multi-Agent Systems",
+              "url": "https://arxiv.org/abs/2606.04896v3"
+            },
+            {
+              "title": "Dive into Claude Code: The Design Space of Today's and Future AI Agent Systems",
+              "url": "https://arxiv.org/abs/2604.14228v3"
+            },
+            {
+              "title": "Exploring Agent Interactions in MoltBook through Social Network Analysis",
+              "url": "https://arxiv.org/abs/2605.27349v1"
+            },
+            {
+              "title": "Evaluating Memanto on DolphinBench for AI Agents",
+              "url": "https://arxiv.org/abs/2611.28231v1"
+            }
+          ],
+          "locators": [
+            {
+              "url": "https://arxiv.org/abs/2606.20631v2",
+              "locator": "abstract/sentence[5]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2607.10526v5",
+              "locator": "abstract/sentence[5]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2606.04896v3",
+              "locator": "abstract/sentence[2]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2604.14228v3",
+              "locator": "abstract/sentence[2]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2605.27349v1",
+              "locator": "abstract/sentence[3]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2611.28231v1",
+              "locator": "abstract/sentence[4]"
+            }
+          ],
+          "gaps": [
+            "Проверьте в авторской аннотации, тот ли это инструмент и использовали ли его авторы при запрошенных условиях. Другие записи могут содержать только библиографию."
+          ],
+          "clarification": null
+        },
+        {
+          "case": "explicit",
+          "status": "invalid_input",
+          "version": "0.2.0.dev14",
+          "seconds": 0.45,
+          "http_requests": 0,
+          "effective_query": "\"Hermes Agent\" публичные первоисточники конкретным разделом таблицей абзацем Отдели упоминаний моделей экосистемы без",
+          "titles": [],
+          "locators": [],
+          "gaps": [
+            "В query_en перечислены идентификаторы разных работ. Для тематического поиска повторите исходный вопрос с названием программы и предметными условиями в query_en. Каждую известную работу проверьте отдельно по её идентификатору."
+          ],
+          "clarification": null
+        },
+        {
+          "case": "topic",
+          "status": "empty",
+          "version": "0.2.0.dev14",
+          "seconds": 5.0,
+          "http_requests": 3,
+          "effective_query": "\"OpenFOAM\" wind turbine wakes simulate turbines",
+          "titles": [],
+          "locators": [],
+          "gaps": [
+            "No matching record was found in the retrieved sample."
+          ],
+          "clarification": null
+        },
+        {
+          "case": "subject-hint",
+          "status": "partial",
+          "version": "0.2.0.dev14",
+          "seconds": 3.65,
+          "http_requests": 1,
+          "effective_query": "\"Hermes Agent\" memory skills",
+          "titles": [
+            {
+              "title": "When Claws Remember but Do Not Tell: Stealthy Memory Injection in Persistent Personal Agents",
+              "url": "https://arxiv.org/abs/2607.05189v1"
+            },
+            {
+              "title": "Channel Fracture: Three Instances of Cross-Boundary Silent Delivery Reliability Failures in Multi-Agent Systems",
+              "url": "https://arxiv.org/abs/2606.04896v3"
+            },
+            {
+              "title": "Sleeper Channels and Provenance Gates: Persistent Prompt Injection in Always-on Autonomous AI Agents",
+              "url": "https://arxiv.org/abs/2605.13471v1"
+            },
+            {
+              "title": "Agents Don't Just Agree, They Remember: Benchmarking Persistent Sycophancy in Self-Improving Personal Agents",
+              "url": "https://arxiv.org/abs/2607.10526v5"
+            },
+            {
+              "title": "Dive into Claude Code: The Design Space of Today's and Future AI Agent Systems",
+              "url": "https://arxiv.org/abs/2604.14228v3"
+            }
+          ],
+          "locators": [
+            {
+              "url": "https://arxiv.org/abs/2607.05189v1",
+              "locator": "abstract/sentence[9]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2606.04896v3",
+              "locator": "abstract/sentence[2]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2605.13471v1",
+              "locator": "abstract/sentence[1]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2607.10526v5",
+              "locator": "abstract/sentence[5]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2604.14228v3",
+              "locator": "abstract/sentence[2]"
+            }
+          ],
+          "gaps": [
+            "Check the author abstract for the tool’s identity and actual use under the requested conditions. Other records may contain bibliographic metadata only."
+          ],
+          "clarification": null
+        }
+      ]
+    },
+    "dev14_ordinary_chat": {
+      "status": "timeout",
+      "seconds": 205.01,
+      "timeout": 205,
+      "max_turns": 12,
+      "prompt_sha256": "8f73ae7a46b6e06435b6e0e03c30b9ffb3a79ea09562ca756ae0b32a0651fc5c",
+      "answer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "links": [],
+      "sprut_observation": "direct",
+      "sprut_direct_operations": [
+        "research"
+      ],
+      "version": "0.2.0.dev14",
+      "commit": "7ed93c28f07c53574d936d543ccd3ae27f8bb2e8",
+      "wheel_sha256": "0cf13cbf6bc4577bde9007a8beac1d40fc1b36d8a742970b1240993a2aad3e93",
+      "role_sha256": "88d0e0ca9bc49b3ce3c323a9dc028c0271cb8b6495ddbca50b5c67409a2f7321",
+      "case": "FRAMEWORK-USE-dev14-natural",
+      "explicitly_requested": false,
+      "matching_question_and_route_prompt": true,
+      "role_changed_since_dev13_rule_repeat": false,
+      "native_call_counts": {
+        "web_search": 19,
+        "web_extract": 4,
+        "terminal": 5
+      },
+      "direct_operations": [
+        {
+          "sprut_op": "research",
+          "observed_outcome": {
+            "operation": "research",
+            "status": "empty",
+            "http_requests": 3,
+            "cited_locations": [],
+            "cited_locations_primary": [],
+            "manual_locations": [],
+            "manual_locations_primary": []
+          },
+          "arxiv_ids_in_tool_result": []
+        }
+      ],
+      "evaluation": {
+        "delivered": false,
+        "primary_sources_in_final": 0,
+        "valid_locations_in_final": 0,
+        "first_direct_research_call_sequence": 6,
+        "exact_user_question_passed": true,
+        "extra_required_terms": [
+          "experimental",
+          "setup",
+          "harness",
+          "baseline",
+          "actual",
+          "runs"
+        ],
+        "observed_operational_outcome": "empty",
+        "http_requests": 3,
+        "attributable_scientific_result": false,
+        "conclusion": "The agent issued one SPRUT call after four web searches and one web extract, then continued searching the web. Its English override generated six additional required terms, the call yielded zero record or passage in the observed response, and no answer or citation was delivered in 205 seconds. No retry.",
+        "primary_source_check": "No reference was delivered for verification."
+      },
+      "trace_lookup": "unique_exact_prompt_within_launch_window"
+    },
+    "final_installed_runtime": {
+      "commit": "14b6532bf326752f9909e4e7e3cccb110d91ab6d",
+      "version": "0.2.0.dev15",
+      "server_version_reported": "0.2.0.dev15",
+      "wheel_sha256": "b5f7dba6cf7d73d838f8fdf990a62abe415f2b7c75fab74195c73561b6ef6354",
+      "tests": 297,
+      "python_sources_equal_to_archive": 48
+    },
+    "dev14_to_dev15_fallback_replays": {
+      "inputs_of_real_sessions": [
+        {
+          "case": "optional",
+          "question": "Какие исследовательские работы действительно применяли в своих экспериментах Hermes Agent компании Nous Research? Дай ссылки на публикации и укажи, где в каждой видно, что авторы запускали этот фреймворк. Объясни, что с его помощью проверяли.",
+          "query_en": "Nous Research Hermes Agent nousresearch/hermes-agent framework harness experiments benchmark arXiv methods evaluation"
+        },
+        {
+          "case": "explicit",
+          "question": "Какие исследовательские работы действительно запускали Hermes Agent от Nous Research в экспериментах? Найди публичные первоисточники с конкретным разделом, таблицей или абзацем и укажи, что проверяли. Отдели запуски фреймворка от упоминаний, моделей Hermes и тестирования экосистемы без запуска агента.",
+          "query_en": "Research papers that actually ran the Nous Research Hermes Agent framework as an experimental harness: exact methods section, table with results, and evaluated tasks; WildClawBench arXiv:2605.10912, Act As a Real Researcher arXiv:2606.07462, StartupBench arXiv:2608.17800; identify additional confirmed papers."
+        },
+        {
+          "case": "final-optional",
+          "question": "Какие исследовательские работы действительно применяли в своих экспериментах Hermes Agent компании Nous Research? Дай ссылки на публикации и укажи, где в каждой видно, что авторы запускали этот фреймворк. Объясни, что с его помощью проверяли.",
+          "query_en": "Nous Research Hermes Agent experimental setup agent harness evaluation benchmark baseline actual runs"
+        }
+      ],
+      "before": [
+        {
+          "case": "optional",
+          "status": "partial",
+          "version": "0.2.0.dev14",
+          "seconds": 4.15,
+          "http_requests": 1,
+          "effective_query": "\"Hermes Agent\"",
+          "coverage": [
+            {
+              "provider": "arxiv",
+              "operation": "search",
+              "status": "ok",
+              "reason": null
+            }
+          ],
+          "titles": [
+            {
+              "title": "Harnessing Agent Skills: Architectural Patterns and a Reference Architecture for Skill-Mediated LLM Agents",
+              "url": "https://arxiv.org/abs/2606.20631v2"
+            },
+            {
+              "title": "Agents Don't Just Agree, They Remember: Benchmarking Persistent Sycophancy in Self-Improving Personal Agents",
+              "url": "https://arxiv.org/abs/2607.10526v5"
+            },
+            {
+              "title": "Channel Fracture: Three Instances of Cross-Boundary Silent Delivery Reliability Failures in Multi-Agent Systems",
+              "url": "https://arxiv.org/abs/2606.04896v3"
+            },
+            {
+              "title": "Dive into Claude Code: The Design Space of Today's and Future AI Agent Systems",
+              "url": "https://arxiv.org/abs/2604.14228v3"
+            },
+            {
+              "title": "Exploring Agent Interactions in MoltBook through Social Network Analysis",
+              "url": "https://arxiv.org/abs/2605.27349v1"
+            },
+            {
+              "title": "Evaluating Memanto on DolphinBench for AI Agents",
+              "url": "https://arxiv.org/abs/2611.28231v1"
+            }
+          ],
+          "locators": [
+            {
+              "url": "https://arxiv.org/abs/2606.20631v2",
+              "locator": "abstract/sentence[5]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2607.10526v5",
+              "locator": "abstract/sentence[5]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2606.04896v3",
+              "locator": "abstract/sentence[2]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2604.14228v3",
+              "locator": "abstract/sentence[2]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2605.27349v1",
+              "locator": "abstract/sentence[3]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2611.28231v1",
+              "locator": "abstract/sentence[4]"
+            }
+          ],
+          "gaps": [
+            "Проверьте в авторской аннотации, тот ли это инструмент и использовали ли его авторы при запрошенных условиях. Другие записи могут содержать только библиографию."
+          ],
+          "clarification": null
+        },
+        {
+          "case": "explicit",
+          "status": "invalid_input",
+          "version": "0.2.0.dev14",
+          "seconds": 0.4,
+          "http_requests": 0,
+          "effective_query": "\"Hermes Agent\" публичные первоисточники конкретным разделом таблицей абзацем Отдели упоминаний моделей экосистемы без",
+          "coverage": [
+            {
+              "provider": "arxiv",
+              "operation": "search",
+              "status": "not_called",
+              "reason": "multiple_work_ids_in_query_hint"
+            },
+            {
+              "provider": "crossref",
+              "operation": "search",
+              "status": "not_called",
+              "reason": "multiple_work_ids_in_query_hint"
+            },
+            {
+              "provider": "europe_pmc",
+              "operation": "search",
+              "status": "not_called",
+              "reason": "multiple_work_ids_in_query_hint"
+            }
+          ],
+          "titles": [],
+          "locators": [],
+          "gaps": [
+            "В query_en перечислены идентификаторы разных работ. Для тематического поиска повторите исходный вопрос с названием программы и предметными условиями в query_en. Каждую известную работу проверьте отдельно по её идентификатору."
+          ],
+          "clarification": null
+        },
+        {
+          "case": "final-optional",
+          "status": "empty",
+          "version": "0.2.0.dev14",
+          "seconds": 15.32,
+          "http_requests": 3,
+          "effective_query": "\"Hermes Agent\" experimental setup harness baseline actual runs",
+          "coverage": [
+            {
+              "provider": "arxiv",
+              "operation": "search",
+              "status": "empty",
+              "reason": null
+            },
+            {
+              "provider": "crossref",
+              "operation": "search",
+              "status": "ok",
+              "reason": null
+            },
+            {
+              "provider": "europe_pmc",
+              "operation": "search",
+              "status": "ok",
+              "reason": null
+            }
+          ],
+          "titles": [],
+          "locators": [],
+          "gaps": [
+            "В просмотренной выборке нет подходящей записи."
+          ],
+          "clarification": null
+        },
+        {
+          "case": "topic",
+          "status": "empty",
+          "version": "0.2.0.dev14",
+          "seconds": 4.88,
+          "http_requests": 3,
+          "effective_query": "\"OpenFOAM\" wind turbine wakes simulate turbines",
+          "coverage": [
+            {
+              "provider": "arxiv",
+              "operation": "search",
+              "status": "empty",
+              "reason": null
+            },
+            {
+              "provider": "crossref",
+              "operation": "search",
+              "status": "ok",
+              "reason": null
+            },
+            {
+              "provider": "europe_pmc",
+              "operation": "search",
+              "status": "ok",
+              "reason": null
+            }
+          ],
+          "titles": [],
+          "locators": [],
+          "gaps": [
+            "No matching record was found in the retrieved sample."
+          ],
+          "clarification": null
+        },
+        {
+          "case": "subject-hint",
+          "status": "partial",
+          "version": "0.2.0.dev14",
+          "seconds": 3.68,
+          "http_requests": 1,
+          "effective_query": "\"Hermes Agent\" memory skills",
+          "coverage": [
+            {
+              "provider": "arxiv",
+              "operation": "search",
+              "status": "ok",
+              "reason": null
+            }
+          ],
+          "titles": [
+            {
+              "title": "When Claws Remember but Do Not Tell: Stealthy Memory Injection in Persistent Personal Agents",
+              "url": "https://arxiv.org/abs/2607.05189v1"
+            },
+            {
+              "title": "Channel Fracture: Three Instances of Cross-Boundary Silent Delivery Reliability Failures in Multi-Agent Systems",
+              "url": "https://arxiv.org/abs/2606.04896v3"
+            },
+            {
+              "title": "Sleeper Channels and Provenance Gates: Persistent Prompt Injection in Always-on Autonomous AI Agents",
+              "url": "https://arxiv.org/abs/2605.13471v1"
+            },
+            {
+              "title": "Agents Don't Just Agree, They Remember: Benchmarking Persistent Sycophancy in Self-Improving Personal Agents",
+              "url": "https://arxiv.org/abs/2607.10526v5"
+            },
+            {
+              "title": "Dive into Claude Code: The Design Space of Today's and Future AI Agent Systems",
+              "url": "https://arxiv.org/abs/2604.14228v3"
+            }
+          ],
+          "locators": [
+            {
+              "url": "https://arxiv.org/abs/2607.05189v1",
+              "locator": "abstract/sentence[9]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2606.04896v3",
+              "locator": "abstract/sentence[2]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2605.13471v1",
+              "locator": "abstract/sentence[1]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2607.10526v5",
+              "locator": "abstract/sentence[5]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2604.14228v3",
+              "locator": "abstract/sentence[2]"
+            }
+          ],
+          "gaps": [
+            "Check the author abstract for the tool’s identity and actual use under the requested conditions. Other records may contain bibliographic metadata only."
+          ],
+          "clarification": null
+        },
+        {
+          "case": "scoped-ru",
+          "status": "partial",
+          "version": "0.2.0.dev14",
+          "seconds": 3.68,
+          "http_requests": 1,
+          "effective_query": "\"OpenFOAM\" wind turbine wakes",
+          "coverage": [
+            {
+              "provider": "arxiv",
+              "operation": "search",
+              "status": "ok",
+              "reason": null
+            }
+          ],
+          "titles": [
+            {
+              "title": "Wake Turbulence of Two NREL 5-MW Wind Turbines Immersed in a Neutral Atmospheric Boundary-Layer Flow",
+              "url": "https://arxiv.org/abs/1310.3294v1"
+            },
+            {
+              "title": "Influence of Turbulence Length Scale and Platform Surge Motion on Wake Dynamics in Tandem Floating Wind Turbines",
+              "url": "https://arxiv.org/abs/2603.01807v1"
+            },
+            {
+              "title": "From Dead-Band to Steady Rotation: Three-Dimensional Vortex Dynamics of Self-Starting Vertical-Axis Wind Turbines",
+              "url": "https://arxiv.org/abs/2609.29627v1"
+            }
+          ],
+          "locators": [
+            {
+              "url": "https://arxiv.org/abs/1310.3294v1",
+              "locator": "abstract/sentence[2]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2603.01807v1",
+              "locator": "abstract/sentence[3]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2609.29627v1",
+              "locator": "abstract/sentence[3]"
+            }
+          ],
+          "gaps": [
+            "Проверьте в авторской аннотации, тот ли это инструмент и использовали ли его авторы при запрошенных условиях. Другие записи могут содержать только библиографию."
+          ],
+          "clarification": null
+        },
+        {
+          "case": "incompatible-subject",
+          "status": "empty",
+          "version": "0.2.0.dev14",
+          "seconds": 5.35,
+          "http_requests": 3,
+          "effective_query": "\"OpenFOAM\" underwater piano acoustics",
+          "coverage": [
+            {
+              "provider": "arxiv",
+              "operation": "search",
+              "status": "empty",
+              "reason": null
+            },
+            {
+              "provider": "crossref",
+              "operation": "search",
+              "status": "ok",
+              "reason": null
+            },
+            {
+              "provider": "europe_pmc",
+              "operation": "search",
+              "status": "empty",
+              "reason": null
+            }
+          ],
+          "titles": [],
+          "locators": [],
+          "gaps": [
+            "No matching record was found in the retrieved sample."
+          ],
+          "clarification": null
+        }
+      ],
+      "after": [
+        {
+          "case": "optional",
+          "status": "partial",
+          "version": "0.2.0.dev15",
+          "seconds": 4.09,
+          "http_requests": 1,
+          "effective_query": "\"Hermes Agent\"",
+          "coverage": [
+            {
+              "provider": "arxiv",
+              "operation": "search",
+              "status": "ok",
+              "reason": null
+            }
+          ],
+          "titles": [
+            {
+              "title": "Harnessing Agent Skills: Architectural Patterns and a Reference Architecture for Skill-Mediated LLM Agents",
+              "url": "https://arxiv.org/abs/2606.20631v2"
+            },
+            {
+              "title": "Agents Don't Just Agree, They Remember: Benchmarking Persistent Sycophancy in Self-Improving Personal Agents",
+              "url": "https://arxiv.org/abs/2607.10526v5"
+            },
+            {
+              "title": "Channel Fracture: Three Instances of Cross-Boundary Silent Delivery Reliability Failures in Multi-Agent Systems",
+              "url": "https://arxiv.org/abs/2606.04896v3"
+            },
+            {
+              "title": "Dive into Claude Code: The Design Space of Today's and Future AI Agent Systems",
+              "url": "https://arxiv.org/abs/2604.14228v3"
+            },
+            {
+              "title": "Exploring Agent Interactions in MoltBook through Social Network Analysis",
+              "url": "https://arxiv.org/abs/2605.27349v1"
+            },
+            {
+              "title": "Evaluating Memanto on DolphinBench for AI Agents",
+              "url": "https://arxiv.org/abs/2611.28231v1"
+            }
+          ],
+          "locators": [
+            {
+              "url": "https://arxiv.org/abs/2606.20631v2",
+              "locator": "abstract/sentence[5]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2607.10526v5",
+              "locator": "abstract/sentence[5]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2606.04896v3",
+              "locator": "abstract/sentence[2]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2604.14228v3",
+              "locator": "abstract/sentence[2]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2605.27349v1",
+              "locator": "abstract/sentence[3]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2611.28231v1",
+              "locator": "abstract/sentence[4]"
+            }
+          ],
+          "gaps": [
+            "Проверьте в авторской аннотации, тот ли это инструмент и использовали ли его авторы при запрошенных условиях. Другие записи могут содержать только библиографию."
+          ],
+          "clarification": null
+        },
+        {
+          "case": "explicit",
+          "status": "invalid_input",
+          "version": "0.2.0.dev15",
+          "seconds": 0.39,
+          "http_requests": 0,
+          "effective_query": "\"Hermes Agent\" публичные первоисточники конкретным разделом таблицей абзацем Отдели упоминаний моделей экосистемы без",
+          "coverage": [
+            {
+              "provider": "arxiv",
+              "operation": "search",
+              "status": "not_called",
+              "reason": "multiple_work_ids_in_query_hint"
+            },
+            {
+              "provider": "crossref",
+              "operation": "search",
+              "status": "not_called",
+              "reason": "multiple_work_ids_in_query_hint"
+            },
+            {
+              "provider": "europe_pmc",
+              "operation": "search",
+              "status": "not_called",
+              "reason": "multiple_work_ids_in_query_hint"
+            }
+          ],
+          "titles": [],
+          "locators": [],
+          "gaps": [
+            "В query_en перечислены идентификаторы разных работ. Для тематического поиска повторите исходный вопрос с названием программы и предметными условиями в query_en. Каждую известную работу проверьте отдельно по её идентификатору."
+          ],
+          "clarification": null
+        },
+        {
+          "case": "final-optional",
+          "status": "partial",
+          "version": "0.2.0.dev15",
+          "seconds": 24.84,
+          "http_requests": 4,
+          "effective_query": "\"Hermes Agent\" experimental setup harness baseline actual runs",
+          "coverage": [
+            {
+              "provider": "arxiv",
+              "operation": "search",
+              "status": "empty",
+              "reason": null
+            },
+            {
+              "provider": "crossref",
+              "operation": "search",
+              "status": "ok",
+              "reason": null
+            },
+            {
+              "provider": "europe_pmc",
+              "operation": "search",
+              "status": "ok",
+              "reason": null
+            },
+            {
+              "provider": "arxiv",
+              "operation": "search_original_name",
+              "status": "ok",
+              "reason": null
+            }
+          ],
+          "titles": [
+            {
+              "title": "Harnessing Agent Skills: Architectural Patterns and a Reference Architecture for Skill-Mediated LLM Agents",
+              "url": "https://arxiv.org/abs/2606.20631v2"
+            },
+            {
+              "title": "Agents Don't Just Agree, They Remember: Benchmarking Persistent Sycophancy in Self-Improving Personal Agents",
+              "url": "https://arxiv.org/abs/2607.10526v5"
+            },
+            {
+              "title": "Channel Fracture: Three Instances of Cross-Boundary Silent Delivery Reliability Failures in Multi-Agent Systems",
+              "url": "https://arxiv.org/abs/2606.04896v3"
+            },
+            {
+              "title": "Dive into Claude Code: The Design Space of Today's and Future AI Agent Systems",
+              "url": "https://arxiv.org/abs/2604.14228v3"
+            },
+            {
+              "title": "Exploring Agent Interactions in MoltBook through Social Network Analysis",
+              "url": "https://arxiv.org/abs/2605.27349v1"
+            },
+            {
+              "title": "Evaluating Memanto on DolphinBench for AI Agents",
+              "url": "https://arxiv.org/abs/2611.28231v1"
+            }
+          ],
+          "locators": [
+            {
+              "url": "https://arxiv.org/abs/2606.20631v2",
+              "locator": "abstract/sentence[5]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2607.10526v5",
+              "locator": "abstract/sentence[5]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2606.04896v3",
+              "locator": "abstract/sentence[2]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2604.14228v3",
+              "locator": "abstract/sentence[2]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2605.27349v1",
+              "locator": "abstract/sentence[3]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2611.28231v1",
+              "locator": "abstract/sentence[4]"
+            }
+          ],
+          "gaps": [
+            "Отдельный поиск по названию \"Hermes Agent\" дал только материалы для ручной проверки. Соответствие уточнениям английской подсказки «Nous Research Hermes Agent experimental setup agent harness evaluation benchmark baseline actual runs» не установлено.",
+            "Проверьте в авторской аннотации, тот ли это инструмент и использовали ли его авторы при запрошенных условиях. Другие записи могут содержать только библиографию."
+          ],
+          "clarification": null
+        },
+        {
+          "case": "topic",
+          "status": "empty",
+          "version": "0.2.0.dev15",
+          "seconds": 4.98,
+          "http_requests": 3,
+          "effective_query": "\"OpenFOAM\" wind turbine wakes simulate turbines",
+          "coverage": [
+            {
+              "provider": "arxiv",
+              "operation": "search",
+              "status": "empty",
+              "reason": null
+            },
+            {
+              "provider": "crossref",
+              "operation": "search",
+              "status": "ok",
+              "reason": null
+            },
+            {
+              "provider": "europe_pmc",
+              "operation": "search",
+              "status": "ok",
+              "reason": null
+            }
+          ],
+          "titles": [],
+          "locators": [],
+          "gaps": [
+            "No matching record was found in the retrieved sample."
+          ],
+          "clarification": null
+        },
+        {
+          "case": "subject-hint",
+          "status": "partial",
+          "version": "0.2.0.dev15",
+          "seconds": 3.67,
+          "http_requests": 1,
+          "effective_query": "\"Hermes Agent\" memory skills",
+          "coverage": [
+            {
+              "provider": "arxiv",
+              "operation": "search",
+              "status": "ok",
+              "reason": null
+            }
+          ],
+          "titles": [
+            {
+              "title": "When Claws Remember but Do Not Tell: Stealthy Memory Injection in Persistent Personal Agents",
+              "url": "https://arxiv.org/abs/2607.05189v1"
+            },
+            {
+              "title": "Channel Fracture: Three Instances of Cross-Boundary Silent Delivery Reliability Failures in Multi-Agent Systems",
+              "url": "https://arxiv.org/abs/2606.04896v3"
+            },
+            {
+              "title": "Sleeper Channels and Provenance Gates: Persistent Prompt Injection in Always-on Autonomous AI Agents",
+              "url": "https://arxiv.org/abs/2605.13471v1"
+            },
+            {
+              "title": "Agents Don't Just Agree, They Remember: Benchmarking Persistent Sycophancy in Self-Improving Personal Agents",
+              "url": "https://arxiv.org/abs/2607.10526v5"
+            },
+            {
+              "title": "Dive into Claude Code: The Design Space of Today's and Future AI Agent Systems",
+              "url": "https://arxiv.org/abs/2604.14228v3"
+            }
+          ],
+          "locators": [
+            {
+              "url": "https://arxiv.org/abs/2607.05189v1",
+              "locator": "abstract/sentence[9]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2606.04896v3",
+              "locator": "abstract/sentence[2]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2605.13471v1",
+              "locator": "abstract/sentence[1]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2607.10526v5",
+              "locator": "abstract/sentence[5]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2604.14228v3",
+              "locator": "abstract/sentence[2]"
+            }
+          ],
+          "gaps": [
+            "Check the author abstract for the tool’s identity and actual use under the requested conditions. Other records may contain bibliographic metadata only."
+          ],
+          "clarification": null
+        },
+        {
+          "case": "scoped-ru",
+          "status": "partial",
+          "version": "0.2.0.dev15",
+          "seconds": 3.71,
+          "http_requests": 1,
+          "effective_query": "\"OpenFOAM\" wind turbine wakes",
+          "coverage": [
+            {
+              "provider": "arxiv",
+              "operation": "search",
+              "status": "ok",
+              "reason": null
+            }
+          ],
+          "titles": [
+            {
+              "title": "Wake Turbulence of Two NREL 5-MW Wind Turbines Immersed in a Neutral Atmospheric Boundary-Layer Flow",
+              "url": "https://arxiv.org/abs/1310.3294v1"
+            },
+            {
+              "title": "Influence of Turbulence Length Scale and Platform Surge Motion on Wake Dynamics in Tandem Floating Wind Turbines",
+              "url": "https://arxiv.org/abs/2603.01807v1"
+            },
+            {
+              "title": "From Dead-Band to Steady Rotation: Three-Dimensional Vortex Dynamics of Self-Starting Vertical-Axis Wind Turbines",
+              "url": "https://arxiv.org/abs/2609.29627v1"
+            }
+          ],
+          "locators": [
+            {
+              "url": "https://arxiv.org/abs/1310.3294v1",
+              "locator": "abstract/sentence[2]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2603.01807v1",
+              "locator": "abstract/sentence[3]"
+            },
+            {
+              "url": "https://arxiv.org/abs/2609.29627v1",
+              "locator": "abstract/sentence[3]"
+            }
+          ],
+          "gaps": [
+            "Проверьте в авторской аннотации, тот ли это инструмент и использовали ли его авторы при запрошенных условиях. Другие записи могут содержать только библиографию."
+          ],
+          "clarification": null
+        },
+        {
+          "case": "incompatible-subject",
+          "status": "empty",
+          "version": "0.2.0.dev15",
+          "seconds": 19.03,
+          "http_requests": 3,
+          "effective_query": "\"OpenFOAM\" underwater piano acoustics",
+          "coverage": [
+            {
+              "provider": "arxiv",
+              "operation": "search",
+              "status": "empty",
+              "reason": null
+            },
+            {
+              "provider": "crossref",
+              "operation": "search",
+              "status": "ok",
+              "reason": null
+            },
+            {
+              "provider": "europe_pmc",
+              "operation": "search",
+              "status": "empty",
+              "reason": null
+            }
+          ],
+          "titles": [],
+          "locators": [],
+          "gaps": [
+            "No matching record was found in the retrieved sample."
+          ],
+          "clarification": null
+        }
+      ]
+    },
+    "dev15_production_direct_replay": {
+      "status": "partial",
+      "operation": "research",
+      "profile": "free-only",
+      "http_requests": 4,
+      "framework_name_fallback": {
+        "query": "\"Hermes Agent\"",
+        "strict_query": "\"Hermes Agent\" experimental setup harness baseline actual runs",
+        "query_en": "Nous Research Hermes Agent experimental setup agent harness evaluation benchmark baseline actual runs",
+        "unverified_terms": [
+          "experimental",
+          "setup",
+          "harness",
+          "baseline",
+          "actual",
+          "runs"
+        ],
+        "coverage": [
+          {
+            "provider": "arxiv",
+            "operation": "search",
+            "status": "empty",
+            "n_received": 0,
+            "reason": null,
+            "called": true
+          },
+          {
+            "provider": "crossref",
+            "operation": "search",
+            "status": "ok",
+            "n_received": 12,
+            "reason": null,
+            "called": true
+          },
+          {
+            "provider": "europe_pmc",
+            "operation": "search",
+            "status": "ok",
+            "n_received": 12,
+            "reason": null,
+            "called": true
+          },
+          {
+            "provider": "arxiv",
+            "operation": "search_original_name",
+            "status": "ok",
+            "n_received": 10,
+            "reason": null,
+            "called": true
+          }
+        ]
+      },
+      "version": "0.2.0.dev15",
+      "commit": "14b6532bf326752f9909e4e7e3cccb110d91ab6d",
+      "wheel_sha256": "b5f7dba6cf7d73d838f8fdf990a62abe415f2b7c75fab74195c73561b6ef6354",
+      "seconds": 10.33,
+      "net_budget_seconds": 25,
+      "question_sha256": "fe0adce11a6c0dab04fcd05cb3e6ed2fd7d5794670d5247609254f0aa60d40a0",
+      "query_en_sha256": "9c5497a5e6b78ed8860ed0662be7cdb78f6e4feec2f4ba53fd9c675db84a4041",
+      "role_rules_sha256": "88d0e0ca9bc49b3ce3c323a9dc028c0271cb8b6495ddbca50b5c67409a2f7321",
+      "input_from": "exact public args of the last ordinary dev14 session",
+      "response_sha256": "800938a0aca99df1e3523d3c41fb6f728f8ff08d29b158a77dec592bbfd3ed04",
+      "source_count": 5,
+      "finding_count": 0,
+      "findings": [],
+      "manual_review": [
+        {
+          "record_id": "arxiv:2606.20631v2",
+          "section": "Abstract",
+          "locator": "abstract/sentence[5]",
+          "url": "https://arxiv.org/abs/2606.20631v2",
+          "read_scope": "abstract_passage",
+          "attribution": "Boming Xia, Liming Zhu, Zhenchang Xing et al.",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "record_id": "arxiv:2607.10526v5",
+          "section": "Abstract",
+          "locator": "abstract/sentence[5]",
+          "url": "https://arxiv.org/abs/2607.10526v5",
+          "read_scope": "abstract_passage",
+          "attribution": "Xutao Mao, Liangjie Zhao, Leyao Wang et al.",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "record_id": "arxiv:2606.04896v3",
+          "section": "Abstract",
+          "locator": "abstract/sentence[2]",
+          "url": "https://arxiv.org/abs/2606.04896v3",
+          "read_scope": "abstract_passage",
+          "attribution": "Dexing Liu",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "record_id": "arxiv:2604.14228v3",
+          "section": "Abstract",
+          "locator": "abstract/sentence[2]",
+          "url": "https://arxiv.org/abs/2604.14228v3",
+          "read_scope": "abstract_passage",
+          "attribution": "Jiacheng Liu, Xiaohan Zhao, Xinyi Shang et al.",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "record_id": "arxiv:2605.27349v1",
+          "section": "Abstract",
+          "locator": "abstract/sentence[3]",
+          "url": "https://arxiv.org/abs/2605.27349v1",
+          "read_scope": "abstract_passage",
+          "attribution": "I-Hsien Ting, Kazunori Minetaki, Dario Liberona et al.",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      ],
+      "gaps": [
+        "Отдельный поиск по названию \"Hermes Agent\" дал только материалы для ручной проверки. Соответствие уточнениям английской подсказки «Nous Research Hermes Agent experimental setup agent harness evaluation benchmark baseline actual runs» не установлено.",
+        "Проверьте в авторской аннотации, тот ли это инструмент и использовали ли его авторы при запрошенных условиях. Другие записи могут содержать только библиографию."
+      ],
+      "delivered_by_tuco": null,
+      "independent_primary_check": {
+        "record_id": "arxiv:2607.10526v5",
+        "authors": "Xutao Mao, Liangjie Zhao, Leyao Wang et al.",
+        "title": "Agents Don’t Just Agree, They Remember: Benchmarking Persistent Sycophancy in Self-Improving Personal Agents",
+        "returned_locator": "abstract/sentence[5]",
+        "returned_passage_verified_at_original_abstract": true,
+        "verified_fact": "The authors ran PASB across Hermes-Agent and OpenClaw on 1,600 tasks over 16 models. Framework-specific results are reported in Table 2.",
+        "verified_locs": [
+          "https://arxiv.org/html/2607.10526v5#S1.p3",
+          "https://arxiv.org/html/2607.10526v5#S3.T2"
+        ],
+        "paper_links_to_NousResearch_software": true,
+        "license_scope": "CC0 identifies returned arXiv metadata. Article text is not redistributed.",
+        "strict_english_criteria": "unverified by automatic run",
+        "automatic_finding": false,
+        "requires_manual_check": true
+      }
+    },
+    "dev13_researcher_sessions": {
+      "version": "0.2.0.dev13",
+      "stage": "Separate, non-blinded deployment checks; 205 s per attempt and 12 turns; no paper name or identifier given by the operator.",
+      "sessions": [
+        {
+          "case": "FRAMEWORK-USE",
+          "explicitly_requested": false,
+          "status": "timeout",
+          "seconds": 205.01,
+          "prompt_sha256": "8f73ae7a46b6e06435b6e0e03c30b9ffb3a79ea09562ca756ae0b32a0651fc5c",
+          "answer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sprut_direct_operations": [],
+          "evaluation": {
+            "delivered": false,
+            "primary_sources_in_final": 0,
+            "valid_locations_in_final": 0,
+            "direct_sprut_call_observed": false,
+            "native_observed_counts": {
+              "web_search": 29,
+              "web_extract": 3,
+              "terminal": 8
+            },
+            "conclusion": "Natural production-role prompt timed out before delivery. The gateway stream and unique native session showed web work, including arXiv lookups. Intervention benefit cannot be attributed."
+          },
+          "links": []
+        },
+        {
+          "case": "FRAMEWORK-INTEGRATION",
+          "explicitly_requested": true,
+          "status": "ok",
+          "seconds": 141.8,
+          "prompt_sha256": "597e908d19ccdf03b235f74ce83c6b9f5b82ecac0ca1430ac346a5c79accd9ad",
+          "answer_sha256": "924e1438c3d8947d1e9435bc6c3cc1a9a4b8ee87f2f87127f3d2da0ea921c34a",
+          "sprut_direct_operations": [
+            "research"
+          ],
+          "evaluation": {
+            "delivered": true,
+            "primary_papers_showing_experimental_use": 6,
+            "primary_links_with_resolvable_fragments": 12,
+            "supported_primary_sources": [
+              {
+                "work": "WildClawBench",
+                "id": "2605.10912v1",
+                "independent_check": "§4.1, Table 3 row MiMo V2 Pro; percentage scores 48.1 Hermes and 29.9 Claude Code certified against both column headings"
+              },
+              {
+                "work": "Act As a Real Researcher",
+                "id": "2606.07462",
+                "independent_check": "§4.1.1, Table 2; five Hermes rows and 64.6% overall for Claude Opus 4.7 verified"
+              },
+              {
+                "work": "Claw-SWE-Bench",
+                "id": "2606.12344",
+                "independent_check": "Appendix B and §6.3; seven harnesses, 81.7% Pass@1 with DeepSeek-V4.1-Flash verified"
+              },
+              {
+                "work": "StartupBench",
+                "id": "2608.17800",
+                "independent_check": "§4.5.1 describes frameworks, same tasks and protocol; adjacent Table 6 confirms unchanged rank for three models"
+              },
+              {
+                "work": "From Profiling to Synthesis / IBA-Bench",
+                "id": "2608.02171",
+                "independent_check": "§5 experimental setup, Table 4 Hermes Agent/DeepSeek-V3.2 row verified"
+              },
+              {
+                "work": "PatentAgentBench",
+                "id": "2610.35031v2",
+                "independent_check": "Appendix A.1 list and §4.2 Table 3 discussion confirm v0.21.1 and 38.4 average for Opus 5 + Hermes"
+              }
+            ],
+            "excluded_candidate": "arXiv:2606.16821, §6.3: evaluation described at ecosystem level, insufficient to establish running the framework",
+            "direct_sprut_call_observed": true,
+            "sprut_operation": "--brief research",
+            "sprut_call_count": 1,
+            "budget_seconds": 25,
+            "sprut_http_requests": 3,
+            "sprut_status": "empty",
+            "sprut_located_findings": 0,
+            "sources_in_sprut_response": 0,
+            "source_of_six_examples": "independent web searches and arXiv HTML before the SPRUT call",
+            "difference_from_standalone_query": "The agent added a long presentation instruction and three web discoveries to query_en. Installed dev13 dry-run of its exact arguments supplied 22 mandatory topic tokens, including all three identifiers, versus zero with the concise name; see explicit-query-dry-plan.json. Same original pilot question without override also supplied zero mandatory topic tokens.",
+            "explicit_scope_limit_and_gap": true,
+            "answer_source_attribution_correct": true
+          },
+          "links": [
+            "https://arxiv.org/html/2605.10912v1#S4.SS1.p1.1",
+            "https://arxiv.org/html/2605.10912v1#S4.T3.9.1.5",
+            "https://arxiv.org/html/2606.07462#S4.SS1.SSS1.p1.1",
+            "https://arxiv.org/html/2606.07462#S4.T2.8.1.8",
+            "https://arxiv.org/html/2606.12344#A2.p1.1",
+            "https://arxiv.org/html/2606.12344#S6.SS3.p2.1",
+            "https://arxiv.org/html/2608.17800#S4.SS5.SSS1.p1.1",
+            "https://arxiv.org/html/2608.02171#S5.p1.1",
+            "https://arxiv.org/html/2608.02171#S4.T4.2.1.22",
+            "https://arxiv.org/html/2610.35031v2#A1.I1.i4",
+            "https://arxiv.org/html/2610.35031v2#S4.SS2.p1.1",
+            "https://arxiv.org/html/2606.16821#S6.SS3.p3.1"
+          ]
+        },
+        {
+          "status": "timeout",
+          "seconds": 205.01,
+          "prompt_sha256": "8f73ae7a46b6e06435b6e0e03c30b9ffb3a79ea09562ca756ae0b32a0651fc5c",
+          "answer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sprut_direct_operations": [
+            "research"
+          ],
+          "links": [],
+          "case": "FRAMEWORK-USE-rule-repeat",
+          "explicitly_requested": false,
+          "role_instruction_changed": true,
+          "evaluation": {
+            "delivered": false,
+            "primary_links_in_final": 0,
+            "direct_operations": [
+              {
+                "sprut_op": "research",
+                "observed_outcome": {
+                  "operation": "research",
+                  "status": "empty",
+                  "http_requests": 3,
+                  "cited_locations": [],
+                  "cited_locations_primary": [],
+                  "manual_locations": [],
+                  "manual_locations_primary": []
+                }
+              }
+            ],
+            "native_call_counts": {
+              "terminal": 8,
+              "web_search": 12,
+              "web_extract": 1
+            },
+            "trace_lookup": "unique_exact_prompt_within_launch_window"
+          }
+        }
+      ]
+    }
+  }
+}
