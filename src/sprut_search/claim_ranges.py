@@ -49,6 +49,13 @@ def same_frame(claim, statement):
     if len(proposed) != 1 or len(observed) != 1 or proposed[0][0] != observed[0][0]:
         return None
     reason = compare_bounds(observed[0][1], proposed[0][1])
-    if reason == "different_range" and not re.search(r"\brang(?:e|ed|es)\b", proposed[0][0], re.I):
-        return None  # Two nested intervals may both describe a population.
+    if reason == "different_range" and not explicit_bounds(proposed[0][0]):
+        return None
     return reason
+
+
+def explicit_bounds(frame):
+    # A range can include both intervals, or extend beyond both. Contradiction
+    # requires a statement giving the actual pair of endpoints for the measure.
+    return bool(re.search(r"\b(?:ranged from|ranges from|range (?:was|is)) \{range\}|"
+                          r"\b(?:weighing|weighed) \{range\} \(mean = ", frame, re.I))

@@ -220,13 +220,13 @@ class ReportedRanges(unittest.TestCase):
     def test_full_reported_range_keeps_context_and_internal_references(self):
         first = "The early records could have been affected by missing values ([ref: Fig 3]). "
         measured = ("Based on our model results, we estimate that fragments weighing "
-                    "1.1–4.9 million tonnes were present in 2019 ([ref: Table 1]).")
+                    "1.1–4.9 million tonnes (mean = 2.3 million tonnes) were present in 2019 ([ref: Table 1]).")
         source = excerpt(first + measured)
         printed = (first + measured).replace("[ref: Fig 3]", "Fig 3").replace("[ref: Table 1]", "Table 1")
         for new_unit, verdict in (("million tonnes", "supports"), ("million kilograms", "contradicts"),
                                   ("billion kilograms", "supports")):
             with self.subTest(unit=new_unit):
-                result = assess(printed.replace("million tonnes", new_unit), RECORD, [source])
+                result = assess(printed.replace("million tonnes", new_unit, 1), RECORD, [source])
                 self.assertEqual(result["verdict"], verdict)
                 self.assertEqual(result["evidence"], [source])
                 self.assertEqual(result["quantitative_context"]["scope"], "reported_interval")
@@ -237,3 +237,10 @@ class ReportedRanges(unittest.TestCase):
         for blocked in (dict(source, requires_context_review=True), dict(source, section="Introduction"),
                         dict(source, text=source["text"].replace("[ref: Table 1]", "[ref: 1]"))):
             self.assertEqual(assess(blocked["text"], RECORD, [blocked])["verdict"], "insufficient")
+
+    def test_interval_inclusion_does_not_establish_exact_endpoints(self):
+        for frame in ("The observed range included", "The measured range extended beyond",
+                      "The feasible range contains", "The range must exceed"):
+            with self.subTest(frame=frame):
+                source = excerpt(frame + " 1–2 kg.")
+                self.assertEqual(assess(frame + " 1–2 g.", RECORD, [source])["verdict"], "insufficient")

@@ -281,6 +281,8 @@ def _reported_range(claim, passage):
                           sentence, re.I)):
         return None
     reason = claim_ranges.compare_bounds(observed[0][1], proposed[0][1])
+    if reason == "different_range" and not claim_ranges.explicit_bounds(observed[0][0]):
+        return None
     if reason:
         return ("reported_interval" if reason == "same_statement" else reason, passage,
                 {"statement": sentence, "reported_interval": list(observed[0][1]),
